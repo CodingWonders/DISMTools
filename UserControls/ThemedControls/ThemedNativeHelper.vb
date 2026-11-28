@@ -216,7 +216,7 @@ Friend NotInheritable Class ThemedNativeHelper
     Public Shared Function HandleBorderPaint(ByRef m As Message, ctrl As Control, style As BorderStyle, baseWndProc As WndProcCallback, accentWhenFocused As Boolean) As Boolean
         If m.Msg <> WM_NCPAINT OrElse style = BorderStyle.None Then Return False
         If ThemedControlHelper.IsDesignMode(ctrl) OrElse Not ThemedControlHelper.HasTheme(ctrl) Then Return False
-        baseWndProc(m)
+        PaintNonClientExceptBorder(m, ctrl, style, baseWndProc)
         Try
             PaintBorder(ctrl, style, accentWhenFocused AndAlso ctrl.Focused AndAlso ctrl.Enabled)
         Catch ex As Exception
@@ -226,6 +226,53 @@ Friend NotInheritable Class ThemedNativeHelper
     End Function
 
     Public Delegate Sub WndProcCallback(ByRef m As Message)
+
+    Private Const RGN_AND As Integer = 1
+
+    Private Const NULLREGION As Integer = 1
+
+    <DllImport("gdi32.dll")>
+    Private Shared Function CreateRectRgn(left As Integer, top As Integer, right As Integer, bottom As Integer) As IntPtr
+    End Function
+
+    <DllImport("gdi32.dll")>
+    Private Shared Function CombineRgn(dest As IntPtr, src1 As IntPtr, src2 As IntPtr, mode As Integer) As Integer
+    End Function
+
+    <DllImport("gdi32.dll")>
+    Private Shared Function DeleteObject(handle As IntPtr) As Boolean
+    End Function
+
+    ''' <summary>
+    ''' Lets the control paint its non-client area (such as scroll bars), but not its border
+    ''' </summary>
+    ''' <remarks>
+    ''' If the native border were painted first and covered afterwards, it would show for an instant on every repaint,
+    ''' which looks like flicker (a white focus border, for example)
+    ''' </remarks>
+    Private Shared Sub PaintNonClientExceptBorder(ByRef m As Message, ctrl As Control, style As BorderStyle, baseWndProc As WndProcCallback)
+        Dim windowRect As New RECT()
+        If Not GetWindowRect(ctrl.Handle, windowRect) Then
+            baseWndProc(m)
+            Exit Sub
+        End If
+        Dim thickness As Integer = If(style = BorderStyle.FixedSingle, SystemInformation.BorderSize.Width, SystemInformation.Border3DSize.Width)
+        Dim region As IntPtr = CreateRectRgn(windowRect.Left, windowRect.Top, windowRect.Right, windowRect.Bottom)
+        Dim inside As IntPtr = CreateRectRgn(windowRect.Left + thickness, windowRect.Top + thickness, windowRect.Right - thickness, windowRect.Bottom - thickness)
+        Dim originalRegion As IntPtr = m.WParam
+        Try
+            ' The update region (1 means the whole window), without the border
+            If originalRegion.ToInt64() <> 1 AndAlso originalRegion <> IntPtr.Zero Then CombineRgn(region, region, originalRegion, RGN_AND)
+            ' Nothing but the border to update
+            If CombineRgn(region, region, inside, RGN_AND) = NULLREGION Then Exit Sub
+            m.WParam = region
+            baseWndProc(m)
+        Finally
+            m.WParam = originalRegion
+            DeleteObject(region)
+            DeleteObject(inside)
+        End Try
+    End Sub
 
     Private Shared Sub PaintBorder(ctrl As Control, style As BorderStyle, focused As Boolean)
         Dim windowRect As New RECT()
