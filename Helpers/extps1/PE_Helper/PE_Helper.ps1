@@ -841,7 +841,7 @@ function Start-PECustomization
             Copy-Item -Path "$((Get-Location).Path)\pxehelpers\*" -Destination "$imagePath\pxehelpers" -Verbose -Force -Recurse -Container -ErrorAction SilentlyContinue
 
             # for SDS we do not need some things
-            Remove-Item -Path "$imagePath\pxehelpers\sds\sdsserver\*" -Verbose -Force
+            Remove-Item -Path "$imagePath\pxehelpers\sds\sdsserver\*" -Verbose -Force -Recurse
 
             Write-Host "The target system is now ready for network-based installations"
         }
