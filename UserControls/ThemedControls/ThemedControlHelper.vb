@@ -492,7 +492,7 @@ Public NotInheritable Class ThemedControlHelper
         If img Is Nothing Then Return Nothing
         If LicenseManager.UsageMode = LicenseUsageMode.Designtime OrElse GetTheme() Is Nothing Then Return img
         Try
-            Dim info As GlyphInfo
+            Dim info As GlyphInfo = Nothing
             SyncLock _glyphLock
                 If Not _glyphs.TryGetValue(img, info) Then
                     info = New GlyphInfo()

@@ -52,7 +52,7 @@ Public NotInheritable Class ThemedMessageBox
 #Region "MessageBox.Show equivalents"
 
     ''' <summary>
-    ''' Shows a themed message box. Equivalent to <see cref="System.Windows.Forms.MessageBox.Show(String)"/>
+    ''' Shows a themed message box.
     ''' </summary>
     Public Shared Function Show(text As String, Optional caption As String = "", Optional buttons As MessageBoxButtons = MessageBoxButtons.OK,
                                 Optional icon As MessageBoxIcon = MessageBoxIcon.None,
@@ -62,7 +62,7 @@ Public NotInheritable Class ThemedMessageBox
     End Function
 
     ''' <summary>
-    ''' Shows a themed message box in front of a window. Equivalent to <see cref="System.Windows.Forms.MessageBox.Show(IWin32Window, String)"/>
+    ''' Shows a themed message box in front of a window.
     ''' </summary>
     Public Shared Function Show(owner As IWin32Window, text As String, Optional caption As String = "", Optional buttons As MessageBoxButtons = MessageBoxButtons.OK,
                                 Optional icon As MessageBoxIcon = MessageBoxIcon.None,

@@ -1007,8 +1007,10 @@ Public Class MainForm
         Dim InstallationType As String = InstallationTypeRk.GetValue("InstallationType", "")
         InstallationTypeRk.Close()
 
-        PxeHelperServersTSMI.Enabled = InstallationType.ToLower().Contains("server")
+        StartWdsHelperTSMI.Enabled = InstallationType.ToLower().Contains("server")
+        StartFogHelperTSMI.Enabled = InstallationType.ToLower().Contains("server")
         UploadThisImageToMyWDSServerToolStripMenuItem.Enabled = InstallationType.ToLower().Contains("server")
+        UnixFogInstructionTSMI.Enabled = InstallationType.ToLower().Contains("server")
 
         ' For some reason, on Windows 11 it does not focus the window. Keyboard users may suffer if we don't correct this.
         Focus()

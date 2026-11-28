@@ -228,7 +228,7 @@ Public Class ThemedListView
         End Try
     End Sub
 
-    Private Function GetItemRect(index As Integer, portion As Integer) As Rectangle
+    Private Overloads Function GetItemRect(index As Integer, portion As Integer) As Rectangle
         Dim r As New ThemedNativeHelper.RECT()
         r.Left = portion
         ThemedNativeHelper.SendMessage(Handle, ThemedNativeHelper.LVM_GETITEMRECT, New IntPtr(index), r)
