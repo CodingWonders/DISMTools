@@ -22,88 +22,88 @@ Partial Class ProjectValueLoadForm
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
-        Me.Exit_Button = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Label25 = New System.Windows.Forms.Label()
-        Me.Label26 = New System.Windows.Forms.Label()
-        Me.Label24 = New System.Windows.Forms.Label()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.Label22 = New System.Windows.Forms.Label()
-        Me.Label21 = New System.Windows.Forms.Label()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label48 = New System.Windows.Forms.Label()
-        Me.Label47 = New System.Windows.Forms.Label()
-        Me.Label49 = New System.Windows.Forms.Label()
-        Me.Label46 = New System.Windows.Forms.Label()
-        Me.Label45 = New System.Windows.Forms.Label()
-        Me.Label44 = New System.Windows.Forms.Label()
-        Me.Label43 = New System.Windows.Forms.Label()
-        Me.Label42 = New System.Windows.Forms.Label()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label40 = New System.Windows.Forms.Label()
-        Me.Label39 = New System.Windows.Forms.Label()
-        Me.Label38 = New System.Windows.Forms.Label()
-        Me.Label37 = New System.Windows.Forms.Label()
-        Me.Label36 = New System.Windows.Forms.Label()
-        Me.Label35 = New System.Windows.Forms.Label()
-        Me.Label34 = New System.Windows.Forms.Label()
-        Me.Label33 = New System.Windows.Forms.Label()
-        Me.Label32 = New System.Windows.Forms.Label()
-        Me.Label31 = New System.Windows.Forms.Label()
-        Me.Label30 = New System.Windows.Forms.Label()
-        Me.Label29 = New System.Windows.Forms.Label()
-        Me.Label28 = New System.Windows.Forms.Label()
-        Me.Label27 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.RichTextBox24 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox25 = New System.Windows.Forms.RichTextBox()
-        Me.EpochRTB3 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox23 = New System.Windows.Forms.RichTextBox()
-        Me.EpochRTB2 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox22 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox21 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox20 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox19 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox18 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox17 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox16 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox15 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox14 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox13 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox12 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox11 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox10 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox9 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox8 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox7 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox6 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox5 = New System.Windows.Forms.RichTextBox()
-        Me.EpochRTB1 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox4 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox3 = New System.Windows.Forms.RichTextBox()
-        Me.RichTextBox2 = New System.Windows.Forms.RichTextBox()
-        Me.Label50 = New System.Windows.Forms.Label()
-        Me.RichTextBox26 = New System.Windows.Forms.RichTextBox()
-        Me.Continue_Button = New System.Windows.Forms.Button()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
+        Me.Exit_Button = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Label25 = New DISMTools.ThemedLabel()
+        Me.Label26 = New DISMTools.ThemedLabel()
+        Me.Label24 = New DISMTools.ThemedLabel()
+        Me.Label23 = New DISMTools.ThemedLabel()
+        Me.Label22 = New DISMTools.ThemedLabel()
+        Me.Label21 = New DISMTools.ThemedLabel()
+        Me.Label20 = New DISMTools.ThemedLabel()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.Label18 = New DISMTools.ThemedLabel()
+        Me.Label17 = New DISMTools.ThemedLabel()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label48 = New DISMTools.ThemedLabel()
+        Me.Label47 = New DISMTools.ThemedLabel()
+        Me.Label49 = New DISMTools.ThemedLabel()
+        Me.Label46 = New DISMTools.ThemedLabel()
+        Me.Label45 = New DISMTools.ThemedLabel()
+        Me.Label44 = New DISMTools.ThemedLabel()
+        Me.Label43 = New DISMTools.ThemedLabel()
+        Me.Label42 = New DISMTools.ThemedLabel()
+        Me.Label41 = New DISMTools.ThemedLabel()
+        Me.Label40 = New DISMTools.ThemedLabel()
+        Me.Label39 = New DISMTools.ThemedLabel()
+        Me.Label38 = New DISMTools.ThemedLabel()
+        Me.Label37 = New DISMTools.ThemedLabel()
+        Me.Label36 = New DISMTools.ThemedLabel()
+        Me.Label35 = New DISMTools.ThemedLabel()
+        Me.Label34 = New DISMTools.ThemedLabel()
+        Me.Label33 = New DISMTools.ThemedLabel()
+        Me.Label32 = New DISMTools.ThemedLabel()
+        Me.Label31 = New DISMTools.ThemedLabel()
+        Me.Label30 = New DISMTools.ThemedLabel()
+        Me.Label29 = New DISMTools.ThemedLabel()
+        Me.Label28 = New DISMTools.ThemedLabel()
+        Me.Label27 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.RichTextBox24 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox25 = New DISMTools.ThemedRichTextBox()
+        Me.EpochRTB3 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox23 = New DISMTools.ThemedRichTextBox()
+        Me.EpochRTB2 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox22 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox21 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox20 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox19 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox18 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox17 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox16 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox15 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox14 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox13 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox12 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox11 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox10 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox9 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox8 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox7 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox6 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox5 = New DISMTools.ThemedRichTextBox()
+        Me.EpochRTB1 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox4 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox3 = New DISMTools.ThemedRichTextBox()
+        Me.RichTextBox2 = New DISMTools.ThemedRichTextBox()
+        Me.Label50 = New DISMTools.ThemedLabel()
+        Me.RichTextBox26 = New DISMTools.ThemedRichTextBox()
+        Me.Continue_Button = New DISMTools.ThemedButton()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -1083,86 +1083,86 @@ Partial Class ProjectValueLoadForm
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Exit_Button As System.Windows.Forms.Button
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents Label25 As System.Windows.Forms.Label
-    Friend WithEvents Label26 As System.Windows.Forms.Label
-    Friend WithEvents Label24 As System.Windows.Forms.Label
-    Friend WithEvents Label23 As System.Windows.Forms.Label
-    Friend WithEvents Label22 As System.Windows.Forms.Label
-    Friend WithEvents Label21 As System.Windows.Forms.Label
-    Friend WithEvents Label20 As System.Windows.Forms.Label
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents Label18 As System.Windows.Forms.Label
-    Friend WithEvents Label17 As System.Windows.Forms.Label
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label48 As System.Windows.Forms.Label
-    Friend WithEvents Label47 As System.Windows.Forms.Label
-    Friend WithEvents Label49 As System.Windows.Forms.Label
-    Friend WithEvents Label46 As System.Windows.Forms.Label
-    Friend WithEvents Label45 As System.Windows.Forms.Label
-    Friend WithEvents Label44 As System.Windows.Forms.Label
-    Friend WithEvents Label43 As System.Windows.Forms.Label
-    Friend WithEvents Label42 As System.Windows.Forms.Label
-    Friend WithEvents Label41 As System.Windows.Forms.Label
-    Friend WithEvents Label40 As System.Windows.Forms.Label
-    Friend WithEvents Label39 As System.Windows.Forms.Label
-    Friend WithEvents Label38 As System.Windows.Forms.Label
-    Friend WithEvents Label37 As System.Windows.Forms.Label
-    Friend WithEvents Label36 As System.Windows.Forms.Label
-    Friend WithEvents Label35 As System.Windows.Forms.Label
-    Friend WithEvents Label34 As System.Windows.Forms.Label
-    Friend WithEvents Label33 As System.Windows.Forms.Label
-    Friend WithEvents Label32 As System.Windows.Forms.Label
-    Friend WithEvents Label31 As System.Windows.Forms.Label
-    Friend WithEvents Label30 As System.Windows.Forms.Label
-    Friend WithEvents Label29 As System.Windows.Forms.Label
-    Friend WithEvents Label28 As System.Windows.Forms.Label
-    Friend WithEvents Label27 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents RichTextBox24 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox25 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox23 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox22 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox21 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox20 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox19 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox18 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox17 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox16 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox15 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox14 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox13 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox12 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox11 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox10 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox9 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox8 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox7 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox6 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox5 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox4 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox3 As System.Windows.Forms.RichTextBox
-    Friend WithEvents RichTextBox2 As System.Windows.Forms.RichTextBox
-    Friend WithEvents EpochRTB3 As System.Windows.Forms.RichTextBox
-    Friend WithEvents EpochRTB2 As System.Windows.Forms.RichTextBox
-    Friend WithEvents EpochRTB1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Label50 As System.Windows.Forms.Label
-    Friend WithEvents RichTextBox26 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Continue_Button As System.Windows.Forms.Button
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Exit_Button As DISMTools.ThemedButton
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents Label25 As DISMTools.ThemedLabel
+    Friend WithEvents Label26 As DISMTools.ThemedLabel
+    Friend WithEvents Label24 As DISMTools.ThemedLabel
+    Friend WithEvents Label23 As DISMTools.ThemedLabel
+    Friend WithEvents Label22 As DISMTools.ThemedLabel
+    Friend WithEvents Label21 As DISMTools.ThemedLabel
+    Friend WithEvents Label20 As DISMTools.ThemedLabel
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents Label18 As DISMTools.ThemedLabel
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label48 As DISMTools.ThemedLabel
+    Friend WithEvents Label47 As DISMTools.ThemedLabel
+    Friend WithEvents Label49 As DISMTools.ThemedLabel
+    Friend WithEvents Label46 As DISMTools.ThemedLabel
+    Friend WithEvents Label45 As DISMTools.ThemedLabel
+    Friend WithEvents Label44 As DISMTools.ThemedLabel
+    Friend WithEvents Label43 As DISMTools.ThemedLabel
+    Friend WithEvents Label42 As DISMTools.ThemedLabel
+    Friend WithEvents Label41 As DISMTools.ThemedLabel
+    Friend WithEvents Label40 As DISMTools.ThemedLabel
+    Friend WithEvents Label39 As DISMTools.ThemedLabel
+    Friend WithEvents Label38 As DISMTools.ThemedLabel
+    Friend WithEvents Label37 As DISMTools.ThemedLabel
+    Friend WithEvents Label36 As DISMTools.ThemedLabel
+    Friend WithEvents Label35 As DISMTools.ThemedLabel
+    Friend WithEvents Label34 As DISMTools.ThemedLabel
+    Friend WithEvents Label33 As DISMTools.ThemedLabel
+    Friend WithEvents Label32 As DISMTools.ThemedLabel
+    Friend WithEvents Label31 As DISMTools.ThemedLabel
+    Friend WithEvents Label30 As DISMTools.ThemedLabel
+    Friend WithEvents Label29 As DISMTools.ThemedLabel
+    Friend WithEvents Label28 As DISMTools.ThemedLabel
+    Friend WithEvents Label27 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents RichTextBox24 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox25 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox23 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox22 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox21 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox20 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox19 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox18 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox17 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox16 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox15 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox14 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox13 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox12 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox11 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox10 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox9 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox8 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox7 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox6 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox5 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox4 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox3 As DISMTools.ThemedRichTextBox
+    Friend WithEvents RichTextBox2 As DISMTools.ThemedRichTextBox
+    Friend WithEvents EpochRTB3 As DISMTools.ThemedRichTextBox
+    Friend WithEvents EpochRTB2 As DISMTools.ThemedRichTextBox
+    Friend WithEvents EpochRTB1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Label50 As DISMTools.ThemedLabel
+    Friend WithEvents RichTextBox26 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Continue_Button As DISMTools.ThemedButton
 End Class

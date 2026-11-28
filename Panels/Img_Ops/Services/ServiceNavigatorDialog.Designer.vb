@@ -22,13 +22,13 @@ Partial Class ServiceNavigatorDialog
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.lblNavigatorHeader = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.lvServiceDependencies = New System.Windows.Forms.ListView()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.lblNavigatorHeader = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.lvServiceDependencies = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.lvServiceDependents = New System.Windows.Forms.ListView()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.lvServiceDependents = New DISMTools.ThemedListView()
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.SuspendLayout()
         '
@@ -132,13 +132,13 @@ Partial Class ServiceNavigatorDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents lblNavigatorHeader As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents lvServiceDependencies As System.Windows.Forms.ListView
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents lblNavigatorHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents lvServiceDependencies As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents lvServiceDependents As System.Windows.Forms.ListView
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents lvServiceDependents As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
 
 End Class

@@ -23,64 +23,64 @@ Partial Class GetImgInfoDlg
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.ImageInfoPanel = New System.Windows.Forms.Panel()
-        Me.SplitContainer2 = New System.Windows.Forms.SplitContainer()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.ImageInfoPanel = New DISMTools.ThemedPanel()
+        Me.SplitContainer2 = New DISMTools.ThemedSplitContainer()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.FlowLayoutPanel3 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.Label22 = New System.Windows.Forms.Label()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.Label24 = New System.Windows.Forms.Label()
-        Me.Label25 = New System.Windows.Forms.Label()
-        Me.Label26 = New System.Windows.Forms.Label()
-        Me.Label35 = New System.Windows.Forms.Label()
-        Me.Label31 = New System.Windows.Forms.Label()
-        Me.Label32 = New System.Windows.Forms.Label()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label40 = New System.Windows.Forms.Label()
-        Me.Label43 = New System.Windows.Forms.Label()
-        Me.Label42 = New System.Windows.Forms.Label()
-        Me.Label47 = New System.Windows.Forms.Label()
-        Me.Label46 = New System.Windows.Forms.Label()
-        Me.Label33 = New System.Windows.Forms.Label()
-        Me.Label34 = New System.Windows.Forms.Label()
-        Me.Label28 = New System.Windows.Forms.Label()
-        Me.Label27 = New System.Windows.Forms.Label()
-        Me.Label30 = New System.Windows.Forms.Label()
-        Me.Label29 = New System.Windows.Forms.Label()
-        Me.Label39 = New System.Windows.Forms.Label()
-        Me.Label38 = New System.Windows.Forms.Label()
-        Me.Label45 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label44 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.LanguageList = New System.Windows.Forms.ListBox()
-        Me.Label55 = New System.Windows.Forms.Label()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Label36 = New System.Windows.Forms.Label()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.Label37 = New System.Windows.Forms.Label()
-        Me.FlowLayoutPanel4 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.Button2 = New System.Windows.Forms.Button()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.RadioButton2 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton1 = New DISMTools.ThemedRadioButton()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.FlowLayoutPanel3 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.Label22 = New DISMTools.ThemedLabel()
+        Me.Label23 = New DISMTools.ThemedLabel()
+        Me.Label24 = New DISMTools.ThemedLabel()
+        Me.Label25 = New DISMTools.ThemedLabel()
+        Me.Label26 = New DISMTools.ThemedLabel()
+        Me.Label35 = New DISMTools.ThemedLabel()
+        Me.Label31 = New DISMTools.ThemedLabel()
+        Me.Label32 = New DISMTools.ThemedLabel()
+        Me.Label41 = New DISMTools.ThemedLabel()
+        Me.Label40 = New DISMTools.ThemedLabel()
+        Me.Label43 = New DISMTools.ThemedLabel()
+        Me.Label42 = New DISMTools.ThemedLabel()
+        Me.Label47 = New DISMTools.ThemedLabel()
+        Me.Label46 = New DISMTools.ThemedLabel()
+        Me.Label33 = New DISMTools.ThemedLabel()
+        Me.Label34 = New DISMTools.ThemedLabel()
+        Me.Label28 = New DISMTools.ThemedLabel()
+        Me.Label27 = New DISMTools.ThemedLabel()
+        Me.Label30 = New DISMTools.ThemedLabel()
+        Me.Label29 = New DISMTools.ThemedLabel()
+        Me.Label39 = New DISMTools.ThemedLabel()
+        Me.Label38 = New DISMTools.ThemedLabel()
+        Me.Label45 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label44 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.LanguageList = New DISMTools.ThemedListBox()
+        Me.Label55 = New DISMTools.ThemedLabel()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Label36 = New DISMTools.ThemedLabel()
+        Me.Panel7 = New DISMTools.ThemedPanel()
+        Me.Label37 = New DISMTools.ThemedLabel()
+        Me.FlowLayoutPanel4 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.Button2 = New DISMTools.ThemedButton()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.ImageInfoPanel.SuspendLayout()
         CType(Me.SplitContainer2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -800,64 +800,64 @@ Partial Class GetImgInfoDlg
 
     End Sub
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents ImageInfoPanel As System.Windows.Forms.Panel
-    Friend WithEvents SplitContainer2 As System.Windows.Forms.SplitContainer
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents ImageInfoPanel As DISMTools.ThemedPanel
+    Friend WithEvents SplitContainer2 As DISMTools.ThemedSplitContainer
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents RadioButton2 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton1 As System.Windows.Forms.RadioButton
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents FlowLayoutPanel3 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents Label22 As System.Windows.Forms.Label
-    Friend WithEvents Label23 As System.Windows.Forms.Label
-    Friend WithEvents Label24 As System.Windows.Forms.Label
-    Friend WithEvents Label25 As System.Windows.Forms.Label
-    Friend WithEvents Label26 As System.Windows.Forms.Label
-    Friend WithEvents Label35 As System.Windows.Forms.Label
-    Friend WithEvents Label31 As System.Windows.Forms.Label
-    Friend WithEvents Label32 As System.Windows.Forms.Label
-    Friend WithEvents Label41 As System.Windows.Forms.Label
-    Friend WithEvents Label40 As System.Windows.Forms.Label
-    Friend WithEvents Label43 As System.Windows.Forms.Label
-    Friend WithEvents Label42 As System.Windows.Forms.Label
-    Friend WithEvents Label47 As System.Windows.Forms.Label
-    Friend WithEvents Label46 As System.Windows.Forms.Label
-    Friend WithEvents Label33 As System.Windows.Forms.Label
-    Friend WithEvents Label34 As System.Windows.Forms.Label
-    Friend WithEvents Label28 As System.Windows.Forms.Label
-    Friend WithEvents Label27 As System.Windows.Forms.Label
-    Friend WithEvents Label30 As System.Windows.Forms.Label
-    Friend WithEvents Label29 As System.Windows.Forms.Label
-    Friend WithEvents Label39 As System.Windows.Forms.Label
-    Friend WithEvents Label38 As System.Windows.Forms.Label
-    Friend WithEvents Label45 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label44 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Label36 As System.Windows.Forms.Label
-    Friend WithEvents Panel7 As System.Windows.Forms.Panel
-    Friend WithEvents Label37 As System.Windows.Forms.Label
-    Friend WithEvents FlowLayoutPanel4 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents LanguageList As System.Windows.Forms.ListBox
-    Friend WithEvents Label55 As System.Windows.Forms.Label
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button3 As System.Windows.Forms.Button
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents RadioButton2 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton1 As DISMTools.ThemedRadioButton
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents FlowLayoutPanel3 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents Label22 As DISMTools.ThemedLabel
+    Friend WithEvents Label23 As DISMTools.ThemedLabel
+    Friend WithEvents Label24 As DISMTools.ThemedLabel
+    Friend WithEvents Label25 As DISMTools.ThemedLabel
+    Friend WithEvents Label26 As DISMTools.ThemedLabel
+    Friend WithEvents Label35 As DISMTools.ThemedLabel
+    Friend WithEvents Label31 As DISMTools.ThemedLabel
+    Friend WithEvents Label32 As DISMTools.ThemedLabel
+    Friend WithEvents Label41 As DISMTools.ThemedLabel
+    Friend WithEvents Label40 As DISMTools.ThemedLabel
+    Friend WithEvents Label43 As DISMTools.ThemedLabel
+    Friend WithEvents Label42 As DISMTools.ThemedLabel
+    Friend WithEvents Label47 As DISMTools.ThemedLabel
+    Friend WithEvents Label46 As DISMTools.ThemedLabel
+    Friend WithEvents Label33 As DISMTools.ThemedLabel
+    Friend WithEvents Label34 As DISMTools.ThemedLabel
+    Friend WithEvents Label28 As DISMTools.ThemedLabel
+    Friend WithEvents Label27 As DISMTools.ThemedLabel
+    Friend WithEvents Label30 As DISMTools.ThemedLabel
+    Friend WithEvents Label29 As DISMTools.ThemedLabel
+    Friend WithEvents Label39 As DISMTools.ThemedLabel
+    Friend WithEvents Label38 As DISMTools.ThemedLabel
+    Friend WithEvents Label45 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label44 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Label36 As DISMTools.ThemedLabel
+    Friend WithEvents Panel7 As DISMTools.ThemedPanel
+    Friend WithEvents Label37 As DISMTools.ThemedLabel
+    Friend WithEvents FlowLayoutPanel4 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents LanguageList As DISMTools.ThemedListBox
+    Friend WithEvents Label55 As DISMTools.ThemedLabel
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button3 As DISMTools.ThemedButton
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
 
 End Class

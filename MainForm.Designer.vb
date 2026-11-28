@@ -193,10 +193,10 @@ Partial Class MainForm
         Me.PxeHelperServersTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.StartWdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.StartFogHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.StartSdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator46 = New System.Windows.Forms.ToolStripSeparator()
         Me.UnixFogInstructionTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.CopyImageToWdsServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.StartSdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator41 = New System.Windows.Forms.ToolStripSeparator()
         Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator47 = New System.Windows.Forms.ToolStripSeparator()
@@ -238,186 +238,186 @@ Partial Class MainForm
         Me.RestartDTTourTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator22 = New System.Windows.Forms.ToolStripSeparator()
         Me.StopDTTourServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.HomePanel = New System.Windows.Forms.Panel()
-        Me.WelcomePanel = New System.Windows.Forms.Panel()
-        Me.InfinityStartPanel = New System.Windows.Forms.Panel()
-        Me.NewsContentPreviewerPanel = New System.Windows.Forms.Panel()
-        Me.pnlNewsFeedItemHeader = New System.Windows.Forms.Panel()
-        Me.NewsFeedTextLabel = New System.Windows.Forms.Label()
-        Me.NewsFeedDateLabel = New System.Windows.Forms.Label()
-        Me.VisitNewsItemSiteBtn = New System.Windows.Forms.Button()
-        Me.NewsFeedCloseBtn = New System.Windows.Forms.Button()
-        Me.SplitContainer1 = New System.Windows.Forms.SplitContainer()
-        Me.HelpLinksPanel = New System.Windows.Forms.Panel()
-        Me.Panel8 = New System.Windows.Forms.Panel()
-        Me.FactLabel = New System.Windows.Forms.Label()
-        Me.Panel9 = New System.Windows.Forms.Panel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.LinkLabel31 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel32 = New System.Windows.Forms.LinkLabel()
-        Me.ListView2 = New System.Windows.Forms.ListView()
+        Me.HomePanel = New DISMTools.ThemedPanel()
+        Me.WelcomePanel = New DISMTools.ThemedPanel()
+        Me.InfinityStartPanel = New DISMTools.ThemedPanel()
+        Me.NewsContentPreviewerPanel = New DISMTools.ThemedPanel()
+        Me.pnlNewsFeedItemHeader = New DISMTools.ThemedPanel()
+        Me.NewsFeedTextLabel = New DISMTools.ThemedLabel()
+        Me.NewsFeedDateLabel = New DISMTools.ThemedLabel()
+        Me.VisitNewsItemSiteBtn = New DISMTools.ThemedButton()
+        Me.NewsFeedCloseBtn = New DISMTools.ThemedButton()
+        Me.SplitContainer1 = New DISMTools.ThemedSplitContainer()
+        Me.HelpLinksPanel = New DISMTools.ThemedPanel()
+        Me.Panel8 = New DISMTools.ThemedPanel()
+        Me.FactLabel = New DISMTools.ThemedLabel()
+        Me.Panel9 = New DISMTools.ThemedPanel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.LinkLabel31 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel32 = New DISMTools.ThemedLinkLabel()
+        Me.ListView2 = New DISMTools.ThemedListView()
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.RefreshFactButton = New System.Windows.Forms.Button()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.LinkLabel30 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel29 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel28 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel27 = New System.Windows.Forms.LinkLabel()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.NewsPanel = New System.Windows.Forms.Panel()
-        Me.NewsItemCardContainerPanel = New System.Windows.Forms.Panel()
-        Me.Panel12 = New System.Windows.Forms.Panel()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.LinkLabel34 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel33 = New System.Windows.Forms.LinkLabel()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.ComputerInfoPanel = New System.Windows.Forms.Panel()
-        Me.ComputerOSLabel = New System.Windows.Forms.Label()
-        Me.AdminToolsBtn = New System.Windows.Forms.Button()
-        Me.ChangeNetworkConfigBtn = New System.Windows.Forms.Button()
-        Me.RefreshComputerInfoBtn = New System.Windows.Forms.Button()
-        Me.ComputerInfoTLP = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.ComputerDhcpStatusLabel = New System.Windows.Forms.Label()
-        Me.ComputerProcessorLabel = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ComputerMemoryLabel = New System.Windows.Forms.Label()
-        Me.ComputerStorageLabel = New System.Windows.Forms.Label()
-        Me.ComputerDomainStatusLabel = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.ComputerDomainWorkgroupLabel = New System.Windows.Forms.Label()
-        Me.ComputerModelLabel = New System.Windows.Forms.Label()
-        Me.ComputerNameLabel = New System.Windows.Forms.Label()
-        Me.ComputerWallpaperPB = New System.Windows.Forms.PictureBox()
-        Me.ChangeComputerNameLink = New System.Windows.Forms.LinkLabel()
-        Me.SidePanel = New System.Windows.Forms.Panel()
-        Me.RecentsLV = New System.Windows.Forms.ListView()
+        Me.RefreshFactButton = New DISMTools.ThemedButton()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.LinkLabel30 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel29 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel28 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel27 = New DISMTools.ThemedLinkLabel()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.NewsPanel = New DISMTools.ThemedPanel()
+        Me.NewsItemCardContainerPanel = New DISMTools.ThemedPanel()
+        Me.Panel12 = New DISMTools.ThemedPanel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.LinkLabel34 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel33 = New DISMTools.ThemedLinkLabel()
+        Me.Panel7 = New DISMTools.ThemedPanel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.ComputerInfoPanel = New DISMTools.ThemedPanel()
+        Me.ComputerOSLabel = New DISMTools.ThemedLabel()
+        Me.AdminToolsBtn = New DISMTools.ThemedButton()
+        Me.ChangeNetworkConfigBtn = New DISMTools.ThemedButton()
+        Me.RefreshComputerInfoBtn = New DISMTools.ThemedButton()
+        Me.ComputerInfoTLP = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.ComputerDhcpStatusLabel = New DISMTools.ThemedLabel()
+        Me.ComputerProcessorLabel = New DISMTools.ThemedLabel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ComputerMemoryLabel = New DISMTools.ThemedLabel()
+        Me.ComputerStorageLabel = New DISMTools.ThemedLabel()
+        Me.ComputerDomainStatusLabel = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.ComputerDomainWorkgroupLabel = New DISMTools.ThemedLabel()
+        Me.ComputerModelLabel = New DISMTools.ThemedLabel()
+        Me.ComputerNameLabel = New DISMTools.ThemedLabel()
+        Me.ComputerWallpaperPB = New DISMTools.ThemedPictureBox()
+        Me.ChangeComputerNameLink = New DISMTools.ThemedLinkLabel()
+        Me.SidePanel = New DISMTools.ThemedPanel()
+        Me.RecentsLV = New DISMTools.ThemedListView()
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.UpdatePanel = New System.Windows.Forms.Panel()
-        Me.UpdateLink = New System.Windows.Forms.LinkLabel()
-        Me.RecentRemoveLink = New System.Windows.Forms.LinkLabel()
-        Me.OfflineInstMgmt = New System.Windows.Forms.LinkLabel()
-        Me.OnlineInstMgmt = New System.Windows.Forms.LinkLabel()
-        Me.ExistingProjLink = New System.Windows.Forms.LinkLabel()
-        Me.NewProjLink = New System.Windows.Forms.LinkLabel()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.LabelHeader1 = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
-        Me.PrjPanel = New System.Windows.Forms.Panel()
-        Me.ProjectView = New System.Windows.Forms.Panel()
-        Me.Panel11 = New System.Windows.Forms.Panel()
-        Me.FlowLayoutPanel1 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.GroupBox4 = New System.Windows.Forms.GroupBox()
-        Me.Button24 = New System.Windows.Forms.Button()
-        Me.Button31 = New System.Windows.Forms.Button()
-        Me.Button30 = New System.Windows.Forms.Button()
-        Me.Button33 = New System.Windows.Forms.Button()
-        Me.Button32 = New System.Windows.Forms.Button()
-        Me.Button26 = New System.Windows.Forms.Button()
-        Me.Button25 = New System.Windows.Forms.Button()
-        Me.Button29 = New System.Windows.Forms.Button()
-        Me.Button28 = New System.Windows.Forms.Button()
-        Me.Button27 = New System.Windows.Forms.Button()
-        Me.GroupBox5 = New System.Windows.Forms.GroupBox()
-        Me.Button38 = New System.Windows.Forms.Button()
-        Me.Button35 = New System.Windows.Forms.Button()
-        Me.Button37 = New System.Windows.Forms.Button()
-        Me.Button34 = New System.Windows.Forms.Button()
-        Me.Button36 = New System.Windows.Forms.Button()
-        Me.GroupBox6 = New System.Windows.Forms.GroupBox()
-        Me.Button42 = New System.Windows.Forms.Button()
-        Me.Button39 = New System.Windows.Forms.Button()
-        Me.Button41 = New System.Windows.Forms.Button()
-        Me.Button40 = New System.Windows.Forms.Button()
-        Me.GroupBox7 = New System.Windows.Forms.GroupBox()
-        Me.Button46 = New System.Windows.Forms.Button()
-        Me.Button44 = New System.Windows.Forms.Button()
-        Me.Button45 = New System.Windows.Forms.Button()
-        Me.Button43 = New System.Windows.Forms.Button()
-        Me.GroupBox8 = New System.Windows.Forms.GroupBox()
-        Me.Button50 = New System.Windows.Forms.Button()
-        Me.Button48 = New System.Windows.Forms.Button()
-        Me.Button49 = New System.Windows.Forms.Button()
-        Me.Button47 = New System.Windows.Forms.Button()
-        Me.GroupBox9 = New System.Windows.Forms.GroupBox()
-        Me.Button54 = New System.Windows.Forms.Button()
-        Me.Button53 = New System.Windows.Forms.Button()
-        Me.Button51 = New System.Windows.Forms.Button()
-        Me.Button52 = New System.Windows.Forms.Button()
-        Me.GroupBox10 = New System.Windows.Forms.GroupBox()
-        Me.Button58 = New System.Windows.Forms.Button()
-        Me.Button57 = New System.Windows.Forms.Button()
-        Me.Button56 = New System.Windows.Forms.Button()
-        Me.Button55 = New System.Windows.Forms.Button()
-        Me.SpaceLabel = New System.Windows.Forms.Label()
-        Me.BWFailPanel = New System.Windows.Forms.Panel()
-        Me.BWFailLearnMoreBtn = New System.Windows.Forms.Button()
-        Me.BWFailLabel = New System.Windows.Forms.Label()
-        Me.ProjectSidePanel = New System.Windows.Forms.Panel()
-        Me.ProjectSidePanelContainer = New System.Windows.Forms.Panel()
-        Me.SidePanel_ProjectView = New System.Windows.Forms.Panel()
-        Me.Label55 = New System.Windows.Forms.Label()
-        Me.PrjTasks = New System.Windows.Forms.TableLayoutPanel()
-        Me.LinkLabel17 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox11 = New System.Windows.Forms.PictureBox()
-        Me.LinkLabel16 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox10 = New System.Windows.Forms.PictureBox()
-        Me.LinkLabel15 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox9 = New System.Windows.Forms.PictureBox()
-        Me.Button21 = New System.Windows.Forms.Button()
-        Me.Button22 = New System.Windows.Forms.Button()
-        Me.Button23 = New System.Windows.Forms.Button()
-        Me.TableLayoutPanel6 = New System.Windows.Forms.TableLayoutPanel()
-        Me.LinkLabel14 = New System.Windows.Forms.LinkLabel()
-        Me.Label50 = New System.Windows.Forms.Label()
-        Me.Label51 = New System.Windows.Forms.Label()
-        Me.Label52 = New System.Windows.Forms.Label()
-        Me.Label53 = New System.Windows.Forms.Label()
-        Me.Panel13 = New System.Windows.Forms.Panel()
-        Me.Label54 = New System.Windows.Forms.Label()
-        Me.Label49 = New System.Windows.Forms.Label()
-        Me.SidePanel_ImageView = New System.Windows.Forms.Panel()
-        Me.ImageView_NoImage = New System.Windows.Forms.Panel()
-        Me.Label59 = New System.Windows.Forms.Label()
-        Me.Label58 = New System.Windows.Forms.Label()
-        Me.Label57 = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel7 = New System.Windows.Forms.TableLayoutPanel()
-        Me.LinkLabel18 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox12 = New System.Windows.Forms.PictureBox()
-        Me.LinkLabel21 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox15 = New System.Windows.Forms.PictureBox()
-        Me.ImageView_BasicInfo = New System.Windows.Forms.Panel()
-        Me.Label56 = New System.Windows.Forms.Label()
-        Me.ImgTasks = New System.Windows.Forms.TableLayoutPanel()
-        Me.LinkLabel19 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox13 = New System.Windows.Forms.PictureBox()
-        Me.LinkLabel20 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox14 = New System.Windows.Forms.PictureBox()
-        Me.TableLayoutPanel5 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label39 = New System.Windows.Forms.Label()
-        Me.Label40 = New System.Windows.Forms.Label()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label42 = New System.Windows.Forms.Label()
-        Me.Label43 = New System.Windows.Forms.Label()
-        Me.Label44 = New System.Windows.Forms.Label()
-        Me.Label45 = New System.Windows.Forms.Label()
-        Me.Label46 = New System.Windows.Forms.Label()
-        Me.Label47 = New System.Windows.Forms.Label()
-        Me.Label48 = New System.Windows.Forms.Label()
-        Me.Panel10 = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel4 = New System.Windows.Forms.TableLayoutPanel()
-        Me.LinkLabel12 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel13 = New System.Windows.Forms.LinkLabel()
-        Me.ProjectViewHeader = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.TimeLabel = New System.Windows.Forms.Label()
-        Me.GreetingLabel = New System.Windows.Forms.Label()
-        Me.MenuToggle = New System.Windows.Forms.Button()
+        Me.UpdatePanel = New DISMTools.ThemedPanel()
+        Me.UpdateLink = New DISMTools.ThemedLinkLabel()
+        Me.RecentRemoveLink = New DISMTools.ThemedLinkLabel()
+        Me.OfflineInstMgmt = New DISMTools.ThemedLinkLabel()
+        Me.OnlineInstMgmt = New DISMTools.ThemedLinkLabel()
+        Me.ExistingProjLink = New DISMTools.ThemedLinkLabel()
+        Me.NewProjLink = New DISMTools.ThemedLinkLabel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.LabelHeader1 = New DISMTools.ThemedLabel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.PictureBox5 = New DISMTools.ThemedPictureBox()
+        Me.PrjPanel = New DISMTools.ThemedPanel()
+        Me.ProjectView = New DISMTools.ThemedPanel()
+        Me.Panel11 = New DISMTools.ThemedPanel()
+        Me.FlowLayoutPanel1 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.GroupBox4 = New DISMTools.ThemedGroupBox()
+        Me.Button24 = New DISMTools.ThemedButton()
+        Me.Button31 = New DISMTools.ThemedButton()
+        Me.Button30 = New DISMTools.ThemedButton()
+        Me.Button33 = New DISMTools.ThemedButton()
+        Me.Button32 = New DISMTools.ThemedButton()
+        Me.Button26 = New DISMTools.ThemedButton()
+        Me.Button25 = New DISMTools.ThemedButton()
+        Me.Button29 = New DISMTools.ThemedButton()
+        Me.Button28 = New DISMTools.ThemedButton()
+        Me.Button27 = New DISMTools.ThemedButton()
+        Me.GroupBox5 = New DISMTools.ThemedGroupBox()
+        Me.Button38 = New DISMTools.ThemedButton()
+        Me.Button35 = New DISMTools.ThemedButton()
+        Me.Button37 = New DISMTools.ThemedButton()
+        Me.Button34 = New DISMTools.ThemedButton()
+        Me.Button36 = New DISMTools.ThemedButton()
+        Me.GroupBox6 = New DISMTools.ThemedGroupBox()
+        Me.Button42 = New DISMTools.ThemedButton()
+        Me.Button39 = New DISMTools.ThemedButton()
+        Me.Button41 = New DISMTools.ThemedButton()
+        Me.Button40 = New DISMTools.ThemedButton()
+        Me.GroupBox7 = New DISMTools.ThemedGroupBox()
+        Me.Button46 = New DISMTools.ThemedButton()
+        Me.Button44 = New DISMTools.ThemedButton()
+        Me.Button45 = New DISMTools.ThemedButton()
+        Me.Button43 = New DISMTools.ThemedButton()
+        Me.GroupBox8 = New DISMTools.ThemedGroupBox()
+        Me.Button50 = New DISMTools.ThemedButton()
+        Me.Button48 = New DISMTools.ThemedButton()
+        Me.Button49 = New DISMTools.ThemedButton()
+        Me.Button47 = New DISMTools.ThemedButton()
+        Me.GroupBox9 = New DISMTools.ThemedGroupBox()
+        Me.Button54 = New DISMTools.ThemedButton()
+        Me.Button53 = New DISMTools.ThemedButton()
+        Me.Button51 = New DISMTools.ThemedButton()
+        Me.Button52 = New DISMTools.ThemedButton()
+        Me.GroupBox10 = New DISMTools.ThemedGroupBox()
+        Me.Button58 = New DISMTools.ThemedButton()
+        Me.Button57 = New DISMTools.ThemedButton()
+        Me.Button56 = New DISMTools.ThemedButton()
+        Me.Button55 = New DISMTools.ThemedButton()
+        Me.SpaceLabel = New DISMTools.ThemedLabel()
+        Me.BWFailPanel = New DISMTools.ThemedPanel()
+        Me.BWFailLearnMoreBtn = New DISMTools.ThemedButton()
+        Me.BWFailLabel = New DISMTools.ThemedLabel()
+        Me.ProjectSidePanel = New DISMTools.ThemedPanel()
+        Me.ProjectSidePanelContainer = New DISMTools.ThemedPanel()
+        Me.SidePanel_ProjectView = New DISMTools.ThemedPanel()
+        Me.Label55 = New DISMTools.ThemedLabel()
+        Me.PrjTasks = New DISMTools.ThemedTableLayoutPanel()
+        Me.LinkLabel17 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox11 = New DISMTools.ThemedPictureBox()
+        Me.LinkLabel16 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox10 = New DISMTools.ThemedPictureBox()
+        Me.LinkLabel15 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox9 = New DISMTools.ThemedPictureBox()
+        Me.Button21 = New DISMTools.ThemedButton()
+        Me.Button22 = New DISMTools.ThemedButton()
+        Me.Button23 = New DISMTools.ThemedButton()
+        Me.TableLayoutPanel6 = New DISMTools.ThemedTableLayoutPanel()
+        Me.LinkLabel14 = New DISMTools.ThemedLinkLabel()
+        Me.Label50 = New DISMTools.ThemedLabel()
+        Me.Label51 = New DISMTools.ThemedLabel()
+        Me.Label52 = New DISMTools.ThemedLabel()
+        Me.Label53 = New DISMTools.ThemedLabel()
+        Me.Panel13 = New DISMTools.ThemedPanel()
+        Me.Label54 = New DISMTools.ThemedLabel()
+        Me.Label49 = New DISMTools.ThemedLabel()
+        Me.SidePanel_ImageView = New DISMTools.ThemedPanel()
+        Me.ImageView_NoImage = New DISMTools.ThemedPanel()
+        Me.Label59 = New DISMTools.ThemedLabel()
+        Me.Label58 = New DISMTools.ThemedLabel()
+        Me.Label57 = New DISMTools.ThemedLabel()
+        Me.TableLayoutPanel7 = New DISMTools.ThemedTableLayoutPanel()
+        Me.LinkLabel18 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox12 = New DISMTools.ThemedPictureBox()
+        Me.LinkLabel21 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox15 = New DISMTools.ThemedPictureBox()
+        Me.ImageView_BasicInfo = New DISMTools.ThemedPanel()
+        Me.Label56 = New DISMTools.ThemedLabel()
+        Me.ImgTasks = New DISMTools.ThemedTableLayoutPanel()
+        Me.LinkLabel19 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox13 = New DISMTools.ThemedPictureBox()
+        Me.LinkLabel20 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox14 = New DISMTools.ThemedPictureBox()
+        Me.TableLayoutPanel5 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label39 = New DISMTools.ThemedLabel()
+        Me.Label40 = New DISMTools.ThemedLabel()
+        Me.Label41 = New DISMTools.ThemedLabel()
+        Me.Label42 = New DISMTools.ThemedLabel()
+        Me.Label43 = New DISMTools.ThemedLabel()
+        Me.Label44 = New DISMTools.ThemedLabel()
+        Me.Label45 = New DISMTools.ThemedLabel()
+        Me.Label46 = New DISMTools.ThemedLabel()
+        Me.Label47 = New DISMTools.ThemedLabel()
+        Me.Label48 = New DISMTools.ThemedLabel()
+        Me.Panel10 = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel4 = New DISMTools.ThemedTableLayoutPanel()
+        Me.LinkLabel12 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel13 = New DISMTools.ThemedLinkLabel()
+        Me.ProjectViewHeader = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.TimeLabel = New DISMTools.ThemedLabel()
+        Me.GreetingLabel = New DISMTools.ThemedLabel()
+        Me.MenuToggle = New DISMTools.ThemedButton()
         Me.ToolStrip1 = New System.Windows.Forms.ToolStrip()
         Me.ToolStripButton1 = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripButton2 = New System.Windows.Forms.ToolStripButton()
@@ -425,8 +425,8 @@ Partial Class MainForm
         Me.ToolStripButton3 = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripSeparator15 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripButton4 = New System.Windows.Forms.ToolStripButton()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.prjTreeView = New System.Windows.Forms.TreeView()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.prjTreeView = New DISMTools.ThemedTreeView()
         Me.ToolStrip2 = New System.Windows.Forms.ToolStrip()
         Me.RefreshViewTSB = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripSeparator17 = New System.Windows.Forms.ToolStripSeparator()
@@ -1524,7 +1524,7 @@ Partial Class MainForm
         '
         'ToolsToolStripMenuItem
         '
-        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImageConversionToolStripMenuItem, Me.ToolStripSeparator12, Me.MergeSWM, Me.ToolStripSeparator18, Me.RemountImageWithWritePermissionsToolStripMenuItem, Me.ToolStripSeparator13, Me.CommandShellToolStripMenuItem, Me.ToolStripSeparator16, Me.UnattendedAnswerFileManagerToolStripMenuItem, Me.UnattendedAnswerFileCreatorToolStripMenuItem, Me.ToolStripSeparator42, Me.RegCplToolStripMenuItem, Me.ManageSystemServicesToolStripMenuItem, Me.ManageSystemEnvironmentVariablesToolStripMenuItem, Me.ToolStripSeparator43, Me.WebResourcesToolStripMenuItem, Me.ToolStripSeparator45, Me.PxeHelperServersTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator41, Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem, Me.ToolStripSeparator47, Me.ReportManagerToolStripMenuItem, Me.MountedImageManagerTSMI, Me.ToolStripSeparator28, Me.CreateDiscImageToolStripMenuItem, Me.CreateTestingEnvironmentToolStripMenuItem, Me.ToolStripSeparator38, Me.WimScriptEditorCommand, Me.ToolStripSeparator49, Me.SSE_TSMI, Me.ThemeDesigner_TSMI, Me.DrvPakCreator_TSMI, Me.ToolStripSeparator9, Me.OptionsToolStripMenuItem})
+        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImageConversionToolStripMenuItem, Me.ToolStripSeparator12, Me.MergeSWM, Me.ToolStripSeparator18, Me.RemountImageWithWritePermissionsToolStripMenuItem, Me.ToolStripSeparator13, Me.CommandShellToolStripMenuItem, Me.ToolStripSeparator16, Me.UnattendedAnswerFileManagerToolStripMenuItem, Me.UnattendedAnswerFileCreatorToolStripMenuItem, Me.ToolStripSeparator42, Me.RegCplToolStripMenuItem, Me.ManageSystemServicesToolStripMenuItem, Me.ManageSystemEnvironmentVariablesToolStripMenuItem, Me.ToolStripSeparator43, Me.WebResourcesToolStripMenuItem, Me.ToolStripSeparator45, Me.PxeHelperServersTSMI, Me.ToolStripSeparator41, Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem, Me.ToolStripSeparator47, Me.ReportManagerToolStripMenuItem, Me.MountedImageManagerTSMI, Me.ToolStripSeparator28, Me.CreateDiscImageToolStripMenuItem, Me.CreateTestingEnvironmentToolStripMenuItem, Me.ToolStripSeparator38, Me.WimScriptEditorCommand, Me.ToolStripSeparator49, Me.SSE_TSMI, Me.ThemeDesigner_TSMI, Me.DrvPakCreator_TSMI, Me.ToolStripSeparator9, Me.OptionsToolStripMenuItem})
         Me.ToolsToolStripMenuItem.Name = "ToolsToolStripMenuItem"
         Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(47, 20)
         Me.ToolsToolStripMenuItem.Text = "&Tools"
@@ -1647,7 +1647,7 @@ Partial Class MainForm
         '
         'PxeHelperServersTSMI
         '
-        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.ToolStripSeparator46, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
+        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
         Me.PxeHelperServersTSMI.Name = "PxeHelperServersTSMI"
         Me.PxeHelperServersTSMI.Size = New System.Drawing.Size(373, 22)
         Me.PxeHelperServersTSMI.Text = "Start PXE Helper Server for..."
@@ -1663,6 +1663,12 @@ Partial Class MainForm
         Me.StartFogHelperTSMI.Name = "StartFogHelperTSMI"
         Me.StartFogHelperTSMI.Size = New System.Drawing.Size(377, 22)
         Me.StartFogHelperTSMI.Text = "FOG"
+        '
+        'StartSdsHelperTSMI
+        '
+        Me.StartSdsHelperTSMI.Name = "StartSdsHelperTSMI"
+        Me.StartSdsHelperTSMI.Size = New System.Drawing.Size(377, 22)
+        Me.StartSdsHelperTSMI.Text = "DISMTools System Deployment Services"
         '
         'ToolStripSeparator46
         '
@@ -1680,12 +1686,6 @@ Partial Class MainForm
         Me.CopyImageToWdsServerTSMI.Name = "CopyImageToWdsServerTSMI"
         Me.CopyImageToWdsServerTSMI.Size = New System.Drawing.Size(377, 22)
         Me.CopyImageToWdsServerTSMI.Text = "Copy my Windows image to a WDS server..."
-        '
-        'StartSdsHelperTSMI
-        '
-        Me.StartSdsHelperTSMI.Name = "StartSdsHelperTSMI"
-        Me.StartSdsHelperTSMI.Size = New System.Drawing.Size(373, 22)
-        Me.StartSdsHelperTSMI.Text = "Try the DISMTools System Deployment Services"
         '
         'ToolStripSeparator41
         '
@@ -5060,15 +5060,15 @@ Partial Class MainForm
     Friend WithEvents HelpTopicsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator10 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents AboutDISMToolsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents HomePanel As System.Windows.Forms.Panel
-    Friend WithEvents WelcomePanel As System.Windows.Forms.Panel
-    Friend WithEvents SidePanel As System.Windows.Forms.Panel
-    Friend WithEvents ExistingProjLink As System.Windows.Forms.LinkLabel
-    Friend WithEvents NewProjLink As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents LabelHeader1 As System.Windows.Forms.Label
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents PrjPanel As System.Windows.Forms.Panel
+    Friend WithEvents HomePanel As DISMTools.ThemedPanel
+    Friend WithEvents WelcomePanel As DISMTools.ThemedPanel
+    Friend WithEvents SidePanel As DISMTools.ThemedPanel
+    Friend WithEvents ExistingProjLink As DISMTools.ThemedLinkLabel
+    Friend WithEvents NewProjLink As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents LabelHeader1 As DISMTools.ThemedLabel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents PrjPanel As DISMTools.ThemedPanel
     Friend WithEvents ToolStrip1 As System.Windows.Forms.ToolStrip
     Friend WithEvents ToolStripButton1 As System.Windows.Forms.ToolStripButton
     Friend WithEvents StatusStrip As System.Windows.Forms.StatusStrip
@@ -5086,7 +5086,7 @@ Partial Class MainForm
     Friend WithEvents PkgInfoCMS As System.Windows.Forms.ContextMenuStrip
     Friend WithEvents PkgBasicInfo As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents PkgDetailedInfo As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents PictureBox5 As System.Windows.Forms.PictureBox
+    Friend WithEvents PictureBox5 As DISMTools.ThemedPictureBox
     Friend WithEvents RemountImageWithWritePermissionsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator13 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents ToolStripSeparator14 As System.Windows.Forms.ToolStripSeparator
@@ -5100,7 +5100,7 @@ Partial Class MainForm
     Friend WithEvents AddEdgeBrowser As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents AddEdgeWebView As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ReportManagerToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents prjTreeView As System.Windows.Forms.TreeView
+    Friend WithEvents prjTreeView As DISMTools.ThemedTreeView
     Friend WithEvents ToolStrip2 As System.Windows.Forms.ToolStrip
     Friend WithEvents RefreshViewTSB As System.Windows.Forms.ToolStripButton
     Friend WithEvents ToolStripSeparator17 As System.Windows.Forms.ToolStripSeparator
@@ -5128,12 +5128,12 @@ Partial Class MainForm
     Friend WithEvents ReportFeedbackToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents Discord As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator21 As System.Windows.Forms.ToolStripSeparator
-    Friend WithEvents OnlineInstMgmt As System.Windows.Forms.LinkLabel
+    Friend WithEvents OnlineInstMgmt As DISMTools.ThemedLinkLabel
     Friend WithEvents AppxPackagePopupCMS As System.Windows.Forms.ContextMenuStrip
     Friend WithEvents ViewPackageDirectoryToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ResViewTSMI As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents UpdatePanel As System.Windows.Forms.Panel
-    Friend WithEvents UpdateLink As System.Windows.Forms.LinkLabel
+    Friend WithEvents UpdatePanel As DISMTools.ThemedPanel
+    Friend WithEvents UpdateLink As DISMTools.ThemedLinkLabel
     Friend WithEvents TreeViewCMS As System.Windows.Forms.ContextMenuStrip
     Friend WithEvents ExpandToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents AccessDirectoryToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
@@ -5184,115 +5184,115 @@ Partial Class MainForm
     Friend WithEvents ToolStripSeparator34 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents SaveImageInformationToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ImgInfoSFD As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents OfflineInstMgmt As System.Windows.Forms.LinkLabel
+    Friend WithEvents OfflineInstMgmt As DISMTools.ThemedLinkLabel
     Friend WithEvents ManageOfflineInstallationToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator35 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents ContributeToTheHelpSystemToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents ProjectView As System.Windows.Forms.Panel
-    Friend WithEvents ProjectViewHeader As System.Windows.Forms.Panel
-    Friend WithEvents GreetingLabel As System.Windows.Forms.Label
-    Friend WithEvents TimeLabel As System.Windows.Forms.Label
-    Friend WithEvents ProjectSidePanel As System.Windows.Forms.Panel
-    Friend WithEvents Panel10 As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel4 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Panel11 As System.Windows.Forms.Panel
-    Friend WithEvents LinkLabel12 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel13 As System.Windows.Forms.LinkLabel
+    Friend WithEvents ProjectView As DISMTools.ThemedPanel
+    Friend WithEvents ProjectViewHeader As DISMTools.ThemedPanel
+    Friend WithEvents GreetingLabel As DISMTools.ThemedLabel
+    Friend WithEvents TimeLabel As DISMTools.ThemedLabel
+    Friend WithEvents ProjectSidePanel As DISMTools.ThemedPanel
+    Friend WithEvents Panel10 As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel4 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Panel11 As DISMTools.ThemedPanel
+    Friend WithEvents LinkLabel12 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel13 As DISMTools.ThemedLinkLabel
     Friend WithEvents Timer1 As System.Windows.Forms.Timer
-    Friend WithEvents ProjectSidePanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents SidePanel_ProjectView As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel6 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents LinkLabel14 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label50 As System.Windows.Forms.Label
-    Friend WithEvents Label51 As System.Windows.Forms.Label
-    Friend WithEvents Label52 As System.Windows.Forms.Label
-    Friend WithEvents Label53 As System.Windows.Forms.Label
-    Friend WithEvents Panel13 As System.Windows.Forms.Panel
-    Friend WithEvents Label54 As System.Windows.Forms.Label
-    Friend WithEvents Label49 As System.Windows.Forms.Label
-    Friend WithEvents SidePanel_ImageView As System.Windows.Forms.Panel
-    Friend WithEvents ImageView_NoImage As System.Windows.Forms.Panel
-    Friend WithEvents ImageView_BasicInfo As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel5 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label39 As System.Windows.Forms.Label
-    Friend WithEvents Label40 As System.Windows.Forms.Label
-    Friend WithEvents Label41 As System.Windows.Forms.Label
-    Friend WithEvents Label42 As System.Windows.Forms.Label
-    Friend WithEvents Label43 As System.Windows.Forms.Label
-    Friend WithEvents Label44 As System.Windows.Forms.Label
-    Friend WithEvents Label45 As System.Windows.Forms.Label
-    Friend WithEvents Label46 As System.Windows.Forms.Label
-    Friend WithEvents Label47 As System.Windows.Forms.Label
-    Friend WithEvents Label48 As System.Windows.Forms.Label
-    Friend WithEvents Button21 As System.Windows.Forms.Button
-    Friend WithEvents Button22 As System.Windows.Forms.Button
-    Friend WithEvents Button23 As System.Windows.Forms.Button
-    Friend WithEvents FlowLayoutPanel1 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents GroupBox4 As System.Windows.Forms.GroupBox
-    Friend WithEvents Button24 As System.Windows.Forms.Button
-    Friend WithEvents Button31 As System.Windows.Forms.Button
-    Friend WithEvents Button30 As System.Windows.Forms.Button
-    Friend WithEvents Button33 As System.Windows.Forms.Button
-    Friend WithEvents Button32 As System.Windows.Forms.Button
-    Friend WithEvents Button26 As System.Windows.Forms.Button
-    Friend WithEvents Button25 As System.Windows.Forms.Button
-    Friend WithEvents Button29 As System.Windows.Forms.Button
-    Friend WithEvents Button28 As System.Windows.Forms.Button
-    Friend WithEvents Button27 As System.Windows.Forms.Button
-    Friend WithEvents GroupBox5 As System.Windows.Forms.GroupBox
-    Friend WithEvents Button35 As System.Windows.Forms.Button
-    Friend WithEvents Button34 As System.Windows.Forms.Button
-    Friend WithEvents Button36 As System.Windows.Forms.Button
-    Friend WithEvents GroupBox6 As System.Windows.Forms.GroupBox
-    Friend WithEvents GroupBox7 As System.Windows.Forms.GroupBox
-    Friend WithEvents GroupBox8 As System.Windows.Forms.GroupBox
-    Friend WithEvents GroupBox9 As System.Windows.Forms.GroupBox
-    Friend WithEvents GroupBox10 As System.Windows.Forms.GroupBox
-    Friend WithEvents Button38 As System.Windows.Forms.Button
-    Friend WithEvents Button37 As System.Windows.Forms.Button
-    Friend WithEvents Button42 As System.Windows.Forms.Button
-    Friend WithEvents Button39 As System.Windows.Forms.Button
-    Friend WithEvents Button41 As System.Windows.Forms.Button
-    Friend WithEvents Button40 As System.Windows.Forms.Button
-    Friend WithEvents Button46 As System.Windows.Forms.Button
-    Friend WithEvents Button44 As System.Windows.Forms.Button
-    Friend WithEvents Button45 As System.Windows.Forms.Button
-    Friend WithEvents Button43 As System.Windows.Forms.Button
-    Friend WithEvents Button50 As System.Windows.Forms.Button
-    Friend WithEvents Button48 As System.Windows.Forms.Button
-    Friend WithEvents Button49 As System.Windows.Forms.Button
-    Friend WithEvents Button47 As System.Windows.Forms.Button
-    Friend WithEvents Button54 As System.Windows.Forms.Button
-    Friend WithEvents Button53 As System.Windows.Forms.Button
-    Friend WithEvents Button51 As System.Windows.Forms.Button
-    Friend WithEvents Button52 As System.Windows.Forms.Button
-    Friend WithEvents Button58 As System.Windows.Forms.Button
-    Friend WithEvents Button57 As System.Windows.Forms.Button
-    Friend WithEvents Button56 As System.Windows.Forms.Button
-    Friend WithEvents Button55 As System.Windows.Forms.Button
-    Friend WithEvents SpaceLabel As System.Windows.Forms.Label
-    Friend WithEvents PrjTasks As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents LinkLabel17 As System.Windows.Forms.LinkLabel
-    Friend WithEvents PictureBox11 As System.Windows.Forms.PictureBox
-    Friend WithEvents LinkLabel16 As System.Windows.Forms.LinkLabel
-    Friend WithEvents PictureBox10 As System.Windows.Forms.PictureBox
-    Friend WithEvents LinkLabel15 As System.Windows.Forms.LinkLabel
-    Friend WithEvents PictureBox9 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label55 As System.Windows.Forms.Label
-    Friend WithEvents Label59 As System.Windows.Forms.Label
-    Friend WithEvents Label58 As System.Windows.Forms.Label
-    Friend WithEvents Label57 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel7 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents LinkLabel18 As System.Windows.Forms.LinkLabel
-    Friend WithEvents PictureBox12 As System.Windows.Forms.PictureBox
-    Friend WithEvents LinkLabel21 As System.Windows.Forms.LinkLabel
-    Friend WithEvents PictureBox15 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label56 As System.Windows.Forms.Label
-    Friend WithEvents ImgTasks As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents LinkLabel19 As System.Windows.Forms.LinkLabel
-    Friend WithEvents PictureBox13 As System.Windows.Forms.PictureBox
-    Friend WithEvents LinkLabel20 As System.Windows.Forms.LinkLabel
-    Friend WithEvents PictureBox14 As System.Windows.Forms.PictureBox
+    Friend WithEvents ProjectSidePanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents SidePanel_ProjectView As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel6 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents LinkLabel14 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label50 As DISMTools.ThemedLabel
+    Friend WithEvents Label51 As DISMTools.ThemedLabel
+    Friend WithEvents Label52 As DISMTools.ThemedLabel
+    Friend WithEvents Label53 As DISMTools.ThemedLabel
+    Friend WithEvents Panel13 As DISMTools.ThemedPanel
+    Friend WithEvents Label54 As DISMTools.ThemedLabel
+    Friend WithEvents Label49 As DISMTools.ThemedLabel
+    Friend WithEvents SidePanel_ImageView As DISMTools.ThemedPanel
+    Friend WithEvents ImageView_NoImage As DISMTools.ThemedPanel
+    Friend WithEvents ImageView_BasicInfo As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel5 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label39 As DISMTools.ThemedLabel
+    Friend WithEvents Label40 As DISMTools.ThemedLabel
+    Friend WithEvents Label41 As DISMTools.ThemedLabel
+    Friend WithEvents Label42 As DISMTools.ThemedLabel
+    Friend WithEvents Label43 As DISMTools.ThemedLabel
+    Friend WithEvents Label44 As DISMTools.ThemedLabel
+    Friend WithEvents Label45 As DISMTools.ThemedLabel
+    Friend WithEvents Label46 As DISMTools.ThemedLabel
+    Friend WithEvents Label47 As DISMTools.ThemedLabel
+    Friend WithEvents Label48 As DISMTools.ThemedLabel
+    Friend WithEvents Button21 As DISMTools.ThemedButton
+    Friend WithEvents Button22 As DISMTools.ThemedButton
+    Friend WithEvents Button23 As DISMTools.ThemedButton
+    Friend WithEvents FlowLayoutPanel1 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents GroupBox4 As DISMTools.ThemedGroupBox
+    Friend WithEvents Button24 As DISMTools.ThemedButton
+    Friend WithEvents Button31 As DISMTools.ThemedButton
+    Friend WithEvents Button30 As DISMTools.ThemedButton
+    Friend WithEvents Button33 As DISMTools.ThemedButton
+    Friend WithEvents Button32 As DISMTools.ThemedButton
+    Friend WithEvents Button26 As DISMTools.ThemedButton
+    Friend WithEvents Button25 As DISMTools.ThemedButton
+    Friend WithEvents Button29 As DISMTools.ThemedButton
+    Friend WithEvents Button28 As DISMTools.ThemedButton
+    Friend WithEvents Button27 As DISMTools.ThemedButton
+    Friend WithEvents GroupBox5 As DISMTools.ThemedGroupBox
+    Friend WithEvents Button35 As DISMTools.ThemedButton
+    Friend WithEvents Button34 As DISMTools.ThemedButton
+    Friend WithEvents Button36 As DISMTools.ThemedButton
+    Friend WithEvents GroupBox6 As DISMTools.ThemedGroupBox
+    Friend WithEvents GroupBox7 As DISMTools.ThemedGroupBox
+    Friend WithEvents GroupBox8 As DISMTools.ThemedGroupBox
+    Friend WithEvents GroupBox9 As DISMTools.ThemedGroupBox
+    Friend WithEvents GroupBox10 As DISMTools.ThemedGroupBox
+    Friend WithEvents Button38 As DISMTools.ThemedButton
+    Friend WithEvents Button37 As DISMTools.ThemedButton
+    Friend WithEvents Button42 As DISMTools.ThemedButton
+    Friend WithEvents Button39 As DISMTools.ThemedButton
+    Friend WithEvents Button41 As DISMTools.ThemedButton
+    Friend WithEvents Button40 As DISMTools.ThemedButton
+    Friend WithEvents Button46 As DISMTools.ThemedButton
+    Friend WithEvents Button44 As DISMTools.ThemedButton
+    Friend WithEvents Button45 As DISMTools.ThemedButton
+    Friend WithEvents Button43 As DISMTools.ThemedButton
+    Friend WithEvents Button50 As DISMTools.ThemedButton
+    Friend WithEvents Button48 As DISMTools.ThemedButton
+    Friend WithEvents Button49 As DISMTools.ThemedButton
+    Friend WithEvents Button47 As DISMTools.ThemedButton
+    Friend WithEvents Button54 As DISMTools.ThemedButton
+    Friend WithEvents Button53 As DISMTools.ThemedButton
+    Friend WithEvents Button51 As DISMTools.ThemedButton
+    Friend WithEvents Button52 As DISMTools.ThemedButton
+    Friend WithEvents Button58 As DISMTools.ThemedButton
+    Friend WithEvents Button57 As DISMTools.ThemedButton
+    Friend WithEvents Button56 As DISMTools.ThemedButton
+    Friend WithEvents Button55 As DISMTools.ThemedButton
+    Friend WithEvents SpaceLabel As DISMTools.ThemedLabel
+    Friend WithEvents PrjTasks As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents LinkLabel17 As DISMTools.ThemedLinkLabel
+    Friend WithEvents PictureBox11 As DISMTools.ThemedPictureBox
+    Friend WithEvents LinkLabel16 As DISMTools.ThemedLinkLabel
+    Friend WithEvents PictureBox10 As DISMTools.ThemedPictureBox
+    Friend WithEvents LinkLabel15 As DISMTools.ThemedLinkLabel
+    Friend WithEvents PictureBox9 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label55 As DISMTools.ThemedLabel
+    Friend WithEvents Label59 As DISMTools.ThemedLabel
+    Friend WithEvents Label58 As DISMTools.ThemedLabel
+    Friend WithEvents Label57 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel7 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents LinkLabel18 As DISMTools.ThemedLinkLabel
+    Friend WithEvents PictureBox12 As DISMTools.ThemedPictureBox
+    Friend WithEvents LinkLabel21 As DISMTools.ThemedLinkLabel
+    Friend WithEvents PictureBox15 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label56 As DISMTools.ThemedLabel
+    Friend WithEvents ImgTasks As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents LinkLabel19 As DISMTools.ThemedLinkLabel
+    Friend WithEvents PictureBox13 As DISMTools.ThemedPictureBox
+    Friend WithEvents LinkLabel20 As DISMTools.ThemedLinkLabel
+    Friend WithEvents PictureBox14 As DISMTools.ThemedPictureBox
     Friend WithEvents FeedWorker As System.ComponentModel.BackgroundWorker
     Friend WithEvents Timer2 As System.Windows.Forms.Timer
     Friend WithEvents WatcherBW As System.ComponentModel.BackgroundWorker
@@ -5300,10 +5300,10 @@ Partial Class MainForm
     Friend WithEvents ImportDriver As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator36 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents AppxDownloadHelpToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents RecentsLV As System.Windows.Forms.ListView
+    Friend WithEvents RecentsLV As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents RecentRemoveLink As System.Windows.Forms.LinkLabel
-    Friend WithEvents ListView2 As System.Windows.Forms.ListView
+    Friend WithEvents RecentRemoveLink As DISMTools.ThemedLinkLabel
+    Friend WithEvents ListView2 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ToolStripSeparator37 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents RecentProjectsListMenu As System.Windows.Forms.ToolStripMenuItem
@@ -5354,9 +5354,9 @@ Partial Class MainForm
     Friend WithEvents StartFogHelperTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator46 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents UnixFogInstructionTSMI As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents BWFailPanel As System.Windows.Forms.Panel
-    Friend WithEvents BWFailLearnMoreBtn As System.Windows.Forms.Button
-    Friend WithEvents BWFailLabel As System.Windows.Forms.Label
+    Friend WithEvents BWFailPanel As DISMTools.ThemedPanel
+    Friend WithEvents BWFailLearnMoreBtn As DISMTools.ThemedButton
+    Friend WithEvents BWFailLabel As DISMTools.ThemedLabel
     Friend WithEvents EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator47 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents CopyImageToWdsServerTSMI As System.Windows.Forms.ToolStripMenuItem
@@ -5374,65 +5374,65 @@ Partial Class MainForm
     Friend WithEvents ThemeDesigner_TSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents SSETimer As System.Windows.Forms.Timer
     Friend WithEvents ThemeDesignerTimer As System.Windows.Forms.Timer
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents MenuToggle As System.Windows.Forms.Button
-    Friend WithEvents InfinityStartPanel As System.Windows.Forms.Panel
-    Friend WithEvents SplitContainer1 As System.Windows.Forms.SplitContainer
-    Friend WithEvents HelpLinksPanel As System.Windows.Forms.Panel
-    Friend WithEvents Panel8 As System.Windows.Forms.Panel
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel30 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel29 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel28 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel27 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents NewsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Panel7 As System.Windows.Forms.Panel
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents ComputerInfoPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComputerInfoTLP As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents ComputerDhcpStatusLabel As System.Windows.Forms.Label
-    Friend WithEvents ComputerProcessorLabel As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ComputerMemoryLabel As System.Windows.Forms.Label
-    Friend WithEvents ComputerStorageLabel As System.Windows.Forms.Label
-    Friend WithEvents ComputerDomainStatusLabel As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents ComputerDomainWorkgroupLabel As System.Windows.Forms.Label
-    Friend WithEvents ChangeComputerNameLink As System.Windows.Forms.LinkLabel
-    Friend WithEvents ComputerModelLabel As System.Windows.Forms.Label
-    Friend WithEvents ComputerNameLabel As System.Windows.Forms.Label
-    Friend WithEvents ComputerWallpaperPB As System.Windows.Forms.PictureBox
-    Friend WithEvents Panel9 As System.Windows.Forms.Panel
-    Friend WithEvents LinkLabel32 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel31 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Panel12 As System.Windows.Forms.Panel
-    Friend WithEvents LinkLabel33 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel34 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents RefreshComputerInfoBtn As System.Windows.Forms.Button
-    Friend WithEvents ChangeNetworkConfigBtn As System.Windows.Forms.Button
-    Friend WithEvents AdminToolsBtn As System.Windows.Forms.Button
-    Friend WithEvents ComputerOSLabel As System.Windows.Forms.Label
-    Friend WithEvents NewsContentPreviewerPanel As System.Windows.Forms.Panel
-    Friend WithEvents pnlNewsFeedItemHeader As System.Windows.Forms.Panel
-    Friend WithEvents NewsFeedTextLabel As System.Windows.Forms.Label
-    Friend WithEvents NewsFeedCloseBtn As System.Windows.Forms.Button
-    Friend WithEvents NewsItemCardContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents NewsFeedDateLabel As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents FactLabel As System.Windows.Forms.Label
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents RefreshFactButton As System.Windows.Forms.Button
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents MenuToggle As DISMTools.ThemedButton
+    Friend WithEvents InfinityStartPanel As DISMTools.ThemedPanel
+    Friend WithEvents SplitContainer1 As DISMTools.ThemedSplitContainer
+    Friend WithEvents HelpLinksPanel As DISMTools.ThemedPanel
+    Friend WithEvents Panel8 As DISMTools.ThemedPanel
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents LinkLabel30 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel29 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel28 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel27 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents NewsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Panel7 As DISMTools.ThemedPanel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents ComputerInfoPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComputerInfoTLP As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents ComputerDhcpStatusLabel As DISMTools.ThemedLabel
+    Friend WithEvents ComputerProcessorLabel As DISMTools.ThemedLabel
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ComputerMemoryLabel As DISMTools.ThemedLabel
+    Friend WithEvents ComputerStorageLabel As DISMTools.ThemedLabel
+    Friend WithEvents ComputerDomainStatusLabel As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents ComputerDomainWorkgroupLabel As DISMTools.ThemedLabel
+    Friend WithEvents ChangeComputerNameLink As DISMTools.ThemedLinkLabel
+    Friend WithEvents ComputerModelLabel As DISMTools.ThemedLabel
+    Friend WithEvents ComputerNameLabel As DISMTools.ThemedLabel
+    Friend WithEvents ComputerWallpaperPB As DISMTools.ThemedPictureBox
+    Friend WithEvents Panel9 As DISMTools.ThemedPanel
+    Friend WithEvents LinkLabel32 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel31 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Panel12 As DISMTools.ThemedPanel
+    Friend WithEvents LinkLabel33 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel34 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents RefreshComputerInfoBtn As DISMTools.ThemedButton
+    Friend WithEvents ChangeNetworkConfigBtn As DISMTools.ThemedButton
+    Friend WithEvents AdminToolsBtn As DISMTools.ThemedButton
+    Friend WithEvents ComputerOSLabel As DISMTools.ThemedLabel
+    Friend WithEvents NewsContentPreviewerPanel As DISMTools.ThemedPanel
+    Friend WithEvents pnlNewsFeedItemHeader As DISMTools.ThemedPanel
+    Friend WithEvents NewsFeedTextLabel As DISMTools.ThemedLabel
+    Friend WithEvents NewsFeedCloseBtn As DISMTools.ThemedButton
+    Friend WithEvents NewsItemCardContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents NewsFeedDateLabel As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents FactLabel As DISMTools.ThemedLabel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents RefreshFactButton As DISMTools.ThemedButton
     Friend WithEvents ToolStripSeparator50 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents CopyImageAnswerFilesToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents UnattendSFD As System.Windows.Forms.SaveFileDialog
     Friend WithEvents CWSSiteTSMI As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents VisitNewsItemSiteBtn As System.Windows.Forms.Button
+    Friend WithEvents VisitNewsItemSiteBtn As DISMTools.ThemedButton
     Friend WithEvents DrvPakCreator_TSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents StartSdsHelperTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ofdSdsWimChooser As System.Windows.Forms.OpenFileDialog

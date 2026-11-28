@@ -22,7 +22,7 @@ Public Class EnableFeat
         DynaLog.LogMessage("Detecting features to enable...")
         If ListView1.CheckedItems.Count <= 0 Then
             DynaLog.LogMessage("No items have been added to the queue.")
-            MessageBox.Show(MainForm, LocalizationService.ForSection("EnableFeat.Validation")("Features.Message"), LocalizationService.ForSection("EnableFeat.Validation")("FeaturesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("EnableFeat.Validation")("Features.Message"), LocalizationService.ForSection("EnableFeat.Validation")("FeaturesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             Exit Sub
         Else
             Try
@@ -41,7 +41,7 @@ Public Class EnableFeat
                 If ListView1.CheckedItems(x).SubItems(1).Text = LocalizationService.ForSection("Casters.Cast.DISM")("Removed.Label") Then
                     If RichTextBox1.Text = "" Or Not Directory.Exists(RichTextBox1.Text) Then
                         DynaLog.LogMessage("No source has been specified or it does not exist.")
-                        If MsgBox(LocalizationService.ForSection("EnableFeat.Validation")("Features.Image.Message") & CrLf & CrLf & If(RichTextBox1.Text = "", LocalizationService.ForSection("EnableFeat.Validation")("Source.Required.Message"), LocalizationService.ForSection("EnableFeat.Validation")("Source.Message")), vbOKOnly + vbCritical, LocalizationService.ForSection("EnableFeat.Validation")("EnableFeatures.Message")) = MsgBoxResult.Ok Then
+                        If ThemedMessageBox.MsgBox(LocalizationService.ForSection("EnableFeat.Validation")("Features.Image.Message") & CrLf & CrLf & If(RichTextBox1.Text = "", LocalizationService.ForSection("EnableFeat.Validation")("Source.Required.Message"), LocalizationService.ForSection("EnableFeat.Validation")("Source.Message")), vbOKOnly + vbCritical, LocalizationService.ForSection("EnableFeat.Validation")("EnableFeatures.Message")) = MsgBoxResult.Ok Then
                             CheckBox2.Checked = True
                             Button2.PerformClick()
                         End If
@@ -63,7 +63,7 @@ Public Class EnableFeat
                 ProgressPanel.featisSourceSpecified = True
                 If RichTextBox1.Text = "" Or Not Directory.Exists(RichTextBox1.Text) Then
                     DynaLog.LogMessage("No source has been specified or it does not exist.")
-                    MsgBox(LocalizationService.ForSection("EnableFeat.Validation")("Source.Message.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("EnableFeat.Validation")("EnableFeatures.Title"))
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("EnableFeat.Validation")("Source.Message.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("EnableFeat.Validation")("EnableFeatures.Title"))
                     Exit Sub
                 Else
                     ProgressPanel.featSource = RichTextBox1.Text
@@ -256,7 +256,7 @@ Public Class EnableFeat
             '    Case 5 : msg = "Se si procede con questa operazione, tutte le funzionalità selezionate utilizzeranno la fonte specificata. Se la fonte non contiene i file necessari per tali funzionalità, queste non potranno essere abilitate."
             'End Select
 
-            MessageBox.Show(Me, msg, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, msg, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Information)
         End If
     End Sub
 End Class

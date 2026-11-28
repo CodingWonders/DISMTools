@@ -13,7 +13,7 @@ Public Class AddListEntryDlg
             ' Check if entry contains wildcard characters and if it begins with a \
             If TextBox1.Text.Contains("*") And TextBox1.Text.StartsWith("\") Then
                 DynaLog.LogMessage("Item starts with a backslash and has a wildcard character. This is not valid.")
-                MsgBox(LocalizationService.ForSection("ConfigLists.AddEntry")("Start.Backslash.Message"), vbOKOnly + vbExclamation, Text)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ConfigLists.AddEntry")("Start.Backslash.Message"), vbOKOnly + vbExclamation, Text)
                 Exit Sub
             End If
         End If

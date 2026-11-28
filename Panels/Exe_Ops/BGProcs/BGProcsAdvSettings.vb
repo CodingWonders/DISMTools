@@ -19,7 +19,7 @@ Public Class BGProcsAdvSettings
         If (NeedsDriverChecks And MainForm.isProjectLoaded And (MainForm.IsImageMounted Or MainForm.OnlineManagement)) And Not MainForm.ImgBW.IsBusy Then
             Dim msg As String = ""
             msg = LocalizationService.ForSection("BgProcesses.Validation")("DetectDrivers.Message")
-            MsgBox(msg, vbOKOnly + vbInformation, Text)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, Text)
             MainForm.bwGetImageInfo = False
             MainForm.bwGetAdvImgInfo = False
             MainForm.bwBackgroundProcessAction = 5

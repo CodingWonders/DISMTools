@@ -50,11 +50,11 @@ Public Class AddPackageDlg
             DynaLog.LogMessage("A selective package addition operation will be started. Checking packages to add...")
             If CheckedListBox1.CheckedItems.Count <= 0 Then
                 DynaLog.LogMessage("No items have been added to the queue.")
-                MessageBox.Show(MainForm, LocalizationService.ForSection("AddPackage.Validation")("Packages.Message"), LocalizationService.ForSection("AddPackage.Validation")("PackagesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+                ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("AddPackage.Validation")("Packages.Message"), LocalizationService.ForSection("AddPackage.Validation")("PackagesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             Else
                 DynaLog.LogMessage("OS packages to add to the queue: " & pkgCount)
                 If pkgCount > 65535 Then
-                    MessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Add")("CurrentLimit.Message"), LocalizationService.ForSection("Panels.Packages.Add")("CurrentLimit.Detail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Add")("CurrentLimit.Message"), LocalizationService.ForSection("Panels.Packages.Add")("CurrentLimit.Detail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
                 Else
                     DynaLog.LogMessage("Adding AppX packages to queue...")
                     Try

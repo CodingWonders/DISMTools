@@ -19,12 +19,12 @@ Public Class RemProvAppxPackage
         DynaLog.LogMessage("Detecting AppX packages to remove...")
         If ListView1.CheckedItems.Count = 0 Then
             DynaLog.LogMessage("No items have been selected for removal.")
-            MsgBox(LocalizationService.ForSection("RemoveAppx.Validation")("Packages.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("RemoveAppx.Validation")("Prov.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemoveAppx.Validation")("Packages.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("RemoveAppx.Validation")("Prov.Title"))
             Exit Sub
         Else
             DynaLog.LogMessage("AppX packages to remove: " & AppxRemovalCount)
             If AppxRemovalCount > 65535 Then
-                MsgBox(LocalizationService.ForSection("AppxPackages.Remove.Messages")("Right.Only.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxPackages.Remove.Messages")("Prov.Label"))
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxPackages.Remove.Messages")("Right.Only.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxPackages.Remove.Messages")("Prov.Label"))
                 Exit Sub
             Else
                 DynaLog.LogMessage("Adding AppX packages to queue...")
@@ -55,7 +55,7 @@ Public Class RemProvAppxPackage
                             Dim msg As String = ""
                             ' Display incompatibility
                             msg = LocalizationService.ForSection("RemoveAppx.Validation")("DesktopExperience.Message")
-                            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                             Exit Sub
                         End If
                     End If
@@ -80,7 +80,7 @@ Public Class RemProvAppxPackage
         DynaLog.LogMessage("Checking edition and version information for any unmet requirements...")
         If MainForm.CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) Or Not MainForm.IsWindows8OrHigher(MainForm.MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("RemoveAppx.Init")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemoveAppx.Init")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Return False
         End If
         DynaLog.LogMessage("All requirements are met. Continuing with the task...")

@@ -22,26 +22,26 @@ Partial Class ExportDrivers
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Button1 = New DISMTools.ThemedButton()
         Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.SelectedClassNamesLB = New System.Windows.Forms.ListBox()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.SelectedClassNamesLB = New DISMTools.ThemedListBox()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.RadioButton2 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton1 = New DISMTools.ThemedRadioButton()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
@@ -241,6 +241,7 @@ Partial Class ExportDrivers
         'ComboBox1
         '
         Me.ComboBox1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Location = New System.Drawing.Point(129, 3)
         Me.ComboBox1.Name = "ComboBox1"
@@ -313,26 +314,26 @@ Partial Class ExportDrivers
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Button1 As System.Windows.Forms.Button
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Button1 As DISMTools.ThemedButton
     Friend WithEvents FolderBrowserDialog1 As System.Windows.Forms.FolderBrowserDialog
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents RadioButton2 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton1 As System.Windows.Forms.RadioButton
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents RadioButton2 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton1 As DISMTools.ThemedRadioButton
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents SelectedClassNamesLB As System.Windows.Forms.ListBox
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents SelectedClassNamesLB As DISMTools.ThemedListBox
 
 End Class

@@ -190,7 +190,7 @@ Public Class GetDriverInfo
             DynaLog.LogMessage("Background processes are busy. Stopping them...")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("GetDriverInfo.DriverInfo")("Wait.Background.Message")
-            MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
             Label5.Text = LocalizationService.ForSection("GetDriverInfo.DriverInfo")("Waiting.Background.Label")
             While MainForm.ImgBW.IsBusy
                 Await Task.Delay(500)
@@ -371,7 +371,7 @@ Public Class GetDriverInfo
         Catch ex As Exception
             Dim dialogMsg As String = If(IsScanningDriverFiles, "We're still getting information about the driver files. Wait until we complete so you can see information about {0}.", "We couldn't get information about {0} because it appears to be invalid."),
                 dialogIcon As MessageBoxIcon = If(IsScanningDriverFiles, MessageBoxIcon.Information, MessageBoxIcon.Error)
-            MessageBox.Show(String.Format(dialogMsg, Path.GetFileName(ListBox1.SelectedItem)), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, dialogIcon)
+            ThemedMessageBox.Show(String.Format(dialogMsg, Path.GetFileName(ListBox1.SelectedItem)), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, dialogIcon)
             NoDrvPanel.Visible = True
             DrvPackageInfoPanel.Visible = False
             If ListBox1.Items.Count < 1 Then

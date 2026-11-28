@@ -17,7 +17,7 @@ Public Class DisableFeat
         DynaLog.LogMessage("Detecting features to disable...")
         If ListView1.CheckedItems.Count <= 0 Then
             DynaLog.LogMessage("No items have been added to the queue.")
-            MessageBox.Show(MainForm, LocalizationService.ForSection("DisableFeat.Validation")("Features.Message"), LocalizationService.ForSection("DisableFeat.Validation")("FeaturesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("DisableFeat.Validation")("Features.Message"), LocalizationService.ForSection("DisableFeat.Validation")("FeaturesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             Exit Sub
         Else
             Try

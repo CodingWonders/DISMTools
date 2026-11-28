@@ -187,7 +187,7 @@ Public Class GetPkgInfoDlg
                     DynaLog.LogMessage("Background processes are busy. Stopping them...")
                     Dim msg As String = ""
                     msg = LocalizationService.ForSection("GetPkgInfo.PackageList")("Wait.Background.Message")
-                    MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
                     Label5.Text = LocalizationService.ForSection("GetPkgInfo.PackageList")("Waiting.Background.Label")
                     While MainForm.ImgBW.IsBusy
                         Await Task.Delay(500)
@@ -297,7 +297,7 @@ Public Class GetPkgInfoDlg
                 Panel7.Visible = True
             End If
         Catch ex As Exception
-            MessageBox.Show("Could not get package information. Error message: " & ex.Message, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show("Could not get package information. Error message: " & ex.Message, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Error)
             DynaLog.LogMessage("Could not get package information. Error message: " & ex.Message)
             Panel4.Visible = False
             Panel7.Visible = True
@@ -367,7 +367,7 @@ Public Class GetPkgInfoDlg
         If MainForm.ImgBW.IsBusy Then
             DynaLog.LogMessage("Background processes are busy. Stopping them...")
             Dim msg As String = LocalizationService.ForSection("PackageInfo.File")("Wait.Background.Message")
-            MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
             Label5.Text = LocalizationService.ForSection("PackageInfo.File")("Waiting.Background.Label")
             While MainForm.ImgBW.IsBusy
                 Await Task.Delay(500)
@@ -604,7 +604,7 @@ Public Class GetPkgInfoDlg
         Catch ex As Exception
             Dim dialogMsg As String = If(IsScanningPackageFiles, "We're still getting information about the package files. Wait until we complete so you can see information about {0}.", "We couldn't get information about {0} because it appears to be invalid."),
                 dialogIcon As MessageBoxIcon = If(IsScanningPackageFiles, MessageBoxIcon.Information, MessageBoxIcon.Error)
-            MessageBox.Show(String.Format(dialogMsg, Path.GetFileName(ListBox1.SelectedItem)), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, dialogIcon)
+            ThemedMessageBox.Show(String.Format(dialogMsg, Path.GetFileName(ListBox1.SelectedItem)), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, dialogIcon)
             NoPkgPanel.Visible = True
             PackageFileInfoPanel.Visible = False
             If ListBox1.Items.Count < 1 Then

@@ -14,11 +14,11 @@ Public Class PkgParentNameLookupDlg
         DynaLog.LogMessage("Name of selected parent package: " & Quote & TextBox1.Text & Quote)
         If TextBox1.Text = "" Then
             DynaLog.LogMessage("No package has been specified.")
-            MsgBox(LocalizationService.ForSection("PkgNameLookup.Validation")("Package.Required.Message"), MsgBoxStyle.OkOnly + MsgBoxStyle.Critical, LocalizationService.ForSection("PkgNameLookup.Validation")("Installed.Package.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("PkgNameLookup.Validation")("Package.Required.Message"), MsgBoxStyle.OkOnly + MsgBoxStyle.Critical, LocalizationService.ForSection("PkgNameLookup.Validation")("Installed.Package.Title"))
             Exit Sub
         ElseIf Not ListBox1.Items.Contains(TextBox1.Text) Then
             DynaLog.LogMessage("A bogus package has been specified.")
-            MsgBox(LocalizationService.ForSection("PkgNameLookup.Validation")("Package.Seem.Message"), MsgBoxStyle.OkOnly + MsgBoxStyle.Critical, LocalizationService.ForSection("PkgNameLookup.Validation")("Installed.Package.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("PkgNameLookup.Validation")("Package.Seem.Message"), MsgBoxStyle.OkOnly + MsgBoxStyle.Critical, LocalizationService.ForSection("PkgNameLookup.Validation")("Installed.Package.Title"))
             Exit Sub
         Else
             Select Case OriginatedFrom

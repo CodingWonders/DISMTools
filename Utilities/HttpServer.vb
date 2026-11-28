@@ -34,7 +34,7 @@ Public Class DTHttpServer
         If IsListenerAlive() Then Exit Sub
 
         If Not Directory.Exists(_rootDir) Then
-            MessageBox.Show(LocalizationService.ForSection("HttpServer.Messages").Format("Root.Dir.Exist.Message", _rootDir), LocalizationService.ForSection("HttpServer.Messages")("TourServer.Label"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(LocalizationService.ForSection("HttpServer.Messages").Format("Root.Dir.Exist.Message", _rootDir), LocalizationService.ForSection("HttpServer.Messages")("TourServer.Label"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             Exit Sub
         End If
 

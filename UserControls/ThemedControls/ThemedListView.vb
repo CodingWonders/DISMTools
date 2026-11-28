@@ -1,0 +1,392 @@
+﻿Imports System.ComponentModel
+
+''' <summary>
+''' A list view that uses the current theme: themed check boxes, an accent selection and a themed border (plus a dark
+''' header, items and scroll bars in dark themes), and the theme's disabled foreground color when disabled
+''' </summary>
+''' <remarks>In the designer it behaves exactly like a standard list view</remarks>
+<ToolboxItem(True)>
+Public Class ThemedListView
+    Inherits ListView
+
+    Private ReadOnly _designMode As Boolean
+    Private _headerHandle As IntPtr = IntPtr.Zero
+    Private _checkImages As ImageList
+
+    Public Sub New()
+        MyBase.New()
+        _designMode = (LicenseManager.UsageMode = LicenseUsageMode.Designtime)
+    End Sub
+
+#Region "Theming"
+
+    Private Sub ApplyNativeTheme(fromHandleCreation As Boolean)
+        If _designMode OrElse ThemedControlHelper.IsDesignMode(Me) OrElse Not IsHandleCreated Then Exit Sub
+        If Not ThemedControlHelper.HasTheme(Me) Then Exit Sub
+        Dim dark As Boolean = ThemedControlHelper.IsDarkMode(Me)
+        ThemedNativeHelper.ApplyControlTheme(Me, ThemedNativeHelper.DarkExplorerTheme)
+        _headerHandle = ThemedNativeHelper.SendMessage(Handle, ThemedNativeHelper.LVM_GETHEADER, IntPtr.Zero, IntPtr.Zero)
+        If _headerHandle <> IntPtr.Zero Then
+            ThemedNativeHelper.ApplyWindowTheme(_headerHandle, If(dark, ThemedNativeHelper.DarkItemsViewTheme, Nothing))
+        End If
+        UpdateCheckImages(ThemedControlHelper.HasTheme(Me), fromHandleCreation)
+    End Sub
+
+    ''' <summary>
+    ''' When a theme is loaded, replaces the native check boxes of the list view with themed ones
+    ''' </summary>
+    Private Sub UpdateCheckImages(themed As Boolean, fromHandleCreation As Boolean)
+        If Not CheckBoxes Then Exit Sub
+        If themed Then
+            If StateImageList IsNot Nothing AndAlso StateImageList IsNot _checkImages Then Exit Sub
+            If _checkImages Is Nothing Then
+                _checkImages = CreateCheckImages()
+            Else
+                ' The theme may have changed: the check boxes are redrawn with its colors
+                RefreshCheckImages()
+            End If
+            If StateImageList IsNot _checkImages Then
+                ' Changing the check box images may recreate the handle, so it can't happen while the handle is being created
+                If fromHandleCreation Then
+                    BeginInvoke(New MethodInvoker(AddressOf UseDarkCheckBoxes))
+                Else
+                    UseDarkCheckBoxes()
+                End If
+            End If
+        ElseIf _checkImages IsNot Nothing AndAlso StateImageList Is _checkImages Then
+            ' Going back to the standard check boxes recreates the handle, so it can't happen while the handle is being created
+            If fromHandleCreation Then
+                BeginInvoke(New MethodInvoker(AddressOf RestoreStandardCheckBoxes))
+            Else
+                RestoreStandardCheckBoxes()
+            End If
+        End If
+    End Sub
+
+    Private Sub UseDarkCheckBoxes()
+        If IsDisposed OrElse Not CheckBoxes OrElse _checkImages Is Nothing Then Exit Sub
+        If Not ThemedControlHelper.HasTheme(Me) Then Exit Sub
+        If StateImageList Is Nothing Then StateImageList = _checkImages
+    End Sub
+
+    Private Sub RestoreStandardCheckBoxes()
+        If StateImageList Is _checkImages Then StateImageList = Nothing
+    End Sub
+
+    Private Function CreateCheckImages() As ImageList
+        Dim list As New ImageList()
+        list.ColorDepth = ColorDepth.Depth32Bit
+        Using g As Graphics = CreateGraphics()
+            Dim side As Integer = ThemedControlHelper.ScaleForDpi(16, g)
+            list.ImageSize = New Size(side, side)
+            list.Images.Add(CreateCheckImage(g, CheckState.Unchecked))
+            list.Images.Add(CreateCheckImage(g, CheckState.Checked))
+        End Using
+        Return list
+    End Function
+
+    ''' <summary>
+    ''' Redraws the themed check boxes with the colors of the current theme
+    ''' </summary>
+    Private Sub RefreshCheckImages()
+        If _checkImages Is Nothing OrElse _checkImages.Images.Count < 2 Then Exit Sub
+        Using g As Graphics = CreateGraphics()
+            _checkImages.Images(0) = CreateCheckImage(g, CheckState.Unchecked)
+            _checkImages.Images(1) = CreateCheckImage(g, CheckState.Checked)
+        End Using
+        Invalidate()
+    End Sub
+
+    Private Function CreateCheckImage(g As Graphics, state As CheckState) As Bitmap
+        Dim side As Integer = ThemedControlHelper.ScaleForDpi(16, g)
+        Dim glyph As Integer = ThemedControlHelper.ScaleForDpi(13, g)
+        Dim bmp As New Bitmap(side, side)
+        Using bg As Graphics = Graphics.FromImage(bmp)
+            bg.Clear(Color.Transparent)
+            Dim offset As Integer = (side - glyph) \ 2
+            ThemedButtonPainter.DrawDarkGlyph(bg, New Rectangle(offset, offset, glyph, glyph), False, state, True, False, False, False, ThemedButtonPainter.EffectiveBackColor(Me))
+        End Using
+        Return bmp
+    End Function
+
+    Protected Overrides Sub OnHandleCreated(e As EventArgs)
+        MyBase.OnHandleCreated(e)
+        ApplyNativeTheme(True)
+    End Sub
+
+    Protected Overrides Sub OnBackColorChanged(e As EventArgs)
+        MyBase.OnBackColorChanged(e)
+        ApplyNativeTheme(False)
+    End Sub
+
+    Protected Overrides Sub OnEnabledChanged(e As EventArgs)
+        MyBase.OnEnabledChanged(e)
+        Invalidate()
+        ' Repaints the header so its text color follows the enabled state
+        If _headerHandle <> IntPtr.Zero Then ThemedNativeHelper.InvalidateRect(_headerHandle, IntPtr.Zero, True)
+    End Sub
+
+#End Region
+
+#Region "Messages"
+
+    Protected Overrides Sub WndProc(ByRef m As Message)
+        If Not _designMode Then
+            If ThemedNativeHelper.HandleBorderPaint(m, Me, BorderStyle, AddressOf MyBase.WndProc, False) Then Exit Sub
+            If m.Msg = ThemedNativeHelper.WM_NOTIFY AndAlso HandleHeaderCustomDraw(m) Then Exit Sub
+            If m.Msg = ThemedNativeHelper.WM_REFLECT + ThemedNativeHelper.WM_NOTIFY Then
+                MyBase.WndProc(m)
+                If Not Enabled AndAlso ThemedControlHelper.HasTheme(Me) Then HandleDisabledBackground(m)
+                HandleAccentSelection(m)
+                HandleTrailingAreaPaint(m)
+                Exit Sub
+            End If
+        End If
+        MyBase.WndProc(m)
+    End Sub
+
+    ''' <summary>
+    ''' Disabled list views ignore their back color and use a light system color. This paints the
+    ''' background with the theme color before the items are drawn, and gives each item that back color too
+    ''' </summary>
+    Private Sub HandleDisabledBackground(ByRef m As Message)
+        If OwnerDraw OrElse m.LParam = IntPtr.Zero Then Exit Sub
+        Dim header As ThemedNativeHelper.NMHDR = ThemedNativeHelper.ReadNotifyHeader(m.LParam)
+        If header.hwndFrom <> Handle OrElse header.code <> ThemedNativeHelper.NM_CUSTOMDRAW Then Exit Sub
+        Dim draw As ThemedNativeHelper.NMCUSTOMDRAW = ThemedNativeHelper.ReadCustomDraw(m.LParam)
+        Dim back As Color = ThemedButtonPainter.EffectiveBackColor(Me)
+        If draw.dwDrawStage = ThemedNativeHelper.CDDS_PREPAINT Then
+            Using g As Graphics = Graphics.FromHdc(draw.hdc)
+                Using brush As New SolidBrush(back)
+                    g.FillRectangle(brush, ClientRectangle)
+                End Using
+            End Using
+            m.Result = New IntPtr(m.Result.ToInt64() Or ThemedNativeHelper.CDRF_NOTIFYITEMDRAW)
+        Else
+            ThemedNativeHelper.OverrideItemColors(m, Handle, ThemedControlHelper.DisabledForeColor(), back)
+        End If
+    End Sub
+
+    ''' <summary>
+    ''' Draws selected items with the accent color (the same one checked controls use)
+    ''' </summary>
+    Private Sub HandleAccentSelection(ByRef m As Message)
+        If OwnerDraw OrElse m.LParam = IntPtr.Zero OrElse Not ThemedControlHelper.HasTheme(Me) Then Exit Sub
+        Dim header As ThemedNativeHelper.NMHDR = ThemedNativeHelper.ReadNotifyHeader(m.LParam)
+        If header.hwndFrom <> Handle OrElse header.code <> ThemedNativeHelper.NM_CUSTOMDRAW Then Exit Sub
+        Dim draw As ThemedNativeHelper.NMCUSTOMDRAW = ThemedNativeHelper.ReadCustomDraw(m.LParam)
+        If draw.dwDrawStage = ThemedNativeHelper.CDDS_PREPAINT Then
+            ' Makes sure the list view sends the item notifications this relies on
+            m.Result = New IntPtr(m.Result.ToInt64() Or ThemedNativeHelper.CDRF_NOTIFYITEMDRAW)
+            Exit Sub
+        End If
+        If (draw.dwDrawStage And ThemedNativeHelper.CDDS_ITEMPREPAINT) <> ThemedNativeHelper.CDDS_ITEMPREPAINT Then Exit Sub
+        If HideSelection AndAlso Not Focused Then Exit Sub
+        Dim index As IntPtr = draw.dwItemSpec
+        Dim itemState As Integer = ThemedNativeHelper.SendMessage(Handle, ThemedNativeHelper.LVM_GETITEMSTATE, index, New IntPtr(ThemedNativeHelper.LVIS_SELECTED)).ToInt32()
+        If (itemState And ThemedNativeHelper.LVIS_SELECTED) = 0 Then Exit Sub
+        If (draw.dwDrawStage And ThemedNativeHelper.CDDS_SUBITEM) <> 0 Then Exit Sub
+        If VirtualMode OrElse index.ToInt32() < 0 OrElse index.ToInt32() >= Items.Count Then Exit Sub
+        ' The themed list view always draws its own (blue, translucent) selection from the item state, so selected items
+        ' are drawn here completely and the list view is told to skip them
+        Try
+            Using g As Graphics = Graphics.FromHdc(draw.hdc)
+                DrawSelectedItem(g, index.ToInt32())
+            End Using
+            m.Result = New IntPtr(ThemedNativeHelper.CDRF_SKIPDEFAULT)
+        Catch ex As Exception
+            ' Leave the native drawing in place
+        End Try
+    End Sub
+
+    Private Function GetItemRect(index As Integer, portion As Integer) As Rectangle
+        Dim r As New ThemedNativeHelper.RECT()
+        r.Left = portion
+        ThemedNativeHelper.SendMessage(Handle, ThemedNativeHelper.LVM_GETITEMRECT, New IntPtr(index), r)
+        Return r.ToRectangle()
+    End Function
+
+    Private Function GetSubItemRect(index As Integer, subItem As Integer) As Rectangle
+        Dim r As New ThemedNativeHelper.RECT()
+        r.Left = ThemedNativeHelper.LVIR_BOUNDS
+        r.Top = subItem
+        ThemedNativeHelper.SendMessage(Handle, ThemedNativeHelper.LVM_GETSUBITEMRECT, New IntPtr(index), r)
+        Return r.ToRectangle()
+    End Function
+
+    ''' <summary>
+    ''' Draws a selected item with the accent color: its background, check box, icon and text (every column in details view)
+    ''' </summary>
+    Private Sub DrawSelectedItem(g As Graphics, index As Integer)
+        Dim item As ListViewItem = Items(index)
+        Dim back As Color = ThemedButtonPainter.EffectiveBackColor(Me)
+        Dim selectionBack, selectionFore As Color
+        ThemedControlHelper.GetSelectionColors(back, Focused, Enabled, selectionBack, selectionFore)
+
+        Dim bounds As Rectangle = GetItemRect(index, ThemedNativeHelper.LVIR_BOUNDS)
+        Dim iconRect As Rectangle = GetItemRect(index, ThemedNativeHelper.LVIR_ICON)
+        Dim labelRect As Rectangle = GetItemRect(index, ThemedNativeHelper.LVIR_LABEL)
+        Dim details As Boolean = (View = View.Details)
+        Dim large As Boolean = (View = View.LargeIcon OrElse View = View.Tile)
+
+        ' Background. In details view, only the columns are filled (the area after the last column stays clear)
+        Dim fillRect As Rectangle = bounds
+        If large Then fillRect = Rectangle.Union(iconRect, labelRect)
+        Using brush As New SolidBrush(selectionBack)
+            g.FillRectangle(brush, fillRect)
+        End Using
+
+        ' Check box (state image)
+        If CheckBoxes AndAlso Not large Then
+            Dim stateImages As ImageList = StateImageList
+            Dim stateSize As Size = If(stateImages IsNot Nothing, stateImages.ImageSize, New Size(16, 16))
+            ' The list view draws state images 4 pixels (at 96 DPI) from the left edge of the item
+            Dim stateRect As New Rectangle(bounds.Left + ThemedControlHelper.ScaleForDpi(4, g), bounds.Top + (bounds.Height - stateSize.Height) \ 2, stateSize.Width, stateSize.Height)
+            If stateImages IsNot Nothing AndAlso stateImages.Images.Count >= 2 Then
+                g.DrawImage(stateImages.Images(If(item.Checked, 1, 0)), stateRect)
+            Else
+                ThemedButtonPainter.DrawDarkGlyph(g, Rectangle.Inflate(stateRect, -1, -1), False, If(item.Checked, CheckState.Checked, CheckState.Unchecked), Enabled, False, False, False, selectionBack)
+            End If
+            If stateImages Is _checkImages Then
+                ' Our dark check boxes use the accent color too, so they get an outline on the selected row
+                Dim glyphSide As Integer = ThemedControlHelper.ScaleForDpi(13, g)
+                Dim glyphRect As Rectangle = ThemedControlHelper.AlignRectangle(New Size(glyphSide, glyphSide), stateRect, ContentAlignment.MiddleCenter)
+                ThemedButtonPainter.DrawGlyphSelectionOutline(g, glyphRect, selectionBack, selectionFore)
+            End If
+        End If
+
+        ' Icon
+        Dim images As ImageList = If(large, LargeImageList, SmallImageList)
+        If images IsNot Nothing AndAlso iconRect.Width > 0 Then
+            Dim img As Image = Nothing
+            If item.ImageIndex >= 0 AndAlso item.ImageIndex < images.Images.Count Then
+                img = images.Images(item.ImageIndex)
+            ElseIf Not String.IsNullOrEmpty(item.ImageKey) AndAlso images.Images.ContainsKey(item.ImageKey) Then
+                img = images.Images(item.ImageKey)
+            End If
+            If img IsNot Nothing Then
+                Dim imageRect As Rectangle = ThemedControlHelper.AlignRectangle(images.ImageSize, iconRect, ContentAlignment.MiddleCenter)
+                ThemedControlHelper.DrawImage(g, img, imageRect, Enabled, selectionBack)
+            End If
+        End If
+
+        ' Text. The insets match where the list view draws the text of unselected items (measured at 96 DPI)
+        Dim padding As Integer = ThemedControlHelper.ScaleForDpi(2, g)
+        Dim subItemLeftInset As Integer = ThemedControlHelper.ScaleForDpi(6, g)
+        Dim subItemRightInset As Integer = ThemedControlHelper.ScaleForDpi(8, g)
+        Dim baseFlags As TextFormatFlags = TextFormatFlags.NoPrefix Or TextFormatFlags.EndEllipsis Or TextFormatFlags.NoPadding
+        If RightToLeft = RightToLeft.Yes Then baseFlags = baseFlags Or TextFormatFlags.RightToLeft
+        Dim itemFont As Font = If(item.Font, Font)
+        If large Then
+            TextRenderer.DrawText(g, item.Text, itemFont, labelRect, selectionFore, baseFlags Or TextFormatFlags.HorizontalCenter Or TextFormatFlags.Top Or TextFormatFlags.WordBreak)
+        ElseIf Not details Then
+            TextRenderer.DrawText(g, item.Text, itemFont, Rectangle.Inflate(labelRect, -padding, 0), selectionFore, baseFlags Or TextFormatFlags.Left Or TextFormatFlags.VerticalCenter Or TextFormatFlags.SingleLine)
+        Else
+            For column As Integer = 0 To Columns.Count - 1
+                Dim text As String = If(column < item.SubItems.Count, item.SubItems(column).Text, "")
+                If String.IsNullOrEmpty(text) Then Continue For
+                Dim cell As Rectangle
+                If column = 0 Then
+                    cell = labelRect
+                Else
+                    cell = GetSubItemRect(index, column)
+                End If
+                Dim leftInset As Integer = If(column = 0, padding, subItemLeftInset)
+                Dim rightInset As Integer = If(column = 0, padding, subItemRightInset)
+                cell = New Rectangle(cell.X + leftInset, cell.Y, Math.Max(0, cell.Width - leftInset - rightInset), cell.Height)
+                Dim flags As TextFormatFlags = baseFlags Or TextFormatFlags.VerticalCenter Or TextFormatFlags.SingleLine
+                Select Case Columns(column).TextAlign
+                    Case HorizontalAlignment.Center
+                        flags = flags Or TextFormatFlags.HorizontalCenter
+                    Case HorizontalAlignment.Right
+                        flags = flags Or TextFormatFlags.Right
+                    Case Else
+                        flags = flags Or TextFormatFlags.Left
+                End Select
+                Dim cellFont As Font = itemFont
+                If column > 0 AndAlso Not item.UseItemStyleForSubItems AndAlso item.SubItems(column).Font IsNot Nothing Then cellFont = item.SubItems(column).Font
+                TextRenderer.DrawText(g, text, cellFont, cell, selectionFore, flags)
+            Next
+        End If
+    End Sub
+
+    Protected Overrides Sub OnGotFocus(e As EventArgs)
+        MyBase.OnGotFocus(e)
+        Invalidate()
+    End Sub
+
+    Protected Overrides Sub OnLostFocus(e As EventArgs)
+        MyBase.OnLostFocus(e)
+        Invalidate()
+    End Sub
+
+    ''' <summary>
+    ''' In dark themes, the themed list view draws a vertical line at the edge of the last column in details view.
+    ''' This asks for a post-paint notification and repaints the area to the right of the last column with the back color
+    ''' </summary>
+    Private Sub HandleTrailingAreaPaint(ByRef m As Message)
+        If OwnerDraw OrElse View <> View.Details OrElse Columns.Count = 0 OrElse m.LParam = IntPtr.Zero Then Exit Sub
+        If Not ThemedControlHelper.IsDarkMode(Me) Then Exit Sub
+        Dim header As ThemedNativeHelper.NMHDR = ThemedNativeHelper.ReadNotifyHeader(m.LParam)
+        If header.hwndFrom <> Handle OrElse header.code <> ThemedNativeHelper.NM_CUSTOMDRAW Then Exit Sub
+        Dim draw As ThemedNativeHelper.NMCUSTOMDRAW = ThemedNativeHelper.ReadCustomDraw(m.LParam)
+        Select Case draw.dwDrawStage
+            Case ThemedNativeHelper.CDDS_PREPAINT
+                m.Result = New IntPtr(m.Result.ToInt64() Or ThemedNativeHelper.CDRF_NOTIFYPOSTPAINT)
+            Case ThemedNativeHelper.CDDS_POSTPAINT
+                Dim right As Integer = 0
+                For Each column As ColumnHeader In Columns
+                    right += column.Width
+                Next
+                ' Horizontal scrolling moves the columns to the left
+                right -= ThemedNativeHelper.GetScrollPos(Handle, ThemedNativeHelper.SB_HORZ)
+                Dim lineWidth As Integer = Math.Max(2, CInt(Math.Ceiling(DeviceDpiOf(draw.hdc) / 96.0F * 2)))
+                Dim area As Rectangle = Rectangle.FromLTRB(Math.Max(0, right - lineWidth), 0, ClientSize.Width, ClientSize.Height)
+                If area.Width <= 0 Then Exit Sub
+                Using g As Graphics = Graphics.FromHdc(draw.hdc)
+                    Using brush As New SolidBrush(ThemedButtonPainter.EffectiveBackColor(Me))
+                        g.FillRectangle(brush, area)
+                    End Using
+                End Using
+        End Select
+    End Sub
+
+    Private Shared Function DeviceDpiOf(hdc As IntPtr) As Single
+        Using g As Graphics = Graphics.FromHdc(hdc)
+            Return g.DpiX
+        End Using
+    End Function
+
+    ''' <summary>
+    ''' Sets the text color of the header in dark themes (the dark header style keeps dark text otherwise)
+    ''' </summary>
+    Private Function HandleHeaderCustomDraw(ByRef m As Message) As Boolean
+        If OwnerDraw OrElse _headerHandle = IntPtr.Zero OrElse m.LParam = IntPtr.Zero Then Return False
+        If Not ThemedControlHelper.IsDarkMode(Me) Then Return False
+        Dim header As ThemedNativeHelper.NMHDR = ThemedNativeHelper.ReadNotifyHeader(m.LParam)
+        If header.hwndFrom <> _headerHandle OrElse header.code <> ThemedNativeHelper.NM_CUSTOMDRAW Then Return False
+        Dim draw As ThemedNativeHelper.NMCUSTOMDRAW = ThemedNativeHelper.ReadCustomDraw(m.LParam)
+        Select Case draw.dwDrawStage
+            Case ThemedNativeHelper.CDDS_PREPAINT
+                m.Result = New IntPtr(ThemedNativeHelper.CDRF_NOTIFYITEMDRAW)
+                Return True
+            Case ThemedNativeHelper.CDDS_ITEMPREPAINT
+                Dim textColor As Color = If(Enabled, ThemedControlHelper.ThemeForeColor(), ThemedControlHelper.DisabledForeColor())
+                ThemedNativeHelper.SetTextColor(draw.hdc, ThemedNativeHelper.ToColorRef(textColor))
+                m.Result = New IntPtr(ThemedNativeHelper.CDRF_DODEFAULT)
+                Return True
+        End Select
+        Return False
+    End Function
+
+#End Region
+
+    Protected Overrides Sub Dispose(disposing As Boolean)
+        If disposing AndAlso _checkImages IsNot Nothing Then
+            _checkImages.Dispose()
+            _checkImages = Nothing
+        End If
+        MyBase.Dispose(disposing)
+    End Sub
+
+End Class

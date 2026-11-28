@@ -25,14 +25,14 @@ Public Class RemDrivers
             For x = 0 To ListView1.CheckedItems.Count - 1
                 If ListView1.CheckedItems(x).SubItems(5).Text = LocalizationService.ForSection("RemDrivers.Validation")("Yes.Button") Then
                     DynaLog.LogMessage("Some checked drivers are critical for the boot process. Removing these could result in an unbootable system.")
-                    If MsgBox(LocalizationService.ForSection("RemDrivers.Validation")("Selected.Boot.Message") & CrLf & CrLf & LocalizationService.ForSection("RemDrivers.Validation")("WantContinue.Message"), vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
+                    If ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemDrivers.Validation")("Selected.Boot.Message") & CrLf & CrLf & LocalizationService.ForSection("RemDrivers.Validation")("WantContinue.Message"), vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
                         Exit Sub
                     End If
                     Exit For
                 End If
                 If ListView1.CheckedItems(x).SubItems(4).Text = LocalizationService.ForSection("RemDrivers.Validation")("CheckedItems.Button") Then
                     DynaLog.LogMessage("Some checked drivers are part of the Windows distribution. Removing these could hinder the overall experience.")
-                    If MsgBox(LocalizationService.ForSection("RemDrivers.Validation")("Selected.Part.Message") & CrLf & CrLf & LocalizationService.ForSection("RemDrivers.Validation")("ContinueQuestion.Message"), vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
+                    If ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemDrivers.Validation")("Selected.Part.Message") & CrLf & CrLf & LocalizationService.ForSection("RemDrivers.Validation")("ContinueQuestion.Message"), vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
                         Exit Sub
                     End If
                     Exit For
@@ -44,7 +44,7 @@ Public Class RemDrivers
             ProgressPanel.drvRemovalLastPkg = ListView1.CheckedItems(drvPkgCount - 1).SubItems(0).Text
         Else
             DynaLog.LogMessage("No items have been added to the queue.")
-            MsgBox(LocalizationService.ForSection("RemDrivers.Validation")("Packages.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemDrivers.Validation")("Packages.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.drvRemovalCount = drvPkgCount

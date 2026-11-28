@@ -182,7 +182,7 @@ Public Class RegistryControlPanel
         msg = LocalizationService.ForSection("RegistryPanel.Close")("HivesNeedUnload.Message")
         If LoadedHives > 0 Or CustomHiveLoaded Then
             DynaLog.LogMessage("Registry hives were loaded and need to be unloaded before closing the control panel.")
-            If MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
                 DynaLog.LogMessage("Unloading loaded hives...")
                 If Button9.Text <> LoadButtonText Then Button9.PerformClick()
                 If Button10.Text <> LoadButtonText Then Button10.PerformClick()
@@ -197,7 +197,7 @@ Public Class RegistryControlPanel
                 DynaLog.LogMessage("Some hives are still loaded.")
                 ' Some hives could not be unloaded
                 msg = LocalizationService.ForSection("RegistryPanel.Close")("HivesNotUnloaded.Message")
-                MsgBox(msg, vbOKOnly + vbCritical, Text)
+                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, Text)
                 e.Cancel = True
                 Exit Sub
             End If

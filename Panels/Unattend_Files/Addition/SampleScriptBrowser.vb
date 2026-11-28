@@ -20,7 +20,7 @@ Public Class SampleScriptBrowser
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         If OptionsCustomizable Then
-            MessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("ImportDone.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("ImportDone.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
         End If
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Me.Close()
@@ -172,7 +172,7 @@ Public Class SampleScriptBrowser
             If File.Exists(dtssTargetPath) Then Return ParseStarterScript(dtssTargetPath)
         Catch ex As Exception
             DynaLog.LogMessage("Could not parse DTSS Library Item: " & ex.Message)
-            MessageBox.Show(LocalizationService.ForSection("Panels.Unattend.Scripts")("DownloadFailed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Panels.Unattend.Scripts")("DownloadFailed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
         Return obtainedStarterScript
@@ -225,7 +225,7 @@ Public Class SampleScriptBrowser
 
         If Not Await LoadAllStarterScripts() Then
             ' starter scripts could not be loaded. stop
-            MessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("Loaded.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("Loaded.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             DialogResult = Windows.Forms.DialogResult.Cancel
             Close()
             Exit Sub
@@ -359,7 +359,7 @@ Public Class SampleScriptBrowser
         If Not Await LoadAllStarterScripts() Then
             ' starter scripts could not be loaded. stop
             AddHandler ComboBox1.SelectedIndexChanged, AddressOf ComboBox1_SelectedIndexChanged
-            MessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("Refreshed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("Refreshed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
         AddHandler ComboBox1.SelectedIndexChanged, AddressOf ComboBox1_SelectedIndexChanged

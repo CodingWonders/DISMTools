@@ -23,45 +23,45 @@ Partial Class EnvVarManagementForm
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(EnvVarManagementForm))
-        Me.ButtonContainerPanel = New System.Windows.Forms.Panel()
-        Me.SaveAllChangesBtn = New System.Windows.Forms.Button()
-        Me.HeaderContainerPanel = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.EnvVarContainerSplitPanel = New System.Windows.Forms.SplitContainer()
-        Me.EnvVarListPanel = New System.Windows.Forms.Panel()
-        Me.SysEnvVarGB = New System.Windows.Forms.GroupBox()
-        Me.SysEnvVarPanel = New System.Windows.Forms.Panel()
-        Me.SysEnvVarLV = New System.Windows.Forms.ListView()
+        Me.ButtonContainerPanel = New DISMTools.ThemedPanel()
+        Me.SaveAllChangesBtn = New DISMTools.ThemedButton()
+        Me.HeaderContainerPanel = New DISMTools.ThemedPanel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.EnvVarContainerSplitPanel = New DISMTools.ThemedSplitContainer()
+        Me.EnvVarListPanel = New DISMTools.ThemedPanel()
+        Me.SysEnvVarGB = New DISMTools.ThemedGroupBox()
+        Me.SysEnvVarPanel = New DISMTools.ThemedPanel()
+        Me.SysEnvVarLV = New DISMTools.ThemedListView()
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.SysEnvVarActionPanel = New System.Windows.Forms.Panel()
-        Me.RemoveMachineVarButton = New System.Windows.Forms.Button()
-        Me.AddMachineVarButton = New System.Windows.Forms.Button()
-        Me.UserEnvVarGB = New System.Windows.Forms.GroupBox()
-        Me.UserEnvVarPanel = New System.Windows.Forms.Panel()
-        Me.UserEnvVarLV = New System.Windows.Forms.ListView()
+        Me.SysEnvVarActionPanel = New DISMTools.ThemedPanel()
+        Me.RemoveMachineVarButton = New DISMTools.ThemedButton()
+        Me.AddMachineVarButton = New DISMTools.ThemedButton()
+        Me.UserEnvVarGB = New DISMTools.ThemedGroupBox()
+        Me.UserEnvVarPanel = New DISMTools.ThemedPanel()
+        Me.UserEnvVarLV = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.UserEnvVarActionPanel = New System.Windows.Forms.Panel()
-        Me.RemoveUserVarBtn = New System.Windows.Forms.Button()
-        Me.AddUserVarButton = New System.Windows.Forms.Button()
-        Me.EnvVarDetailsPanel = New System.Windows.Forms.Panel()
-        Me.SaveVarBtn = New System.Windows.Forms.Button()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.CopyToUserScopeBtn = New System.Windows.Forms.Button()
-        Me.CopyToMachineScopeBtn = New System.Windows.Forms.Button()
-        Me.MoveToMachineScopeBtn = New System.Windows.Forms.Button()
-        Me.MoveToUserScopeBtn = New System.Windows.Forms.Button()
+        Me.UserEnvVarActionPanel = New DISMTools.ThemedPanel()
+        Me.RemoveUserVarBtn = New DISMTools.ThemedButton()
+        Me.AddUserVarButton = New DISMTools.ThemedButton()
+        Me.EnvVarDetailsPanel = New DISMTools.ThemedPanel()
+        Me.SaveVarBtn = New DISMTools.ThemedButton()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.TextBox3 = New DISMTools.ThemedTextBox()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.CopyToUserScopeBtn = New DISMTools.ThemedButton()
+        Me.CopyToMachineScopeBtn = New DISMTools.ThemedButton()
+        Me.MoveToMachineScopeBtn = New DISMTools.ThemedButton()
+        Me.MoveToUserScopeBtn = New DISMTools.ThemedButton()
         Me.ButtonContainerPanel.SuspendLayout()
         Me.HeaderContainerPanel.SuspendLayout()
         CType(Me.EnvVarContainerSplitPanel, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -537,43 +537,43 @@ Partial Class EnvVarManagementForm
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents ButtonContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents HeaderContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents EnvVarContainerSplitPanel As System.Windows.Forms.SplitContainer
-    Friend WithEvents EnvVarListPanel As System.Windows.Forms.Panel
-    Friend WithEvents SysEnvVarGB As System.Windows.Forms.GroupBox
-    Friend WithEvents SysEnvVarPanel As System.Windows.Forms.Panel
-    Friend WithEvents SysEnvVarLV As System.Windows.Forms.ListView
+    Friend WithEvents ButtonContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents HeaderContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents EnvVarContainerSplitPanel As DISMTools.ThemedSplitContainer
+    Friend WithEvents EnvVarListPanel As DISMTools.ThemedPanel
+    Friend WithEvents SysEnvVarGB As DISMTools.ThemedGroupBox
+    Friend WithEvents SysEnvVarPanel As DISMTools.ThemedPanel
+    Friend WithEvents SysEnvVarLV As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents SysEnvVarActionPanel As System.Windows.Forms.Panel
-    Friend WithEvents UserEnvVarGB As System.Windows.Forms.GroupBox
-    Friend WithEvents UserEnvVarPanel As System.Windows.Forms.Panel
-    Friend WithEvents UserEnvVarLV As System.Windows.Forms.ListView
+    Friend WithEvents SysEnvVarActionPanel As DISMTools.ThemedPanel
+    Friend WithEvents UserEnvVarGB As DISMTools.ThemedGroupBox
+    Friend WithEvents UserEnvVarPanel As DISMTools.ThemedPanel
+    Friend WithEvents UserEnvVarLV As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents UserEnvVarActionPanel As System.Windows.Forms.Panel
-    Friend WithEvents EnvVarDetailsPanel As System.Windows.Forms.Panel
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents SaveVarBtn As System.Windows.Forms.Button
-    Friend WithEvents MoveToUserScopeBtn As System.Windows.Forms.Button
-    Friend WithEvents MoveToMachineScopeBtn As System.Windows.Forms.Button
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents CopyToUserScopeBtn As System.Windows.Forms.Button
-    Friend WithEvents CopyToMachineScopeBtn As System.Windows.Forms.Button
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents SaveAllChangesBtn As System.Windows.Forms.Button
-    Friend WithEvents RemoveUserVarBtn As System.Windows.Forms.Button
-    Friend WithEvents AddUserVarButton As System.Windows.Forms.Button
-    Friend WithEvents RemoveMachineVarButton As System.Windows.Forms.Button
-    Friend WithEvents AddMachineVarButton As System.Windows.Forms.Button
+    Friend WithEvents UserEnvVarActionPanel As DISMTools.ThemedPanel
+    Friend WithEvents EnvVarDetailsPanel As DISMTools.ThemedPanel
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents SaveVarBtn As DISMTools.ThemedButton
+    Friend WithEvents MoveToUserScopeBtn As DISMTools.ThemedButton
+    Friend WithEvents MoveToMachineScopeBtn As DISMTools.ThemedButton
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents TextBox3 As DISMTools.ThemedTextBox
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents CopyToUserScopeBtn As DISMTools.ThemedButton
+    Friend WithEvents CopyToMachineScopeBtn As DISMTools.ThemedButton
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents SaveAllChangesBtn As DISMTools.ThemedButton
+    Friend WithEvents RemoveUserVarBtn As DISMTools.ThemedButton
+    Friend WithEvents AddUserVarButton As DISMTools.ThemedButton
+    Friend WithEvents RemoveMachineVarButton As DISMTools.ThemedButton
+    Friend WithEvents AddMachineVarButton As DISMTools.ThemedButton
 End Class

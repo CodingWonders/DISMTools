@@ -327,6 +327,72 @@
     <Compile Include="Elements\ISOCreation\IsoCreationTask.vb" />
     <Compile Include="Elements\KeyboardDrivers.vb" />
     <Compile Include="Elements\Recents.vb" />
+    <Compile Include="UserControls\ThemedControls\ThemedCheckedListBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedListBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedListView.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedTreeView.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedEditSubclass.vb" />
+    <Compile Include="UserControls\ThemedControls\ThemedComboBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedDateTimePicker.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedNumericUpDown.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedContainers.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedPictureBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedProgressBar.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedTabControl.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedTrackBar.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedControlHelper.vb" />
+    <Compile Include="UserControls\ThemedControls\ThemedButton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedButtonPainter.vb" />
+    <Compile Include="UserControls\ThemedControls\ThemedCheckBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedGroupBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedLabel.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedLinkLabel.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedMessageBox.vb" />
+    <Compile Include="UserControls\ThemedControls\ThemedMessageBoxForm.vb" />
+    <Compile Include="UserControls\ThemedControls\ThemedNativeHelper.vb" />
+    <Compile Include="UserControls\ThemedControls\ThemedRichTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedRadioButton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="UserControls\ThemedControls\ThemedTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="Elements\CuedTextBox.vb">
       <SubType>Component</SubType>
     </Compile>

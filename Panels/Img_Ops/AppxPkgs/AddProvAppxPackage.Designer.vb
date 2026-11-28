@@ -22,61 +22,61 @@ Partial Class AddProvAppxPackage
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.AppxDetailsPanel = New System.Windows.Forms.Panel()
-        Me.NoAppxFilePanel = New System.Windows.Forms.Panel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.AppxFilePanel = New System.Windows.Forms.Panel()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Button9 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.AppxDetailsPanel = New DISMTools.ThemedPanel()
+        Me.NoAppxFilePanel = New DISMTools.ThemedPanel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.AppxFilePanel = New DISMTools.ThemedPanel()
+        Me.PictureBox2 = New DISMTools.ThemedPictureBox()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Button9 = New DISMTools.ThemedButton()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.ListBox1 = New System.Windows.Forms.ListBox()
-        Me.TableLayoutPanel3 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Button7 = New System.Windows.Forms.Button()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.Button8 = New System.Windows.Forms.Button()
-        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
-        Me.CheckBox4 = New System.Windows.Forms.CheckBox()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.ListBox1 = New DISMTools.ThemedListBox()
+        Me.TableLayoutPanel3 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Button4 = New DISMTools.ThemedButton()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Button6 = New DISMTools.ThemedButton()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Button7 = New DISMTools.ThemedButton()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.Button8 = New DISMTools.ThemedButton()
+        Me.GroupBox3 = New DISMTools.ThemedGroupBox()
+        Me.CheckBox4 = New DISMTools.ThemedCheckBox()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.TextBox3 = New DISMTools.ThemedTextBox()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
         Me.AppxFileOFD = New System.Windows.Forms.OpenFileDialog()
         Me.AppxDependencyOFD = New System.Windows.Forms.OpenFileDialog()
         Me.LicenseFileOFD = New System.Windows.Forms.OpenFileDialog()
         Me.CustomDataFileOFD = New System.Windows.Forms.OpenFileDialog()
         Me.UnpackedAppxFolderFBD = New System.Windows.Forms.FolderBrowserDialog()
         Me.AppxScanner = New System.Diagnostics.Process()
-        Me.FlowLayoutPanel1 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Button10 = New System.Windows.Forms.Button()
+        Me.FlowLayoutPanel1 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Button10 = New DISMTools.ThemedButton()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.AppxDetailsPanel.SuspendLayout()
@@ -651,6 +651,7 @@ Partial Class AddProvAppxPackage
         '
         'ComboBox1
         '
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"Do not configure stub preference", "Install application as a stub package", "Install application as a full package"})
         Me.ComboBox1.Location = New System.Drawing.Point(131, 10)
@@ -738,61 +739,61 @@ Partial Class AddProvAppxPackage
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListBox1 As System.Windows.Forms.ListBox
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel3 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents Button6 As System.Windows.Forms.Button
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Button7 As System.Windows.Forms.Button
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents Button8 As System.Windows.Forms.Button
-    Friend WithEvents GroupBox3 As System.Windows.Forms.GroupBox
-    Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListBox1 As DISMTools.ThemedListBox
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel3 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents Button6 As DISMTools.ThemedButton
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Button7 As DISMTools.ThemedButton
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents Button8 As DISMTools.ThemedButton
+    Friend WithEvents GroupBox3 As DISMTools.ThemedGroupBox
+    Friend WithEvents LinkLabel1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents TextBox3 As DISMTools.ThemedTextBox
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
     Friend WithEvents AppxFileOFD As System.Windows.Forms.OpenFileDialog
     Friend WithEvents AppxDependencyOFD As System.Windows.Forms.OpenFileDialog
     Friend WithEvents LicenseFileOFD As System.Windows.Forms.OpenFileDialog
     Friend WithEvents CustomDataFileOFD As System.Windows.Forms.OpenFileDialog
     Friend WithEvents UnpackedAppxFolderFBD As System.Windows.Forms.FolderBrowserDialog
-    Friend WithEvents AppxDetailsPanel As System.Windows.Forms.Panel
-    Friend WithEvents NoAppxFilePanel As System.Windows.Forms.Panel
-    Friend WithEvents AppxFilePanel As System.Windows.Forms.Panel
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox2 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label9 As System.Windows.Forms.Label
+    Friend WithEvents AppxDetailsPanel As DISMTools.ThemedPanel
+    Friend WithEvents NoAppxFilePanel As DISMTools.ThemedPanel
+    Friend WithEvents AppxFilePanel As DISMTools.ThemedPanel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox2 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
     Friend WithEvents AppxScanner As System.Diagnostics.Process
-    Friend WithEvents Button9 As System.Windows.Forms.Button
+    Friend WithEvents Button9 As DISMTools.ThemedButton
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents FlowLayoutPanel1 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox4 As System.Windows.Forms.CheckBox
-    Friend WithEvents Button10 As System.Windows.Forms.Button
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
+    Friend WithEvents FlowLayoutPanel1 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox4 As DISMTools.ThemedCheckBox
+    Friend WithEvents Button10 As DISMTools.ThemedButton
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
 
 End Class

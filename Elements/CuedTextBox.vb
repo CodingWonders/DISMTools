@@ -3,7 +3,7 @@ Imports System.Windows.Forms
 Imports System.Runtime.InteropServices
 
 Public Class CuedTextBox
-    Inherits TextBox
+    Inherits ThemedTextBox
 
     Private Const EM_SETCUEBANNER As Integer = &H1501
     <DllImport("user32.dll", CharSet:=CharSet.Auto)>

@@ -1458,7 +1458,7 @@ Public Class ImgInfoSaveDlg
         If MainForm.ImgBW.IsBusy Then
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImageInfoSave")("Wait.Background.Message")
-            MsgBox(msg, vbOKOnly + vbInformation, Text)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, Text)
             Label2.Text = LocalizationService.ForSection("ImageInfoSave")("Waiting.Bg.Procs.Item")
             TaskbarHelper.SetIndicatorState(0, Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
             While MainForm.ImgBW.IsBusy
@@ -1488,7 +1488,7 @@ Public Class ImgInfoSaveDlg
                 Dim msg As String() = New String(1) {"", ""}
                 msg(0) = LocalizationService.ForSection("ImageInfoSave")("Create.Target.Reason.Message")
                 msg(1) = LocalizationService.ForSection("ImageInfoSave")("OperationFailed.Message")
-                MsgBox(msg(0) & ex.ToString() & ": " & ex.Message, vbOKOnly + vbCritical, msg(1))
+                ThemedMessageBox.MsgBox(msg(0) & ex.ToString() & ": " & ex.Message, vbOKOnly + vbCritical, msg(1))
                 Exit Sub
             End Try
         End If
@@ -1534,35 +1534,35 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryPackage = False
                     Else
-                        GetEveryPackage = MessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryPackage = ThemedMessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Not SkipQuestions Or Not AutoCompleteInfo(1) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryFeature = False
                     Else
-                        GetEveryFeature = MessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryFeature = ThemedMessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Environment.OSVersion.Version.Major = 10 AndAlso (Not SkipQuestions Or Not AutoCompleteInfo(2)) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryAppxPackage = False
                     Else
-                        GetEveryAppxPackage = MessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryAppxPackage = ThemedMessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Not SkipQuestions Or Not AutoCompleteInfo(3) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryCapability = False
                     Else
-                        GetEveryCapability = MessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryCapability = ThemedMessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Not SkipQuestions Or Not AutoCompleteInfo(4) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryDriver = False
                     Else
-                        GetEveryDriver = MessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryDriver = ThemedMessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 2
@@ -1570,7 +1570,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryPackage = False
                     Else
-                        GetEveryPackage = MessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryPackage = ThemedMessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 4
@@ -1578,7 +1578,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryFeature = False
                     Else
-                        GetEveryFeature = MessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryFeature = ThemedMessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 5
@@ -1586,7 +1586,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryAppxPackage = False
                     Else
-                        GetEveryAppxPackage = MessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryAppxPackage = ThemedMessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 6
@@ -1594,7 +1594,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryCapability = False
                     Else
-                        GetEveryCapability = MessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryCapability = ThemedMessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 7
@@ -1602,7 +1602,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryDriver = False
                     Else
-                        GetEveryDriver = MessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryDriver = ThemedMessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
         End Select
@@ -1666,7 +1666,7 @@ Public Class ImgInfoSaveDlg
                 InboxDriverMessage = LocalizationService.ForSection("ImageInfoSave")("BgProcessDetect.Message") & LocalizationService.ForSection("ImageInfoSave")("Setting.Applied.Task.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave")("Get.Message")
 
                 Dim GetInboxDrivers As Boolean = True
-                If Not AllDrivers Then GetInboxDrivers = MessageBox.Show(InboxDriverMessage, TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                If Not AllDrivers Then GetInboxDrivers = ThemedMessageBox.Show(InboxDriverMessage, TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
 
                 Await Task.Run(Sub()
                                    GetDriverInformation((SkipQuestions And AutoCompleteInfo(4)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(4)) And GetEveryDriver), GetInboxDrivers)

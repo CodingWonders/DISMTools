@@ -260,7 +260,7 @@ Public Class WimScriptEditor
         titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", If((ConfigListFile IsNot Nothing And File.Exists(ConfigListFile)), Path.GetFileName(ConfigListFile), ""))
         If (ConfigListFile Is Nothing Or Not File.Exists(ConfigListFile)) And Scintilla1.Text <> "" Then
             DynaLog.LogMessage("Asking user whether or not to save the file...")
-            Dim Result As MsgBoxResult = MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
+            Dim Result As MsgBoxResult = ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
             Select Case Result
                 Case MsgBoxResult.Yes
                     If File.Exists(ConfigListFile) Then
@@ -286,7 +286,7 @@ Public Class WimScriptEditor
             Try
                 If (ConfigListFile IsNot Nothing And File.Exists(ConfigListFile) And File.ReadAllText(ConfigListFile).ToString() <> Scintilla1.Text) Then
                     DynaLog.LogMessage("Asking user whether or not to save modifications...")
-                    Dim Result As MsgBoxResult = MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
+                    Dim Result As MsgBoxResult = ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
                     Select Case Result
                         Case MsgBoxResult.Yes
                             If File.Exists(ConfigListFile) Then
@@ -349,7 +349,7 @@ Public Class WimScriptEditor
         titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.FileTitle", If((ConfigListFile IsNot Nothing And File.Exists(ConfigListFile)), Path.GetFileName(ConfigListFile), ""), Path.GetFileName(ConfigListFile))
         If (ConfigListFile Is Nothing Or Not File.Exists(ConfigListFile)) And Scintilla1.Text <> "" Then
             DynaLog.LogMessage("Asking user whether or not to save the file...")
-            Dim Result As MsgBoxResult = MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
+            Dim Result As MsgBoxResult = ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
             Select Case Result
                 Case MsgBoxResult.Yes
                     If File.Exists(ConfigListFile) Then
@@ -376,7 +376,7 @@ Public Class WimScriptEditor
             Try
                 If (ConfigListFile IsNot Nothing And File.Exists(ConfigListFile) And File.ReadAllText(ConfigListFile).ToString() <> Scintilla1.Text) Then
                     DynaLog.LogMessage("Asking user whether or not to save modifications...")
-                    Dim Result As MsgBoxResult = MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
+                    Dim Result As MsgBoxResult = ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
                     Select Case Result
                         Case MsgBoxResult.Yes
                             If File.Exists(ConfigListFile) Then
@@ -636,7 +636,7 @@ Public Class WimScriptEditor
         titleMsg = LocalizationService.ForSection("WimScriptEditor.Close").Format("ConfigList.FileTitle", If((ConfigListFile IsNot Nothing And File.Exists(ConfigListFile)), Path.GetFileName(ConfigListFile), ""), Path.GetFileName(ConfigListFile))
         If (ConfigListFile Is Nothing Or Not File.Exists(ConfigListFile)) And Scintilla1.Text <> "" Then
             DynaLog.LogMessage("Asking user whether or not to save the file...")
-            Dim Result As MsgBoxResult = MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
+            Dim Result As MsgBoxResult = ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
             Select Case Result
                 Case MsgBoxResult.Yes
                     If File.Exists(ConfigListFile) Then
@@ -663,7 +663,7 @@ Public Class WimScriptEditor
             Try
                 If (ConfigListFile IsNot Nothing And File.Exists(ConfigListFile) And File.ReadAllText(ConfigListFile).ToString() <> Scintilla1.Text) Then
                     DynaLog.LogMessage("Asking user whether or not to save modifications...")
-                    Dim Result As MsgBoxResult = MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
+                    Dim Result As MsgBoxResult = ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbQuestion, Text)
                     Select Case Result
                         Case MsgBoxResult.Yes
                             If File.Exists(ConfigListFile) Then

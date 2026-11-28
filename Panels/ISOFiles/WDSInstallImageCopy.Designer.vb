@@ -24,34 +24,34 @@ Partial Class WDSInstallImageCopy
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(WDSInstallImageCopy))
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.tbSourceImageFile = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.tbDestinationWdsImageGroup = New System.Windows.Forms.TextBox()
-        Me.lvImages = New System.Windows.Forms.ListView()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.tbSourceImageFile = New DISMTools.ThemedTextBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.tbDestinationWdsImageGroup = New DISMTools.ThemedTextBox()
+        Me.lvImages = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.ProgressContainer = New System.Windows.Forms.Panel()
-        Me.IdlePanel = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.ISOProgressPanel = New System.Windows.Forms.Panel()
-        Me.ProgressBar1 = New System.Windows.Forms.ProgressBar()
-        Me.Label8 = New System.Windows.Forms.Label()
+        Me.Button4 = New DISMTools.ThemedButton()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Button6 = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.ProgressContainer = New DISMTools.ThemedPanel()
+        Me.IdlePanel = New DISMTools.ThemedPanel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.ISOProgressPanel = New DISMTools.ThemedPanel()
+        Me.ProgressBar1 = New DISMTools.ThemedProgressBar()
+        Me.Label8 = New DISMTools.ThemedLabel()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
-        Me.OptionsPanel = New System.Windows.Forms.Panel()
+        Me.OptionsPanel = New DISMTools.ThemedPanel()
         Me.GroupBox1.SuspendLayout()
         Me.ProgressContainer.SuspendLayout()
         Me.IdlePanel.SuspendLayout()
@@ -372,32 +372,32 @@ Partial Class WDSInstallImageCopy
 
     End Sub
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents tbSourceImageFile As System.Windows.Forms.TextBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents tbDestinationWdsImageGroup As System.Windows.Forms.TextBox
-    Friend WithEvents lvImages As System.Windows.Forms.ListView
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents tbSourceImageFile As DISMTools.ThemedTextBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents tbDestinationWdsImageGroup As DISMTools.ThemedTextBox
+    Friend WithEvents lvImages As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents Button6 As System.Windows.Forms.Button
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents ProgressContainer As System.Windows.Forms.Panel
-    Friend WithEvents IdlePanel As System.Windows.Forms.Panel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents ISOProgressPanel As System.Windows.Forms.Panel
-    Friend WithEvents ProgressBar1 As System.Windows.Forms.ProgressBar
-    Friend WithEvents Label8 As System.Windows.Forms.Label
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents Button6 As DISMTools.ThemedButton
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents ProgressContainer As DISMTools.ThemedPanel
+    Friend WithEvents IdlePanel As DISMTools.ThemedPanel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents ISOProgressPanel As DISMTools.ThemedPanel
+    Friend WithEvents ProgressBar1 As DISMTools.ThemedProgressBar
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
-    Friend WithEvents OptionsPanel As System.Windows.Forms.Panel
+    Friend WithEvents OptionsPanel As DISMTools.ThemedPanel
 End Class

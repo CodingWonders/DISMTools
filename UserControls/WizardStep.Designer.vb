@@ -22,7 +22,7 @@ Partial Class WizardStep
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.lblWizardStepName = New System.Windows.Forms.Label()
+        Me.lblWizardStepName = New DISMTools.ThemedLabel()
         Me.SuspendLayout()
         '
         'lblWizardStepName
@@ -49,6 +49,6 @@ Partial Class WizardStep
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents lblWizardStepName As System.Windows.Forms.Label
+    Friend WithEvents lblWizardStepName As DISMTools.ThemedLabel
 
 End Class

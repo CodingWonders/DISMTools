@@ -101,8 +101,8 @@ Public Module UiThread
     ''' </summary>
     Public Function MsgBoxOnUi(owner As Control, prompt As String, Optional buttons As MsgBoxStyle = MsgBoxStyle.OkOnly, Optional title As String = Nothing) As MsgBoxResult
         If Not CanMarshal(owner) Then owner = MainUi
-        If Not CanMarshal(owner) Then Return MsgBox(prompt, buttons, title)
-        Return RunOnUi(Of MsgBoxResult)(owner, Function() MsgBox(prompt, buttons, title))
+        If Not CanMarshal(owner) Then Return ThemedMessageBox.MsgBox(prompt, buttons, title)
+        Return RunOnUi(Of MsgBoxResult)(owner, Function() ThemedMessageBox.MsgBox(prompt, buttons, title))
     End Function
 
 End Module

@@ -22,16 +22,16 @@ Partial Class PkgParentNameLookupDlg
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ListBox1 = New System.Windows.Forms.ListBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ListBox1 = New DISMTools.ThemedListBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
         Me.PackageListerBW = New System.ComponentModel.BackgroundWorker()
         Me.pkgProc = New System.Diagnostics.Process()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label3 = New DISMTools.ThemedLabel()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -158,15 +158,15 @@ Partial Class PkgParentNameLookupDlg
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ListBox1 As System.Windows.Forms.ListBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ListBox1 As DISMTools.ThemedListBox
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
     Friend WithEvents PackageListerBW As System.ComponentModel.BackgroundWorker
     Friend WithEvents pkgProc As System.Diagnostics.Process
-    Friend WithEvents Label3 As System.Windows.Forms.Label
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
 
 End Class

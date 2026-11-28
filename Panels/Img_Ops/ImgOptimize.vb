@@ -8,7 +8,7 @@ Public Class ImgOptimize
 
         If TextBox1.Text = "" OrElse Not Directory.Exists(TextBox1.Text) Then
             DynaLog.LogMessage("The source mount directory has not been specified or it does not exist in the file system.")
-            MsgBox(LocalizationService.ForSection("ImageOps.Optimize.Messages")("Mount.Dir.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageOps.Optimize.Messages")("Mount.Dir.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
 

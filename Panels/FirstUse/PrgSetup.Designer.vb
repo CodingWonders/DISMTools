@@ -23,80 +23,80 @@ Partial Class PrgSetup
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(PrgSetup))
-        Me.wndControlPanel = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.backBox = New System.Windows.Forms.PictureBox()
-        Me.minBox = New System.Windows.Forms.PictureBox()
-        Me.closeBox = New System.Windows.Forms.PictureBox()
-        Me.btnControlPanel = New System.Windows.Forms.Panel()
-        Me.Back_Button = New System.Windows.Forms.Button()
-        Me.Next_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.BodyPanelContainer = New System.Windows.Forms.Panel()
-        Me.WelcomePanel = New System.Windows.Forms.Panel()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.CustomizationPanel = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label28 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Panel9 = New System.Windows.Forms.Panel()
-        Me.Label29 = New System.Windows.Forms.Label()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Toggle1 = New System.Windows.Forms.CheckBox()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
-        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.SecProgressStylePreview = New System.Windows.Forms.PictureBox()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.LogsPanel = New System.Windows.Forms.Panel()
-        Me.Panel8 = New System.Windows.Forms.Panel()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.TrackBar1 = New System.Windows.Forms.TrackBar()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.ModulesPanel = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.FinishPanel = New System.Windows.Forms.Panel()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.Label21 = New System.Windows.Forms.Label()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.Label24 = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel3 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label26 = New System.Windows.Forms.Label()
-        Me.Label27 = New System.Windows.Forms.Label()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
-        Me.Label25 = New System.Windows.Forms.Label()
-        Me.Label22 = New System.Windows.Forms.Label()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Panel6 = New System.Windows.Forms.Panel()
+        Me.wndControlPanel = New DISMTools.ThemedPanel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.backBox = New DISMTools.ThemedPictureBox()
+        Me.minBox = New DISMTools.ThemedPictureBox()
+        Me.closeBox = New DISMTools.ThemedPictureBox()
+        Me.btnControlPanel = New DISMTools.ThemedPanel()
+        Me.Back_Button = New DISMTools.ThemedButton()
+        Me.Next_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.BodyPanelContainer = New DISMTools.ThemedPanel()
+        Me.WelcomePanel = New DISMTools.ThemedPanel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.CustomizationPanel = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label28 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.ComboBox2 = New DISMTools.ThemedComboBox()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Panel9 = New DISMTools.ThemedPanel()
+        Me.Label29 = New DISMTools.ThemedLabel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.Toggle1 = New DISMTools.ThemedCheckBox()
+        Me.NumericUpDown1 = New DISMTools.ThemedNumericUpDown()
+        Me.ComboBox3 = New DISMTools.ThemedComboBox()
+        Me.Panel7 = New DISMTools.ThemedPanel()
+        Me.SecProgressStylePreview = New DISMTools.ThemedPictureBox()
+        Me.RadioButton2 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton1 = New DISMTools.ThemedRadioButton()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.LogsPanel = New DISMTools.ThemedPanel()
+        Me.Panel8 = New DISMTools.ThemedPanel()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.TrackBar1 = New DISMTools.ThemedTrackBar()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.ModulesPanel = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Button4 = New DISMTools.ThemedButton()
+        Me.Label17 = New DISMTools.ThemedLabel()
+        Me.Label18 = New DISMTools.ThemedLabel()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.FinishPanel = New DISMTools.ThemedPanel()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Label20 = New DISMTools.ThemedLabel()
+        Me.Label21 = New DISMTools.ThemedLabel()
+        Me.Label23 = New DISMTools.ThemedLabel()
+        Me.Label24 = New DISMTools.ThemedLabel()
+        Me.TableLayoutPanel3 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label26 = New DISMTools.ThemedLabel()
+        Me.Label27 = New DISMTools.ThemedLabel()
+        Me.Button6 = New DISMTools.ThemedButton()
+        Me.Button7 = New DISMTools.ThemedButton()
+        Me.Label25 = New DISMTools.ThemedLabel()
+        Me.Label22 = New DISMTools.ThemedLabel()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Panel6 = New DISMTools.ThemedPanel()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
         Me.wndControlPanel.SuspendLayout()
         CType(Me.backBox, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -355,6 +355,7 @@ Partial Class PrgSetup
         '
         Me.ComboBox2.BackColor = System.Drawing.Color.FromArgb(CType(CType(239, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(242, Byte), Integer))
         Me.ComboBox2.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox2.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ComboBox2.ForeColor = System.Drawing.SystemColors.ControlText
         Me.ComboBox2.FormattingEnabled = True
@@ -393,6 +394,7 @@ Partial Class PrgSetup
         '
         Me.ComboBox1.BackColor = System.Drawing.Color.FromArgb(CType(CType(239, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(242, Byte), Integer))
         Me.ComboBox1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ComboBox1.ForeColor = System.Drawing.SystemColors.ControlText
         Me.ComboBox1.FormattingEnabled = True
@@ -498,6 +500,7 @@ Partial Class PrgSetup
         'ComboBox3
         '
         Me.ComboBox3.BackColor = System.Drawing.Color.FromArgb(CType(CType(239, Byte), Integer), CType(CType(239, Byte), Integer), CType(CType(242, Byte), Integer))
+        Me.ComboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox3.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ComboBox3.ForeColor = System.Drawing.SystemColors.ControlText
         Me.ComboBox3.FormattingEnabled = True
@@ -1082,79 +1085,79 @@ Partial Class PrgSetup
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents wndControlPanel As System.Windows.Forms.Panel
-    Friend WithEvents btnControlPanel As System.Windows.Forms.Panel
-    Friend WithEvents Back_Button As System.Windows.Forms.Button
-    Friend WithEvents Next_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents minBox As System.Windows.Forms.PictureBox
-    Friend WithEvents closeBox As System.Windows.Forms.PictureBox
-    Friend WithEvents BodyPanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents WelcomePanel As System.Windows.Forms.Panel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents CustomizationPanel As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox2 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox3 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents LogsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents ModulesPanel As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents Label17 As System.Windows.Forms.Label
-    Friend WithEvents Label18 As System.Windows.Forms.Label
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents FinishPanel As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel3 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label26 As System.Windows.Forms.Label
-    Friend WithEvents Label27 As System.Windows.Forms.Label
-    Friend WithEvents Button6 As System.Windows.Forms.Button
-    Friend WithEvents Button7 As System.Windows.Forms.Button
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents Label25 As System.Windows.Forms.Label
-    Friend WithEvents Label20 As System.Windows.Forms.Label
-    Friend WithEvents Label22 As System.Windows.Forms.Label
-    Friend WithEvents Label21 As System.Windows.Forms.Label
-    Friend WithEvents Label23 As System.Windows.Forms.Label
-    Friend WithEvents Label24 As System.Windows.Forms.Label
-    Friend WithEvents Toggle1 As System.Windows.Forms.CheckBox
-    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents TrackBar1 As System.Windows.Forms.TrackBar
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Panel6 As System.Windows.Forms.Panel
-    Friend WithEvents Panel7 As System.Windows.Forms.Panel
-    Friend WithEvents Label28 As System.Windows.Forms.Label
-    Friend WithEvents SecProgressStylePreview As System.Windows.Forms.PictureBox
-    Friend WithEvents RadioButton2 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton1 As System.Windows.Forms.RadioButton
-    Friend WithEvents Panel8 As System.Windows.Forms.Panel
+    Friend WithEvents wndControlPanel As DISMTools.ThemedPanel
+    Friend WithEvents btnControlPanel As DISMTools.ThemedPanel
+    Friend WithEvents Back_Button As DISMTools.ThemedButton
+    Friend WithEvents Next_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents minBox As DISMTools.ThemedPictureBox
+    Friend WithEvents closeBox As DISMTools.ThemedPictureBox
+    Friend WithEvents BodyPanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents WelcomePanel As DISMTools.ThemedPanel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents CustomizationPanel As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox2 As DISMTools.ThemedComboBox
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox3 As DISMTools.ThemedComboBox
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents LogsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents ModulesPanel As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
+    Friend WithEvents Label18 As DISMTools.ThemedLabel
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents FinishPanel As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel3 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label26 As DISMTools.ThemedLabel
+    Friend WithEvents Label27 As DISMTools.ThemedLabel
+    Friend WithEvents Button6 As DISMTools.ThemedButton
+    Friend WithEvents Button7 As DISMTools.ThemedButton
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents Label25 As DISMTools.ThemedLabel
+    Friend WithEvents Label20 As DISMTools.ThemedLabel
+    Friend WithEvents Label22 As DISMTools.ThemedLabel
+    Friend WithEvents Label21 As DISMTools.ThemedLabel
+    Friend WithEvents Label23 As DISMTools.ThemedLabel
+    Friend WithEvents Label24 As DISMTools.ThemedLabel
+    Friend WithEvents Toggle1 As DISMTools.ThemedCheckBox
+    Friend WithEvents NumericUpDown1 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents TrackBar1 As DISMTools.ThemedTrackBar
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Panel6 As DISMTools.ThemedPanel
+    Friend WithEvents Panel7 As DISMTools.ThemedPanel
+    Friend WithEvents Label28 As DISMTools.ThemedLabel
+    Friend WithEvents SecProgressStylePreview As DISMTools.ThemedPictureBox
+    Friend WithEvents RadioButton2 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton1 As DISMTools.ThemedRadioButton
+    Friend WithEvents Panel8 As DISMTools.ThemedPanel
     Friend WithEvents SaveFileDialog1 As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents backBox As System.Windows.Forms.PictureBox
-    Friend WithEvents Panel9 As System.Windows.Forms.Panel
-    Friend WithEvents Label29 As System.Windows.Forms.Label
+    Friend WithEvents backBox As DISMTools.ThemedPictureBox
+    Friend WithEvents Panel9 As DISMTools.ThemedPanel
+    Friend WithEvents Label29 As DISMTools.ThemedLabel
 End Class

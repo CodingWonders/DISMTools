@@ -9,7 +9,7 @@ Public Class WDSImageGroupSpecifier
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         ' If we chose to create the image group we'll do that first, then we select it
         If RadioButton2.Checked AndAlso Not CreateWdsImageGroup(TextBox1.Text) Then
-            MessageBox.Show(LocalizationService.ForSection("ISOFiles.WDSImageGroup")("Image.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            ThemedMessageBox.Show(LocalizationService.ForSection("ISOFiles.WDSImageGroup")("Image.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
         End If
         
@@ -42,7 +42,7 @@ Public Class WDSImageGroupSpecifier
                 End If
             End If
         Catch ex As Exception
-            MsgBox(LocalizationService.ForSection("ISOFiles.WDSImageGroup")("Get.Image.Groups.Label"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ISOFiles.WDSImageGroup")("Get.Image.Groups.Label"), vbOKOnly + vbCritical, Text)
         End Try
     End Sub
 

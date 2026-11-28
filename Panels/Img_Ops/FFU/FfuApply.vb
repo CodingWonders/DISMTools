@@ -10,7 +10,7 @@ Public Class FfuApply
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
         If TextBox1.Text = "" Or Not File.Exists(TextBox1.Text) Then
             DynaLog.LogMessage("Either no image file has been specified or it does not exist in the file system.")
-            MsgBox(LocalizationService.ForSection("FfuApply.Validation")("ImageFile.Message"), vbOKOnly + vbCritical, Label1.Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("FfuApply.Validation")("ImageFile.Message"), vbOKOnly + vbCritical, Label1.Text)
             Exit Sub
         End If
         ProgressPanel.FFUApplicationSourceImg = TextBox1.Text
@@ -22,7 +22,7 @@ Public Class FfuApply
         End If
 
         ' TODO until we find a way to grab the manifest of the unmounted FFU, simply ask.
-        MsgBox(LocalizationService.ForSection("FFU.Apply.Messages")("Destination.Disk.Message"), vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+        ThemedMessageBox.MsgBox(LocalizationService.ForSection("FFU.Apply.Messages")("Destination.Disk.Message"), vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
 
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         ProgressPanel.OperationNum = 2
@@ -64,7 +64,7 @@ Public Class FfuApply
         ListBox1.Items.Clear()
         If TextBox1.Text = "" Or PatternName = "" Then
             DynaLog.LogMessage("Either no source image file has been specified or no pattern has been specified.")
-            MsgBox(LocalizationService.ForSection("FfuApply.ScanSFUPattern")("Source.File.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("FfuApply.ScanSFUPattern")("ApplyImage.Message"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("FfuApply.ScanSFUPattern")("Source.File.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("FfuApply.ScanSFUPattern")("ApplyImage.Message"))
             ToolStripStatusLabel1.Text = LocalizationService.ForSection("FfuApply.ScanSFUPattern").Format("Naming.Returns.Item", ListBox1.Items.Count)
             Beep()
             Exit Sub

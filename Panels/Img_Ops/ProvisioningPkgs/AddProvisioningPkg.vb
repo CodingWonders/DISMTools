@@ -15,7 +15,7 @@ Public Class AddProvisioningPkg
                 ProgressPanel.ppkgAdditionPackagePath = TextBox1.Text
             Else
                 DynaLog.LogMessage("The provisioning package specified does not exist in the file system.")
-                MsgBox(LocalizationService.ForSection("ProvPackage.Validation")("PackageNotFound.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ProvPackage.Validation")("PackageNotFound.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                 Exit Sub
             End If
             DynaLog.LogMessage("Checking catalog path...")
@@ -26,14 +26,14 @@ Public Class AddProvisioningPkg
                 DynaLog.LogMessage("Either no catalog path has been selected or it does not exist in the file system.")
                 Dim msg As String = ""
                 msg = LocalizationService.ForSection("ProvPackage.Validation")("CatalogNotFound.Message")
-                If MsgBox(msg, vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
+                If ThemedMessageBox.MsgBox(msg, vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
                     Exit Sub
                 End If
             Else
                 ProgressPanel.ppkgAdditionCatalogPath = ""
             End If
         Else
-            MsgBox(LocalizationService.ForSection("ProvPackage.Validation")("PackageRequired.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ProvPackage.Validation")("PackageRequired.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.ppkgAdditionCommit = If(CheckBox1.Checked, True, False)

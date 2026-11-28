@@ -22,24 +22,24 @@ Partial Class AppxFilterAssistantDialog
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.NameFilterRadioButton = New System.Windows.Forms.RadioButton()
-        Me.RegStatusRadioButton = New System.Windows.Forms.RadioButton()
-        Me.RegStatusPanel = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.RegStatusComboBox = New System.Windows.Forms.ComboBox()
-        Me.UserAccountLV = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.NameFilterRadioButton = New DISMTools.ThemedRadioButton()
+        Me.RegStatusRadioButton = New DISMTools.ThemedRadioButton()
+        Me.RegStatusPanel = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.RegStatusComboBox = New DISMTools.ThemedComboBox()
+        Me.UserAccountLV = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.PackageNameTextBox = New System.Windows.Forms.TextBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.SelectedUserDetailsTextBox = New System.Windows.Forms.TextBox()
-        Me.SystemUserFilterPanel = New System.Windows.Forms.Panel()
-        Me.UserDetailsPanel = New System.Windows.Forms.Panel()
+        Me.PackageNameTextBox = New DISMTools.ThemedTextBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.SelectedUserDetailsTextBox = New DISMTools.ThemedTextBox()
+        Me.SystemUserFilterPanel = New DISMTools.ThemedPanel()
+        Me.UserDetailsPanel = New DISMTools.ThemedPanel()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.RegStatusPanel.SuspendLayout()
         Me.SystemUserFilterPanel.SuspendLayout()
@@ -138,6 +138,7 @@ Partial Class AppxFilterAssistantDialog
         '
         'RegStatusComboBox
         '
+        Me.RegStatusComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.RegStatusComboBox.FormattingEnabled = True
         Me.RegStatusComboBox.Items.AddRange(New Object() {"The applications aren't registered to anyone", "The applications are registered to anyone", "The applications are registered to me", "The applications are registered to the following user"})
         Me.RegStatusComboBox.Location = New System.Drawing.Point(232, 13)
@@ -254,23 +255,23 @@ Partial Class AppxFilterAssistantDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents NameFilterRadioButton As System.Windows.Forms.RadioButton
-    Friend WithEvents RegStatusRadioButton As System.Windows.Forms.RadioButton
-    Friend WithEvents RegStatusPanel As System.Windows.Forms.Panel
-    Friend WithEvents RegStatusComboBox As System.Windows.Forms.ComboBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents UserAccountLV As System.Windows.Forms.ListView
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents NameFilterRadioButton As DISMTools.ThemedRadioButton
+    Friend WithEvents RegStatusRadioButton As DISMTools.ThemedRadioButton
+    Friend WithEvents RegStatusPanel As DISMTools.ThemedPanel
+    Friend WithEvents RegStatusComboBox As DISMTools.ThemedComboBox
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents UserAccountLV As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents PackageNameTextBox As System.Windows.Forms.TextBox
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents SelectedUserDetailsTextBox As System.Windows.Forms.TextBox
-    Friend WithEvents SystemUserFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents UserDetailsPanel As System.Windows.Forms.Panel
+    Friend WithEvents PackageNameTextBox As DISMTools.ThemedTextBox
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents SelectedUserDetailsTextBox As DISMTools.ThemedTextBox
+    Friend WithEvents SystemUserFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents UserDetailsPanel As DISMTools.ThemedPanel
 
 End Class

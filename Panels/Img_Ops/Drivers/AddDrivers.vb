@@ -80,7 +80,7 @@ Public Class AddDrivers
             End If
         Else
             DynaLog.LogMessage("No items have been added to the queue.")
-            MsgBox(LocalizationService.ForSection("AddDrivers.Validation")("DriverPackages.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddDrivers.Validation")("DriverPackages.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.drvAdditionLastPkg = lvDriverFiles.Items(drvPkgCount - 1).SubItems(0).Text
@@ -106,7 +106,7 @@ Public Class AddDrivers
         IsDriverPack = Path.GetExtension(OpenFileDialog1.FileName).EndsWith("dtdrvpak", StringComparison.OrdinalIgnoreCase)
         If IsDriverPack Then
             If DriverPackHelper.IsPackValid(OpenFileDialog1.FileName) Then
-                If MessageBox.Show(Me, LocalizationService.ForSection("AddDrivers")("DriverPackExtractionNotice"), ImageTaskHeader1.ItemText, MessageBoxButtons.YesNo, MessageBoxIcon.Information) = Windows.Forms.DialogResult.No Then
+                If ThemedMessageBox.Show(Me, LocalizationService.ForSection("AddDrivers")("DriverPackExtractionNotice"), ImageTaskHeader1.ItemText, MessageBoxButtons.YesNo, MessageBoxIcon.Information) = Windows.Forms.DialogResult.No Then
                     Exit Sub
                 End If
                 SourceDriverPackLocations.Add(OpenFileDialog1.FileName)
@@ -118,7 +118,7 @@ Public Class AddDrivers
                 End Try
                 bwDriverPackExtractor.RunWorkerAsync()
             Else
-                MessageBox.Show(Me, LocalizationService.ForSection("AddDrivers")("InvalidDriverPackError"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                ThemedMessageBox.Show(Me, LocalizationService.ForSection("AddDrivers")("InvalidDriverPackError"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Warning)
             End If
         Else
             lvDriverFiles.Items.Add(New ListViewItem(New String() {OpenFileDialog1.FileName, LocalizationService.ForSection("AddDrivers.FileOk")("File.Label")}))
@@ -134,7 +134,7 @@ Public Class AddDrivers
                 DynaLog.LogMessage("This folder has driver files. Asking user...")
                 Dim msg As String = ""
                 msg = LocalizationService.ForSection("AddDrivers.Actions")("Package.Folder.Message")
-                Select Case MsgBox(msg, vbYesNoCancel + vbInformation, ImageTaskHeader1.ItemText)
+                Select Case ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbInformation, ImageTaskHeader1.ItemText)
                     Case MsgBoxResult.Yes
                         DynaLog.LogMessage("Adding folder to queue...")
                         lvDriverFiles.Items.Add(New ListViewItem(New String() {FolderBrowserDialog1.SelectedPath, LocalizationService.ForSection("AddDrivers")("Folder.Label")}))
@@ -150,7 +150,7 @@ Public Class AddDrivers
                 End Select
             Else
                 DynaLog.LogMessage("This folder does not have driver files.")
-                MsgBox(LocalizationService.ForSection("AddDrivers.Actions")("Packages.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddDrivers.Actions")("Packages.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             End If
             Cursor = Cursors.Arrow
         End If
@@ -246,7 +246,7 @@ Public Class AddDrivers
                 DynaLog.LogMessage("The specified item is a folder. Asking user...")
                 Dim msg As String = ""
                 msg = LocalizationService.ForSection("AddDrivers.DragDrop")("Package.Folder.Message")
-                Select Case MsgBox(msg, vbYesNoCancel + vbInformation, ImageTaskHeader1.ItemText)
+                Select Case ThemedMessageBox.MsgBox(msg, vbYesNoCancel + vbInformation, ImageTaskHeader1.ItemText)
                     Case MsgBoxResult.Yes
                         DynaLog.LogMessage("Adding folder to queue...")
                         lvDriverFiles.Items.Add(New ListViewItem(New String() {PkgFile, LocalizationService.ForSection("AddDrivers.DragDrop")("Folder.Label")}))
@@ -315,7 +315,7 @@ Public Class AddDrivers
     Private Sub bwDriverPackExtractor_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles bwDriverPackExtractor.RunWorkerCompleted
         ProgressReporter.Hide()
         If e.Error IsNot Nothing Then
-            MessageBox.Show(Me, "The driver pack could not be extracted: " & e.Error.Message, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(Me, "The driver pack could not be extracted: " & e.Error.Message, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Error)
             DynaLog.LogMessage(e.Error.Message)
         Else
             SelectDriversFromDriverPack.SourceDriverPackFolder = DriverPackExtractedFolders.Last()

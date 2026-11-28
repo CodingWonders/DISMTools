@@ -39,31 +39,31 @@ Public Class SetPETargetPath
         If TextBox1.TextLength < 3 Or TextBox1.TextLength > 32 Then
             DynaLog.LogMessage("Target path is not long enough or is too long.")
             msg = LocalizationService.ForSection("PETargetPath.Validation")("Target.Least.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If TextBox1.Text.StartsWith("A", StringComparison.OrdinalIgnoreCase) Or TextBox1.Text.StartsWith("B", StringComparison.OrdinalIgnoreCase) Then
             DynaLog.LogMessage("Target path points to a drive commonly used by floppy disks.")
             msg = LocalizationService.ForSection("PETargetPath.Validation")("Target.Start.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If Not TextBox1.Text.Chars(1).Equals(":"c) Then
             DynaLog.LogMessage("The drive letter is ill-formed.")
             msg = LocalizationService.ForSection("PETargetPath.Validation")("DriveLetterFormat.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If TextBox1.Text.Contains(".\") Or TextBox1.Text.Contains("..\") Then
             DynaLog.LogMessage("A relative path is being used.")
             msg = LocalizationService.ForSection("PETargetPath.Validation")("AbsolutePath.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If TextBox1.Text.Contains(" ") Or TextBox1.Text.Contains(Quote) Then
             DynaLog.LogMessage("The target path contains spaces or quotes.")
             msg = LocalizationService.ForSection("PETargetPath.Validation")("Target.Contain.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.peNewTargetPath = TextBox1.Text

@@ -24,38 +24,38 @@ Partial Class SampleScriptBrowser
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(SampleScriptBrowser))
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.ActionPanel = New System.Windows.Forms.Panel()
-        Me.CreateStarterScriptBtn = New System.Windows.Forms.Button()
-        Me.ScriptListPanel = New System.Windows.Forms.Panel()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.ActionPanel = New DISMTools.ThemedPanel()
+        Me.CreateStarterScriptBtn = New DISMTools.ThemedButton()
+        Me.ScriptListPanel = New DISMTools.ThemedPanel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ScriptStageSelectionPanel = New System.Windows.Forms.Panel()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ScriptDetailsContainerPanel = New System.Windows.Forms.Panel()
-        Me.ScriptDetailsNoSelectedPanel = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.ScriptDetailsPanel = New System.Windows.Forms.Panel()
-        Me.EnterFSModeBtn = New System.Windows.Forms.Button()
-        Me.ExportScriptCodeBtn = New System.Windows.Forms.Button()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.ScriptStageSelectionPanel = New DISMTools.ThemedPanel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ScriptDetailsContainerPanel = New DISMTools.ThemedPanel()
+        Me.ScriptDetailsNoSelectedPanel = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.ScriptDetailsPanel = New DISMTools.ThemedPanel()
+        Me.EnterFSModeBtn = New DISMTools.ThemedButton()
+        Me.ExportScriptCodeBtn = New DISMTools.ThemedButton()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
         Me.ScriptCodeExporterSFD = New System.Windows.Forms.SaveFileDialog()
         Me.SSETimer = New System.Windows.Forms.Timer(Me.components)
-        Me.ScriptCodeFSPanel = New System.Windows.Forms.Panel()
-        Me.RichTextBox2 = New System.Windows.Forms.RichTextBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.ExitFSModeBtn = New System.Windows.Forms.Button()
+        Me.ScriptCodeFSPanel = New DISMTools.ThemedPanel()
+        Me.RichTextBox2 = New DISMTools.ThemedRichTextBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.ExitFSModeBtn = New DISMTools.ThemedButton()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.ActionPanel.SuspendLayout()
         Me.ScriptListPanel.SuspendLayout()
@@ -164,6 +164,7 @@ Partial Class SampleScriptBrowser
         '
         'ComboBox1
         '
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"During System Configuration", "When the first user logs on", "Whenever a user logs on for the first time", "Scripts uploaded to the Library", "Scripts defined by the user"})
         Me.ComboBox1.Location = New System.Drawing.Point(15, 36)
@@ -436,37 +437,37 @@ Partial Class SampleScriptBrowser
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents ActionPanel As System.Windows.Forms.Panel
-    Friend WithEvents ScriptListPanel As System.Windows.Forms.Panel
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
-    Friend WithEvents ScriptStageSelectionPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ScriptDetailsContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents ScriptDetailsPanel As System.Windows.Forms.Panel
-    Friend WithEvents ScriptDetailsNoSelectedPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents ActionPanel As DISMTools.ThemedPanel
+    Friend WithEvents ScriptListPanel As DISMTools.ThemedPanel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
+    Friend WithEvents ScriptStageSelectionPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ScriptDetailsContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents ScriptDetailsPanel As DISMTools.ThemedPanel
+    Friend WithEvents ScriptDetailsNoSelectedPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents CreateStarterScriptBtn As System.Windows.Forms.Button
-    Friend WithEvents ExportScriptCodeBtn As System.Windows.Forms.Button
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents CreateStarterScriptBtn As DISMTools.ThemedButton
+    Friend WithEvents ExportScriptCodeBtn As DISMTools.ThemedButton
     Friend WithEvents ScriptCodeExporterSFD As System.Windows.Forms.SaveFileDialog
     Friend WithEvents SSETimer As System.Windows.Forms.Timer
-    Friend WithEvents EnterFSModeBtn As System.Windows.Forms.Button
-    Friend WithEvents ScriptCodeFSPanel As System.Windows.Forms.Panel
-    Friend WithEvents RichTextBox2 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents ExitFSModeBtn As System.Windows.Forms.Button
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
+    Friend WithEvents EnterFSModeBtn As DISMTools.ThemedButton
+    Friend WithEvents ScriptCodeFSPanel As DISMTools.ThemedPanel
+    Friend WithEvents RichTextBox2 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents ExitFSModeBtn As DISMTools.ThemedButton
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
 
 End Class

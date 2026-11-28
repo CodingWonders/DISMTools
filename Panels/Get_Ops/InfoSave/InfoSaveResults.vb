@@ -364,7 +364,7 @@ Public Class InfoSaveResults
             Catch comEx As COMException
                 Dim canExport As Boolean = False
                 Do Until canExport
-                    MessageBox.Show(Me, "The Excel spreadsheet could not be saved to the specified file because it either is in use or you don't have permissions. Close the file and try again." & CrLf & CrLf & "You can also save it to another location.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    ThemedMessageBox.Show(Me, "The Excel spreadsheet could not be saved to the specified file because it either is in use or you don't have permissions. Close the file and try again." & CrLf & CrLf & "You can also save it to another location.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     If sfdExcelSpreadsheet.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
                         SpreadsheetPath = sfdExcelSpreadsheet.FileName
 
@@ -381,7 +381,7 @@ Public Class InfoSaveResults
             exported = True
         Catch ex As COMException
             DynaLog.LogMessage("Failed to export the image information report to Excel: " & ex.GetType().Name & " - " & Hex(ex.ErrorCode))
-            MessageBox.Show(Me, "The Excel spreadsheet could not be saved to the specified file: " & ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(Me, "The Excel spreadsheet could not be saved to the specified file: " & ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
         Finally
             If xlApplication IsNot Nothing Then
                 xlApplication.DisplayAlerts = True

@@ -342,7 +342,7 @@ Public Class MainForm
         ElseIf args.Length = 2 And args(1) = "/?" Then
             DynaLog.LogMessage("Help has been requested by the user. Showing help message...")
             ' Show command-line argument help
-            MsgBox(LocalizationService.ForSection("Main.CommandLineHelp")("Pass.Arguments.Message"), vbOKOnly + vbInformation, LocalizationService.ForSection("Main.CommandLineHelp")("DISM.Tools.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.CommandLineHelp")("Pass.Arguments.Message"), vbOKOnly + vbInformation, LocalizationService.ForSection("Main.CommandLineHelp")("DISM.Tools.Title"))
             DynaLog.LogMessage("User accepted the dialog. Continuing startup...")
         Else
             DynaLog.LogMessage("Parsing command-line arguments...")
@@ -359,7 +359,7 @@ Public Class MainForm
                         argProjPath = arg.Replace("/load=", "").Trim()
                     Else
                         DynaLog.LogMessage("Specified project does NOT satisfy all requirements (either projfile or dir doesn't exist). Cannot continue loading project")
-                        MsgBox(LocalizationService.ForSection("Main.GetArguments")("Project.Message"), vbOKOnly + vbCritical, Text)
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.GetArguments")("Project.Message"), vbOKOnly + vbCritical, Text)
                     End If
                 ElseIf arg.StartsWith("/online", StringComparison.OrdinalIgnoreCase) Then
                     DynaLog.LogMessage("Detecting if no projects had been passed by the /load flag...")
@@ -687,7 +687,7 @@ Public Class MainForm
         If Environment.OSVersion.Version.Major = 6 And Environment.OSVersion.Version.Minor < 2 Then
             DynaLog.LogMessage("Windows 7 or an earlier version has been detected on this system. Program incompatible -- aborting any future procedures!")
             HideSplashScreen()
-            MsgBox(LocalizationService.ForSection("Main.Messages")("Incompatible.Win7.Message"), vbOKOnly + vbCritical, "DISMTools")
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("Incompatible.Win7.Message"), vbOKOnly + vbCritical, "DISMTools")
             Environment.Exit(1)
         End If
         ' Detect .NET Framework version, as the program somehow runs without it
@@ -701,7 +701,7 @@ Public Class MainForm
             If NDPReleaseInt < 528040 Then
                 DynaLog.LogMessage(NDPReleaseInt & " < 528040 - Incompatible .NET Framework Release -- aborting any future procedures!")
                 HideSplashScreen()
-                MsgBox(LocalizationService.ForSection("Main.Messages")("Requires.NET.Message"), vbOKOnly + vbCritical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("Requires.NET.Message"), vbOKOnly + vbCritical, "DISMTools")
                 Environment.Exit(1)
             End If
         Catch ex As Exception
@@ -732,7 +732,7 @@ Public Class MainForm
         If Not My.User.IsInRole(ApplicationServices.BuiltInRole.Administrator) Then
             DynaLog.LogMessage("This user is not part of the Administrators group/role -- aborting any future procedures!")
             HideSplashScreen()
-            MsgBox(LocalizationService.ForSection("Main.Messages")("Run.Admin.Message"), vbOKOnly + vbCritical, "DISMTools")
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("Run.Admin.Message"), vbOKOnly + vbCritical, "DISMTools")
             Environment.Exit(1)
         End If
         Visible = False
@@ -917,7 +917,7 @@ Public Class MainForm
                 Dim titleMsg As String = ""
                 titleMsg = LocalizationService.ForSection("Main.InitDynaLog")("Beware.Custom.Themes.Title")
                 msg = LocalizationService.ForSection("Main.InitDynaLog")("DISM.Tools.Detected.Message")
-                MsgBox(msg, vbOKOnly + vbExclamation, titleMsg)
+                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbExclamation, titleMsg)
             Else
                 DynaLog.LogMessage("System Theme and PrePolicy Theme are the same.")
             End If
@@ -945,7 +945,7 @@ Public Class MainForm
             ' about this.
             If dx > 120 Or dy > 120 Then
                 DynaLog.LogMessage("Display scaling is over 125%. The program may not look correctly...")
-                MsgBox(LocalizationService.ForSection("Main.Messages")("DISM.Tools.Detected.Message"),
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("DISM.Tools.Detected.Message"),
                        vbOKOnly + vbInformation, LocalizationService.ForSection("Main.Messages")("Higher.Display.Scaling.Title"))
             End If
         Catch ex As Exception
@@ -956,7 +956,7 @@ Public Class MainForm
             DynaLog.LogMessage("An ADK has been installed but is not detected by DISMTools")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("Main.Messages")("DISM.Tools.Found.Message")
-            If MsgBox(msg, vbYesNo + vbQuestion, LocalizationService.ForSection("Main.Messages")("Possible.ADK.Title")) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, LocalizationService.ForSection("Main.Messages")("Possible.ADK.Title")) = MsgBoxResult.Yes Then
                 Try
                     DynaLog.LogMessage("Creating keys...")
                     Dim AdkProc As New Process()
@@ -977,7 +977,7 @@ Public Class MainForm
         If SystemInformation.BootMode <> BootMode.Normal Then
             DynaLog.LogMessage("This system is in limp home mode. Offering choice to enter online installation management mode...")
             Dim safeModeMessage As String = LocalizationService.ForSection("Main.Messages")("SafeMode.Prompt")
-            If MsgBox(safeModeMessage, vbYesNo + vbQuestion, LocalizationService.ForSection("Main.Messages")("Windows.Title")) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(safeModeMessage, vbYesNo + vbQuestion, LocalizationService.ForSection("Main.Messages")("Windows.Title")) = MsgBoxResult.Yes Then
                 DynaLog.LogMessage("It is official. We are entering online installation management mode to (try to) save this installation...")
                 BeginOnlineManagement(False)
             End If
@@ -985,7 +985,7 @@ Public Class MainForm
 
         If IsFirstTime Then
             Dim tourMessage As String = LocalizationService.ForSection("Main.Messages")("Tour.Prompt")
-            If MsgBox(tourMessage, vbYesNo + vbQuestion, LocalizationService.ForSection("Main.Messages")("Getting.Started.DISM.Title")) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(tourMessage, vbYesNo + vbQuestion, LocalizationService.ForSection("Main.Messages")("Getting.Started.DISM.Title")) = MsgBoxResult.Yes Then
                 If Directory.Exists(Path.Combine(Application.StartupPath, "docs", "tour")) Then
                     DynaLog.LogMessage("Tour directory exists. Starting the tour!")
 
@@ -1019,7 +1019,7 @@ Public Class MainForm
         ColumnHeader4.Width = WindowHelper.ScaleLogical(375)
 
         If InstallationType.Equals("Server Core", StringComparison.InvariantCultureIgnoreCase) Then
-            MessageBox.Show(LocalizationService.ForSection("Main.Messages")("DISM.Tools.Running.Message"),
+            ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages")("DISM.Tools.Running.Message"),
                             LocalizationService.ForSection("Main.Messages")("ServerCore.Title"), MessageBoxButtons.OK, MessageBoxIcon.Warning)
         End If
 
@@ -4229,7 +4229,7 @@ Public Class MainForm
         Dim validationMessage As String = ""
         If Not LocalizationService.ValidateLanguage(requestedCultureCode, validationMessage) Then
             DynaLog.LogMessage("The requested language file failed validation. Keeping the default language.")
-            MessageBox.Show(validationMessage,
+            ThemedMessageBox.Show(validationMessage,
                             "Invalid DISMTools language file",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error)
@@ -4598,7 +4598,7 @@ Public Class MainForm
             If RegistryControlPanel.Visible Then
                 DynaLog.LogMessage("Second check determined the image registry control panel is still open. Cannot continue loading project until it's closed")
                 Dim msg As String = LocalizationService.ForSection("Main.Project.Load.Guard")("Image.Registry.Message")
-                MsgBox(msg, vbOKOnly + vbExclamation, Text)
+                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbExclamation, Text)
                 Exit Sub
             End If
         End If
@@ -4608,7 +4608,7 @@ Public Class MainForm
             CheckDTProjHeaders(DTProjPath)
             If isSqlServerDTProj Then
                 DynaLog.LogMessage("We are dealing with a SQL Server Data Tools project. Cancelling project load...")
-                MessageBox.Show(LocalizationService.ForSection("Main.Messages")("Project.DISM.Tools.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+                ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages")("Project.DISM.Tools.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
                 Exit Sub
             End If
             SaveProjectToolStripMenuItem.Enabled = True
@@ -5004,7 +5004,7 @@ Public Class MainForm
             BackgroundProcessesButton.Image = GetGlyphResource("bg_ops_complete")
         Else
             DynaLog.LogMessage("Project file doesn't exist.")
-            MessageBox.Show(LocalizationService.ForSection("Main.Messages.Validation")("Cannot.Load.Project.Message"), LocalizationService.ForSection("Main.Messages.Validation")("Project.Load.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages.Validation")("Cannot.Load.Project.Message"), LocalizationService.ForSection("Main.Messages.Validation")("Project.Load.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1)
             If DialogResult.OK Then
                 Exit Sub
             End If
@@ -5118,7 +5118,7 @@ Public Class MainForm
         If ImgBW.IsBusy Then
             DynaLog.LogMessage("Background processes are busy. Ask the user what they want to do")
             Dim msg As String = LocalizationService.ForSection("Main.Project.Unload")("Bg.Procs.Still.Message")
-            If MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
                 DynaLog.LogMessage("Cancelling background processes...")
                 ImgBW.CancelAsync()
             Else
@@ -5279,7 +5279,7 @@ Public Class MainForm
             If RegistryControlPanel.Visible Then
                 DynaLog.LogMessage("Second check determined the image registry control panel is still open. Cannot continue loading project until it's closed")
                 Dim msg As String = LocalizationService.ForSection("Main.OfflineManagement")("Image.Registry.Message")
-                MsgBox(msg, vbOKOnly + vbExclamation, Text)
+                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbExclamation, Text)
                 Exit Sub
             End If
         End If
@@ -5321,7 +5321,7 @@ Public Class MainForm
         If ImgBW.IsBusy Then
             DynaLog.LogMessage("Background processes are busy. Ask the user what they want to do")
             Dim msg As String = LocalizationService.ForSection("Main.EndOfflineMgmt")("Bg.Procs.Still.Message")
-            If MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
                 DynaLog.LogMessage("Cancelling background processes...")
                 ImgBW.CancelAsync()
             Else
@@ -5377,7 +5377,7 @@ Public Class MainForm
         If ImgBW.IsBusy Then
             DynaLog.LogMessage("Background processes are busy. Ask the user what they want to do")
             Dim msg As String = LocalizationService.ForSection("Main.EndOnlineMgmt")("Bg.Procs.Still.Message")
-            If MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
                 DynaLog.LogMessage("Cancelling background processes...")
                 ImgBW.CancelAsync()
             Else
@@ -7256,7 +7256,7 @@ Public Class MainForm
             End Using
         Catch ex As WebException
             DynaLog.LogMessage("Could not get updater. Error message: " & ex.Status.ToString())
-            MsgBox(LocalizationService.ForSection("Main.UpdateChecker").Format("Couldn.Tdownload.Message", ex.Status.ToString()), vbOKOnly + vbCritical, LocalizationService.ForSection("Main.UpdateChecker")("CheckUpdates.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.UpdateChecker").Format("Couldn.Tdownload.Message", ex.Status.ToString()), vbOKOnly + vbCritical, LocalizationService.ForSection("Main.UpdateChecker")("CheckUpdates.Title"))
             Exit Sub
         End Try
         DynaLog.LogMessage("Information to pass to updater:")
@@ -7521,7 +7521,7 @@ Public Class MainForm
                 Process.Start(projPath & "\reports")
             End If
         Catch ex As Exception
-            MessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
     End Sub
 
@@ -7714,7 +7714,7 @@ Public Class MainForm
         DynaLog.LogMessage("Checking edition and version information for any unmet requirements...")
         If (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) Or Not IsWindows10OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("Main.GetCapabilities.Actions")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.GetCapabilities.Actions")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Exit Sub
         End If
         DynaLog.LogMessage("All requirements are met. Continuing with the task...")
@@ -7747,7 +7747,7 @@ Public Class MainForm
         DynaLog.LogMessage("Checking edition and version information for any unmet requirements...")
         If (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) Or Not IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("Main.ProvAppx")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.ProvAppx")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Exit Sub
         End If
         DynaLog.LogMessage("All requirements are met. Continuing with the task...")
@@ -8228,7 +8228,7 @@ Public Class MainForm
         DynaLog.LogMessage("Checking edition and version information for any unmet requirements...")
         If (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) Or Not IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("Main.Actions")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Actions")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Exit Sub
         End If
         DynaLog.LogMessage("All requirements are met. Continuing with the task...")
@@ -8275,7 +8275,7 @@ Public Class MainForm
         DynaLog.LogMessage("Checking edition and version information for any unmet requirements...")
         If (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) Or Not IsWindows10OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("Main.Actions")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Actions")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Exit Sub
         End If
         DynaLog.LogMessage("All requirements are met. Continuing with the task...")
@@ -8704,13 +8704,13 @@ Public Class MainForm
                 DynaLog.LogMessage("OS Uninstallation Window: " & RollbackDays & " day(s)")
                 Dim msg As String = ""
                 msg = LocalizationService.ForSection("Main.Get.OS").Format("Days.Go.Back.Message", RollbackDays)
-                MsgBox(msg, vbOKOnly + vbInformation, Text)
+                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, Text)
             Catch ex As Exception
                 Exit Sub
             End Try
         Else
             DynaLog.LogMessage("The active installation is not being managed right now.")
-            MsgBox(LocalizationService.ForSection("Main.OSUninstallWindow")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.OSUninstallWindow")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
         End If
     End Sub
 
@@ -8725,7 +8725,7 @@ Public Class MainForm
                 End If
                 Dim msg As String = ""
                 msg = LocalizationService.ForSection("Main.StartOSUninstall").Format("ReadCarefully.Message", Environment.UserName)
-                If MsgBox(msg, vbYesNo + vbExclamation, Text) = MsgBoxResult.Yes Then
+                If ThemedMessageBox.MsgBox(msg, vbYesNo + vbExclamation, Text) = MsgBoxResult.Yes Then
                     DynaLog.LogMessage("User accepted the question. Proceeding with OS uninstallation...")
                     If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
                     ProgressPanel.OperationNum = 86
@@ -8741,7 +8741,7 @@ Public Class MainForm
             End Try
         Else
             DynaLog.LogMessage("The active installation is not being managed right now.")
-            MsgBox(LocalizationService.ForSection("Main.OSUninstall")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.OSUninstall")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
         End If
     End Sub
 
@@ -8756,7 +8756,7 @@ Public Class MainForm
                 End If
                 Dim msg As String = ""
                 msg = LocalizationService.ForSection("Main.RemoveOSUninstall").Format("ReadCarefully.Message", Environment.UserName)
-                If MsgBox(msg, vbYesNo + vbExclamation, Text) = MsgBoxResult.Yes Then
+                If ThemedMessageBox.MsgBox(msg, vbYesNo + vbExclamation, Text) = MsgBoxResult.Yes Then
                     DynaLog.LogMessage("User accepted the question. Proceeding with removal of OS uninstallation capability...")
                     If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
                     ProgressPanel.OperationNum = 87
@@ -8771,7 +8771,7 @@ Public Class MainForm
             End Try
         Else
             DynaLog.LogMessage("The active installation is not being managed right now.")
-            MsgBox(LocalizationService.ForSection("Main.RemoveOSUninstall")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.RemoveOSUninstall")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
         End If
     End Sub
 
@@ -8939,14 +8939,14 @@ Public Class MainForm
                     DynaLog.LogMessage("Browser emulation setting level < 11001 (IE 11+Edge). Setting value...")
                     IECompatRk.SetValue("DISMTools.exe", 11001, RegistryValueKind.DWord)
                     DynaLog.LogMessage("Value set. A program restart is necessary.")
-                    MsgBox(LocalizationService.ForSection("Main.Messages")("IE.Emulation.Changed.Message"), vbOKOnly + vbInformation, "DISMTools")
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("IE.Emulation.Changed.Message"), vbOKOnly + vbInformation, "DISMTools")
                     IECompatRk.Close()
                     Exit Sub
                 End If
                 IECompatRk.Close()
             Catch ex As Exception
                 DynaLog.LogMessage("Could not detect/modify IE browser emulation settings. Error message: " & ex.Message)
-                MsgBox(LocalizationService.ForSection("Main.Messages")("DISM.Tools.Modify.Message"), vbOKOnly + vbCritical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("DISM.Tools.Modify.Message"), vbOKOnly + vbCritical, "DISMTools")
                 Exit Sub
             End Try
             If videoServer IsNot Nothing Then
@@ -8995,7 +8995,7 @@ Public Class MainForm
         DynaLog.LogMessage("Items in recents list: " & RecentList.Count)
         If RecentList.Count <= 0 Then
             DynaLog.LogMessage("No items are present in the recents list. Exiting...")
-            MsgBox(LocalizationService.ForSection("Main.Messages")("Items.Present.None.Label"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("Items.Present.None.Label"))
             Exit Sub
         End If
         If (itemOrder + 1) > RecentList.Count Then
@@ -9173,7 +9173,7 @@ Public Class MainForm
                     contents = WIMExpClient.DownloadString("https://raw.githubusercontent.com/CodingWonders/WIM-Explorer/main/DISMTools-Install.ps1")
                 Catch ex As WebException
                     DynaLog.LogMessage("Could not download WIM Explorer Setup. Error message: " & ex.Status.ToString())
-                    UiThread.RunOnUi(Of DialogResult)(Me, Function() MessageBox.Show(LocalizationService.ForSection("Main.Messages").Format("DownloadFailed.Label", ex.Status.ToString())))
+                    UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages").Format("DownloadFailed.Label", ex.Status.ToString())))
                     Exit Sub
                 End Try
                 If contents <> "" Then
@@ -9210,7 +9210,7 @@ Public Class MainForm
                 WimExplorer.Start()
             End If
         Catch ex As Exception
-            UiThread.RunOnUi(Of DialogResult)(Me, Function() MessageBox.Show(LocalizationService.ForSection("Main.Messages").Format("PrepareFailed.Label", ex.Message)))
+            UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages").Format("PrepareFailed.Label", ex.Message)))
             Exit Sub
         End Try
     End Sub
@@ -9337,12 +9337,12 @@ Public Class MainForm
             ElseIf IsImageMounted And OnlineManagement Then
                 DynaLog.LogMessage("The active installation is being managed right now. The image is not supported.")
                 msg = LocalizationService.ForSection("Main.RegistryPanel")("Control.Active.Message")
-                MsgBox(msg, vbOKOnly + vbCritical, Text)
+                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, Text)
             End If
         Else
             DynaLog.LogMessage("No project has been loaded.")
             msg = LocalizationService.ForSection("Main.Registry.Actions")("Load.Project.Mode.Message")
-            MsgBox(msg, vbOKOnly + vbExclamation, Text)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbExclamation, Text)
         End If
     End Sub
 
@@ -9382,7 +9382,7 @@ Public Class MainForm
                 DynaLog.LogMessage("Image edition is not WindowsPE. This is not a Windows PE image.")
                 msg &= CrLf & LocalizationService.ForSection("Main.GetTargetEditions")("ProductKey.Upgrade.Message")
             End If
-            MsgBox(msg, vbOKOnly + vbInformation, Text)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, Text)
         End If
     End Sub
 
@@ -9429,7 +9429,7 @@ Public Class MainForm
                 ' Don't do anything
             End Try
         End Try
-        MsgBox(msg, vbOKOnly + If(msgSuccess, vbInformation, vbExclamation), Text)
+        ThemedMessageBox.MsgBox(msg, vbOKOnly + If(msgSuccess, vbInformation, vbExclamation), Text)
         DynaLog.LogMessage("Restarting mounted image detector...")
         StartMountedImageDetector()
         WatcherTimer.Enabled = True
@@ -9538,10 +9538,10 @@ Public Class MainForm
             If nonExistentFiles >= 2 Then
                 Throw New Exception("No answer files have been detected in the mounted image.")
             End If
-            MsgBox(LocalizationService.ForSection("Main.Messages")("AnswerFile.Removed.Label"), vbOKOnly + vbInformation, "")
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("AnswerFile.Removed.Label"), vbOKOnly + vbInformation, "")
         Catch ex As Exception
             DynaLog.LogMessage("Could not remove answer files. Reason: " & ex.Message)
-            MsgBox(ex.Message, vbOKOnly + vbExclamation, "")
+            ThemedMessageBox.MsgBox(ex.Message, vbOKOnly + vbExclamation, "")
         End Try
         Cursor = Cursors.Arrow
     End Sub
@@ -9576,7 +9576,7 @@ Public Class MainForm
             Exit Sub
         End If
         If ImgBW.IsBusy Then
-            MsgBox(LocalizationService.ForSection("Main.Messages")("BackgroundBusy.Message"), vbOKOnly + vbExclamation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("BackgroundBusy.Message"), vbOKOnly + vbExclamation)
             Exit Sub
         End If
         ServiceManagementForm.Show()
@@ -9593,7 +9593,7 @@ Public Class MainForm
             Exit Sub
         End If
         If ImgBW.IsBusy Then
-            MsgBox(LocalizationService.ForSection("Main.Messages")("Background.Finish.Message"), vbOKOnly + vbExclamation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Main.Messages")("Background.Finish.Message"), vbOKOnly + vbExclamation)
             Exit Sub
         End If
         EnvVarManagementForm.Show()
@@ -9694,7 +9694,7 @@ Public Class MainForm
             DynaLog.LogMessage("State of SecureBoot: " & SecureBootEnabled)
 
             If Not SecureBootEnabled Then
-                MessageBox.Show(LocalizationService.ForSection("Main.Messages")("Secure.Boot.Enabled.Label"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
+                ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages")("Secure.Boot.Enabled.Label"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
                 Exit Try
             End If
 
@@ -9720,13 +9720,13 @@ Public Class MainForm
 
             Select Case SecureBootStatus
                 Case SecureBootCA23Status.NotAvailable
-                    MessageBox.Show(LocalizationService.ForSection("Main.Messages")("Secure.Boot"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages")("Secure.Boot"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Warning)
                 Case SecureBootCA23Status.InProgress
-                    MessageBox.Show(LocalizationService.ForSection("Main.Messages")("Update.Secure.Boot.Message"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages")("Update.Secure.Boot.Message"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
                 Case SecureBootCA23Status.Available, SecureBootCA23Status.AvailableEnforced
-                    MessageBox.Show(LocalizationService.ForSection("Main.Messages")("Secure.Enabled"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages")("Secure.Enabled"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
                 Case SecureBootCA23Status.Unknown
-                    MessageBox.Show(LocalizationService.ForSection("Main.Messages")("Determine.Status.Label"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Main.Messages")("Determine.Status.Label"), LocalizationService.ForSection("Main.Messages")("Secure.Boot.Status.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
             End Select
         Catch ex As Exception
 
@@ -10030,11 +10030,11 @@ Public Class MainForm
     End Sub
 
     Private Sub LinkLabel31_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel31.LinkClicked
-        MessageBox.Show(VideoEx.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+        ThemedMessageBox.Show(VideoEx.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
     End Sub
 
     Private Sub LinkLabel34_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel34.LinkClicked
-        MessageBox.Show(FeedEx.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+        ThemedMessageBox.Show(FeedEx.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
     End Sub
 
     Private Sub ComputerNameLabel_MouseHover(sender As Object, e As EventArgs) Handles ComputerNameLabel.MouseHover
@@ -10079,7 +10079,7 @@ Public Class MainForm
         Dim AnswerFileLocations() As String = New String(1) {Path.Combine(MountDir, "Windows", "Panther", "unattend.xml"),
                                                              Path.Combine(MountDir, "Windows", "system32", "sysprep", "unattend.xml")}
         If Not AnswerFileLocations.Any(Function(answerFile) File.Exists(answerFile)) Then
-            MessageBox.Show(Me, "No answer files have been found in the Windows image.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, "No answer files have been found in the Windows image.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
         If Not UnattendSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then Exit Sub
@@ -10089,7 +10089,7 @@ Public Class MainForm
         Try
             If File.Exists(AnswerFileLocations(0)) Then File.Copy(AnswerFileLocations(0), UnattendSFD.FileName, True)
             If File.Exists(AnswerFileLocations(1)) Then File.Copy(AnswerFileLocations(1), SysprepAnswerFilePath, True)
-            MessageBox.Show(Me, "Answer files were copied to the destination.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, "Answer files were copied to the destination.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
         Catch ex As Exception
             DynaLog.LogMessage(ex.Message)
         End Try
@@ -10117,7 +10117,7 @@ Public Class MainForm
             If File.Exists(sdsWebServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsWebServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
         Else
             ' prepare then start
-            MessageBox.Show("We invite you to try the first preview of the DISMTools System Deployment Services as our ultimate network-based deployment solution." & CrLf & CrLf &
+            ThemedMessageBox.Show("We invite you to try the first preview of the DISMTools System Deployment Services as our ultimate network-based deployment solution." & CrLf & CrLf &
                             "The DISMTools System Deployment Services are designed so they are easy to get started with and don't incur a higher learning curve than WDS. We will first prepare your system to run the System Deployment Services, for which you will need to provide a DISMTools PE boot image. After preparation, you need to log off and back on." & CrLf & CrLf &
                             "We would like your feedback to make SDS better. We certainly have plans to do so, but this can only be done with your help." & CrLf & CrLf &
                             "Thanks!", "System Deployment Services", MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -10128,7 +10128,7 @@ Public Class MainForm
             If ofdSdsWimChooser.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
             wimPath = ofdSdsWimChooser.FileName
 
-            Dim selfSignedCertResponse As DialogResult = MessageBox.Show("In order to allow password-based authentication from other devices, you must configure a HTTPS endpoint. We can set it up for you. Do you want to set it up?",
+            Dim selfSignedCertResponse As DialogResult = ThemedMessageBox.Show("In order to allow password-based authentication from other devices, you must configure a HTTPS endpoint. We can set it up for you. Do you want to set it up?",
                                                                          "System Deployment Services", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
             Dim createSSLCert As Boolean = selfSignedCertResponse = Windows.Forms.DialogResult.Yes
 

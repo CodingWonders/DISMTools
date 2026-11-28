@@ -230,7 +230,7 @@ Public Class AppInstallerDownloader
             DynaLog.LogMessage("An error has occurred and was not caused by user cancellation. Error message: " & DownloadError.Message)
             Dim msg As String = ""
             msg = LocalizationService.ForSection("AppInstaller.Error").Format("DownloadFailed.Message", DownloadError.Message)
-            MsgBox(msg, vbOKOnly + vbCritical, "DISMTools")
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, "DISMTools")
         End If
     End Sub
 

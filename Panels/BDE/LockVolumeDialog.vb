@@ -41,13 +41,13 @@ Public Class LockVolumeDialog
         Dim lockResult As UInteger = LockVolume(PersistentVolumeID)
         Select Case lockResult
             Case Constants.S_OK ' Ignore
-            Case Constants.E_ACCESS_DENIED : MessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("AccessDenied.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Case Constants.E_ACCESS_DENIED : MessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("AccessDenied.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Case Constants.FVE_E_LOCKED_VOLUME : MessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("AlreadyLocked.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Case Constants.FVE_E_NOT_ENCRYPTED : MessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("NotEncrypted.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Case Constants.FVE_E_PROTECTION_DISABLED : MessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("ProtectionDisabled.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Case Constants.FVE_E_RECOVERY_KEY_REQUIRED : MessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("RecoveryKeyRequired.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Case Else : MessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages").Format("UnknownError.Message", lockResult), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Case Constants.E_ACCESS_DENIED : ThemedMessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("AccessDenied.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Case Constants.E_ACCESS_DENIED : ThemedMessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("AccessDenied.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Case Constants.FVE_E_LOCKED_VOLUME : ThemedMessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("AlreadyLocked.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Case Constants.FVE_E_NOT_ENCRYPTED : ThemedMessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("NotEncrypted.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Case Constants.FVE_E_PROTECTION_DISABLED : ThemedMessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("ProtectionDisabled.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Case Constants.FVE_E_RECOVERY_KEY_REQUIRED : ThemedMessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages")("RecoveryKeyRequired.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Case Else : ThemedMessageBox.Show(LocalizationService.ForSection("BDE.LockVolume.Messages").Format("UnknownError.Message", lockResult), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Select
 
         Close()

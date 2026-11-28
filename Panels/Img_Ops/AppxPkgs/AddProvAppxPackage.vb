@@ -50,12 +50,12 @@ Public Class AddProvAppxPackage
         DynaLog.LogMessage("Detecting AppX packages to add...")
         If ListView1.Items.Count = 0 Then
             DynaLog.LogMessage("No items have been added to the queue.")
-            MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("Packages.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("Packages.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
             Exit Sub
         Else
             DynaLog.LogMessage("AppX packages to add to the queue: " & AppxAdditionCount)
             If AppxAdditionCount > 65535 Then
-                MsgBox(LocalizationService.ForSection("AppxPackages.Add.Messages")("Right.Only.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxPackages.Add.Messages")("Prov.Label"))
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxPackages.Add.Messages")("Right.Only.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxPackages.Add.Messages")("Prov.Label"))
                 Exit Sub
             Else
                 DynaLog.LogMessage("Adding AppX packages to queue...")
@@ -83,11 +83,11 @@ Public Class AddProvAppxPackage
                     DynaLog.LogMessage("A license file is expected to be used.")
                     If TextBox1.Text = "" Then
                         DynaLog.LogMessage("No license file has been specified.")
-                        MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseFile.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseFile.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
                         Exit Sub
                     ElseIf Not File.Exists(TextBox1.Text) Then
                         DynaLog.LogMessage("The license file does not exist in the file system.")
-                        MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseNotFound.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseNotFound.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
                         Exit Sub
                     Else
                         DynaLog.LogMessage("The license file exists in the file system.")
@@ -104,11 +104,11 @@ Public Class AddProvAppxPackage
                     DynaLog.LogMessage("A custom data file is expected to be used.")
                     If TextBox2.Text = "" Then
                         DynaLog.LogMessage("No custom data file has been specified.")
-                        MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
                         Exit Sub
                     ElseIf Not File.Exists(TextBox2.Text) Then
                         DynaLog.LogMessage("The custom data file does not exist in the file system.")
-                        MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.File.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.File.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
                         Exit Sub
                     Else
                         DynaLog.LogMessage("The custom data file exists in the file system.")
@@ -158,7 +158,7 @@ Public Class AddProvAppxPackage
             Return True
         Else
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("AppxProvision.Init")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Init")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Return False
         End If
     End Function
@@ -779,7 +779,7 @@ Public Class AddProvAppxPackage
                                          If Item.SubItems(2).Text = currentAppxName And Item.SubItems(3).Text = currentAppxPublisher And Item.SubItems(4).Text = currentAppxVersion And Packages(Item.Index).PackageArchitecture = currentAppxArchitecture Then
                                              DynaLog.LogMessage("The package has already been added. Cancelling process...")
                                              ' Cancel everything
-                                             MsgBox(LocalizationService.ForSection("AppxProvision.Scan")("Package.Add.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                                             ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Scan")("Package.Add.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                                              If Directory.Exists(Application.StartupPath & "\appxscan") Then
                                                  Directory.Delete(Application.StartupPath & "\appxscan", True)
                                              End If
@@ -789,7 +789,7 @@ Public Class AddProvAppxPackage
                                              DynaLog.LogMessage("The package is already present in the list but comes from a different developer/publisher.")
                                              Dim msg As String = ""
                                              msg = LocalizationService.ForSection("AppxProvision.Scan")("Package.Added.Message")
-                                             If MsgBox(msg, vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
+                                             If ThemedMessageBox.MsgBox(msg, vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
                                                  DynaLog.LogMessage("Changing packages...")
                                                  ' Set properties
                                                  Item.SubItems(0).Text = Package
@@ -817,7 +817,7 @@ Public Class AddProvAppxPackage
                                              ' - Compare the version objects part by part
                                              Dim msg As String = ""
                                              msg = LocalizationService.ForSection("AppxProvision.Scan")("Package.Already.Message")
-                                             If MsgBox(msg, vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
+                                             If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
                                                  DynaLog.LogMessage("Updating package to add...")
                                                  ' Set properties
                                                  Item.SubItems(0).Text = Package
@@ -1519,7 +1519,7 @@ Public Class AddProvAppxPackage
                                            Case 5
                                                msg = "La seguente cartella:" & CrLf & Quote & PackageFile & Quote & CrLf & "contiene pacchetti di applicazioni. Si desidera elaborare anche questi?" & CrLf & CrLf & "NOTA: la scansione di questa cartella avverrà in modo ricorsivo, pertanto il completamento dell'operazione potrebbe richiedere più tempo"
                                        End Select
-                                       If UiThread.RunOnUi(Of DialogResult)(Me, Function() MessageBox.Show(Me, msg, ImageTaskHeader1.ItemText, MessageBoxButtons.YesNo, MessageBoxIcon.Question)) = DialogResult.Yes Then
+                                       If UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(Me, msg, ImageTaskHeader1.ItemText, MessageBoxButtons.YesNo, MessageBoxIcon.Question)) = DialogResult.Yes Then
                                            Dim pkgFilesInSubDir As IEnumerable(Of String) = Directory.EnumerateFiles(PackageFile, "*", SearchOption.AllDirectories)
                                            packageFileCount += pkgFilesInSubDir.Count
 
@@ -1565,7 +1565,7 @@ Public Class AddProvAppxPackage
                                        Case 4 : msg = "O ficheiro que foi deixado aqui não é um pacote de aplicações."
                                        Case 5 : msg = "Il file che è stato scaricato qui non è un pacchetto dell'applicazione"
                                    End Select
-                                   UiThread.RunOnUi(Of DialogResult)(Me, Function() MessageBox.Show(Me, msg, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Error))
+                                   UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(Me, msg, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Error))
                                End If
                            Next
                        End Sub)

@@ -15,7 +15,7 @@ Public Class ImgApply
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
         If TextBox1.Text = "" Or Not File.Exists(TextBox1.Text) Then
             DynaLog.LogMessage("Either no image file has been specified or it does not exist in the file system.")
-            MsgBox(LocalizationService.ForSection("ImgApply.Validation")("ImageFile.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgApply.Validation")("ImageFile.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.ApplicationSourceImg = TextBox1.Text
@@ -169,7 +169,7 @@ Public Class ImgApply
             DynaLog.LogMessage("Could not get image file information. Error message: " & ex.Message)
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImgApply.GetIndexes").Format("Gather.ImageFile.Message", ex.ToString(), ex.Message, Hex(ex.HResult))
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
         Finally
             Try
                 DynaLog.LogMessage("Shutting down API...")
@@ -212,7 +212,7 @@ Public Class ImgApply
         ListBox1.Items.Clear()
         If TextBox1.Text = "" Or PatternName = "" Then
             DynaLog.LogMessage("Either no source image file has been specified or no pattern has been specified.")
-            MsgBox(LocalizationService.ForSection("ImgApply.ScanSwmPattern")("Source.WIM.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("ImgApply.ScanSwmPattern")("ApplyImage.Message"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgApply.ScanSwmPattern")("Source.WIM.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("ImgApply.ScanSwmPattern")("ApplyImage.Message"))
             ToolStripStatusLabel1.Text = LocalizationService.ForSection("ImgApply.ScanSwmPattern").Format("Naming.Returns.Item", ListBox1.Items.Count)
             Beep()
             Exit Sub

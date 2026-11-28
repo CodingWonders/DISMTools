@@ -11,13 +11,13 @@ Public Class ImgCapture
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
 
         If TextBox1.Text = "" OrElse Not Directory.Exists(TextBox1.Text) Then
-            MsgBox(LocalizationService.ForSection("ImageOps.Capture.Messages")("Provide.Source.Dir.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageOps.Capture.Messages")("Provide.Source.Dir.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
 
         Dim sysprepTag As String = String.Format("{0}\Windows\system32\sysprep\sysprep_succeeded.tag", TextBox1.Text)
         If Not File.Exists(sysprepTag) Then
-            If MsgBox(LocalizationService.ForSection("ImageOps.Capture.Messages").Format("SourcePrepWarning.Message", Environment.NewLine),
+            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageOps.Capture.Messages").Format("SourcePrepWarning.Message", Environment.NewLine),
                                 vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then Exit Sub
         End If
 

@@ -22,45 +22,45 @@ Partial Class PrgAbout
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.ModernPanelContainer = New System.Windows.Forms.Panel()
-        Me.CreditsPanel = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.LinkLabel4 = New System.Windows.Forms.LinkLabel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.LinkLabel5 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel9 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel10 = New System.Windows.Forms.LinkLabel()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.LinkLabel7 = New System.Windows.Forms.LinkLabel()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.LinkLabel12 = New System.Windows.Forms.LinkLabel()
-        Me.LicensesPanel = New System.Windows.Forms.Panel()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
-        Me.WhatsNewPanel = New System.Windows.Forms.Panel()
-        Me.RichTextBox2 = New System.Windows.Forms.RichTextBox()
-        Me.TableLayoutPanel3 = New System.Windows.Forms.TableLayoutPanel()
-        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
-        Me.UpdCheckBtn = New System.Windows.Forms.Button()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.ModernPanelContainer = New DISMTools.ThemedPanel()
+        Me.CreditsPanel = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.LinkLabel4 = New DISMTools.ThemedLinkLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.LinkLabel5 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel9 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel10 = New DISMTools.ThemedLinkLabel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.LinkLabel7 = New DISMTools.ThemedLinkLabel()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.LinkLabel12 = New DISMTools.ThemedLinkLabel()
+        Me.LicensesPanel = New DISMTools.ThemedPanel()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
+        Me.WhatsNewPanel = New DISMTools.ThemedPanel()
+        Me.RichTextBox2 = New DISMTools.ThemedRichTextBox()
+        Me.TableLayoutPanel3 = New DISMTools.ThemedTableLayoutPanel()
+        Me.LinkLabel3 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel2 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox2 = New DISMTools.ThemedPictureBox()
+        Me.PictureBox3 = New DISMTools.ThemedPictureBox()
+        Me.UpdCheckBtn = New DISMTools.ThemedButton()
+        Me.PictureBox4 = New DISMTools.ThemedPictureBox()
+        Me.PictureBox5 = New DISMTools.ThemedPictureBox()
         Me.TableLayoutPanel1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.ModernPanelContainer.SuspendLayout()
@@ -621,44 +621,44 @@ Partial Class PrgAbout
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents ModernPanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents LicensesPanel As System.Windows.Forms.Panel
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents WhatsNewPanel As System.Windows.Forms.Panel
-    Friend WithEvents CreditsPanel As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel3 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents LinkLabel3 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel2 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel4 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel5 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel9 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel10 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel7 As System.Windows.Forms.LinkLabel
-    Friend WithEvents RichTextBox2 As System.Windows.Forms.RichTextBox
-    Friend WithEvents LinkLabel12 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox2 As System.Windows.Forms.PictureBox
-    Friend WithEvents PictureBox3 As System.Windows.Forms.PictureBox
-    Friend WithEvents UpdCheckBtn As System.Windows.Forms.Button
-    Friend WithEvents PictureBox4 As System.Windows.Forms.PictureBox
-    Friend WithEvents PictureBox5 As System.Windows.Forms.PictureBox
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents ModernPanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents LicensesPanel As DISMTools.ThemedPanel
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents WhatsNewPanel As DISMTools.ThemedPanel
+    Friend WithEvents CreditsPanel As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel3 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents LinkLabel3 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel2 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents LinkLabel4 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents LinkLabel5 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel9 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel10 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents LinkLabel7 As DISMTools.ThemedLinkLabel
+    Friend WithEvents RichTextBox2 As DISMTools.ThemedRichTextBox
+    Friend WithEvents LinkLabel12 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox2 As DISMTools.ThemedPictureBox
+    Friend WithEvents PictureBox3 As DISMTools.ThemedPictureBox
+    Friend WithEvents UpdCheckBtn As DISMTools.ThemedButton
+    Friend WithEvents PictureBox4 As DISMTools.ThemedPictureBox
+    Friend WithEvents PictureBox5 As DISMTools.ThemedPictureBox
 
 End Class

@@ -135,7 +135,7 @@ Public Class NewTestingEnv
         DynaLog.LogMessage("- Did it succeed? " & If(success, "Yes", "No"))
         Dim msg As String = ""
         msg = If(success, LocalizationService.ForSection("NewTestingEnv.Background")("Project.Created.Done.Message"), LocalizationService.ForSection("NewTestingEnv.Background")("Failed.Create.Message"))
-        MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+        ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
         OK_Button.Enabled = True
         Cancel_Button.Enabled = True
         OptionsPanel.Enabled = True

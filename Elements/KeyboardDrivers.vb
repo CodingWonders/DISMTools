@@ -115,7 +115,7 @@ Namespace Elements
                     End Select
                 Catch ex As Exception
                     DynaLog.LogMessage("Could not get keyboard layered driver. Error message: " & ex.Message)
-                    MessageBox.Show(ex.Message)
+                    ThemedMessageBox.Show(ex.Message)
                     Return LayeredKeyboardDriver.Unknown
                 End Try
                 Return LayeredKeyboardDriver.Unknown
@@ -159,7 +159,7 @@ Namespace Elements
                             Return LayeredKeyboardDriver.J_106109Key
                     End Select
                 Catch ex As Exception
-                    MessageBox.Show(ex.Message)
+                    ThemedMessageBox.Show(ex.Message)
                     Return LayeredKeyboardDriver.Unknown
                 End Try
             End If
