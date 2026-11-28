@@ -599,7 +599,7 @@ function Write-DiskConfiguration
         cre par msr size=16
         cre par pri
         REM Prevent updates from failing to update WinRE
-        shr minimum=1024
+        shr minimum=2048
         $formatCommand label="Windows"
         ass letter $bootLetter
         cre par pri
@@ -616,7 +616,7 @@ function Write-DiskConfiguration
         act
         cre par pri
         REM Prevent updates from failing to update WinRE
-        shr minimum=1024
+        shr minimum=2048
         $formatCommand label="Windows"
         ass letter $bootLetter
         cre par pri
