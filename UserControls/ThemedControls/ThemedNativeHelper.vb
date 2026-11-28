@@ -567,6 +567,8 @@ Friend NotInheritable Class ThemedNativeHelper
     Public Shared Function GetScrollPos(hWnd As IntPtr, nBar As Integer) As Integer
     End Function
     Public Const LVM_GETHEADER As Integer = &H1000 + 31
+    Public Const LVM_SETIMAGELIST As Integer = &H1000 + 3
+    Public Const LVSIL_STATE As Integer = 2
 
     ''' <summary>
     ''' Reads the header of a WM_NOTIFY message

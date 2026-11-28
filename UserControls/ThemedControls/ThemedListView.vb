@@ -13,6 +13,9 @@ Public Class ThemedListView
     Private _headerHandle As IntPtr = IntPtr.Zero
     Private _checkImages As ImageList
 
+    Private Const WM_DESTROY As Integer = &H2
+    Private Const WM_THEMECHANGED As Integer = &H31A
+
     Public Sub New()
         MyBase.New()
         _designMode = (LicenseManager.UsageMode = LicenseUsageMode.Designtime)
@@ -89,13 +92,26 @@ Public Class ThemedListView
     ''' Redraws the themed check boxes with the colors of the current theme
     ''' </summary>
     Private Sub RefreshCheckImages()
-        If _checkImages Is Nothing OrElse _checkImages.Images.Count < 2 Then Exit Sub
+        If _checkImages Is Nothing Then Exit Sub
         Using g As Graphics = CreateGraphics()
-            _checkImages.Images(0) = CreateCheckImage(g, CheckState.Unchecked)
-            _checkImages.Images(1) = CreateCheckImage(g, CheckState.Checked)
+            If _checkImages.Images.Count < 2 Then
+                _checkImages.Images.Clear()
+                _checkImages.Images.Add(CreateCheckImage(g, CheckState.Unchecked))
+                _checkImages.Images.Add(CreateCheckImage(g, CheckState.Checked))
+            Else
+                _checkImages.Images(0) = CreateCheckImage(g, CheckState.Unchecked)
+                _checkImages.Images(1) = CreateCheckImage(g, CheckState.Checked)
+            End If
         End Using
         Invalidate()
     End Sub
+
+    ''' <summary>
+    ''' Determines whether the list view shows the themed check boxes
+    ''' </summary>
+    Private Function UsesThemedCheckImages() As Boolean
+        Return CheckBoxes AndAlso _checkImages IsNot Nothing AndAlso StateImageList Is _checkImages AndAlso IsHandleCreated
+    End Function
 
     Private Function CreateCheckImage(g As Graphics, state As CheckState) As Bitmap
         Dim side As Integer = ThemedControlHelper.ScaleForDpi(16, g)
@@ -132,6 +148,19 @@ Public Class ThemedListView
 
     Protected Overrides Sub WndProc(ByRef m As Message)
         If Not _designMode Then
+            If (m.Msg = WM_THEMECHANGED OrElse m.Msg = WM_DESTROY) AndAlso UsesThemedCheckImages() Then
+                ' A list view with check boxes empties its state images when its visual style changes (which also
+                ' happens when the themes are applied, for example each time a dialog is shown again) and when it is
+                ' destroyed, even if they are not its own. The themed check boxes would then disappear and stop
+                ' responding to clicks, so they are kept away from it meanwhile
+                ThemedNativeHelper.SendMessage(Handle, ThemedNativeHelper.LVM_SETIMAGELIST, New IntPtr(ThemedNativeHelper.LVSIL_STATE), IntPtr.Zero)
+                MyBase.WndProc(m)
+                If m.Msg = WM_THEMECHANGED Then
+                    If _checkImages.Images.Count < 2 Then RefreshCheckImages()
+                    ThemedNativeHelper.SendMessage(Handle, ThemedNativeHelper.LVM_SETIMAGELIST, New IntPtr(ThemedNativeHelper.LVSIL_STATE), _checkImages.Handle)
+                End If
+                Exit Sub
+            End If
             If ThemedNativeHelper.HandleBorderPaint(m, Me, BorderStyle, AddressOf MyBase.WndProc, False) Then Exit Sub
             If m.Msg = ThemedNativeHelper.WM_NOTIFY AndAlso HandleHeaderCustomDraw(m) Then Exit Sub
             If m.Msg = ThemedNativeHelper.WM_REFLECT + ThemedNativeHelper.WM_NOTIFY Then
