@@ -1844,6 +1844,7 @@
     </None>
     <None Include="Installer\Setup.e32" />
     <None Include="Installer\SetupLdr.e32" />
+    <None Include="language\hu-HU.ini" />
     <None Include="LICENSE">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

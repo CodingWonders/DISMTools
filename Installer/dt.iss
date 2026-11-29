@@ -90,6 +90,7 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "es"; MessagesFile: ".\Languages\Spanish.isl"
 Name: "fr"; MessagesFile: ".\Languages\French.isl"
 Name: "de"; MessagesFile: ".\Languages\German.isl"
+Name: "hu"; MessagesFile: ".\Languages\Hungarian.isl"
 Name: "it"; MessagesFile: ".\Languages\Italian.isl"
 Name: "pt"; MessagesFile: ".\Languages\Portuguese.isl"
 
