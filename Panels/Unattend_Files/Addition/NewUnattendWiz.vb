@@ -908,6 +908,7 @@ Public Class NewUnattendWiz
         ComboBox6.BackColor = BackColor
         ComboBox8.BackColor = BackColor
         ComboBox13.BackColor = BackColor
+        ComboBox16.BackColor = BackColor
         CheckedListBox1.BackColor = BackColor
         TextBox1.BackColor = BackColor
         TextBox2.BackColor = BackColor
@@ -932,6 +933,7 @@ Public Class NewUnattendWiz
         ComboBox6.ForeColor = ForeColor
         ComboBox8.ForeColor = ForeColor
         ComboBox13.ForeColor = ForeColor
+        ComboBox16.ForeColor = ForeColor
         CheckedListBox1.ForeColor = ForeColor
         TextBox1.ForeColor = ForeColor
         TextBox2.ForeColor = ForeColor
