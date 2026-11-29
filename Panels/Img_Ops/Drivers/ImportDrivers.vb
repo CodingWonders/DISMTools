@@ -64,9 +64,9 @@ Public Class ImportDrivers
                             Exit Sub
                         End If
                         DynaLog.LogMessage("Checking drive format...")
-                        If DIList(ListView1.FocusedItem.Index).DriveFormat <> "NTFS" Then
-                            DynaLog.LogMessage("The source is not formatted with NTFS.")
-                            msg = "The import source needs to be a drive formatted with NTFS. Choose a different source and try again"
+                        If Not {"NTFS", "ReFS"}.Contains(DIList(ListView1.FocusedItem.Index).DriveFormat) Then
+                            DynaLog.LogMessage("The source is not formatted with NTFS or ReFS.")
+                            msg = "The import source needs to be a drive formatted with NTFS or ReFS. Choose a different source and try again"
                             ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                             Exit Sub
                         End If

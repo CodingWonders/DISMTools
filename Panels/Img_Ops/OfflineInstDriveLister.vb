@@ -160,8 +160,8 @@ Public Class OfflineInstDriveLister
             End If
 
             Try
-                If SelectedDisk.DriveFormat <> "NTFS" Then
-                    DynaLog.LogMessage("The selected drive is not formatted with NTFS.")
+                If Not {"NTFS", "ReFS"}.Contains(SelectedDisk.DriveFormat) Then
+                    DynaLog.LogMessage("The selected drive is not formatted with NTFS or ReFS.")
                     OK_Button.Enabled = False
                 End If
                 If Not File.Exists(ListView1.FocusedItem.SubItems(0).Text & "\Windows\system32\ntoskrnl.exe") Then
