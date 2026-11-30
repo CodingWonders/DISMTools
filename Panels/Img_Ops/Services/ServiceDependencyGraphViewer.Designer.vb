@@ -23,14 +23,14 @@ Partial Class ServiceDependencyGraphViewer
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ServiceDependencyGraphViewer))
-        Me.btnZoomIn = New System.Windows.Forms.Button()
-        Me.btnZoomOut = New System.Windows.Forms.Button()
-        Me.btnResetZoom = New System.Windows.Forms.Button()
-        Me.btnSaveImage = New System.Windows.Forms.Button()
+        Me.btnZoomIn = New DISMTools.ThemedButton()
+        Me.btnZoomOut = New DISMTools.ThemedButton()
+        Me.btnResetZoom = New DISMTools.ThemedButton()
+        Me.btnSaveImage = New DISMTools.ThemedButton()
         Me.sfdDiagram = New System.Windows.Forms.SaveFileDialog()
-        Me.btnSaveToMermaid = New System.Windows.Forms.Button()
+        Me.btnSaveToMermaid = New DISMTools.ThemedButton()
         Me.sfdMermaidDiagram = New System.Windows.Forms.SaveFileDialog()
-        Me.btnNavigateToService = New System.Windows.Forms.Button()
+        Me.btnNavigateToService = New DISMTools.ThemedButton()
         Me.depDiagram = New DISMTools.ServiceDependencyDiagram()
         Me.SuspendLayout()
         '
@@ -154,12 +154,12 @@ Partial Class ServiceDependencyGraphViewer
 
     End Sub
     Friend WithEvents depDiagram As DISMTools.ServiceDependencyDiagram
-    Friend WithEvents btnZoomIn As System.Windows.Forms.Button
-    Friend WithEvents btnZoomOut As System.Windows.Forms.Button
-    Friend WithEvents btnResetZoom As System.Windows.Forms.Button
-    Friend WithEvents btnSaveImage As System.Windows.Forms.Button
+    Friend WithEvents btnZoomIn As DISMTools.ThemedButton
+    Friend WithEvents btnZoomOut As DISMTools.ThemedButton
+    Friend WithEvents btnResetZoom As DISMTools.ThemedButton
+    Friend WithEvents btnSaveImage As DISMTools.ThemedButton
     Friend WithEvents sfdDiagram As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents btnSaveToMermaid As System.Windows.Forms.Button
+    Friend WithEvents btnSaveToMermaid As DISMTools.ThemedButton
     Friend WithEvents sfdMermaidDiagram As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents btnNavigateToService As System.Windows.Forms.Button
+    Friend WithEvents btnNavigateToService As DISMTools.ThemedButton
 End Class

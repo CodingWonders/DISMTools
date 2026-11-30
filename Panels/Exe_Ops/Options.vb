@@ -444,10 +444,6 @@ Public Class Options
             MountedImgMgr.Close()
             MountedImgMgr.Show()
         End If
-        If BGProcDetails.Visible Then
-            BGProcDetails.Visible = False
-            BGProcDetails.Visible = True
-        End If
         If MainForm.isProjectLoaded Then
             MainForm.UnpopulateProjectTree()
             MainForm.PopulateProjectTree(MainForm.prjName)
@@ -496,17 +492,17 @@ Public Class Options
         DynaLog.LogMessage("Error Code: " & ErrorCode)
         Select Case ErrorCode
             Case 1
-                MsgBox(LocalizationService.ForSection("Options.Messages")("Dismexecutable.Path.Message"), MsgBoxStyle.Critical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Dismexecutable.Path.Message"), MsgBoxStyle.Critical, "DISMTools")
             Case 2
-                MsgBox(LocalizationService.ForSection("Options.Messages")("DISM.Executable.Message"), MsgBoxStyle.Critical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("DISM.Executable.Message"), MsgBoxStyle.Critical, "DISMTools")
             Case 3
-                MsgBox(LocalizationService.ForSection("Options.Messages")("Log.File.Label"), MsgBoxStyle.Critical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Log.File.Label"), MsgBoxStyle.Critical, "DISMTools")
             Case 4
-                MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Create.Message"), MsgBoxStyle.Critical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Create.Message"), MsgBoxStyle.Critical, "DISMTools")
             Case 5
-                MsgBox(LocalizationService.ForSection("Options.Messages")("ScratchDir.Message"), MsgBoxStyle.Critical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("ScratchDir.Message"), MsgBoxStyle.Critical, "DISMTools")
             Case 6
-                MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Scratch.Message"), MsgBoxStyle.Critical, "DISMTools")
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Scratch.Message"), MsgBoxStyle.Critical, "DISMTools")
         End Select
     End Sub
 
@@ -1044,7 +1040,7 @@ Public Class Options
         Dim selectedLanguageCode As String = GetSelectedLanguageCode(ComboBox3, previousLanguageCode)
         Dim validationMessage As String = ""
         If Not LocalizationService.ValidateLanguage(selectedLanguageCode, validationMessage) Then
-            MessageBox.Show(validationMessage,
+            ThemedMessageBox.Show(validationMessage,
                             "Incompatible or invalid DISMTools language file",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error)
@@ -1114,7 +1110,7 @@ Public Class Options
             DynaLog.LogMessage("Said folder does not exist on the file system.")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("Options.Actions")("DISM.Components.Message")
-            MsgBox(msg, vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         DynaLog.LogMessage("Showing component information...")
@@ -1531,7 +1527,7 @@ Public Class Options
     Private Sub ComboBox7_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox7.SelectedIndexChanged
         If SearchEngineHelper.GetAllSearchEngines().ElementAt(ComboBox7.SelectedIndex).AIPermission > ComboBox9.SelectedIndex Then
             ' The user has selected a search engine with a higher AI tolerance level.
-            If MessageBox.Show(LocalizationService.ForSection("Options").Format("Selected.Search.Message", Environment.NewLine, Quote, ComboBox7.SelectedItem, ComboBox9.SelectedItem),
+            If ThemedMessageBox.Show(LocalizationService.ForSection("Options").Format("Selected.Search.Message", Environment.NewLine, Quote, ComboBox7.SelectedItem, ComboBox9.SelectedItem),
                                          LocalizationService.ForSection("Options")("Aitolerance.Exceeded.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.No Then
                 ComboBox7.SelectedItem = SearchEngineHelper.GetAllSearchEngines().First(Function(engine) engine.AIPermission = ComboBox9.SelectedIndex).Name
             End If
@@ -1566,7 +1562,7 @@ Public Class Options
                 Throw New Exception(LocalizationService.ForSection("Options.AutoReloadService")("ServiceInstalled.Label"))
             End If
         Catch ex As Exception
-            MessageBox.Show(ex.Message, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(ex.Message, ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
         End Try
     End Sub
 
@@ -1574,7 +1570,7 @@ Public Class Options
         If WindowsServiceHelper.EnableOnlineService("DT_AutoReload") Then
             GetAIRServiceInformation()
         Else
-            MessageBox.Show(LocalizationService.ForSection("Options.Messages")("ServiceEnabled.Label"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Options.Messages")("ServiceEnabled.Label"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
         End If
     End Sub
 
@@ -1582,7 +1578,7 @@ Public Class Options
         If WindowsServiceHelper.DisableOnlineService("DT_AutoReload") Then
             GetAIRServiceInformation()
         Else
-            MessageBox.Show(LocalizationService.ForSection("Options.Messages")("ServiceDisabled.Label"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Options.Messages")("ServiceDisabled.Label"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
         End If
     End Sub
 
@@ -1590,7 +1586,7 @@ Public Class Options
         If WindowsServiceHelper.DeleteService("DT_AutoReload") Then
             GetAIRServiceInformation()
         Else
-            MessageBox.Show(LocalizationService.ForSection("Options.Messages")("ServiceRemoved.Label"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Options.Messages")("ServiceRemoved.Label"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
         End If
     End Sub
 
@@ -1618,7 +1614,7 @@ Public Class Options
                         Case ProcessorFamilyBeefiness.Beefy : NumericUpDown2.Value = 10
                     End Select
 
-                    MessageBox.Show(String.Format("Based on your processor's specifications, the program has been configured to support up to {1} concurrent ISO creation tasks.{0}{0}" &
+                    ThemedMessageBox.Show(String.Format("Based on your processor's specifications, the program has been configured to support up to {1} concurrent ISO creation tasks.{0}{0}" &
                                                   "Apart from your processor, consider other specifications in your system that may become bottlenecks, such as disk I/O, or memory bandwidth.", Environment.NewLine, NumericUpDown2.Value), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Information)
                 End If
             End If

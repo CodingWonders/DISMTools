@@ -29,7 +29,7 @@ Public Class ImgMount
                     Directory.CreateDirectory(TextBox2.Text)
                 Catch ex As Exception
                     DynaLog.LogMessage("Could not create the mount directory. Error message: " & ex.Message)
-                    MsgBox(LocalizationService.ForSection("ImgMount.Validation").Format("Create.Dir.Reason.Message", ex.ToString(), ex.Message), MsgBoxStyle.OkOnly + vbCritical, LocalizationService.ForSection("ImgMount.Validation")("MountImage.Title"))
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgMount.Validation").Format("Create.Dir.Reason.Message", ex.ToString(), ex.Message), MsgBoxStyle.OkOnly + vbCritical, LocalizationService.ForSection("ImgMount.Validation")("MountImage.Title"))
                     Exit Sub
                 End Try
             ElseIf MountOpDirCreationDialog.DialogResult = Windows.Forms.DialogResult.No Then
@@ -171,7 +171,7 @@ Public Class ImgMount
                     Button3.Visible = False
                     Label4.Visible = False
                 ElseIf ImgWim2Esd.DialogResult = Windows.Forms.DialogResult.Cancel Then
-                    MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Convert.Image.WIM.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Convert.Image.WIM.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
                 End If
             ElseIf Path.GetExtension(TextBox1.Text).EndsWith("swm", StringComparison.OrdinalIgnoreCase) Then
                 Button3.Visible = True
@@ -189,7 +189,7 @@ Public Class ImgMount
                     Button3.Visible = False
                     Label4.Visible = False
                 ElseIf ImgSwmToWim.DialogResult = Windows.Forms.DialogResult.Cancel Then
-                    MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Merge.Swmfiles.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Merge.Swmfiles.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
                 End If
             ElseIf Path.GetExtension(TextBox1.Text).EndsWith(".iso", StringComparison.OrdinalIgnoreCase) Then
                 DynaLog.LogMessage("Performing extraction of this ISO file...")
@@ -241,7 +241,7 @@ Public Class ImgMount
             DynaLog.LogMessage("Could not get image file information. Error message: " & ex.Message)
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImgMount.GetIndexes").Format("Gather.ImageFile.Message", ex.ToString(), ex.Message, Hex(ex.HResult))
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
         Finally
             Try
                 DynaLog.LogMessage("Shutting down API...")
@@ -305,7 +305,7 @@ Public Class ImgMount
             DynaLog.LogMessage("The Windows image is already mounted.")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImgMount")("Image.Already.Message")
-            MsgBox(msg, vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
         End If
     End Sub
 
@@ -337,7 +337,7 @@ Public Class ImgMount
                 Label4.Visible = False
             ElseIf ImgWim2Esd.DialogResult = Windows.Forms.DialogResult.Cancel Then
                 DynaLog.LogMessage("No conversion has been made.")
-                MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Convert.Image.WIM.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Convert.Image.WIM.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             End If
         ElseIf Path.GetExtension(TextBox1.Text).EndsWith("swm", StringComparison.OrdinalIgnoreCase) Then
             DynaLog.LogMessage("Beginning merger of SWM files...")
@@ -354,7 +354,7 @@ Public Class ImgMount
                 Label4.Visible = False
             ElseIf ImgSwmToWim.DialogResult = Windows.Forms.DialogResult.Cancel Then
                 DynaLog.LogMessage("No merger has been made.")
-                MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Swm.Merge.Required.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Swm.Merge.Required.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             End If
         Else
             Button3.Visible = False
@@ -394,7 +394,7 @@ Public Class ImgMount
     End Sub
 
     Private Sub IsoExtractorBW_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles IsoExtractorBW.DoWork
-        ExtractIsoFileContents(projPath, TextBox1.Text)
+        ExtractIsoFileContents(projPath, UiThread.RunOnUi(Of String)(Me, Function() TextBox1.Text))
     End Sub
 
     Private Sub IsoExtractorBW_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles IsoExtractorBW.ProgressChanged
@@ -409,7 +409,7 @@ Public Class ImgMount
             If ImageFilePickerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
                 TextBox1.Text = ImageFilePickerDialog.SelectedImageFilePath
             Else
-                MessageBox.Show(LocalizationService.ForSection("ImageOps.Mount.Messages")("Copied.Image.Message"), LocalizationService.ForSection("ImageOps.Mount.Messages")("Extraction.Succeeded.Label"), MessageBoxButtons.OK, MessageBoxIcon.Information)
+                ThemedMessageBox.Show(LocalizationService.ForSection("ImageOps.Mount.Messages")("Copied.Image.Message"), LocalizationService.ForSection("ImageOps.Mount.Messages")("Extraction.Succeeded.Label"), MessageBoxButtons.OK, MessageBoxIcon.Information)
                 Dim installImagePath_WIM As String = Path.Combine(projPath, "IsoFileContents", "install.wim")
                 Dim installImagePath_ESD As String = Path.Combine(projPath, "IsoFileContents", "install.esd")
 
@@ -418,7 +418,7 @@ Public Class ImgMount
             End If
         Else
             ' Then we've failed
-            MessageBox.Show(LocalizationService.ForSection("ImageOps.Mount.Messages")("Windows.Message"), LocalizationService.ForSection("ImageOps.Mount.Messages")("Extraction.Succeeded.Message"), MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(LocalizationService.ForSection("ImageOps.Mount.Messages")("Windows.Message"), LocalizationService.ForSection("ImageOps.Mount.Messages")("Extraction.Succeeded.Message"), MessageBoxButtons.OK, MessageBoxIcon.Information)
         End If
     End Sub
 

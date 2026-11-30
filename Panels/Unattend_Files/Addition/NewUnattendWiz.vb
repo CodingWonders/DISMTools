@@ -10,6 +10,7 @@ Imports System.Net.NetworkInformation
 Imports System.Text.RegularExpressions
 Imports System.Text
 Imports DISMTools.Utilities.NetworkUtilities
+Imports System.Xml.Serialization
 
 Public Class NewUnattendWiz
 
@@ -20,7 +21,7 @@ Public Class NewUnattendWiz
 
     Dim DotNetRuntimeSupported As Boolean
     Dim PreferSelfContained As Boolean
-    Const UnattendGenReleaseTag As String = "26102"
+    Const UnattendGenReleaseTag As String = "26111"
 
     ' Regional Settings Page
     Dim ImageLanguages As New List(Of ImageLanguage)
@@ -38,7 +39,6 @@ Public Class NewUnattendWiz
     Dim Win11Config As New SVSettings()
     Dim PCName As New ComputerName()
     Dim PCNameScript As String = "return 'DESKTOP-{0}' -f -join ((48..57) + (65..90) | Get-Random -Count 7 | ForEach-Object {[char]$_})"
-    Dim UseConfigSet As Boolean
 
     ' Time Zone Panel
     Dim TimeOffsets As New List(Of TimeOffset)
@@ -58,11 +58,16 @@ Public Class NewUnattendWiz
     ' User Accounts Panel
     Dim UserAccountsInteractive As Boolean = True
     Dim MicrosoftAccountInteractive As Boolean
-    Dim UserAccountsList As New List(Of User)
+    Dim UserCardList As New List(Of UserCard)
     Dim AutoLogon As New AutoLogonSettings()
     Dim PasswordObfuscate As Boolean
     Dim SelectedExpirationSettings As New PasswordExpirationSettings()
     Dim SelectedLockoutSettings As New AccountLockoutSettings()
+
+    ' --- Discovery
+    Dim ValueAddedTop As Integer = WindowHelper.ScaleLogical(8),
+        PreviousTop As Integer
+    Dim FirstCard As Boolean = True
 
     ' Virtual Machine Panel
     Dim VirtualMachineSupported As Boolean
@@ -553,11 +558,29 @@ Public Class NewUnattendWiz
         GenericKeys.Add(NewKeyVar("XGVPP-NMH47-7TTHJ-W3FW7-8HV2C"))     ' Enterprise
         GenericKeys.Add(NewKeyVar("WGGHN-J84D6-QYCPR-T7PJ7-X766F"))     ' Enterprise N
 
-        DynaLog.LogMessage("Adding default users. 1 Admin and 4 unused Users...")
-        UserAccountsList.Add(New User(True, "Admin", "", UserGroup.Administrators))
-        For i = 1 To 4
-            UserAccountsList.Add(New User(False, "", "", UserGroup.Users))
-        Next
+        ' Discovery
+        UserCardList.Clear()
+        AccountCardContainerPanel.Controls.Clear()
+        PreviousTop = 0
+        FirstCard = True
+        Dim firstUserCard As New UserCard() With {
+            .Id = 1,
+            .DisplayName = "Admin",
+            .AccountName = "admin",
+            .IsAdministrator = True,
+            .CanDeleteUser = False,
+            .Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right,
+            .Left = WindowHelper.ScaleLogical(8),
+            .Top = ValueAddedTop,
+            .Width = AccountCardContainerPanel.Width - 16
+        }
+        firstUserCard.SetColors()
+        AddHandler firstUserCard.AccountDeletionEvent, AddressOf HandleAccountCardDeletion
+        AddHandler firstUserCard.AccountNameGenerationEvent, AddressOf HandleAccountCardNameGeneration
+        FirstCard = False
+        PreviousTop = firstUserCard.Top
+        UserCardList.Add(firstUserCard)
+        AccountCardContainerPanel.Controls.AddRange(UserCardList.ToArray())
 
         DynaLog.LogMessage("Setting default password expiration configuration...")
         DefaultExpirationSettings.Mode = PasswordExpirationMode.NIST_Unlimited
@@ -780,16 +803,6 @@ Public Class NewUnattendWiz
         PWExpirationHeader.Text = LocalizationService.ForSection("Designer.Unattend")("PasswordsExpire.Label")
         Label34.Text = LocalizationService.ForSection("Designer.NewUnattend.LocalAccounts")("OnlyNow.Label")
         CheckBox6.Text = LocalizationService.ForSection("Designer.Unattend")("ConfigureSettings.CheckBox")
-        Label35.Text = LocalizationService.ForSection("Designer.Unattend")("AccountName.Label")
-        Label38.Text = LocalizationService.ForSection("Designer.Unattend")("Account.Label")
-        CheckBox8.Text = LocalizationService.ForSection("Designer.Unattend")("Account.Option2.CheckBox")
-        CheckBox9.Text = LocalizationService.ForSection("Designer.Unattend")("Account.Option3.CheckBox")
-        CheckBox10.Text = LocalizationService.ForSection("Designer.Unattend")("Account.Option4.CheckBox")
-        CheckBox11.Text = LocalizationService.ForSection("Designer.Unattend")("Account.Option5.CheckBox")
-        UserListOverviewLabel.Text = LocalizationService.ForSection("Designer.Unattend")("UserList.Label")
-        Label37.Text = LocalizationService.ForSection("Designer.Unattend")("AccountGroup.Label")
-        Label36.Text = LocalizationService.ForSection("Designer.Unattend")("AccountPassword.Label")
-        Label69.Text = LocalizationService.ForSection("Designer.Unattend")("Account.Display.Name.Label")
         GroupBox1.Text = LocalizationService.ForSection("Designer.Unattend")("FirstLog.Group")
         RadioButton16.Text = LocalizationService.ForSection("Designer.Unattend")("Log.Built.Admin.RadioButton")
         RadioButton15.Text = LocalizationService.ForSection("Designer.Unattend")("Log.First.Admin.RadioButton")
@@ -830,9 +843,7 @@ Public Class NewUnattendWiz
         CheckedListBox1.Items(0) = LocalizationService.ForSection("Designer.Unattend")("DesktopX86.Item")
         CheckedListBox1.Items(1) = LocalizationService.ForSection("Designer.Unattend")("DesktopX64.Item")
         CheckedListBox1.Items(2) = LocalizationService.ForSection("Designer.Unattend")("Armwindows.Item")
-        CheckBox19.Text = LocalizationService.ForSection("Designer.Unattend")("UseConfigSet.CheckBox")
         CheckBox3.Text = LocalizationService.ForSection("Designer.Unattend")("Windows.Set.Random.CheckBox")
-        Label62.Text = LocalizationService.ForSection("Designer.Unattend")("Config.Set.Message")
         RadioButton29.Text = LocalizationService.ForSection("Designer.Unattend")("Script.Sets.Name.RadioButton")
         RadioButton28.Text = LocalizationService.ForSection("Designer.Unattend")("ComputerName.RadioButton")
         Button3.Text = LocalizationService.ForSection("Designer.Unattend")("Get.Computer.Name.Button")
@@ -895,37 +906,18 @@ Public Class NewUnattendWiz
         ComboBox4.BackColor = BackColor
         ComboBox5.BackColor = BackColor
         ComboBox6.BackColor = BackColor
-        ComboBox7.BackColor = BackColor
         ComboBox8.BackColor = BackColor
-        ComboBox9.BackColor = BackColor
-        ComboBox10.BackColor = BackColor
-        ComboBox11.BackColor = BackColor
-        ComboBox12.BackColor = BackColor
         ComboBox13.BackColor = BackColor
+        ComboBox16.BackColor = BackColor
         CheckedListBox1.BackColor = BackColor
         TextBox1.BackColor = BackColor
         TextBox2.BackColor = BackColor
         TextBox3.BackColor = BackColor
-        TextBox4.BackColor = BackColor
         TextBox5.BackColor = BackColor
-        TextBox6.BackColor = BackColor
         TextBox7.BackColor = BackColor
-        TextBox8.BackColor = BackColor
-        TextBox9.BackColor = BackColor
         TextBox10.BackColor = BackColor
-        TextBox11.BackColor = BackColor
-        TextBox12.BackColor = BackColor
         TextBox13.BackColor = BackColor
-        TextBox14.BackColor = BackColor
-        TextBox15.BackColor = BackColor
         TextBox16.BackColor = BackColor
-        TextBox17.BackColor = BackColor
-        TextBox18.BackColor = BackColor
-        TextBox19.BackColor = BackColor
-        TextBox20.BackColor = BackColor
-        TextBox21.BackColor = BackColor
-        TextBox22.BackColor = BackColor
-        TextBox23.BackColor = BackColor
         NumericUpDown1.BackColor = BackColor
         NumericUpDown2.BackColor = BackColor
         NumericUpDown5.BackColor = BackColor
@@ -939,37 +931,18 @@ Public Class NewUnattendWiz
         ComboBox4.ForeColor = ForeColor
         ComboBox5.ForeColor = ForeColor
         ComboBox6.ForeColor = ForeColor
-        ComboBox7.ForeColor = ForeColor
         ComboBox8.ForeColor = ForeColor
-        ComboBox9.ForeColor = ForeColor
-        ComboBox10.ForeColor = ForeColor
-        ComboBox11.ForeColor = ForeColor
-        ComboBox12.ForeColor = ForeColor
         ComboBox13.ForeColor = ForeColor
+        ComboBox16.ForeColor = ForeColor
         CheckedListBox1.ForeColor = ForeColor
         TextBox1.ForeColor = ForeColor
         TextBox2.ForeColor = ForeColor
         TextBox3.ForeColor = ForeColor
-        TextBox4.ForeColor = ForeColor
         TextBox5.ForeColor = ForeColor
-        TextBox6.ForeColor = ForeColor
         TextBox7.ForeColor = ForeColor
-        TextBox8.ForeColor = ForeColor
-        TextBox9.ForeColor = ForeColor
         TextBox10.ForeColor = ForeColor
-        TextBox11.ForeColor = ForeColor
-        TextBox12.ForeColor = ForeColor
         TextBox13.ForeColor = ForeColor
-        TextBox14.ForeColor = ForeColor
-        TextBox15.ForeColor = ForeColor
         TextBox16.ForeColor = ForeColor
-        TextBox17.ForeColor = ForeColor
-        TextBox18.ForeColor = ForeColor
-        TextBox19.ForeColor = ForeColor
-        TextBox20.ForeColor = ForeColor
-        TextBox21.ForeColor = ForeColor
-        TextBox22.ForeColor = ForeColor
-        TextBox23.ForeColor = ForeColor
         NumericUpDown1.ForeColor = ForeColor
         NumericUpDown2.ForeColor = ForeColor
         NumericUpDown5.ForeColor = ForeColor
@@ -977,6 +950,7 @@ Public Class NewUnattendWiz
         NumericUpDown7.ForeColor = ForeColor
         NumericUpDown8.ForeColor = ForeColor
         GroupBox1.ForeColor = ForeColor
+        AccountCardContainerPanel.BackColor = CurrentTheme.BackgroundColor
         Dim handle As IntPtr = WindowHelper.GetWindowHandle(Me)
         WindowHelper.ToggleDarkTitleBar(handle, CurrentTheme.IsDark)
         ThemeHelper.UpdateLinkLabelColors(Me, Color.DodgerBlue, CurrentTheme.AccentColors(0))
@@ -1087,7 +1061,7 @@ Public Class NewUnattendWiz
         If Not DotNetRuntimeSupported Then
             DynaLog.LogMessage("Detections have concluded with no recognized .NET Core-based installations. The included copy of UnattendGen cannot be used.")
             DynaLog.LogMessage("Asking user whether or not to download self-contained UnattendGen...")
-            If MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = Windows.Forms.DialogResult.Yes Then
+            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = Windows.Forms.DialogResult.Yes Then
                 DynaLog.LogMessage("Proceeding to download self-contained UnattendGen...")
                 ExpressPanelFooter.Enabled = False
                 UnattendGenBW.RunWorkerAsync()
@@ -1143,7 +1117,6 @@ Public Class NewUnattendWiz
         TextBox16.Text = "return 'DESKTOP-{0}' -f -join ((48..57) + (65..90) | Get-Random -Count 7 | ForEach-Object {[char]$_})"
         CheckBox3.Checked = True
         TextBox1.Text = ""
-        CheckBox19.Checked = False
         ' Restore time zone
         ComboBox5.SelectedItem = DefaultOffset.DisplayName
         RadioButton1.Checked = True
@@ -1159,27 +1132,6 @@ Public Class NewUnattendWiz
         ComboBox6.SelectedItem = "Pro"
         TextBox3.Text = ""
         CheckBox21.Checked = False
-        ' Restore user accounts
-        CheckBox6.Checked = True
-        TextBox4.Text = "Admin"
-        TextBox6.Text = ""
-        TextBox8.Text = ""
-        TextBox9.Text = ""
-        TextBox11.Text = ""
-        TextBox12.Text = ""
-        TextBox14.Text = ""
-        TextBox15.Text = ""
-        TextBox17.Text = ""
-        TextBox18.Text = ""
-        CheckBox8.Checked = False
-        CheckBox9.Checked = False
-        CheckBox10.Checked = False
-        CheckBox11.Checked = False
-        ComboBox7.SelectedIndex = 0
-        ComboBox9.SelectedIndex = 1
-        ComboBox10.SelectedIndex = 1
-        ComboBox11.SelectedIndex = 1
-        ComboBox12.SelectedIndex = 1
         CheckBox12.Checked = False
         RadioButton15.Checked = True
         TextBox5.Text = ""
@@ -1223,7 +1175,28 @@ Public Class NewUnattendWiz
         LinkLabel9.Visible = False
 
         ' Restore variables
-        UserAccountsList.Clear()
+        UserCardList.Clear()
+        AccountCardContainerPanel.Controls.Clear()
+        PreviousTop = 0
+        FirstCard = True
+        Dim firstUserCard As New UserCard() With {
+            .Id = 1,
+            .DisplayName = "Admin",
+            .AccountName = "admin",
+            .IsAdministrator = True,
+            .CanDeleteUser = False,
+            .Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right,
+            .Left = WindowHelper.ScaleLogical(8),
+            .Top = ValueAddedTop,
+            .Width = AccountCardContainerPanel.Width - 16
+        }
+        firstUserCard.SetColors()
+        AddHandler firstUserCard.AccountDeletionEvent, AddressOf HandleAccountCardDeletion
+        AddHandler firstUserCard.AccountNameGenerationEvent, AddressOf HandleAccountCardNameGeneration
+        FirstCard = False
+        PreviousTop = firstUserCard.Top
+        UserCardList.Add(firstUserCard)
+        AccountCardContainerPanel.Controls.AddRange(UserCardList.ToArray())
         SetDefaultSettings()
 
         ' Reconfigure the keys
@@ -1286,10 +1259,6 @@ Public Class NewUnattendWiz
         WizardStep13.WizardStepIsActive = {UnattendedWizardPage.Page.ReviewPage, UnattendedWizardPage.Page.ProgressPage, UnattendedWizardPage.Page.FinishPage}.Contains(CurrentWizardPage.WizardPage)
 
         ' Change sizes of controls if the normal resize event does not work
-        'AutoDiskConfigPanel.Width = ManualPartPanel.Width - (AutoDiskConfigPanel.Margin.Left * 2) - 4
-        GroupBox1.Width = ManualAccountPanel.Width - (GroupBox1.Margin.Left * 2) - 4
-        AccountsPanel.Width = UserAccountListing.Width
-        UserAccountListing.Width = ManualAccountPanel.Width - (UserAccountListing.Margin.Left * 2) - 4
         WirelessNetworkSettingsPanel.Width = ManualNetworkConfigPanel.Width - (WirelessNetworkSettingsPanel.Margin.Left * 2) - 4
 
         ExpressPanelFooter.Enabled = Not (CurrentWizardPage.WizardPage = UnattendedWizardPage.Page.ProgressPage)
@@ -1322,7 +1291,7 @@ Public Class NewUnattendWiz
                 DynaLog.LogMessage("Checking selected architectures...")
                 If CheckedListBox1.CheckedItems.Count = 0 Then
                     DynaLog.LogMessage("No architectures have been selected.")
-                    MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Arch.Try.Label"), LocalizationService.ForSection("Unattend.Validation")("ValidationError.Title"))
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Arch.Try.Label"), LocalizationService.ForSection("Unattend.Validation")("ValidationError.Title"))
                     Return False
                 End If
                 If RadioButton28.Checked Then
@@ -1331,7 +1300,7 @@ Public Class NewUnattendWiz
                         Dim testerPC As ComputerName = ComputerNameValidator.ValidateComputerName(TextBox1.Text)
                         If Not testerPC.Valid AndAlso testerPC.ErrorMessage <> "" Then
                             DynaLog.LogMessage("This computer name is not valid. Look above for reasons why.")
-                            MessageBox.Show(testerPC.ErrorMessage, LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
+                            ThemedMessageBox.Show(testerPC.ErrorMessage, LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
                             Return False
                         End If
                     End If
@@ -1339,7 +1308,7 @@ Public Class NewUnattendWiz
                     DynaLog.LogMessage("Checking if a computer name script has been specified...")
                     If String.IsNullOrEmpty(PCNameScript) Then
                         DynaLog.LogMessage("No script has been provided")
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Script.Has.None.Label"), LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Script.Has.None.Label"), LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
                         Return False
                     End If
                 End If
@@ -1348,28 +1317,45 @@ Public Class NewUnattendWiz
                     DynaLog.LogMessage("Checking user-specified product key...")
                     If TextBox3.Text = "" Then
                         DynaLog.LogMessage("No product key has been specified.")
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.ProductKey.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.ProductKey.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
                         Return False
                     ElseIf TextBox3.Text <> "" And TextBox3.Text.Length <> 29 Then
                         DynaLog.LogMessage("Not all characters of the product key have been typed. Expected length: 29; Current length: " & TextBox3.Text.Length)
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.Product.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.Product.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
                         Return False
                     ElseIf TextBox3.Text <> "" And TextBox3.Text.Length = 29 Then
                         DynaLog.LogMessage("Validating product key...")
                         Dim pKey As ProductKey = ProductKeyValidator.ValidateProductKey(TextBox3.Text)
                         If Not pKey.Valid Then
                             DynaLog.LogMessage("Previously run regex match did not return results. This product key is bad.")
-                            MessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("ProductKey.Entered.Ill.Label", TextBox3.Text), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
+                            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("ProductKey.Entered.Ill.Label", TextBox3.Text), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
                             Return False
                         End If
                     End If
                 End If
             Case UnattendedWizardPage.Page.UserAccountsPage
                 DynaLog.LogMessage("Validating user accounts...")
-                Dim validationResults As UserValidationResults = UserValidator.ValidateUsers(UserAccountsList, PCName)
+
+                ' Get rid of account slots that are completely empty by holding the indexes to the
+                ' cards in question; then removing them all at once.
+                Dim AccountCardIndexesToRemoveList As New List(Of Integer)
+                For i = 0 To UserCardList.Count - 1
+                    If i >= UserCardList.Count Then Exit For
+
+                    Dim accCard As UserCard = UserCardList(i)
+                    If accCard.AccountName = "" AndAlso accCard.DisplayName = "" Then AccountCardIndexesToRemoveList.Add(i)
+                Next
+
+                If AccountCardIndexesToRemoveList.Any() Then
+                    For i = AccountCardIndexesToRemoveList.Count - 1 To 0 Step -1
+                        HandleAccountCardDeletion(Nothing, New AccountCardDeletionEventArgs(UserCardList(AccountCardIndexesToRemoveList(i)).Id))
+                    Next
+                End If
+
+                Dim validationResults As UserValidationResults = UserValidator.ValidateUsers(UserCardList, PCName)
                 If Not UserAccountsInteractive AndAlso Not MicrosoftAccountInteractive AndAlso Not validationResults.IsValid Then
                     DynaLog.LogMessage("Validation has failed due to the reasons that appear above this line.")
-                    MessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("Problem.One.Message", validationResults.ValidationErrorReason), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("Problem.One.Message", validationResults.ValidationErrorReason), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                     Return False
                 End If
                 Dim invalidChars As Char() = {"/", "\", "[", "]", ":", ";", "|", "=", ",", "+", "*", "?", "<", ">", Quote, "%"}
@@ -1377,19 +1363,16 @@ Public Class NewUnattendWiz
                     DynaLog.LogMessage("Checking account names and groups...")
                     DynaLog.LogMessage("This process will trim any invalid characters from user accounts automatically.")
                     Dim AtLeastOneAdmin As Boolean = False
-                    If UserAccountsList.Count > 0 Then
-                        For Each UserAccount As User In UserAccountsList
-                            UserAccount.Name = New String(UserAccount.Name.Where(Function(c) Not invalidChars.Contains(c)).ToArray()).TrimEnd(".")
-                            If UserAccount.Group = UserGroup.Administrators Then
-                                AtLeastOneAdmin = True
-                                Exit For
-                            End If
+                    If UserCardList.Count > 0 Then
+                        For Each UserAccountCard As UserCard In UserCardList
+                            UserAccountCard.AccountName = New String(UserAccountCard.AccountName.Where(Function(c) Not invalidChars.Contains(c)).ToArray()).TrimEnd(".")
+                            If UserAccountCard.IsAdministrator Then AtLeastOneAdmin = True
                         Next
                     End If
                     If Not AtLeastOneAdmin Then
                         DynaLog.LogMessage("No users have been detected as part of the Administrators group. All users are part of the Users group.")
                         DynaLog.LogMessage("At least one user must be part of the Administrators group.")
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Least.One.Account.Message"), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Least.One.Account.Message"), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"))
                         Return False
                     End If
                 End If
@@ -1397,7 +1380,7 @@ Public Class NewUnattendWiz
                 DynaLog.LogMessage("Validating wireless settings if they have been specified...")
                 If Not NetworkConfigInteractive AndAlso Not NetworkConfigManualSkip AndAlso Not WirelessValidator.ValidateWiFi(SelectedNetworkConfiguration) Then
                     DynaLog.LogMessage("Wireless setting validation has failed.")
-                    MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Problem.Wireless.Message"), LocalizationService.ForSection("Unattend.Validation")("WirelessError.Title"))
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Problem.Wireless.Message"), LocalizationService.ForSection("Unattend.Validation")("WirelessError.Title"))
                     Return False
                 End If
         End Select
@@ -1440,8 +1423,7 @@ Public Class NewUnattendWiz
                                                       If(PCName.DefaultName,
                                                          "random by Windows",
                                                          PCName.Name),
-                                                      "determined by script " & Quote & PCNameScript & Quote) & CrLf &
-                             "- Will a configuration set or distribution share be used? " & If(UseConfigSet, "Yes", "No") & CrLf)
+                                                      "determined by script " & Quote & PCNameScript & Quote) & CrLf)
         ' 3. -- TIME ZONE
         TextBox13.AppendText("Time zone configuration: " & If(TimeOffsetInteractive, "based on regional settings" & CrLf, CrLf))
         If Not TimeOffsetInteractive Then
@@ -1469,13 +1451,12 @@ Public Class NewUnattendWiz
         ' 6. -- USER ACCOUNTS
         TextBox13.AppendText("User account settings: " & If(UserAccountsInteractive, "configured during setup" & CrLf, CrLf))
         If Not UserAccountsInteractive And Not MicrosoftAccountInteractive Then
-            For Each UserAccount As User In UserAccountsList
-                TextBox13.AppendText("- Account " & UserAccountsList.IndexOf(UserAccount) + 1 & "? " & If(UserAccount.Enabled, "Yes", "No") & CrLf)
-                If UserAccount.Enabled Then
-                    TextBox13.AppendText("    - Name: " & UserAccount.Name & CrLf &
-                                         "    - Display Name: " & UserAccount.DisplayName & CrLf &
-                                         "    - Password: " & UserAccount.Password & CrLf &
-                                         "    - Group: " & If(UserAccount.Group = UserGroup.Administrators, "Administrators", "Users") & CrLf)
+            For Each AccountCard As UserCard In UserCardList
+                TextBox13.AppendText("- Account " & UserCardList.IndexOf(AccountCard) + 1 & ":" & CrLf)
+                If AccountCard.Enabled Then
+                    TextBox13.AppendText("    - Name: " & AccountCard.AccountName & CrLf &
+                                         "    - Display Name: " & AccountCard.DisplayName & CrLf &
+                                         "    - Group: " & If(AccountCard.IsAdministrator, "Administrators", "Users") & CrLf)
                 End If
             Next
             ' First logon settings
@@ -1587,7 +1568,6 @@ Public Class NewUnattendWiz
 
     Private Sub ExpressPanelTrigger_Click(sender As Object, e As EventArgs) Handles ExpressPanelTrigger.Click
         IsInExpress = True
-        flpWizardSteps.Enabled = True
         EditorPanelContainer.Visible = False
         ExpressPanelContainer.Visible = True
         ExpressPanelTrigger.BackColor = Color.FromKnownColor(KnownColor.Highlight)
@@ -1636,7 +1616,6 @@ Public Class NewUnattendWiz
 
     Private Sub EditorPanelTrigger_Click(sender As Object, e As EventArgs) Handles EditorPanelTrigger.Click
         IsInExpress = False
-        flpWizardSteps.Enabled = False
         EditorPanelContainer.Visible = True
         ExpressPanelContainer.Visible = False
         ExpressPanelTrigger.BackColor = SidePanel.BackColor
@@ -1730,11 +1709,7 @@ Public Class NewUnattendWiz
         defVal = PCName.DefaultName
         PCName = ComputerNameValidator.ValidateComputerName(TextBox1.Text)
         PCName.DefaultName = defVal
-        If Not PCName.Valid AndAlso PCName.ErrorMessage <> "" Then
-            Label63.Visible = True
-        Else
-            Label63.Visible = False
-        End If
+        Label63.Visible = Not PCName.Valid AndAlso PCName.ErrorMessage <> ""
     End Sub
 
     Private Sub TimeZonePageTimer_Tick(sender As Object, e As EventArgs) Handles TimeZonePageTimer.Tick
@@ -1799,120 +1774,74 @@ Public Class NewUnattendWiz
         ManualAccountPanel.Enabled = Not CheckBox6.Checked
     End Sub
 
-#Region "User Account settings"
-
-    Sub ModifyUserDetails(index As Integer, enabled As Boolean, name As String, displayName As String, password As String, group As UserGroup)
-        If UserAccountsList Is Nothing OrElse UserAccountsList.Count = 0 Then Exit Sub
-        UserAccountsList(index).Enabled = enabled
-        UserAccountsList(index).Name = name
-        UserAccountsList(index).DisplayName = If(String.IsNullOrWhiteSpace(displayName), name, displayName)
-        UserAccountsList(index).Password = password
-        UserAccountsList(index).Group = group
+    Private Sub ReconfigureCardDeletion()
+        For Each Card In AccountCardContainerPanel.Controls.OfType(Of UserCard)()
+            Card.CanDeleteUser = AccountCardContainerPanel.Controls.OfType(Of UserCard).Count > 1
+        Next
     End Sub
 
-    Function GroupFromSelectedItem(index As Integer) As UserGroup
-        Select Case index
-            Case 0
-                Return UserGroup.Administrators
-            Case 1
-                Return UserGroup.Users
-        End Select
-        Return Nothing
-    End Function
+    Private Sub RepositionCards()
+        Dim gap As Integer = WindowHelper.ScaleLogical(8)
+        Dim nextTop As Integer = gap + AccountCardContainerPanel.AutoScrollPosition.Y
 
-    Private Sub CheckBox8_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox8.CheckedChanged
-        ModifyUserDetails(1, CheckBox8.Checked, TextBox8.Text, If(CheckBox24.Checked, TextBox20.Text, ""), TextBox9.Text, GroupFromSelectedItem(ComboBox9.SelectedIndex))
-        TextBox8.Enabled = CheckBox8.Checked
-        TextBox9.Enabled = CheckBox8.Checked
-        ComboBox9.Enabled = CheckBox8.Checked
-        DisplayNamePanel2.Enabled = CheckBox8.Checked
+        btnAddNewAccountCard.Enabled = UserCardList.Count < 100
+
+        AccountCardContainerPanel.SuspendLayout()
+        For Each card In UserCardList
+            card.Id = UserCardList.IndexOf(card) + 1
+            card.Top = nextTop
+            nextTop += card.Height + gap
+        Next
+        AccountCardContainerPanel.ResumeLayout()
     End Sub
 
-    Private Sub CheckBox9_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox9.CheckedChanged
-        ModifyUserDetails(2, CheckBox9.Checked, TextBox11.Text, If(CheckBox25.Checked, TextBox21.Text, ""), TextBox12.Text, GroupFromSelectedItem(ComboBox10.SelectedIndex))
-        TextBox11.Enabled = CheckBox9.Checked
-        TextBox12.Enabled = CheckBox9.Checked
-        ComboBox10.Enabled = CheckBox9.Checked
-        DisplayNamePanel3.Enabled = CheckBox9.Checked
+    Private Sub btnAddNewAccountCard_Click(sender As Object, e As EventArgs) Handles btnAddNewAccountCard.Click
+        Dim clientWidthDifference As Integer = AccountCardContainerPanel.Width - AccountCardContainerPanel.ClientSize.Width
+
+        Dim newCard As New UserCard() With {
+            .Id = UserCardList.Count + 1,
+            .IsAdministrator = False,
+            .CanDeleteUser = True,
+            .Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right,
+            .Left = WindowHelper.ScaleLogical(8),
+            .Width = AccountCardContainerPanel.ClientSize.Width - 16
+        }
+        newCard.SetColors()
+        AddHandler newCard.AccountDeletionEvent, AddressOf HandleAccountCardDeletion
+        AddHandler newCard.AccountNameGenerationEvent, AddressOf HandleAccountCardNameGeneration
+        UserCardList.Add(newCard)
+        AccountCardContainerPanel.Controls.Add(newCard)
+        RepositionCards()
+        ReconfigureCardDeletion()
+        WindowHelper.ScrollControlToBottom(AccountCardContainerPanel.Handle)
     End Sub
 
-    Private Sub CheckBox10_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox10.CheckedChanged
-        ModifyUserDetails(3, CheckBox10.Checked, TextBox14.Text, If(CheckBox26.Checked, TextBox22.Text, ""), TextBox15.Text, GroupFromSelectedItem(ComboBox11.SelectedIndex))
-        TextBox14.Enabled = CheckBox10.Checked
-        TextBox15.Enabled = CheckBox10.Checked
-        ComboBox11.Enabled = CheckBox10.Checked
-        DisplayNamePanel4.Enabled = CheckBox10.Checked
+    Private Sub HandleAccountCardDeletion(sender As Object, e As AccountCardDeletionEventArgs)
+        If e Is Nothing Then Exit Sub
+        If e.Id < 1 OrElse e.Id > UserCardList.Count Then Exit Sub
+
+        ' dispose of the card and reposition cards
+        Dim cardToRemove As UserCard = UserCardList(e.Id - 1)
+        UserCardList.Remove(cardToRemove)
+        AccountCardContainerPanel.Controls.Remove(cardToRemove)
+        cardToRemove.Dispose()
+        RepositionCards()
+        ReconfigureCardDeletion()
     End Sub
 
-    Private Sub CheckBox11_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox11.CheckedChanged
-        ModifyUserDetails(4, CheckBox11.Checked, TextBox17.Text, If(CheckBox27.Checked, TextBox23.Text, ""), TextBox18.Text, GroupFromSelectedItem(ComboBox12.SelectedIndex))
-        TextBox17.Enabled = CheckBox11.Checked
-        TextBox18.Enabled = CheckBox11.Checked
-        ComboBox12.Enabled = CheckBox11.Checked
-        DisplayNamePanel5.Enabled = CheckBox11.Checked
-    End Sub
+    Private Sub HandleAccountCardNameGeneration(sender As Object, e As AccountCardNameGenerationEventArgs)
+        If e Is Nothing Then Exit Sub
+        If e.Id < 1 OrElse e.Id > UserCardList.Count Then Exit Sub
+        If e.Name = "" Then
+            ThemedMessageBox.Show(Me, "Please provide a display name for the account.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Exit Sub
+        End If
 
-    Private Sub TextBox4_TextChanged(sender As Object, e As EventArgs) Handles TextBox4.TextChanged
-        ModifyUserDetails(0, True, TextBox4.Text, If(CheckBox23.Checked, TextBox19.Text, ""), TextBox6.Text, GroupFromSelectedItem(ComboBox7.SelectedIndex))
+        DisplayNameFormatterDialog.SourceDisplayName = e.Name
+        If DisplayNameFormatterDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            UserCardList.ElementAt(e.Id - 1).AccountName = DisplayNameFormatterDialog.FormattedAccountName
+        End If
     End Sub
-
-    Private Sub TextBox6_TextChanged(sender As Object, e As EventArgs) Handles TextBox6.TextChanged
-        ModifyUserDetails(0, True, TextBox4.Text, If(CheckBox23.Checked, TextBox19.Text, ""), TextBox6.Text, GroupFromSelectedItem(ComboBox7.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox8_TextChanged(sender As Object, e As EventArgs) Handles TextBox8.TextChanged
-        ModifyUserDetails(1, CheckBox8.Checked, TextBox8.Text, If(CheckBox24.Checked, TextBox20.Text, ""), TextBox9.Text, GroupFromSelectedItem(ComboBox9.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox9_TextChanged(sender As Object, e As EventArgs) Handles TextBox9.TextChanged
-        ModifyUserDetails(1, CheckBox8.Checked, TextBox8.Text, If(CheckBox24.Checked, TextBox20.Text, ""), TextBox9.Text, GroupFromSelectedItem(ComboBox9.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox11_TextChanged(sender As Object, e As EventArgs) Handles TextBox11.TextChanged
-        ModifyUserDetails(2, CheckBox9.Checked, TextBox11.Text, If(CheckBox25.Checked, TextBox21.Text, ""), TextBox12.Text, GroupFromSelectedItem(ComboBox10.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox12_TextChanged(sender As Object, e As EventArgs) Handles TextBox12.TextChanged
-        ModifyUserDetails(2, CheckBox9.Checked, TextBox11.Text, If(CheckBox25.Checked, TextBox21.Text, ""), TextBox12.Text, GroupFromSelectedItem(ComboBox10.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox14_TextChanged(sender As Object, e As EventArgs) Handles TextBox14.TextChanged
-        ModifyUserDetails(3, CheckBox10.Checked, TextBox14.Text, If(CheckBox26.Checked, TextBox22.Text, ""), TextBox15.Text, GroupFromSelectedItem(ComboBox11.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox15_TextChanged(sender As Object, e As EventArgs) Handles TextBox15.TextChanged
-        ModifyUserDetails(3, CheckBox10.Checked, TextBox14.Text, If(CheckBox26.Checked, TextBox22.Text, ""), TextBox15.Text, GroupFromSelectedItem(ComboBox11.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox17_TextChanged(sender As Object, e As EventArgs) Handles TextBox17.TextChanged
-        ModifyUserDetails(4, CheckBox11.Checked, TextBox17.Text, If(CheckBox27.Checked, TextBox23.Text, ""), TextBox18.Text, GroupFromSelectedItem(ComboBox12.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox18_TextChanged(sender As Object, e As EventArgs) Handles TextBox18.TextChanged
-        ModifyUserDetails(4, CheckBox11.Checked, TextBox17.Text, If(CheckBox27.Checked, TextBox23.Text, ""), TextBox18.Text, GroupFromSelectedItem(ComboBox12.SelectedIndex))
-    End Sub
-
-    Private Sub ComboBox7_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox7.SelectedIndexChanged
-        ModifyUserDetails(0, True, TextBox4.Text, If(CheckBox23.Checked, TextBox19.Text, ""), TextBox6.Text, GroupFromSelectedItem(ComboBox7.SelectedIndex))
-    End Sub
-
-    Private Sub ComboBox9_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox9.SelectedIndexChanged
-        ModifyUserDetails(1, CheckBox8.Checked, TextBox8.Text, If(CheckBox24.Checked, TextBox20.Text, ""), TextBox9.Text, GroupFromSelectedItem(ComboBox9.SelectedIndex))
-    End Sub
-
-    Private Sub ComboBox10_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox10.SelectedIndexChanged
-        ModifyUserDetails(2, CheckBox9.Checked, TextBox11.Text, If(CheckBox25.Checked, TextBox21.Text, ""), TextBox12.Text, GroupFromSelectedItem(ComboBox10.SelectedIndex))
-    End Sub
-
-    Private Sub ComboBox11_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox11.SelectedIndexChanged
-        ModifyUserDetails(3, CheckBox10.Checked, TextBox14.Text, If(CheckBox26.Checked, TextBox22.Text, ""), TextBox15.Text, GroupFromSelectedItem(ComboBox11.SelectedIndex))
-    End Sub
-
-    Private Sub ComboBox12_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox12.SelectedIndexChanged
-        ModifyUserDetails(4, CheckBox11.Checked, TextBox17.Text, If(CheckBox27.Checked, TextBox23.Text, ""), TextBox18.Text, GroupFromSelectedItem(ComboBox12.SelectedIndex))
-    End Sub
-
-#End Region
 
     Private Sub CheckBox12_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox12.CheckedChanged
         AutoLogon.EnableAutoLogon = CheckBox12.Checked
@@ -1934,7 +1863,6 @@ Public Class NewUnattendWiz
 
     Private Sub CheckBox18_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox18.CheckedChanged
         MicrosoftAccountInteractive = CheckBox18.Checked
-        AccountsPanel.Enabled = Not CheckBox18.Checked
         GroupBox1.Enabled = Not CheckBox18.Checked
         CheckBox7.Enabled = Not CheckBox18.Checked
     End Sub
@@ -2034,37 +1962,27 @@ Public Class NewUnattendWiz
         DynaLog.LogMessage("Grabbing target Edition ID from specified display name...")
         DynaLog.LogMessage("Display name of edition: " & displayName)
         Select Case displayName
-            Case "Home"
-                Return "home"
-            Case "Home N"
-                Return "home_n"
-            Case "Home Single Language"
-                Return "home_single"
-            Case "Education"
-                Return "education"
-            Case "Education N"
-                Return "education_n"
-            Case "Pro"
-                Return "pro"
-            Case "Pro N"
-                Return "pro_n"
-            Case "Pro Education"
-                Return "pro_education"
-            Case "Pro Education N"
-                Return "pro_education_n"
-            Case "Pro for Workstations"
-                Return "pro_workstations"
-            Case "Pro N for Workstations"
-                Return "pro_workstations_n"
-            Case "Enterprise"
-                Return "enterprise"
-            Case "Enterprise N"
-                Return "enterprise_n"
+            Case "Home" : Return "home"
+            Case "Home N" : Return "home_n"
+            Case "Home Single Language" : Return "home_single"
+            Case "Education" : Return "education"
+            Case "Education N" : Return "education_n"
+            Case "Pro" : Return "pro"
+            Case "Pro N" : Return "pro_n"
+            Case "Pro Education" : Return "pro_education"
+            Case "Pro Education N" : Return "pro_education_n"
+            Case "Pro for Workstations" : Return "pro_workstations"
+            Case "Pro N for Workstations" : Return "pro_workstations_n"
+            Case "Enterprise" : Return "enterprise"
+            Case "Enterprise N" : Return "enterprise_n"
         End Select
         Return ""
     End Function
 
     Private Sub UnattendGeneratorBW_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles UnattendGeneratorBW.DoWork
+        ' This runs in the background. Read the options that come from controls on the UI thread
+        Dim useComputerName As Boolean = UiThread.RunOnUi(Of Boolean)(Me, Function() RadioButton28.Checked)
+        Dim selectedGenericEdition As String = UiThread.RunOnUi(Of String)(Me, Function() CStr(ComboBox6.SelectedItem))
         DynaLog.LogMessage("Preparing file generation...")
         ReportMessage(LocalizationService.ForSection("Unattend.Progress")("Preparing.Generate.Label"), 0)
         DynaLog.LogMessage("Checking save target...")
@@ -2149,7 +2067,7 @@ Public Class NewUnattendWiz
             End If
             ReportMessage(LocalizationService.ForSection("Unattend.Progress")("Saving.User.Settings.Label"), 8)
             DynaLog.LogMessage("Saving computer settings...")
-            If RadioButton28.Checked Then
+            If useComputerName Then
                 If Not PCName.DefaultName Then
                     UnattendGen.StartInfo.Arguments &= " --computername=" & PCName.Name
                 End If
@@ -2159,9 +2077,6 @@ Public Class NewUnattendWiz
                 End If
             End If
             DynaLog.LogMessage("Saving configuration set/distribution share settings...")
-            If UseConfigSet Then
-                UnattendGen.StartInfo.Arguments &= " --ConfigSet"
-            End If
             ReportMessage(LocalizationService.ForSection("Unattend.Progress")("Saving.User.Settings.Label"), 10)
             DynaLog.LogMessage("Saving time zone settings...")
             If TimeOffsetInteractive Then
@@ -2192,7 +2107,7 @@ Public Class NewUnattendWiz
                 UnattendGen.StartInfo.Arguments &= " --generic"
                 Dim genericEditionContents As String = "<?xml version=" & Quote & "1.0" & Quote & " ?>" & CrLf &
                     "<root>" & CrLf &
-                    "   <Edition Id=" & Quote & EditionIDFromDisplayName(ComboBox6.SelectedItem) & Quote & " DisplayName=" & Quote & ComboBox6.SelectedItem & Quote & " Key=" & Quote & SelectedKey.Key & Quote & " />" & CrLf &
+                    "   <Edition Id=" & Quote & EditionIDFromDisplayName(selectedGenericEdition) & Quote & " DisplayName=" & Quote & selectedGenericEdition & Quote & " Key=" & Quote & SelectedKey.Key & Quote & " />" & CrLf &
                     "</root>"
                 File.WriteAllText(Path.Combine(UnattendGen.StartInfo.WorkingDirectory, "edition.xml"), genericEditionContents, UTF8)
             Else
@@ -2205,10 +2120,15 @@ Public Class NewUnattendWiz
                 UnattendGen.StartInfo.Arguments &= " --customusers"
                 Dim customUserContents As String = "<?xml version=" & Quote & "1.0" & Quote & " ?>" & CrLf &
                     "<root>" & CrLf
-                If UserAccountsList.Count > 0 Then
-                    For Each account As User In UserAccountsList
-                        DynaLog.LogMessage("Saving information of account " & Quote & account.Name & Quote & " to file...")
-                        customUserContents &= "   <UserAccount Enabled=" & Quote & If(account.Enabled, "1", "0") & Quote & " Name=" & Quote & If(account.Name.Contains("&"), account.Name.Replace("&", "&amp;").Trim(), account.Name) & Quote & " DisplayName=" & Quote & account.DisplayName.Replace("&", "&amp;") & Quote & " Password=" & Quote & If(account.Password.Contains("&"), account.Password.Replace("&", "&amp;").Trim(), account.Password) & Quote & " Group=" & Quote & If(account.Group = UserGroup.Administrators, "Admins", "Users") & Quote & " />" & CrLf
+                If UserCardList.Count > 0 Then
+                    For Each accountCard As UserCard In UserCardList
+                        DynaLog.LogMessage("Saving information of account " & Quote & accountCard.AccountName & Quote & " to file...")
+
+                        Dim escapedSysName As String = Uri.EscapeUriString(accountCard.AccountName),
+                            escapedDisplayName As String = If(accountCard.DisplayName <> "", Uri.EscapeUriString(accountCard.DisplayName), escapedSysName),
+                            escapedPassword As String = If(accountCard.Password <> "", Uri.EscapeUriString(accountCard.Password), "")
+
+                        customUserContents &= "   <UserAccount Enabled=" & Quote & "1" & Quote & " Name=" & Quote & escapedSysName & Quote & " DisplayName=" & Quote & escapedDisplayName & Quote & " Password=" & Quote & escapedPassword & Quote & " Group=" & Quote & If(accountCard.IsAdministrator, "Admins", "Users") & Quote & " />" & CrLf
                     Next
                     customUserContents &= "</root>"
                     File.WriteAllText(Path.Combine(UnattendGen.StartInfo.WorkingDirectory, "userAccounts.xml"), customUserContents, UTF8)
@@ -2218,9 +2138,10 @@ Public Class NewUnattendWiz
                             UnattendGen.StartInfo.Arguments &= " --autologon=firstadmin"
                         ElseIf AutoLogon.LogonMode = AutoLogonMode.WindowsAdmin Then
                             UnattendGen.StartInfo.Arguments &= " --autologon=builtinadmin"
+                            Dim escapedPwd As String = If(AutoLogon.LogonPassword <> "", Uri.EscapeUriString(AutoLogon.LogonPassword), "")
                             Dim builtinAdminContents As String = "<?xml version=" & Quote & "1.0" & Quote & " ?>" & CrLf &
                                 "<root>" & CrLf &
-                                "   <BuiltInAdmin Password=" & Quote & If(AutoLogon.LogonPassword.Contains("&"), AutoLogon.LogonPassword.Replace("&", "&amp;").Trim(), AutoLogon.LogonPassword) & Quote & " />" & CrLf &
+                                "   <BuiltInAdmin Password=" & Quote & escapedPwd & Quote & " />" & CrLf &
                                 "</root>"
                             File.WriteAllText(Path.Combine(UnattendGen.StartInfo.WorkingDirectory, "autoLogon.xml"), builtinAdminContents, UTF8)
                         End If
@@ -2390,14 +2311,14 @@ Public Class NewUnattendWiz
             DynaLog.LogMessage("Deleting temporary scripts...")
             Directory.Delete(Path.Combine(UnattendGen.StartInfo.WorkingDirectory, "Scripts"), True)
             If UnattendGen.ExitCode <> 0 Then
-                MessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("GeneratorExit.Message", Hex(UnattendGen.ExitCode)))
+                UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("GeneratorExit.Message", Hex(UnattendGen.ExitCode))))
                 e.Cancel = True
             End If
             ReportMessage(LocalizationService.ForSection("Unattend.Progress")("Generation.Completed.Label"), 100)
         Catch ex As Exception
             DynaLog.LogMessage("Could not generate the answer file. Error message: " & ex.Message)
             If UnattendGen.ExitCode <> 0 Then
-                MessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("Generator.Message", ex.Message))
+                UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("Generator.Message", ex.Message)))
                 e.Cancel = True
             End If
         End Try
@@ -2426,7 +2347,7 @@ Public Class NewUnattendWiz
     End Sub
 
     Private Sub LinkLabel2_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel2.LinkClicked
-        If MsgBox(LocalizationService.ForSection("Unattend.Messages")("Reuse.Settings.Ve.Message"), vbQuestion + vbYesNo, Text) = MsgBoxResult.No Then
+        If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Reuse.Settings.Ve.Message"), vbQuestion + vbYesNo, Text) = MsgBoxResult.No Then
             ' Refresh the settings
             ReloadSettings()
         End If
@@ -2445,7 +2366,7 @@ Public Class NewUnattendWiz
             ApplyUnattendFile.ShowDialog(MainForm)
             WindowState = FormWindowState.Normal
         Else
-            MsgBox(LocalizationService.ForSection("Unattend.Messages")("Load.Project.Order.Label"), vbOKOnly + vbExclamation, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Load.Project.Order.Label"), vbOKOnly + vbExclamation, Text)
             Exit Sub
         End If
     End Sub
@@ -2503,7 +2424,7 @@ Public Class NewUnattendWiz
             End If
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
 
-                If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
             End If
             Using UnattClient As New WebClient()
                 DynaLog.LogMessage("Downloading UnattendGen installer from the UnattendGen repository...")
@@ -2549,7 +2470,7 @@ Public Class NewUnattendWiz
 
     Private Sub UnattendGenBW_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles UnattendGenBW.RunWorkerCompleted
         If e.Error IsNot Nothing Then
-            MessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("PrepareFailed.Label", e.Error.Message), LocalizationService.ForSection("NewUnattend.Validation")("Gen.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("PrepareFailed.Label", e.Error.Message), LocalizationService.ForSection("NewUnattend.Validation")("Gen.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             If Directory.Exists(Path.Combine(Application.StartupPath, "Tools\UnattendGen\SelfContained")) Then
                 Try
                     Directory.Delete(Path.Combine(Application.StartupPath, "Tools\UnattendGen\SelfContained"), True)
@@ -2580,7 +2501,7 @@ Public Class NewUnattendWiz
             Scintilla1.Text = File.ReadAllText(EditorModeOFD.FileName)
         Catch ex As Exception
             DynaLog.LogMessage("Could not load file. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
         End Try
     End Sub
 
@@ -2595,7 +2516,7 @@ Public Class NewUnattendWiz
             File.WriteAllText(EditorModeSFD.FileName, Scintilla1.Text, UTF8)
         Catch ex As Exception
             DynaLog.LogMessage("Could not save file. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("SaveFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("SaveFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
         End Try
     End Sub
 
@@ -2604,10 +2525,6 @@ Public Class NewUnattendWiz
     End Sub
 
     Private Sub NewUnattendWiz_SizeChanged(sender As Object, e As EventArgs) Handles MyBase.SizeChanged
-        'AutoDiskConfigPanel.Width = ManualPartPanel.Width - (AutoDiskConfigPanel.Margin.Left * 2) - 4
-        GroupBox1.Width = ManualAccountPanel.Width - (GroupBox1.Margin.Left * 2) - 4
-        AccountsPanel.Width = UserAccountListing.Width
-        UserAccountListing.Width = ManualAccountPanel.Width - (UserAccountListing.Margin.Left * 2) - 4
         WirelessNetworkSettingsPanel.Width = ManualNetworkConfigPanel.Width - (WirelessNetworkSettingsPanel.Margin.Left * 2) - 4
     End Sub
 
@@ -2630,12 +2547,11 @@ Public Class NewUnattendWiz
             Scintilla1.Text = File.ReadAllText(SaveTarget)
         Catch ex As Exception
             DynaLog.LogMessage("Could not load file. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
             Exit Sub
         End Try
 
         IsInExpress = False
-        flpWizardSteps.Enabled = False
         EditorPanelContainer.Visible = True
         ExpressPanelContainer.Visible = False
         ExpressPanelTrigger.BackColor = SidePanel.BackColor
@@ -2657,10 +2573,6 @@ Public Class NewUnattendWiz
 
     Private Sub Button3_MouseHover(sender As Object, e As EventArgs) Handles Button3.MouseHover
         CNameTTip.Show(LocalizationService.ForSection("Unattend.Tooltips")("Uses.Name.Computer.Message"), sender)
-    End Sub
-
-    Private Sub CheckBox19_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox19.CheckedChanged
-        UseConfigSet = CheckBox19.Checked
     End Sub
 
     Sub SaveConfiguredScripts(Stage As Integer)
@@ -2842,10 +2754,10 @@ Public Class NewUnattendWiz
             DynaLog.LogMessage("Copying key to clipboard...")
             My.Computer.Clipboard.SetText(TextBox2.Text)
             DynaLog.LogMessage("Key copied successfully.")
-            MsgBox(LocalizationService.ForSection("Unattend.Messages")("ProductKey.Copied.Done.Label"), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("ProductKey.Copied.Done.Label"), vbOKOnly + vbInformation)
         Catch ex As Exception
             DynaLog.LogMessage("Could not copy key. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Copy.Key.Clipboard.Label", ex.Message), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Copy.Key.Clipboard.Label", ex.Message), vbOKOnly + vbInformation)
         End Try
     End Sub
 
@@ -2932,7 +2844,7 @@ Public Class NewUnattendWiz
 
     Sub ShowReservedComponentStatusMessage(SelectedComponentIndex As Integer)
         If IsAReservedComponent(SystemComponentsEx(SelectedComponentIndex).Id, SystemComponentsEx(SelectedComponentIndex).Pass) Then
-            MessageBox.Show(LocalizationService.ForSection("Unattend.Messages")("Component.Already.Message"), LocalizationService.ForSection("Unattend.Messages")("ComponentUse.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages")("Component.Already.Message"), LocalizationService.ForSection("Unattend.Messages")("ComponentUse.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
         End If
     End Sub
 
@@ -3059,7 +2971,7 @@ Public Class NewUnattendWiz
                     DynaLog.LogMessage("Could not copy this file. Error message: " & ex.Message)
                 End Try
             Next
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Cross.Platform.Label", CPUnattendGenFBD.SelectedPath), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Cross.Platform.Label", CPUnattendGenFBD.SelectedPath), vbOKOnly + vbInformation)
         End If
     End Sub
 
@@ -3165,7 +3077,7 @@ Public Class NewUnattendWiz
             DynaLog.LogMessage("Detemining contents of current Scintilla control...")
             If Scintilla3.Text <> "" Then
                 DynaLog.LogMessage("Current Scintilla control is not empty. Asking before proceeding...")
-                If MsgBox(LocalizationService.ForSection("Unattend.Messages")("ImportOverwrite.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
+                If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("ImportOverwrite.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
                     DynaLog.LogMessage("User said no. Exiting...")
                     Exit Sub
                 End If
@@ -3220,7 +3132,7 @@ Public Class NewUnattendWiz
         If EditionMapping.ContainsKey(MainForm.CurrentImage.ImageEditionId) Then
             ComboBox6.SelectedItem = EditionMapping(MainForm.CurrentImage.ImageEditionId)
         Else
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("ProductKey.None.Label", MainForm.CurrentImage.ImageEditionId), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("ProductKey.None.Label", MainForm.CurrentImage.ImageEditionId), vbOKOnly + vbInformation)
         End If
     End Sub
 
@@ -3234,55 +3146,6 @@ Public Class NewUnattendWiz
 
     Private Sub Button22_MouseHover(sender As Object, e As EventArgs) Handles Button22.MouseHover
         WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("Unattend.Tooltips")("AutoChoose.Message"))
-    End Sub
-
-    Private Sub CheckBox23_MouseHover(sender As Object, e As EventArgs) Handles CheckBox27.MouseHover, CheckBox26.MouseHover, CheckBox25.MouseHover, CheckBox24.MouseHover, CheckBox23.MouseHover
-        WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("Unattend.Tooltips")("Check.Field.Customize.Label"))
-    End Sub
-
-    Private Sub CheckBox27_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox27.CheckedChanged
-        TextBox23.Enabled = CheckBox27.Checked
-        ModifyUserDetails(4, CheckBox11.Checked, TextBox17.Text, If(CheckBox27.Checked, TextBox23.Text, ""), TextBox18.Text, GroupFromSelectedItem(ComboBox12.SelectedIndex))
-    End Sub
-
-    Private Sub CheckBox26_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox26.CheckedChanged
-        TextBox22.Enabled = CheckBox26.Checked
-        ModifyUserDetails(3, CheckBox10.Checked, TextBox14.Text, If(CheckBox26.Checked, TextBox22.Text, ""), TextBox15.Text, GroupFromSelectedItem(ComboBox11.SelectedIndex))
-    End Sub
-
-    Private Sub CheckBox25_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox25.CheckedChanged
-        TextBox21.Enabled = CheckBox25.Checked
-        ModifyUserDetails(2, CheckBox9.Checked, TextBox11.Text, If(CheckBox25.Checked, TextBox21.Text, ""), TextBox12.Text, GroupFromSelectedItem(ComboBox10.SelectedIndex))
-    End Sub
-
-    Private Sub CheckBox24_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox24.CheckedChanged
-        TextBox20.Enabled = CheckBox24.Checked
-        ModifyUserDetails(1, CheckBox8.Checked, TextBox8.Text, If(CheckBox24.Checked, TextBox20.Text, ""), TextBox9.Text, GroupFromSelectedItem(ComboBox9.SelectedIndex))
-    End Sub
-
-    Private Sub CheckBox23_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox23.CheckedChanged
-        TextBox19.Enabled = CheckBox23.Checked
-        ModifyUserDetails(0, True, TextBox4.Text, If(CheckBox23.Checked, TextBox19.Text, ""), TextBox6.Text, GroupFromSelectedItem(ComboBox7.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox19_TextChanged(sender As Object, e As EventArgs) Handles TextBox19.TextChanged
-        ModifyUserDetails(0, True, TextBox4.Text, If(CheckBox23.Checked, TextBox19.Text, ""), TextBox6.Text, GroupFromSelectedItem(ComboBox7.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox20_TextChanged(sender As Object, e As EventArgs) Handles TextBox20.TextChanged
-        ModifyUserDetails(1, CheckBox8.Checked, TextBox8.Text, If(CheckBox24.Checked, TextBox20.Text, ""), TextBox9.Text, GroupFromSelectedItem(ComboBox9.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox21_TextChanged(sender As Object, e As EventArgs) Handles TextBox21.TextChanged
-        ModifyUserDetails(2, CheckBox9.Checked, TextBox11.Text, If(CheckBox25.Checked, TextBox21.Text, ""), TextBox12.Text, GroupFromSelectedItem(ComboBox10.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox22_TextChanged(sender As Object, e As EventArgs) Handles TextBox22.TextChanged
-        ModifyUserDetails(3, CheckBox10.Checked, TextBox14.Text, If(CheckBox26.Checked, TextBox22.Text, ""), TextBox15.Text, GroupFromSelectedItem(ComboBox11.SelectedIndex))
-    End Sub
-
-    Private Sub TextBox23_TextChanged(sender As Object, e As EventArgs) Handles TextBox23.TextChanged
-        ModifyUserDetails(4, CheckBox11.Checked, TextBox17.Text, If(CheckBox27.Checked, TextBox23.Text, ""), TextBox18.Text, GroupFromSelectedItem(ComboBox12.SelectedIndex))
     End Sub
 
     Private Sub Button23_Click(sender As Object, e As EventArgs) Handles Button23.Click
@@ -3309,26 +3172,55 @@ Public Class NewUnattendWiz
         WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("Unattend.Tooltips")("RearrangeScripts.Label"))
     End Sub
 
-    Private Sub AccDispNameCtrl_Leave(sender As Object, e As EventArgs) Handles TextBox23.Leave, TextBox22.Leave, TextBox21.Leave, TextBox20.Leave, TextBox19.Leave
-        Dim sourceControl As Control = CType(sender, Control),
-            targetControl As Control = Nothing
+    Private Sub btnExportAccountSlots_Click(sender As Object, e As EventArgs) Handles btnExportAccountSlots.Click
+        If sfdExportedAccountSlots.ShowDialog() = Windows.Forms.DialogResult.OK Then
+            Try
+                Dim accountCardCollection As New AccountCardCollection() With {.Cards = UserCardList.Take(100).Select(Function(card) card.ToData()).ToList()}
+                Dim serializer As New XmlSerializer(GetType(AccountCardCollection))
+                Using fs As New FileStream(sfdExportedAccountSlots.FileName, FileMode.Create)
+                    serializer.Serialize(fs, accountCardCollection)
+                End Using
+            Catch ex As Exception
+                DynaLog.LogMessage("Could not export slots: " & ex.Message)
+            End Try
+        End If
+    End Sub
 
-        Select Case sourceControl.Name
-            Case "TextBox19" : targetControl = TextBox4
-            Case "TextBox20" : targetControl = TextBox8
-            Case "TextBox21" : targetControl = TextBox11
-            Case "TextBox22" : targetControl = TextBox14
-            Case "TextBox23" : targetControl = TextBox17
-        End Select
+    Private Sub ClearAllAccountCards()
+        For i = UserCardList.Count - 1 To 0 Step -1
+            Dim cardToRemove As UserCard = UserCardList(i)
+            UserCardList.Remove(cardToRemove)
+            AccountCardContainerPanel.Controls.Remove(cardToRemove)
+            cardToRemove.Dispose()
+        Next
+    End Sub
 
-        If targetControl Is Nothing Then Exit Sub
+    Private Sub btnImportAccountSlots_Click(sender As Object, e As EventArgs) Handles btnImportAccountSlots.Click
+        If ofdExportedAccountSlots.ShowDialog() = Windows.Forms.DialogResult.OK Then
+            Try
+                Dim accountCardCollection As New AccountCardCollection()
+                Dim serializer As New XmlSerializer(GetType(AccountCardCollection))
+                Using fs As New FileStream(ofdExportedAccountSlots.FileName, FileMode.Open)
+                    accountCardCollection = CType(serializer.Deserialize(fs), AccountCardCollection)
+                    ' We have to dispose of all account cards to release USER object handles.
+                    ClearAllAccountCards()
+                    For Each Card In accountCardCollection.Cards.Take(100)
+                        Dim userCard As New UserCard() With {
+                            .Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right,
+                            .Left = WindowHelper.ScaleLogical(8),
+                            .Width = AccountCardContainerPanel.ClientSize.Width - 16
+                        }
+                        userCard.FromData(Card)
 
-        If sourceControl.Text <> "" AndAlso targetControl.Text = "" Then
-            DisplayNameFormatterDialog.SourceDisplayName = sourceControl.Text
+                        UserCardList.Add(userCard)
+                    Next
+                    AccountCardContainerPanel.Controls.AddRange(UserCardList.OrderBy(Function(card) card.Id).ToArray())
+                    RepositionCards()
+                    ReconfigureCardDeletion()
+                End Using
+            Catch ex As Exception
 
-            If DisplayNameFormatterDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
-                targetControl.Text = DisplayNameFormatterDialog.FormattedAccountName
-            End If
+            End Try
         End If
     End Sub
 End Class

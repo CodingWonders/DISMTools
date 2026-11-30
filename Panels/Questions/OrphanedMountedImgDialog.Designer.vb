@@ -23,12 +23,12 @@ Partial Class OrphanedMountedImgDialog
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(OrphanedMountedImgDialog))
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.SuspendLayout()
@@ -122,11 +122,11 @@ Partial Class OrphanedMountedImgDialog
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
 
 End Class

@@ -22,47 +22,47 @@ Partial Class GetFeatureInfoDlg
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.FeatureInfoPanel = New System.Windows.Forms.Panel()
-        Me.SplitContainer2 = New System.Windows.Forms.SplitContainer()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.FeatureInfoPanel = New DISMTools.ThemedPanel()
+        Me.SplitContainer2 = New DISMTools.ThemedSplitContainer()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.SearchPanel = New System.Windows.Forms.Panel()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.WizardBtn = New System.Windows.Forms.Button()
-        Me.SearchBox1 = New DISMTools.SearchBox()
-        Me.SearchPic = New System.Windows.Forms.PictureBox()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.FlowLayoutPanel3 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.Label22 = New System.Windows.Forms.Label()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.Label24 = New System.Windows.Forms.Label()
-        Me.Label25 = New System.Windows.Forms.Label()
-        Me.Label26 = New System.Windows.Forms.Label()
-        Me.Label35 = New System.Windows.Forms.Label()
-        Me.Label31 = New System.Windows.Forms.Label()
-        Me.Label32 = New System.Windows.Forms.Label()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label40 = New System.Windows.Forms.Label()
-        Me.Label43 = New System.Windows.Forms.Label()
-        Me.Label42 = New System.Windows.Forms.Label()
-        Me.CPropViewer = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.cPropPathView = New System.Windows.Forms.TreeView()
-        Me.Panel6 = New System.Windows.Forms.Panel()
-        Me.cPropValue = New System.Windows.Forms.TextBox()
-        Me.cPropName = New System.Windows.Forms.Label()
-        Me.Label55 = New System.Windows.Forms.Label()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Label36 = New System.Windows.Forms.Label()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.Label37 = New System.Windows.Forms.Label()
-        Me.FlowLayoutPanel4 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.SearchPanel = New DISMTools.ThemedPanel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.WizardBtn = New DISMTools.ThemedButton()
+        Me.SearchBox1 = New DISMTools.CuedTextBox()
+        Me.SearchPic = New DISMTools.ThemedPictureBox()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.FlowLayoutPanel3 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.Label22 = New DISMTools.ThemedLabel()
+        Me.Label23 = New DISMTools.ThemedLabel()
+        Me.Label24 = New DISMTools.ThemedLabel()
+        Me.Label25 = New DISMTools.ThemedLabel()
+        Me.Label26 = New DISMTools.ThemedLabel()
+        Me.Label35 = New DISMTools.ThemedLabel()
+        Me.Label31 = New DISMTools.ThemedLabel()
+        Me.Label32 = New DISMTools.ThemedLabel()
+        Me.Label41 = New DISMTools.ThemedLabel()
+        Me.Label40 = New DISMTools.ThemedLabel()
+        Me.Label43 = New DISMTools.ThemedLabel()
+        Me.Label42 = New DISMTools.ThemedLabel()
+        Me.CPropViewer = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.cPropPathView = New DISMTools.ThemedTreeView()
+        Me.Panel6 = New DISMTools.ThemedPanel()
+        Me.cPropValue = New DISMTools.ThemedTextBox()
+        Me.cPropName = New DISMTools.ThemedLabel()
+        Me.Label55 = New DISMTools.ThemedLabel()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Label36 = New DISMTools.ThemedLabel()
+        Me.Panel7 = New DISMTools.ThemedPanel()
+        Me.Label37 = New DISMTools.ThemedLabel()
+        Me.FlowLayoutPanel4 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.FeatureInfoPanel.SuspendLayout()
         CType(Me.SplitContainer2, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -589,47 +589,47 @@ Partial Class GetFeatureInfoDlg
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents FeatureInfoPanel As System.Windows.Forms.Panel
-    Friend WithEvents SplitContainer2 As System.Windows.Forms.SplitContainer
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents FeatureInfoPanel As DISMTools.ThemedPanel
+    Friend WithEvents SplitContainer2 As DISMTools.ThemedSplitContainer
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents FlowLayoutPanel3 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents Label22 As System.Windows.Forms.Label
-    Friend WithEvents Label23 As System.Windows.Forms.Label
-    Friend WithEvents Label24 As System.Windows.Forms.Label
-    Friend WithEvents Label25 As System.Windows.Forms.Label
-    Friend WithEvents Label26 As System.Windows.Forms.Label
-    Friend WithEvents Label35 As System.Windows.Forms.Label
-    Friend WithEvents Label31 As System.Windows.Forms.Label
-    Friend WithEvents Label32 As System.Windows.Forms.Label
-    Friend WithEvents Label41 As System.Windows.Forms.Label
-    Friend WithEvents Label40 As System.Windows.Forms.Label
-    Friend WithEvents Label43 As System.Windows.Forms.Label
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Label36 As System.Windows.Forms.Label
-    Friend WithEvents Panel7 As System.Windows.Forms.Panel
-    Friend WithEvents Label37 As System.Windows.Forms.Label
-    Friend WithEvents FlowLayoutPanel4 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents SearchPanel As System.Windows.Forms.Panel
-    Friend WithEvents SearchPic As System.Windows.Forms.PictureBox
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents SearchBox1 As DISMTools.SearchBox
-    Friend WithEvents CPropViewer As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents cPropPathView As System.Windows.Forms.TreeView
-    Friend WithEvents Panel6 As System.Windows.Forms.Panel
-    Friend WithEvents cPropValue As System.Windows.Forms.TextBox
-    Friend WithEvents cPropName As System.Windows.Forms.Label
-    Friend WithEvents Label55 As System.Windows.Forms.Label
-    Friend WithEvents Label42 As System.Windows.Forms.Label
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents WizardBtn As System.Windows.Forms.Button
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents FlowLayoutPanel3 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents Label22 As DISMTools.ThemedLabel
+    Friend WithEvents Label23 As DISMTools.ThemedLabel
+    Friend WithEvents Label24 As DISMTools.ThemedLabel
+    Friend WithEvents Label25 As DISMTools.ThemedLabel
+    Friend WithEvents Label26 As DISMTools.ThemedLabel
+    Friend WithEvents Label35 As DISMTools.ThemedLabel
+    Friend WithEvents Label31 As DISMTools.ThemedLabel
+    Friend WithEvents Label32 As DISMTools.ThemedLabel
+    Friend WithEvents Label41 As DISMTools.ThemedLabel
+    Friend WithEvents Label40 As DISMTools.ThemedLabel
+    Friend WithEvents Label43 As DISMTools.ThemedLabel
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Label36 As DISMTools.ThemedLabel
+    Friend WithEvents Panel7 As DISMTools.ThemedPanel
+    Friend WithEvents Label37 As DISMTools.ThemedLabel
+    Friend WithEvents FlowLayoutPanel4 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents SearchPanel As DISMTools.ThemedPanel
+    Friend WithEvents SearchPic As DISMTools.ThemedPictureBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents SearchBox1 As DISMTools.CuedTextBox
+    Friend WithEvents CPropViewer As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents cPropPathView As DISMTools.ThemedTreeView
+    Friend WithEvents Panel6 As DISMTools.ThemedPanel
+    Friend WithEvents cPropValue As DISMTools.ThemedTextBox
+    Friend WithEvents cPropName As DISMTools.ThemedLabel
+    Friend WithEvents Label55 As DISMTools.ThemedLabel
+    Friend WithEvents Label42 As DISMTools.ThemedLabel
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents WizardBtn As DISMTools.ThemedButton
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
 
 End Class

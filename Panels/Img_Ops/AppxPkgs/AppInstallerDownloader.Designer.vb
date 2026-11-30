@@ -23,20 +23,20 @@ Partial Class AppInstallerDownloader
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ProgressBar1 = New System.Windows.Forms.ProgressBar()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ProgressBar1 = New DISMTools.ThemedProgressBar()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
-        Me.StatusLbl = New System.Windows.Forms.Label()
+        Me.StatusLbl = New DISMTools.ThemedLabel()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.CopyUri_Button = New System.Windows.Forms.Button()
-        Me.downUriLbl = New System.Windows.Forms.Label()
-        Me.downETALbl = New System.Windows.Forms.Label()
-        Me.downSpdLbl = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.CopyUri_Button = New DISMTools.ThemedButton()
+        Me.downUriLbl = New DISMTools.ThemedLabel()
+        Me.downETALbl = New DISMTools.ThemedLabel()
+        Me.downSpdLbl = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label3 = New DISMTools.ThemedLabel()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.GroupBox1.SuspendLayout()
         Me.SuspendLayout()
@@ -207,19 +207,19 @@ Partial Class AppInstallerDownloader
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ProgressBar1 As System.Windows.Forms.ProgressBar
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ProgressBar1 As DISMTools.ThemedProgressBar
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
-    Friend WithEvents StatusLbl As System.Windows.Forms.Label
+    Friend WithEvents StatusLbl As DISMTools.ThemedLabel
     Friend WithEvents Timer1 As System.Windows.Forms.Timer
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents downUriLbl As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents downETALbl As System.Windows.Forms.Label
-    Friend WithEvents downSpdLbl As System.Windows.Forms.Label
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents CopyUri_Button As System.Windows.Forms.Button
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents downUriLbl As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents downETALbl As DISMTools.ThemedLabel
+    Friend WithEvents downSpdLbl As DISMTools.ThemedLabel
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents CopyUri_Button As DISMTools.ThemedButton
 
 End Class

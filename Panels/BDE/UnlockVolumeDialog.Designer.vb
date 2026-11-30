@@ -22,27 +22,27 @@ Partial Class UnlockVolumeDialog
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.KeyProtectorIdLabel = New System.Windows.Forms.Label()
-        Me.RPS1 = New System.Windows.Forms.TextBox()
-        Me.RPS2 = New System.Windows.Forms.TextBox()
-        Me.RPS3 = New System.Windows.Forms.TextBox()
-        Me.RPS4 = New System.Windows.Forms.TextBox()
-        Me.RPS5 = New System.Windows.Forms.TextBox()
-        Me.RPS6 = New System.Windows.Forms.TextBox()
-        Me.RPS7 = New System.Windows.Forms.TextBox()
-        Me.RPS8 = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.KeyProtectorIdLabel = New DISMTools.ThemedLabel()
+        Me.RPS1 = New DISMTools.ThemedTextBox()
+        Me.RPS2 = New DISMTools.ThemedTextBox()
+        Me.RPS3 = New DISMTools.ThemedTextBox()
+        Me.RPS4 = New DISMTools.ThemedTextBox()
+        Me.RPS5 = New DISMTools.ThemedTextBox()
+        Me.RPS6 = New DISMTools.ThemedTextBox()
+        Me.RPS7 = New DISMTools.ThemedTextBox()
+        Me.RPS8 = New DISMTools.ThemedTextBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label10 = New DISMTools.ThemedLabel()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -290,26 +290,26 @@ Partial Class UnlockVolumeDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents KeyProtectorIdLabel As System.Windows.Forms.Label
-    Friend WithEvents RPS1 As System.Windows.Forms.TextBox
-    Friend WithEvents RPS2 As System.Windows.Forms.TextBox
-    Friend WithEvents RPS3 As System.Windows.Forms.TextBox
-    Friend WithEvents RPS4 As System.Windows.Forms.TextBox
-    Friend WithEvents RPS5 As System.Windows.Forms.TextBox
-    Friend WithEvents RPS6 As System.Windows.Forms.TextBox
-    Friend WithEvents RPS7 As System.Windows.Forms.TextBox
-    Friend WithEvents RPS8 As System.Windows.Forms.TextBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label10 As System.Windows.Forms.Label
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents KeyProtectorIdLabel As DISMTools.ThemedLabel
+    Friend WithEvents RPS1 As DISMTools.ThemedTextBox
+    Friend WithEvents RPS2 As DISMTools.ThemedTextBox
+    Friend WithEvents RPS3 As DISMTools.ThemedTextBox
+    Friend WithEvents RPS4 As DISMTools.ThemedTextBox
+    Friend WithEvents RPS5 As DISMTools.ThemedTextBox
+    Friend WithEvents RPS6 As DISMTools.ThemedTextBox
+    Friend WithEvents RPS7 As DISMTools.ThemedTextBox
+    Friend WithEvents RPS8 As DISMTools.ThemedTextBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
 
 End Class

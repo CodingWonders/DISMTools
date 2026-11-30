@@ -23,22 +23,22 @@ Partial Class MountedImgMgr
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(MountedImgMgr))
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ActionsTLP = New System.Windows.Forms.TableLayoutPanel()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.ActionsTLP = New DISMTools.ThemedTableLayoutPanel()
+        Me.Button6 = New DISMTools.ThemedButton()
+        Me.Button7 = New DISMTools.ThemedButton()
+        Me.Button4 = New DISMTools.ThemedButton()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.ActionsTLP.SuspendLayout()
         Me.SuspendLayout()
@@ -243,20 +243,20 @@ Partial Class MountedImgMgr
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents ActionsTLP As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents Button7 As System.Windows.Forms.Button
-    Friend WithEvents Button6 As System.Windows.Forms.Button
+    Friend WithEvents ActionsTLP As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents Button7 As DISMTools.ThemedButton
+    Friend WithEvents Button6 As DISMTools.ThemedButton
 End Class

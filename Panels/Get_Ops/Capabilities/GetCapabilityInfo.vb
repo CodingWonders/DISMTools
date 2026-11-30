@@ -109,7 +109,7 @@ Public Class GetCapabilityInfoDlg
                     DynaLog.LogMessage("Background processes are busy. Stopping them...")
                     Dim msg As String = ""
                     msg = LocalizationService.ForSection("CapabilityInfo")("Wait.Background.Message")
-                    MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
                     Label2.Text = LocalizationService.ForSection("CapabilityInfo")("Waiting.Background.Label")
                     While MainForm.ImgBW.IsBusy
                         Await Task.Delay(500)
@@ -150,7 +150,7 @@ Public Class GetCapabilityInfoDlg
         Catch ex As Exception
             DynaLog.LogMessage("Could not get capability information. Error message: " & ex.Message)
             Dim msg As String = LocalizationService.ForSection("CapabilityInfo")("Get.Reason.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Panel4.Visible = False
             Panel7.Visible = True
         End Try

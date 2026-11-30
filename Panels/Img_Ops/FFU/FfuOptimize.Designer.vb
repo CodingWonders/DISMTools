@@ -22,17 +22,17 @@ Partial Class FfuOptimize
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown1 = New DISMTools.ThemedNumericUpDown()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel1.SuspendLayout()
@@ -189,17 +189,17 @@ Partial Class FfuOptimize
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label2 As System.Windows.Forms.Label
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents NumericUpDown1 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
 
 End Class

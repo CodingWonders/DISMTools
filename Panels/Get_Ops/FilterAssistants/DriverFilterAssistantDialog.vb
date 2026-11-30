@@ -92,11 +92,11 @@ Public Class DriverFilterAssistantDialog
             Case 3
                 ' Class Name
                 If SelectedClassNamesLB.Items.Count < 1 Then
-                    MessageBox.Show(LocalizationService.ForSection("ImageOps.Drivers.Export")("Class.Names.Required.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("ImageOps.Drivers.Export")("Class.Names.Required.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
                     Exit Sub
                 End If
                 If SelectedClassNamesLB.Items.Contains("-----------------") Then
-                    MessageBox.Show(LocalizationService.ForSection("DriverFilter.Messages")("ClassNames.Invalid.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("DriverFilter.Messages")("ClassNames.Invalid.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
                     Exit Sub
                 End If
                 AppliedQuery = String.Format("cn:{0}", String.Join(";", SelectedClassNamesLB.Items.Cast(Of String)().Distinct().ToArray()))

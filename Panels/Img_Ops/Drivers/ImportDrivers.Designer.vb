@@ -23,23 +23,23 @@ Partial Class ImportDrivers
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ImportDrivers))
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.ImportSourceContainer = New System.Windows.Forms.Panel()
-        Me.WinImagePanel = New System.Windows.Forms.Panel()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.OfflineInstPanel = New System.Windows.Forms.Panel()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.ImportSourceContainer = New DISMTools.ThemedPanel()
+        Me.WinImagePanel = New DISMTools.ThemedPanel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.OfflineInstPanel = New DISMTools.ThemedPanel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
@@ -48,11 +48,11 @@ Partial Class ImportDrivers
         Me.ColumnHeader6 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader7 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader8 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.DefaultPanel = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.DefaultPanel = New DISMTools.ThemedPanel()
+        Me.Label4 = New DISMTools.ThemedLabel()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.ImportSourceContainer.SuspendLayout()
@@ -118,6 +118,7 @@ Partial Class ImportDrivers
         '
         'ComboBox1
         '
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"Windows image", "Online installation", "Offline installation"})
         Me.ComboBox1.Location = New System.Drawing.Point(144, 89)
@@ -379,26 +380,26 @@ Partial Class ImportDrivers
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents ImportSourceContainer As System.Windows.Forms.Panel
-    Friend WithEvents OfflineInstPanel As System.Windows.Forms.Panel
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents WinImagePanel As System.Windows.Forms.Panel
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents DefaultPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents ImportSourceContainer As DISMTools.ThemedPanel
+    Friend WithEvents OfflineInstPanel As DISMTools.ThemedPanel
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents WinImagePanel As DISMTools.ThemedPanel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents DefaultPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
@@ -407,8 +408,8 @@ Partial Class ImportDrivers
     Friend WithEvents ColumnHeader6 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader7 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader8 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Label9 As System.Windows.Forms.Label
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
 
 End Class

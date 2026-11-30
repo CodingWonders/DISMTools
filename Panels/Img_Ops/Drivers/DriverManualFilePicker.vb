@@ -12,13 +12,13 @@ Public Class DriverManualFilePicker
         If ListView1.CheckedItems.Count <= 0 Then Exit Sub
         DynaLog.LogMessage("Adding selected items...")
         Dim SelectedDrivers As New List(Of String)
-        For Each DrvItem As ListViewItem In AddDrivers.ListView1.Items
+        For Each DrvItem As ListViewItem In AddDrivers.lvDriverFiles.Items
             SelectedDrivers.Add(DrvItem.SubItems(0).Text)
         Next
         If ListView1.Items.Count > 0 Then
             For Each Item As ListViewItem In ListView1.CheckedItems
                 If SelectedDrivers.Contains(Item.Text) Then Continue For
-                AddDrivers.ListView1.Items.Add(New ListViewItem(New String() {Item.Text, LocalizationService.ForSection("DriverFilePicker.Validation")("File.Label")}))
+                AddDrivers.lvDriverFiles.Items.Add(New ListViewItem(New String() {Item.Text, LocalizationService.ForSection("DriverFilePicker.Validation")("File.Label")}))
             Next
         End If
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
@@ -51,11 +51,12 @@ Public Class DriverManualFilePicker
 
     Private Sub ScanBW_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles ScanBW.DoWork
         DynaLog.LogMessage("Scanning directory " & Quote & DriverDir & Quote & "...")
-        Label2.Text = LocalizationService.ForSection("Driver.Manual.Scan").Format("Scanning.Driver.Dir.Label", InfFiles.Count)
+        Dim infFileCount As Integer = InfFiles.Count
+        UiThread.RunOnUi(Me, Sub() Label2.Text = LocalizationService.ForSection("Driver.Manual.Scan").Format("Scanning.Driver.Dir.Label", infFileCount))
         For Each DrvFile In Directory.GetFiles(DriverDir, "*.inf", SearchOption.AllDirectories)
             InfFiles.Add(DrvFile)
         Next
-        DynaLog.LogMessage("Items detected in directory: " & ListView1.Items.Count)
+        DynaLog.LogMessage("Items detected in directory: " & InfFiles.Count)
     End Sub
 
     Private Sub ScanBW_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles ScanBW.RunWorkerCompleted

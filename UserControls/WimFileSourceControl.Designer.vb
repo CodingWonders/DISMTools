@@ -22,11 +22,11 @@ Partial Class WimFileSourceControl
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Button1 = New DISMTools.ThemedButton()
         Me.TableLayoutPanel1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -106,10 +106,10 @@ Partial Class WimFileSourceControl
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Private WithEvents Label1 As System.Windows.Forms.Label
-    Private WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Private WithEvents Label2 As System.Windows.Forms.Label
-    Private WithEvents Button1 As System.Windows.Forms.Button
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Private WithEvents Label1 As DISMTools.ThemedLabel
+    Private WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Private WithEvents Label2 As DISMTools.ThemedLabel
+    Private WithEvents Button1 As DISMTools.ThemedButton
 
 End Class

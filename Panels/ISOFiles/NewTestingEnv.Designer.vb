@@ -23,27 +23,27 @@ Partial Class NewTestingEnv
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(NewTestingEnv))
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.ProgressContainer = New System.Windows.Forms.Panel()
-        Me.IdlePanel = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.ISOProgressPanel = New System.Windows.Forms.Panel()
-        Me.ProgressBar1 = New System.Windows.Forms.ProgressBar()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.TextBox3 = New DISMTools.ThemedTextBox()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.ProgressContainer = New DISMTools.ThemedPanel()
+        Me.IdlePanel = New DISMTools.ThemedPanel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.ISOProgressPanel = New DISMTools.ThemedPanel()
+        Me.ProgressBar1 = New DISMTools.ThemedProgressBar()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
         Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
-        Me.OptionsPanel = New System.Windows.Forms.Panel()
+        Me.OptionsPanel = New DISMTools.ThemedPanel()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.Panel1.SuspendLayout()
@@ -115,6 +115,7 @@ Partial Class NewTestingEnv
         '
         Me.ComboBox1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"x86", "amd64", "arm64"})
         Me.ComboBox1.Location = New System.Drawing.Point(119, 5)
@@ -324,27 +325,27 @@ Partial Class NewTestingEnv
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents ProgressContainer As System.Windows.Forms.Panel
-    Friend WithEvents IdlePanel As System.Windows.Forms.Panel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents ISOProgressPanel As System.Windows.Forms.Panel
-    Friend WithEvents ProgressBar1 As System.Windows.Forms.ProgressBar
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
+    Friend WithEvents LinkLabel1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents TextBox3 As DISMTools.ThemedTextBox
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents ProgressContainer As DISMTools.ThemedPanel
+    Friend WithEvents IdlePanel As DISMTools.ThemedPanel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents ISOProgressPanel As DISMTools.ThemedPanel
+    Friend WithEvents ProgressBar1 As DISMTools.ThemedProgressBar
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
     Friend WithEvents FolderBrowserDialog1 As System.Windows.Forms.FolderBrowserDialog
-    Friend WithEvents OptionsPanel As System.Windows.Forms.Panel
+    Friend WithEvents OptionsPanel As DISMTools.ThemedPanel
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
 End Class

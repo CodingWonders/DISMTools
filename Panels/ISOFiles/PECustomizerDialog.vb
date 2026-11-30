@@ -61,11 +61,13 @@ Public Class PECustomizerDialog
                                                   "{1}KeyboardLayoutOverrideExistingLayout{1}=dword:0000000{11}{0}" &
                                                   "{1}AnswerFileConflictResponse{1}={1}{12}{1}{0}" &
                                                   "{1}ScanBootImages{1}=dword:0000000{13}{0}" &
-                                                  "{1}ImageSelectorDefaultOption{1}={1}{14}{1}{0}",
+                                                  "{1}ImageSelectorDefaultOption{1}={1}{14}{1}{0}" &
+                                                  "{1}FullyFormatOSVolume{1}=dword:0000000{15}{0}",
                                                   CrLf, Quote, If(CheckBox2.Checked, 1, 0), UEFICA23Preference, PartTableOverridePreference,
                                                   Hex(NumericUpDown1.Value).PadLeft(8, "0"c).ToLowerInvariant(), If(CheckBox3.Checked, 1, 0), If(CheckBox4.Checked, 1, 0),
                                                   If(CheckBox5.Checked, 1, 0), Hex(NumericUpDown2.Value).PadLeft(8, "0"c).ToLowerInvariant(), SelectedKeyboardLayoutCode,
-                                                  If(CheckBox6.Checked, 1, 0), AnswerFileConflictResponse, If(CheckBox7.Checked, 1, 0), ImageSelectorDefaultOptionStr)
+                                                  If(CheckBox6.Checked, 1, 0), AnswerFileConflictResponse, If(CheckBox7.Checked, 1, 0), ImageSelectorDefaultOptionStr,
+                                                  If(CheckBox8.Checked, 1, 0))
         Try
             File.WriteAllText(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "files", "CustomPolicy.reg"), regContents)
         Catch ex As Exception
@@ -128,6 +130,7 @@ Public Class PECustomizerDialog
             MainForm.AnswerFileConflictResponse = ComboBox3.SelectedIndex
             MainForm.ScanBootImages = CheckBox7.Checked
             MainForm.ImageSelectorDefaultOption = ComboBox4.SelectedIndex
+            MainForm.FullyFormatOSVolume = CheckBox8.Checked
             Return True
         Catch ex As Exception
             Return False
@@ -136,7 +139,7 @@ Public Class PECustomizerDialog
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         If Not SavePolicies() Then
-            MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("PoliciesSaved.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("PoliciesSaved.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
@@ -316,18 +319,18 @@ Public Class PECustomizerDialog
     Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs) Handles TextBox1.TextChanged
         If TextBox1.Text <> "" Then
             If Not File.Exists(TextBox1.Text) Then
-                MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Exist.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Exist.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                 TextBox1.Text = ""
                 Exit Sub
             End If
 
             If Not Path.GetExtension(TextBox1.Text).Equals(".jpg", StringComparison.OrdinalIgnoreCase) Then
-                MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Supported.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Supported.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                 TextBox1.Text = ""
                 Exit Sub
             End If
 
-            MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("WallpaperOverride.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("WallpaperOverride.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
         End If
     End Sub
 
@@ -358,9 +361,9 @@ Public Class PECustomizerDialog
     Private Sub DefaultPolicySaveButton_Click(sender As Object, e As EventArgs) Handles DefaultPolicySaveButton.Click
         If SaveDefaultPolicies() Then
             MainForm.WriteDefaultPEPolicy()
-            MessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Default.Policies.Saved.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Default.Policies.Saved.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
         Else
-            MessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Policies.SaveFailed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            ThemedMessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Policies.SaveFailed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
         End If
     End Sub
 

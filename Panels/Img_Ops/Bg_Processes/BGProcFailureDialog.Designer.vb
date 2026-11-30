@@ -23,12 +23,12 @@ Partial Class BGProcFailureDialog
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(BGProcFailureDialog))
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ListBox1 = New System.Windows.Forms.ListBox()
-        Me.SplitContainer1 = New System.Windows.Forms.SplitContainer()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ListBox1 = New DISMTools.ThemedListBox()
+        Me.SplitContainer1 = New DISMTools.ThemedSplitContainer()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
         Me.TableLayoutPanel1.SuspendLayout()
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SplitContainer1.Panel1.SuspendLayout()
@@ -139,11 +139,11 @@ Partial Class BGProcFailureDialog
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ListBox1 As System.Windows.Forms.ListBox
-    Friend WithEvents SplitContainer1 As System.Windows.Forms.SplitContainer
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ListBox1 As DISMTools.ThemedListBox
+    Friend WithEvents SplitContainer1 As DISMTools.ThemedSplitContainer
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
 
 End Class

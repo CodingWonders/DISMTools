@@ -22,34 +22,34 @@ Partial Class FfuApply
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.UseMountedImgBtn = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.GroupBox4 = New System.Windows.Forms.GroupBox()
-        Me.SFUFilePanelContainer = New System.Windows.Forms.Panel()
-        Me.SFUFilePanel = New System.Windows.Forms.Panel()
-        Me.ListBox1 = New System.Windows.Forms.ListBox()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.UseMountedImgBtn = New DISMTools.ThemedButton()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.GroupBox4 = New DISMTools.ThemedGroupBox()
+        Me.SFUFilePanelContainer = New DISMTools.ThemedPanel()
+        Me.SFUFilePanel = New DISMTools.ThemedPanel()
+        Me.ListBox1 = New DISMTools.ThemedListBox()
         Me.StatusStrip1 = New System.Windows.Forms.StatusStrip()
         Me.ToolStripStatusLabel1 = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.TextBox4 = New System.Windows.Forms.TextBox()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.TextBox4 = New DISMTools.ThemedTextBox()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Button4 = New DISMTools.ThemedButton()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.GroupBox3 = New DISMTools.ThemedGroupBox()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
-        Me.CheckBox4 = New System.Windows.Forms.CheckBox()
+        Me.CheckBox4 = New DISMTools.ThemedCheckBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         Me.GroupBox4.SuspendLayout()
@@ -380,33 +380,33 @@ Partial Class FfuApply
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents UseMountedImgBtn As System.Windows.Forms.Button
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents GroupBox4 As System.Windows.Forms.GroupBox
-    Friend WithEvents SFUFilePanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents SFUFilePanel As System.Windows.Forms.Panel
-    Friend WithEvents ListBox1 As System.Windows.Forms.ListBox
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents UseMountedImgBtn As DISMTools.ThemedButton
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents GroupBox4 As DISMTools.ThemedGroupBox
+    Friend WithEvents SFUFilePanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents SFUFilePanel As DISMTools.ThemedPanel
+    Friend WithEvents ListBox1 As DISMTools.ThemedListBox
     Friend WithEvents StatusStrip1 As System.Windows.Forms.StatusStrip
     Friend WithEvents ToolStripStatusLabel1 As System.Windows.Forms.ToolStripStatusLabel
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox4 As System.Windows.Forms.TextBox
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents GroupBox3 As System.Windows.Forms.GroupBox
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents TextBox4 As DISMTools.ThemedTextBox
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents GroupBox3 As DISMTools.ThemedGroupBox
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents CheckBox4 As System.Windows.Forms.CheckBox
+    Friend WithEvents CheckBox4 As DISMTools.ThemedCheckBox
 
 End Class

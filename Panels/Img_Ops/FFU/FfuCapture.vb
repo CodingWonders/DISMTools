@@ -11,22 +11,22 @@ Public Class FfuCapture
         DynaLog.LogMessage("Checking fields...")
         If Not WMIDiskHelper.DriveIdExists(TextBox2.Text) Then
             DynaLog.LogMessage("A device with the provided ID does not exist.")
-            MsgBox(LocalizationService.ForSection("FFU.Capture.Messages")("Source.Drive.Exist.Label"), vbOKOnly + vbCritical, Label1.Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("FFU.Capture.Messages")("Source.Drive.Exist.Label"), vbOKOnly + vbCritical, Label1.Text)
             Exit Sub
         End If
 
         If Not IsAnyPartitionSysprepped(TextBox2.Text) Then
-            If MsgBox(LocalizationService.ForSection("FFU.Capture.Messages").Format("Source.Drive.Message", Environment.NewLine),
+            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("FFU.Capture.Messages").Format("Source.Drive.Message", Environment.NewLine),
                                 vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then Exit Sub
         End If
 
         If TextBox1.Text = "" Then
-            MsgBox(LocalizationService.ForSection("FFU.Capture.Messages")("Provide.Dest.Path.Label"), vbOKOnly + vbCritical, Label1.Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("FFU.Capture.Messages")("Provide.Dest.Path.Label"), vbOKOnly + vbCritical, Label1.Text)
             Exit Sub
         End If
 
         If TextBox3.Text = "" Then
-            MsgBox(LocalizationService.ForSection("FFU.Capture.Messages")("Provide.Name.Dest.Label"), vbOKOnly + vbCritical, Label1.Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("FFU.Capture.Messages")("Provide.Name.Dest.Label"), vbOKOnly + vbCritical, Label1.Text)
             Exit Sub
         End If
 

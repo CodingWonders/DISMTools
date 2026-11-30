@@ -106,7 +106,7 @@ Public Class ImgSwmToWim
                 ListView1.Items.AddRange(imgInfoCollection.Select(Function(imgInfo) New ListViewItem(New String() {imgInfo.ImageIndex, imgInfo.ImageName, imgInfo.ImageDescription, imgInfo.ProductVersion.ToString()})).ToArray())
             Catch ex As Exception
                 DynaLog.LogMessage("Could not get image file information. Error message: " & ex.Message)
-                MsgBox(LocalizationService.ForSection("ImageConversion.SwmToWim")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageConversion.SwmToWim")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Finally
                 DynaLog.LogMessage("Shutting down API...")
                 Try

@@ -16,13 +16,13 @@ Public Class ImgSplit
                 ProgressPanel.SWMSplitTargetFile = TextBox2.Text
             Else
                 DynaLog.LogMessage("Either no target file has been specified or its directory does not exist in the file system.")
-                MsgBox(LocalizationService.ForSection("ImgSplit.Validation")("Name.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgSplit.Validation")("Name.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                 Exit Sub
             End If
             ProgressPanel.SWMSplitCheckIntegrity = CheckBox1.Checked
         Else
             DynaLog.LogMessage("Either no source WIM file has been specified or it does not exist in the file system.")
-            MsgBox(LocalizationService.ForSection("ImgSplit.Validation")("Source.WIM.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgSplit.Validation")("Source.WIM.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.OperationNum = 20

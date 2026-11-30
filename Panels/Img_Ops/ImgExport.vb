@@ -27,7 +27,7 @@ Public Class ImgExport
             DynaLog.LogMessage("Either no source image has been specified or it does not exist in the file system.")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImgExport.Validation")("SourceImageFile.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If TextBox2.Text <> "" Then
@@ -37,7 +37,7 @@ Public Class ImgExport
             DynaLog.LogMessage("A destination image has not been specified.")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImgExport.Validation")("ImageFile.Required.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.imgExportSourceIndex = NumericUpDown1.Value
@@ -180,7 +180,7 @@ Public Class ImgExport
                 Next
             Catch ex As Exception
                 DynaLog.LogMessage("Could not get image file information. Error message: " & ex.Message)
-                MsgBox(LocalizationService.ForSection("ImageOps.Export.Messages")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageOps.Export.Messages")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Finally
                 Try
                     DynaLog.LogMessage("Shutting down API...")
@@ -242,7 +242,7 @@ Public Class ImgExport
         ListBox1.Items.Clear()
         If TextBox1.Text = "" Or PatternName = "" Then
             DynaLog.LogMessage("Either no source image file has been specified or no pattern has been specified.")
-            MsgBox(LocalizationService.ForSection("ImgExport.ScanSwmPattern")("Source.WIM.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgExport.ScanSwmPattern")("Source.WIM.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             ToolStripStatusLabel1.Text = LocalizationService.ForSection("ImgExport.ScanSwmPattern").Format("Naming.Returns.Item", ListBox1.Items.Count)
             Beep()
             Exit Sub

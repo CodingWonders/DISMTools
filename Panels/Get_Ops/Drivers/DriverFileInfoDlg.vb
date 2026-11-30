@@ -78,7 +78,7 @@ Public Class DriverFileInfoDlg
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get information. Error: " & ex.Message)
-            MsgBox(ex.Message & String.Format(LocalizationService.ForSection("DriverFileInfo.Messages")("Hresult.Label"), ex.HResult), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(ex.Message & String.Format(LocalizationService.ForSection("DriverFileInfo.Messages")("Hresult.Label"), ex.HResult), vbOKOnly + vbCritical, Text)
         Finally
             DynaLog.LogMessage("Shutting down API...")
             Try

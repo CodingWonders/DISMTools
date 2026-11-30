@@ -53,10 +53,10 @@ Public Class PxeServerPortSpecifier
             netstatProc.WaitForExit()
             If netstatProc.ExitCode = 0 Then
                 ' This port is in use
-                MessageBox.Show(LocalizationService.ForSection("ISOFiles.PXEServerPort").Format("Already.Label", NumericUpDown1.Value), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+                ThemedMessageBox.Show(LocalizationService.ForSection("ISOFiles.PXEServerPort").Format("Already.Label", NumericUpDown1.Value), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Else
                 ' This port is free
-                MessageBox.Show(LocalizationService.ForSection("ISOFiles.PXEServerPort").Format("Port.Label", NumericUpDown1.Value), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+                ThemedMessageBox.Show(LocalizationService.ForSection("ISOFiles.PXEServerPort").Format("Port.Label", NumericUpDown1.Value), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             End If
         End Using
     End Sub

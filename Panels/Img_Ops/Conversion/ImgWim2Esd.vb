@@ -115,7 +115,7 @@ Public Class ImgWim2Esd
                     ListView1.Items.Add(New ListViewItem(New String() {imgInfo.ImageIndex, imgInfo.ImageName, imgInfo.ImageDescription, imgInfo.ProductVersion.ToString()}))
                 Next
             Catch ex As Exception
-                MsgBox(LocalizationService.ForSection("ImageConversion.WimToEsd")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageConversion.WimToEsd")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Finally
                 DynaLog.LogMessage("Shutting down API...")
                 Try

@@ -26,7 +26,7 @@ Public Class RemCapabilities
             ProgressPanel.capRemovalLastId = ListView1.CheckedItems(capCount - 1).SubItems(0).Text
         Else
             DynaLog.LogMessage("No items have been added to the queue.")
-            MsgBox(LocalizationService.ForSection("RemCapabilities.Validation")("Selected.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemCapabilities.Validation")("Selected.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.capRemovalCount = capCount
@@ -46,7 +46,7 @@ Public Class RemCapabilities
         DynaLog.LogMessage("Checking edition and version information for any unmet requirements...")
         If MainForm.CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) Or Not MainForm.IsWindows10OrHigher(MainForm.MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("RemCapabilities.Initialize")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemCapabilities.Initialize")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Return False
         End If
         DynaLog.LogMessage("All requirements are met. Continuing with the task...")

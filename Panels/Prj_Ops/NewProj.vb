@@ -20,14 +20,14 @@ Public Class NewProj
             DynaLog.LogMessage("The project path does not exist. Asking user whether or not to create it...")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("NewProj.Validation").Format("Dir.Exist.Create.Message", TextBox2.Text)
-            If MsgBox(msg, vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
                 DynaLog.LogMessage("The user has decided to create the folder. Attempting to create it...")
                 Try
                     Directory.CreateDirectory(TextBox2.Text)
                 Catch ex As Exception
                     DynaLog.LogMessage("Could not create the folder. Error message: " & ex.Message)
                     msg = LocalizationService.ForSection("NewProj.Validation").Format("Create.Project.Dir.Message", ex.ToString(), ex.Message)
-                    MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                     Exit Sub
                 End Try
             Else

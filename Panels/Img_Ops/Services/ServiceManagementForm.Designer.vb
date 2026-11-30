@@ -24,95 +24,95 @@ Partial Class ServiceManagementForm
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ServiceManagementForm))
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader12 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.TabControl1 = New System.Windows.Forms.TabControl()
-        Me.TabPage1 = New System.Windows.Forms.TabPage()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.TextBox14 = New System.Windows.Forms.TextBox()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.TextBox7 = New System.Windows.Forms.TextBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.TextBox5 = New System.Windows.Forms.TextBox()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.TextBox4 = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.TabPage2 = New System.Windows.Forms.TabPage()
-        Me.ListView2 = New System.Windows.Forms.ListView()
+        Me.TabControl1 = New DISMTools.ThemedTabControl()
+        Me.TabPage1 = New DISMTools.ThemedTabPage()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.TextBox3 = New DISMTools.ThemedTextBox()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.TextBox14 = New DISMTools.ThemedTextBox()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.TextBox7 = New DISMTools.ThemedTextBox()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.TextBox5 = New DISMTools.ThemedTextBox()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.TextBox4 = New DISMTools.ThemedTextBox()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.TabPage2 = New DISMTools.ThemedTabPage()
+        Me.ListView2 = New DISMTools.ThemedListView()
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader6 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader7 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.TabPage3 = New System.Windows.Forms.TabPage()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.TextBox8 = New System.Windows.Forms.TextBox()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.TextBox11 = New System.Windows.Forms.TextBox()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.TextBox10 = New System.Windows.Forms.TextBox()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.TextBox13 = New System.Windows.Forms.TextBox()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.TextBox12 = New System.Windows.Forms.TextBox()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.TextBox9 = New System.Windows.Forms.TextBox()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.TabPage4 = New System.Windows.Forms.TabPage()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.ViewAsGraphBtn = New System.Windows.Forms.Button()
-        Me.Panel6 = New System.Windows.Forms.Panel()
-        Me.ListView3 = New System.Windows.Forms.ListView()
+        Me.TabPage3 = New DISMTools.ThemedTabPage()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.TextBox8 = New DISMTools.ThemedTextBox()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.TextBox11 = New DISMTools.ThemedTextBox()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.TextBox10 = New DISMTools.ThemedTextBox()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.TextBox13 = New DISMTools.ThemedTextBox()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.TextBox12 = New DISMTools.ThemedTextBox()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.TextBox9 = New DISMTools.ThemedTextBox()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.TabPage4 = New DISMTools.ThemedTabPage()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.ViewAsGraphBtn = New DISMTools.ThemedButton()
+        Me.Panel6 = New DISMTools.ThemedPanel()
+        Me.ListView3 = New DISMTools.ThemedListView()
         Me.ColumnHeader8 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader9 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader10 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.ListView4 = New System.Windows.Forms.ListView()
+        Me.Label17 = New DISMTools.ThemedLabel()
+        Me.ListView4 = New DISMTools.ThemedListView()
         Me.ColumnHeader11 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader13 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader14 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.TabPage5 = New System.Windows.Forms.TabPage()
-        Me.GetSvchostGroupsBtn = New System.Windows.Forms.Button()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.ListView5 = New System.Windows.Forms.ListView()
+        Me.Label18 = New DISMTools.ThemedLabel()
+        Me.TabPage5 = New DISMTools.ThemedTabPage()
+        Me.GetSvchostGroupsBtn = New DISMTools.ThemedButton()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.ListView5 = New DISMTools.ThemedListView()
         Me.ColumnHeader15 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader16 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader17 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.TextBox6 = New System.Windows.Forms.TextBox()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.TabPage6 = New System.Windows.Forms.TabPage()
-        Me.btnNoSafeModes = New System.Windows.Forms.Button()
-        Me.btnAllSafeModes = New System.Windows.Forms.Button()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.SaveServiceInfoBtn = New System.Windows.Forms.Button()
-        Me.ProgressLabel = New System.Windows.Forms.Label()
+        Me.TextBox6 = New DISMTools.ThemedTextBox()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.TabPage6 = New DISMTools.ThemedTabPage()
+        Me.btnNoSafeModes = New DISMTools.ThemedButton()
+        Me.btnAllSafeModes = New DISMTools.ThemedButton()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.Label20 = New DISMTools.ThemedLabel()
+        Me.SaveServiceInfoBtn = New DISMTools.ThemedButton()
+        Me.ProgressLabel = New DISMTools.ThemedLabel()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
-        Me.ReloadServiceInformationBtn = New System.Windows.Forms.Button()
-        Me.ServiceInfoContainerPanel = New System.Windows.Forms.Panel()
-        Me.NoServiceSelectedPanel = New System.Windows.Forms.Panel()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.SelectedServicePanel = New System.Windows.Forms.Panel()
-        Me.ReportServiceInfoBtn = New System.Windows.Forms.Button()
+        Me.ReloadServiceInformationBtn = New DISMTools.ThemedButton()
+        Me.ServiceInfoContainerPanel = New DISMTools.ThemedPanel()
+        Me.NoServiceSelectedPanel = New DISMTools.ThemedPanel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.SelectedServicePanel = New DISMTools.ThemedPanel()
+        Me.ReportServiceInfoBtn = New DISMTools.ThemedButton()
         Me.ServiceInfoSFD = New System.Windows.Forms.SaveFileDialog()
-        Me.RestoreServiceBtn = New System.Windows.Forms.Button()
-        Me.DeleteServiceBtn = New System.Windows.Forms.Button()
+        Me.RestoreServiceBtn = New DISMTools.ThemedButton()
+        Me.DeleteServiceBtn = New DISMTools.ThemedButton()
         Me.TabControl1.SuspendLayout()
         Me.TabPage1.SuspendLayout()
         Me.Panel3.SuspendLayout()
@@ -252,6 +252,7 @@ Partial Class ServiceManagementForm
         '
         'ComboBox1
         '
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Location = New System.Drawing.Point(224, 180)
         Me.ComboBox1.Name = "ComboBox1"
@@ -1056,93 +1057,93 @@ Partial Class ServiceManagementForm
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents TabControl1 As System.Windows.Forms.TabControl
-    Friend WithEvents TabPage1 As System.Windows.Forms.TabPage
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents TabPage2 As System.Windows.Forms.TabPage
-    Friend WithEvents TabPage3 As System.Windows.Forms.TabPage
-    Friend WithEvents TabPage4 As System.Windows.Forms.TabPage
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents TextBox7 As System.Windows.Forms.TextBox
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents TextBox4 As System.Windows.Forms.TextBox
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents TextBox5 As System.Windows.Forms.TextBox
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents ListView2 As System.Windows.Forms.ListView
+    Friend WithEvents TabControl1 As DISMTools.ThemedTabControl
+    Friend WithEvents TabPage1 As DISMTools.ThemedTabPage
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents TabPage2 As DISMTools.ThemedTabPage
+    Friend WithEvents TabPage3 As DISMTools.ThemedTabPage
+    Friend WithEvents TabPage4 As DISMTools.ThemedTabPage
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents TextBox3 As DISMTools.ThemedTextBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox7 As DISMTools.ThemedTextBox
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox4 As DISMTools.ThemedTextBox
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox5 As DISMTools.ThemedTextBox
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents ListView2 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader6 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader7 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents TextBox8 As System.Windows.Forms.TextBox
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents TextBox11 As System.Windows.Forms.TextBox
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents TextBox10 As System.Windows.Forms.TextBox
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents TextBox13 As System.Windows.Forms.TextBox
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents TextBox12 As System.Windows.Forms.TextBox
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents TextBox9 As System.Windows.Forms.TextBox
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents SaveServiceInfoBtn As System.Windows.Forms.Button
+    Friend WithEvents TextBox8 As DISMTools.ThemedTextBox
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents TextBox11 As DISMTools.ThemedTextBox
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox10 As DISMTools.ThemedTextBox
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox13 As DISMTools.ThemedTextBox
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox12 As DISMTools.ThemedTextBox
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox9 As DISMTools.ThemedTextBox
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents SaveServiceInfoBtn As DISMTools.ThemedButton
     Friend WithEvents ColumnHeader12 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents ProgressLabel As System.Windows.Forms.Label
+    Friend WithEvents ProgressLabel As DISMTools.ThemedLabel
     Friend WithEvents Timer1 As System.Windows.Forms.Timer
-    Friend WithEvents ReloadServiceInformationBtn As System.Windows.Forms.Button
-    Friend WithEvents ServiceInfoContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents NoServiceSelectedPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents SelectedServicePanel As System.Windows.Forms.Panel
-    Friend WithEvents TabPage5 As System.Windows.Forms.TabPage
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListView5 As System.Windows.Forms.ListView
+    Friend WithEvents ReloadServiceInformationBtn As DISMTools.ThemedButton
+    Friend WithEvents ServiceInfoContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents NoServiceSelectedPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents SelectedServicePanel As DISMTools.ThemedPanel
+    Friend WithEvents TabPage5 As DISMTools.ThemedTabPage
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListView5 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader15 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader16 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader17 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents TextBox6 As System.Windows.Forms.TextBox
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents GetSvchostGroupsBtn As System.Windows.Forms.Button
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox14 As System.Windows.Forms.TextBox
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents ReportServiceInfoBtn As System.Windows.Forms.Button
+    Friend WithEvents TextBox6 As DISMTools.ThemedTextBox
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents GetSvchostGroupsBtn As DISMTools.ThemedButton
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents TextBox14 As DISMTools.ThemedTextBox
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents ReportServiceInfoBtn As DISMTools.ThemedButton
     Friend WithEvents ServiceInfoSFD As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents RestoreServiceBtn As System.Windows.Forms.Button
-    Friend WithEvents DeleteServiceBtn As System.Windows.Forms.Button
-    Friend WithEvents TabPage6 As System.Windows.Forms.TabPage
-    Friend WithEvents btnNoSafeModes As System.Windows.Forms.Button
-    Friend WithEvents btnAllSafeModes As System.Windows.Forms.Button
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label20 As System.Windows.Forms.Label
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents ViewAsGraphBtn As System.Windows.Forms.Button
-    Friend WithEvents Panel6 As System.Windows.Forms.Panel
-    Friend WithEvents ListView3 As System.Windows.Forms.ListView
+    Friend WithEvents RestoreServiceBtn As DISMTools.ThemedButton
+    Friend WithEvents DeleteServiceBtn As DISMTools.ThemedButton
+    Friend WithEvents TabPage6 As DISMTools.ThemedTabPage
+    Friend WithEvents btnNoSafeModes As DISMTools.ThemedButton
+    Friend WithEvents btnAllSafeModes As DISMTools.ThemedButton
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label20 As DISMTools.ThemedLabel
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents ViewAsGraphBtn As DISMTools.ThemedButton
+    Friend WithEvents Panel6 As DISMTools.ThemedPanel
+    Friend WithEvents ListView3 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader8 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader9 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader10 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Label17 As System.Windows.Forms.Label
-    Friend WithEvents ListView4 As System.Windows.Forms.ListView
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
+    Friend WithEvents ListView4 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader11 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader13 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader14 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Label18 As System.Windows.Forms.Label
+    Friend WithEvents Label18 As DISMTools.ThemedLabel
 End Class

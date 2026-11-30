@@ -8,7 +8,7 @@ Public Class FfuOptimize
 
         If TextBox1.Text = "" OrElse Not File.Exists(TextBox1.Text) Then
             DynaLog.LogMessage("The source image file has not been specified or it does not exist in the file system.")
-            MsgBox(LocalizationService.ForSection("FFU.Optimize.Messages")("Path.Image.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("FFU.Optimize.Messages")("Path.Image.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
 

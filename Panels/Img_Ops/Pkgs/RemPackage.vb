@@ -24,11 +24,11 @@ Public Class RemPackage
             ProgressPanel.pkgRemovalCount = pkgRemovalCount
             If CheckedListBox1.CheckedItems.Count <= 0 Then
                 DynaLog.LogMessage("No items have been added to the queue.")
-                MessageBox.Show(MainForm, LocalizationService.ForSection("RemPackage.Validation")("No.Packages.Selected.Message"), LocalizationService.ForSection("RemPackage.Validation")("Packages.Selected.None.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+                ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("RemPackage.Validation")("No.Packages.Selected.Message"), LocalizationService.ForSection("RemPackage.Validation")("Packages.Selected.None.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
                 Exit Sub
             Else
                 If pkgRemovalCount > 65535 Then
-                    MessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.Message"), LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.Detail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.Message"), LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.Detail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
                     Exit Sub
                 Else
                     Try
@@ -51,11 +51,11 @@ Public Class RemPackage
             ProgressPanel.pkgRemovalCount = pkgRemovalCount
             If CheckedListBox2.CheckedItems.Count <= 0 Then
                 DynaLog.LogMessage("No items have been added to the queue.")
-                MessageBox.Show(MainForm, LocalizationService.ForSection("RemPackage.Validation")("No.Packages.Selected.Message"), LocalizationService.ForSection("RemPackage.Validation")("Packages.Selected.None.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+                ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("RemPackage.Validation")("No.Packages.Selected.Message"), LocalizationService.ForSection("RemPackage.Validation")("Packages.Selected.None.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
                 Exit Sub
             Else
                 If pkgRemovalCount > 65535 Then
-                    MessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.SecondMessage"), LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.SecondDetail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+                    ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.SecondMessage"), LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.SecondDetail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
                     Exit Sub
                 Else
                     Try
@@ -179,7 +179,7 @@ Public Class RemPackage
         End Try
         If CheckedListBox2.Items.Count <= 0 Then
             DynaLog.LogMessage("There are no items in the selected folder.")
-            MsgBox(LocalizationService.ForSection("RemPackage")("Couldn.Tscan.Message"), MsgBoxStyle.OkOnly + MsgBoxStyle.Critical, LocalizationService.ForSection("RemPackage")("DISMTools.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemPackage")("Couldn.Tscan.Message"), MsgBoxStyle.OkOnly + MsgBoxStyle.Critical, LocalizationService.ForSection("RemPackage")("DISMTools.Title"))
         End If
     End Sub
 End Class

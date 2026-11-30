@@ -24,319 +24,270 @@ Partial Class NewUnattendWiz
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(NewUnattendWiz))
-        Me.SidePanel = New System.Windows.Forms.Panel()
-        Me.ExpressModeSteps = New System.Windows.Forms.Panel()
-        Me.flpWizardSteps = New System.Windows.Forms.FlowLayoutPanel()
-        Me.WizardStep1 = New DISMTools.WizardStep()
-        Me.WizardStep2 = New DISMTools.WizardStep()
-        Me.WizardStep3 = New DISMTools.WizardStep()
-        Me.WizardStep4 = New DISMTools.WizardStep()
-        Me.WizardStep5 = New DISMTools.WizardStep()
-        Me.WizardStep6 = New DISMTools.WizardStep()
-        Me.WizardStep7 = New DISMTools.WizardStep()
-        Me.WizardStep8 = New DISMTools.WizardStep()
-        Me.WizardStep9 = New DISMTools.WizardStep()
-        Me.WizardStep10 = New DISMTools.WizardStep()
-        Me.WizardStep11 = New DISMTools.WizardStep()
-        Me.WizardStep12 = New DISMTools.WizardStep()
-        Me.WizardStep13 = New DISMTools.WizardStep()
-        Me.EditorPanelTrigger = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.ExpressPanelTrigger = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.ExpressPanelContainer = New System.Windows.Forms.Panel()
-        Me.ExperimentalPanel = New System.Windows.Forms.Panel()
-        Me.StepsContainer = New System.Windows.Forms.Panel()
-        Me.UserAccountPanel = New System.Windows.Forms.Panel()
-        Me.Label34 = New System.Windows.Forms.Label()
-        Me.CheckBox6 = New System.Windows.Forms.CheckBox()
-        Me.ManualAccountPanel = New System.Windows.Forms.FlowLayoutPanel()
-        Me.UserAccountListing = New System.Windows.Forms.Panel()
-        Me.AccountsPanel = New System.Windows.Forms.TableLayoutPanel()
-        Me.DisplayNamePanel5 = New System.Windows.Forms.Panel()
-        Me.TextBox23 = New System.Windows.Forms.TextBox()
-        Me.CheckBox27 = New System.Windows.Forms.CheckBox()
-        Me.DisplayNamePanel4 = New System.Windows.Forms.Panel()
-        Me.TextBox22 = New System.Windows.Forms.TextBox()
-        Me.CheckBox26 = New System.Windows.Forms.CheckBox()
-        Me.DisplayNamePanel3 = New System.Windows.Forms.Panel()
-        Me.TextBox21 = New System.Windows.Forms.TextBox()
-        Me.CheckBox25 = New System.Windows.Forms.CheckBox()
-        Me.DisplayNamePanel2 = New System.Windows.Forms.Panel()
-        Me.TextBox20 = New System.Windows.Forms.TextBox()
-        Me.CheckBox24 = New System.Windows.Forms.CheckBox()
-        Me.TextBox17 = New System.Windows.Forms.TextBox()
-        Me.TextBox14 = New System.Windows.Forms.TextBox()
-        Me.TextBox11 = New System.Windows.Forms.TextBox()
-        Me.TextBox8 = New System.Windows.Forms.TextBox()
-        Me.Label35 = New System.Windows.Forms.Label()
-        Me.Label38 = New System.Windows.Forms.Label()
-        Me.CheckBox8 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox9 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox10 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox11 = New System.Windows.Forms.CheckBox()
-        Me.TextBox4 = New System.Windows.Forms.TextBox()
-        Me.UserListOverviewLabel = New System.Windows.Forms.Label()
-        Me.ComboBox12 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox11 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox10 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox9 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox7 = New System.Windows.Forms.ComboBox()
-        Me.Label37 = New System.Windows.Forms.Label()
-        Me.Label36 = New System.Windows.Forms.Label()
-        Me.TextBox6 = New System.Windows.Forms.TextBox()
-        Me.TextBox9 = New System.Windows.Forms.TextBox()
-        Me.TextBox12 = New System.Windows.Forms.TextBox()
-        Me.TextBox15 = New System.Windows.Forms.TextBox()
-        Me.TextBox18 = New System.Windows.Forms.TextBox()
-        Me.Label69 = New System.Windows.Forms.Label()
-        Me.DisplayNamePanel1 = New System.Windows.Forms.Panel()
-        Me.TextBox19 = New System.Windows.Forms.TextBox()
-        Me.CheckBox23 = New System.Windows.Forms.CheckBox()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.AutoLogonSettingsPanel = New System.Windows.Forms.Panel()
-        Me.TextBox5 = New System.Windows.Forms.TextBox()
-        Me.RadioButton16 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton15 = New System.Windows.Forms.RadioButton()
-        Me.CheckBox12 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox7 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox18 = New System.Windows.Forms.CheckBox()
-        Me.FillerLabel2 = New System.Windows.Forms.Label()
-        Me.UserAccountHeader = New System.Windows.Forms.Label()
-        Me.FinishPanel = New System.Windows.Forms.Panel()
-        Me.Label59 = New System.Windows.Forms.Label()
-        Me.LinkLabel7 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel6 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel4 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
-        Me.Label58 = New System.Windows.Forms.Label()
-        Me.FinishHeader = New System.Windows.Forms.Label()
-        Me.UnattendProgressPanel = New System.Windows.Forms.Panel()
-        Me.ProgressBar1 = New System.Windows.Forms.ProgressBar()
-        Me.Label57 = New System.Windows.Forms.Label()
-        Me.Label56 = New System.Windows.Forms.Label()
-        Me.UnattendProgressHeader = New System.Windows.Forms.Label()
-        Me.FinalReviewPanel = New System.Windows.Forms.Panel()
-        Me.Label54 = New System.Windows.Forms.Label()
-        Me.CheckBox17 = New System.Windows.Forms.CheckBox()
-        Me.TextBox13 = New System.Windows.Forms.TextBox()
-        Me.FinalReviewHeader = New System.Windows.Forms.Label()
-        Me.ComponentPanel = New System.Windows.Forms.Panel()
-        Me.SystemComponentPanel = New System.Windows.Forms.Panel()
-        Me.ComponentBodyPanel = New System.Windows.Forms.Panel()
-        Me.NoSpecifiedComponentsPanel = New System.Windows.Forms.Panel()
-        Me.Label65 = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.LinkLabel5 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.ComponentEditorPanel = New System.Windows.Forms.Panel()
+        Me.SidePanel = New DISMTools.ThemedPanel()
+        Me.ExpressModeSteps = New DISMTools.ThemedPanel()
+        Me.flpWizardSteps = New DISMTools.ThemedFlowLayoutPanel()
+        Me.EditorPanelTrigger = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.PictureBox2 = New DISMTools.ThemedPictureBox()
+        Me.ExpressPanelTrigger = New DISMTools.ThemedPanel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.ExpressPanelContainer = New DISMTools.ThemedPanel()
+        Me.ExperimentalPanel = New DISMTools.ThemedPanel()
+        Me.StepsContainer = New DISMTools.ThemedPanel()
+        Me.UserAccountPanel = New DISMTools.ThemedPanel()
+        Me.Label34 = New DISMTools.ThemedLabel()
+        Me.CheckBox6 = New DISMTools.ThemedCheckBox()
+        Me.ManualAccountPanel = New DISMTools.ThemedPanel()
+        Me.UserAccountContainerPanel = New DISMTools.ThemedPanel()
+        Me.DiscoveryAccountList = New DISMTools.ThemedPanel()
+        Me.AccountCardContainerPanel = New DISMTools.ThemedPanel()
+        Me.pnlAccountListOptions = New DISMTools.ThemedPanel()
+        Me.btnImportAccountSlots = New DISMTools.ThemedButton()
+        Me.btnExportAccountSlots = New DISMTools.ThemedButton()
+        Me.btnAddNewAccountCard = New DISMTools.ThemedButton()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.CheckBox7 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox18 = New DISMTools.ThemedCheckBox()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.AutoLogonSettingsPanel = New DISMTools.ThemedPanel()
+        Me.TextBox5 = New DISMTools.ThemedTextBox()
+        Me.RadioButton16 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton15 = New DISMTools.ThemedRadioButton()
+        Me.CheckBox12 = New DISMTools.ThemedCheckBox()
+        Me.FillerLabel2 = New DISMTools.ThemedLabel()
+        Me.UserAccountHeader = New DISMTools.ThemedLabel()
+        Me.FinishPanel = New DISMTools.ThemedPanel()
+        Me.Label59 = New DISMTools.ThemedLabel()
+        Me.LinkLabel7 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel6 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel4 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel3 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel2 = New DISMTools.ThemedLinkLabel()
+        Me.Label58 = New DISMTools.ThemedLabel()
+        Me.FinishHeader = New DISMTools.ThemedLabel()
+        Me.UnattendProgressPanel = New DISMTools.ThemedPanel()
+        Me.ProgressBar1 = New DISMTools.ThemedProgressBar()
+        Me.Label57 = New DISMTools.ThemedLabel()
+        Me.Label56 = New DISMTools.ThemedLabel()
+        Me.UnattendProgressHeader = New DISMTools.ThemedLabel()
+        Me.FinalReviewPanel = New DISMTools.ThemedPanel()
+        Me.Label54 = New DISMTools.ThemedLabel()
+        Me.CheckBox17 = New DISMTools.ThemedCheckBox()
+        Me.TextBox13 = New DISMTools.ThemedTextBox()
+        Me.FinalReviewHeader = New DISMTools.ThemedLabel()
+        Me.ComponentPanel = New DISMTools.ThemedPanel()
+        Me.SystemComponentPanel = New DISMTools.ThemedPanel()
+        Me.ComponentBodyPanel = New DISMTools.ThemedPanel()
+        Me.NoSpecifiedComponentsPanel = New DISMTools.ThemedPanel()
+        Me.Label65 = New DISMTools.ThemedLabel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.LinkLabel5 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox4 = New DISMTools.ThemedPictureBox()
+        Me.ComponentEditorPanel = New DISMTools.ThemedPanel()
         Me.Scintilla4 = New ScintillaNET.Scintilla()
-        Me.CompConfigPanel = New System.Windows.Forms.TableLayoutPanel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.ComboBox15 = New System.Windows.Forms.ComboBox()
-        Me.Label64 = New System.Windows.Forms.Label()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.ComboBox14 = New System.Windows.Forms.ComboBox()
-        Me.Label61 = New System.Windows.Forms.Label()
-        Me.ComponentSwitcherPanel = New System.Windows.Forms.Panel()
-        Me.Button10 = New System.Windows.Forms.Button()
-        Me.Button8 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
-        Me.Button11 = New System.Windows.Forms.Button()
-        Me.Button9 = New System.Windows.Forms.Button()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.Label60 = New System.Windows.Forms.Label()
-        Me.LinkLabel9 = New System.Windows.Forms.LinkLabel()
-        Me.Label52 = New System.Windows.Forms.Label()
-        Me.ComponentHeader = New System.Windows.Forms.Label()
-        Me.PostInstallPanel = New System.Windows.Forms.Panel()
-        Me.CheckBox22 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox20 = New System.Windows.Forms.CheckBox()
-        Me.ScriptEditorContainerPanel = New System.Windows.Forms.Panel()
-        Me.ScriptEditContainer = New System.Windows.Forms.Panel()
-        Me.ScriptEditorPanel = New System.Windows.Forms.Panel()
+        Me.CompConfigPanel = New DISMTools.ThemedTableLayoutPanel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.ComboBox15 = New DISMTools.ThemedComboBox()
+        Me.Label64 = New DISMTools.ThemedLabel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.ComboBox14 = New DISMTools.ThemedComboBox()
+        Me.Label61 = New DISMTools.ThemedLabel()
+        Me.ComponentSwitcherPanel = New DISMTools.ThemedPanel()
+        Me.Button10 = New DISMTools.ThemedButton()
+        Me.Button8 = New DISMTools.ThemedButton()
+        Me.Button7 = New DISMTools.ThemedButton()
+        Me.Button11 = New DISMTools.ThemedButton()
+        Me.Button9 = New DISMTools.ThemedButton()
+        Me.Button6 = New DISMTools.ThemedButton()
+        Me.Label60 = New DISMTools.ThemedLabel()
+        Me.LinkLabel9 = New DISMTools.ThemedLinkLabel()
+        Me.Label52 = New DISMTools.ThemedLabel()
+        Me.ComponentHeader = New DISMTools.ThemedLabel()
+        Me.PostInstallPanel = New DISMTools.ThemedPanel()
+        Me.CheckBox22 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox20 = New DISMTools.ThemedCheckBox()
+        Me.ScriptEditorContainerPanel = New DISMTools.ThemedPanel()
+        Me.ScriptEditContainer = New DISMTools.ThemedPanel()
+        Me.ScriptEditorPanel = New DISMTools.ThemedPanel()
         Me.Scintilla3 = New ScintillaNET.Scintilla()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Button20 = New System.Windows.Forms.Button()
-        Me.Button19 = New System.Windows.Forms.Button()
-        Me.ComboBox16 = New System.Windows.Forms.ComboBox()
-        Me.Label67 = New System.Windows.Forms.Label()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.NoSpecifiedScriptsPanel = New System.Windows.Forms.Panel()
-        Me.Label68 = New System.Windows.Forms.Label()
-        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Button23 = New System.Windows.Forms.Button()
-        Me.Button13 = New System.Windows.Forms.Button()
-        Me.Button14 = New System.Windows.Forms.Button()
-        Me.Button15 = New System.Windows.Forms.Button()
-        Me.Button16 = New System.Windows.Forms.Button()
-        Me.Button17 = New System.Windows.Forms.Button()
-        Me.Button18 = New System.Windows.Forms.Button()
-        Me.Label66 = New System.Windows.Forms.Label()
-        Me.ScriptStagePanel = New System.Windows.Forms.Panel()
-        Me.FlowLayoutPanel1 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.StageEditorDescriptionLabel = New System.Windows.Forms.Label()
-        Me.StageLink1 = New System.Windows.Forms.LinkLabel()
-        Me.StageLink2 = New System.Windows.Forms.LinkLabel()
-        Me.StageLink3 = New System.Windows.Forms.LinkLabel()
-        Me.Label51 = New System.Windows.Forms.Label()
-        Me.PostInstallHeader = New System.Windows.Forms.Label()
-        Me.SystemTelemetryPanel = New System.Windows.Forms.Panel()
-        Me.TelemetryOptionsPanel = New System.Windows.Forms.Panel()
-        Me.RadioButton27 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton26 = New System.Windows.Forms.RadioButton()
-        Me.CheckBox16 = New System.Windows.Forms.CheckBox()
-        Me.SystemTelemetryHeader = New System.Windows.Forms.Label()
-        Me.NetworkConnectionPanel = New System.Windows.Forms.Panel()
-        Me.ManualNetworkConfigPanel = New System.Windows.Forms.FlowLayoutPanel()
-        Me.RadioButton25 = New System.Windows.Forms.RadioButton()
-        Me.WirelessNetworkSettingsPanel = New System.Windows.Forms.Panel()
-        Me.LinkLabel8 = New System.Windows.Forms.LinkLabel()
-        Me.ComboBox13 = New System.Windows.Forms.ComboBox()
-        Me.TextBox10 = New System.Windows.Forms.TextBox()
-        Me.TextBox7 = New System.Windows.Forms.TextBox()
-        Me.CheckBox15 = New System.Windows.Forms.CheckBox()
-        Me.Label49 = New System.Windows.Forms.Label()
-        Me.Label48 = New System.Windows.Forms.Label()
-        Me.Label50 = New System.Windows.Forms.Label()
-        Me.Label47 = New System.Windows.Forms.Label()
-        Me.RadioButton30 = New System.Windows.Forms.RadioButton()
-        Me.Label55 = New System.Windows.Forms.Label()
-        Me.Label53 = New System.Windows.Forms.Label()
-        Me.CheckBox14 = New System.Windows.Forms.CheckBox()
-        Me.NetworkConnectionHeader = New System.Windows.Forms.Label()
-        Me.VirtualMachinePanel = New System.Windows.Forms.Panel()
-        Me.VMProviderPanel = New System.Windows.Forms.Panel()
-        Me.Label46 = New System.Windows.Forms.Label()
-        Me.ComboBox8 = New System.Windows.Forms.ComboBox()
-        Me.Label45 = New System.Windows.Forms.Label()
-        Me.RadioButton24 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton23 = New System.Windows.Forms.RadioButton()
-        Me.VirtualMachineHeader = New System.Windows.Forms.Label()
-        Me.AccountLockoutPanel = New System.Windows.Forms.Panel()
-        Me.Label44 = New System.Windows.Forms.Label()
-        Me.EnabledAccountLockoutPanel = New System.Windows.Forms.Panel()
-        Me.AccountLockoutParametersPanel = New System.Windows.Forms.Panel()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label43 = New System.Windows.Forms.Label()
-        Me.NumericUpDown8 = New System.Windows.Forms.NumericUpDown()
-        Me.Label40 = New System.Windows.Forms.Label()
-        Me.NumericUpDown6 = New System.Windows.Forms.NumericUpDown()
-        Me.Label42 = New System.Windows.Forms.Label()
-        Me.NumericUpDown7 = New System.Windows.Forms.NumericUpDown()
-        Me.RadioButton22 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton21 = New System.Windows.Forms.RadioButton()
-        Me.CheckBox13 = New System.Windows.Forms.CheckBox()
-        Me.AccountLockdownHeader = New System.Windows.Forms.Label()
-        Me.PWExpirationPanel = New System.Windows.Forms.Panel()
-        Me.AutoExpirationPanel = New System.Windows.Forms.Panel()
-        Me.TimedExpirationPanel = New System.Windows.Forms.Panel()
-        Me.Label39 = New System.Windows.Forms.Label()
-        Me.NumericUpDown5 = New System.Windows.Forms.NumericUpDown()
-        Me.RadioButton20 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton19 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton18 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton17 = New System.Windows.Forms.RadioButton()
-        Me.PWExpirationHeader = New System.Windows.Forms.Label()
-        Me.ProductKeyPanel = New System.Windows.Forms.Panel()
-        Me.CheckBox21 = New System.Windows.Forms.CheckBox()
-        Me.ManualProductKeyOptionsPanel = New System.Windows.Forms.Panel()
-        Me.ManualKeyPanel = New System.Windows.Forms.Panel()
-        Me.KeyVerifyWarningPanel = New System.Windows.Forms.Panel()
-        Me.Label32 = New System.Windows.Forms.Label()
-        Me.Label31 = New System.Windows.Forms.Label()
-        Me.Label33 = New System.Windows.Forms.Label()
-        Me.Label30 = New System.Windows.Forms.Label()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.GenericKeyPanel = New System.Windows.Forms.Panel()
-        Me.Button21 = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Label29 = New System.Windows.Forms.Label()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.ComboBox6 = New System.Windows.Forms.ComboBox()
-        Me.Label28 = New System.Windows.Forms.Label()
-        Me.Label27 = New System.Windows.Forms.Label()
-        Me.RadioButton14 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton13 = New System.Windows.Forms.RadioButton()
-        Me.ProductKeyHeader = New System.Windows.Forms.Label()
-        Me.DiskConfigurationPanel = New System.Windows.Forms.Panel()
-        Me.AutoDiskConfigPanel = New System.Windows.Forms.Panel()
-        Me.RESizePanel = New System.Windows.Forms.Panel()
-        Me.NumericUpDown2 = New System.Windows.Forms.NumericUpDown()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.CheckBox5 = New System.Windows.Forms.CheckBox()
-        Me.PartTablePanel = New System.Windows.Forms.Panel()
-        Me.ESPPanel = New System.Windows.Forms.Panel()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
-        Me.Label22 = New System.Windows.Forms.Label()
-        Me.RadioButton8 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton7 = New System.Windows.Forms.RadioButton()
-        Me.Label21 = New System.Windows.Forms.Label()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.CheckBox4 = New System.Windows.Forms.CheckBox()
-        Me.DiskConfigurationHeader = New System.Windows.Forms.Label()
-        Me.TimeZonePanel = New System.Windows.Forms.Panel()
-        Me.TimeZoneSettings = New System.Windows.Forms.Panel()
-        Me.CurrentTimeSelTZ = New System.Windows.Forms.Label()
-        Me.CurrentTimeUTC = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.ComboBox5 = New System.Windows.Forms.ComboBox()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.RadioButton4 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton3 = New System.Windows.Forms.RadioButton()
-        Me.TimeZoneHeader = New System.Windows.Forms.Label()
-        Me.SysConfigPanel = New System.Windows.Forms.Panel()
-        Me.CheckedListBox1 = New System.Windows.Forms.CheckedListBox()
-        Me.CheckBox19 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.Label62 = New System.Windows.Forms.Label()
-        Me.ComputerNamePanel = New System.Windows.Forms.Panel()
-        Me.ScriptedComputerNamePanel = New System.Windows.Forms.Panel()
-        Me.TextBox16 = New System.Windows.Forms.TextBox()
-        Me.RadioButton29 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton28 = New System.Windows.Forms.RadioButton()
-        Me.ManualComputerNamePanel = New System.Windows.Forms.Panel()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.Label63 = New System.Windows.Forms.Label()
-        Me.WinSVSettingsPanel = New System.Windows.Forms.Panel()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.SysConfigHeader = New System.Windows.Forms.Label()
-        Me.RegionalSettingsPanel = New System.Windows.Forms.Panel()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.RegionalSettings = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.ComboBox4 = New System.Windows.Forms.ComboBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Button22 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.RegionalSettingsHeader = New System.Windows.Forms.Label()
-        Me.WelcomePanel = New System.Windows.Forms.Panel()
-        Me.LinkLabel10 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.WelcomeHeader = New System.Windows.Forms.Label()
-        Me.WelcomeDesc = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.EditorPanelContainer = New System.Windows.Forms.Panel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Button20 = New DISMTools.ThemedButton()
+        Me.Button19 = New DISMTools.ThemedButton()
+        Me.ComboBox16 = New DISMTools.ThemedComboBox()
+        Me.Label67 = New DISMTools.ThemedLabel()
+        Me.Button4 = New DISMTools.ThemedButton()
+        Me.NoSpecifiedScriptsPanel = New DISMTools.ThemedPanel()
+        Me.Label68 = New DISMTools.ThemedLabel()
+        Me.PictureBox5 = New DISMTools.ThemedPictureBox()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Button23 = New DISMTools.ThemedButton()
+        Me.Button13 = New DISMTools.ThemedButton()
+        Me.Button14 = New DISMTools.ThemedButton()
+        Me.Button15 = New DISMTools.ThemedButton()
+        Me.Button16 = New DISMTools.ThemedButton()
+        Me.Button17 = New DISMTools.ThemedButton()
+        Me.Button18 = New DISMTools.ThemedButton()
+        Me.Label66 = New DISMTools.ThemedLabel()
+        Me.ScriptStagePanel = New DISMTools.ThemedPanel()
+        Me.FlowLayoutPanel1 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.StageEditorDescriptionLabel = New DISMTools.ThemedLabel()
+        Me.StageLink1 = New DISMTools.ThemedLinkLabel()
+        Me.StageLink2 = New DISMTools.ThemedLinkLabel()
+        Me.StageLink3 = New DISMTools.ThemedLinkLabel()
+        Me.Label51 = New DISMTools.ThemedLabel()
+        Me.PostInstallHeader = New DISMTools.ThemedLabel()
+        Me.SystemTelemetryPanel = New DISMTools.ThemedPanel()
+        Me.TelemetryOptionsPanel = New DISMTools.ThemedPanel()
+        Me.RadioButton27 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton26 = New DISMTools.ThemedRadioButton()
+        Me.CheckBox16 = New DISMTools.ThemedCheckBox()
+        Me.SystemTelemetryHeader = New DISMTools.ThemedLabel()
+        Me.NetworkConnectionPanel = New DISMTools.ThemedPanel()
+        Me.ManualNetworkConfigPanel = New DISMTools.ThemedFlowLayoutPanel()
+        Me.RadioButton25 = New DISMTools.ThemedRadioButton()
+        Me.WirelessNetworkSettingsPanel = New DISMTools.ThemedPanel()
+        Me.LinkLabel8 = New DISMTools.ThemedLinkLabel()
+        Me.ComboBox13 = New DISMTools.ThemedComboBox()
+        Me.TextBox10 = New DISMTools.ThemedTextBox()
+        Me.TextBox7 = New DISMTools.ThemedTextBox()
+        Me.CheckBox15 = New DISMTools.ThemedCheckBox()
+        Me.Label49 = New DISMTools.ThemedLabel()
+        Me.Label48 = New DISMTools.ThemedLabel()
+        Me.Label50 = New DISMTools.ThemedLabel()
+        Me.Label47 = New DISMTools.ThemedLabel()
+        Me.RadioButton30 = New DISMTools.ThemedRadioButton()
+        Me.Label55 = New DISMTools.ThemedLabel()
+        Me.Label53 = New DISMTools.ThemedLabel()
+        Me.CheckBox14 = New DISMTools.ThemedCheckBox()
+        Me.NetworkConnectionHeader = New DISMTools.ThemedLabel()
+        Me.VirtualMachinePanel = New DISMTools.ThemedPanel()
+        Me.VMProviderPanel = New DISMTools.ThemedPanel()
+        Me.Label46 = New DISMTools.ThemedLabel()
+        Me.ComboBox8 = New DISMTools.ThemedComboBox()
+        Me.Label45 = New DISMTools.ThemedLabel()
+        Me.RadioButton24 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton23 = New DISMTools.ThemedRadioButton()
+        Me.VirtualMachineHeader = New DISMTools.ThemedLabel()
+        Me.AccountLockoutPanel = New DISMTools.ThemedPanel()
+        Me.Label44 = New DISMTools.ThemedLabel()
+        Me.EnabledAccountLockoutPanel = New DISMTools.ThemedPanel()
+        Me.AccountLockoutParametersPanel = New DISMTools.ThemedPanel()
+        Me.Label41 = New DISMTools.ThemedLabel()
+        Me.Label43 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown8 = New DISMTools.ThemedNumericUpDown()
+        Me.Label40 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown6 = New DISMTools.ThemedNumericUpDown()
+        Me.Label42 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown7 = New DISMTools.ThemedNumericUpDown()
+        Me.RadioButton22 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton21 = New DISMTools.ThemedRadioButton()
+        Me.CheckBox13 = New DISMTools.ThemedCheckBox()
+        Me.AccountLockdownHeader = New DISMTools.ThemedLabel()
+        Me.PWExpirationPanel = New DISMTools.ThemedPanel()
+        Me.AutoExpirationPanel = New DISMTools.ThemedPanel()
+        Me.TimedExpirationPanel = New DISMTools.ThemedPanel()
+        Me.Label39 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown5 = New DISMTools.ThemedNumericUpDown()
+        Me.RadioButton20 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton19 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton18 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton17 = New DISMTools.ThemedRadioButton()
+        Me.PWExpirationHeader = New DISMTools.ThemedLabel()
+        Me.ProductKeyPanel = New DISMTools.ThemedPanel()
+        Me.CheckBox21 = New DISMTools.ThemedCheckBox()
+        Me.ManualProductKeyOptionsPanel = New DISMTools.ThemedPanel()
+        Me.ManualKeyPanel = New DISMTools.ThemedPanel()
+        Me.KeyVerifyWarningPanel = New DISMTools.ThemedPanel()
+        Me.Label32 = New DISMTools.ThemedLabel()
+        Me.Label31 = New DISMTools.ThemedLabel()
+        Me.Label33 = New DISMTools.ThemedLabel()
+        Me.Label30 = New DISMTools.ThemedLabel()
+        Me.TextBox3 = New DISMTools.ThemedTextBox()
+        Me.GenericKeyPanel = New DISMTools.ThemedPanel()
+        Me.Button21 = New DISMTools.ThemedButton()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Label29 = New DISMTools.ThemedLabel()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.ComboBox6 = New DISMTools.ThemedComboBox()
+        Me.Label28 = New DISMTools.ThemedLabel()
+        Me.Label27 = New DISMTools.ThemedLabel()
+        Me.RadioButton14 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton13 = New DISMTools.ThemedRadioButton()
+        Me.ProductKeyHeader = New DISMTools.ThemedLabel()
+        Me.DiskConfigurationPanel = New DISMTools.ThemedPanel()
+        Me.AutoDiskConfigPanel = New DISMTools.ThemedPanel()
+        Me.RESizePanel = New DISMTools.ThemedPanel()
+        Me.NumericUpDown2 = New DISMTools.ThemedNumericUpDown()
+        Me.Label23 = New DISMTools.ThemedLabel()
+        Me.CheckBox5 = New DISMTools.ThemedCheckBox()
+        Me.PartTablePanel = New DISMTools.ThemedPanel()
+        Me.ESPPanel = New DISMTools.ThemedPanel()
+        Me.NumericUpDown1 = New DISMTools.ThemedNumericUpDown()
+        Me.Label22 = New DISMTools.ThemedLabel()
+        Me.RadioButton8 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton7 = New DISMTools.ThemedRadioButton()
+        Me.Label21 = New DISMTools.ThemedLabel()
+        Me.Label20 = New DISMTools.ThemedLabel()
+        Me.CheckBox4 = New DISMTools.ThemedCheckBox()
+        Me.DiskConfigurationHeader = New DISMTools.ThemedLabel()
+        Me.TimeZonePanel = New DISMTools.ThemedPanel()
+        Me.TimeZoneSettings = New DISMTools.ThemedPanel()
+        Me.CurrentTimeSelTZ = New DISMTools.ThemedLabel()
+        Me.CurrentTimeUTC = New DISMTools.ThemedLabel()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.Label18 = New DISMTools.ThemedLabel()
+        Me.ComboBox5 = New DISMTools.ThemedComboBox()
+        Me.Label17 = New DISMTools.ThemedLabel()
+        Me.RadioButton4 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton3 = New DISMTools.ThemedRadioButton()
+        Me.TimeZoneHeader = New DISMTools.ThemedLabel()
+        Me.SysConfigPanel = New DISMTools.ThemedPanel()
+        Me.CheckedListBox1 = New DISMTools.ThemedCheckedListBox()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.ComputerNamePanel = New DISMTools.ThemedPanel()
+        Me.ScriptedComputerNamePanel = New DISMTools.ThemedPanel()
+        Me.TextBox16 = New DISMTools.ThemedTextBox()
+        Me.RadioButton29 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton28 = New DISMTools.ThemedRadioButton()
+        Me.ManualComputerNamePanel = New DISMTools.ThemedPanel()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.Label63 = New DISMTools.ThemedLabel()
+        Me.WinSVSettingsPanel = New DISMTools.ThemedPanel()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.SysConfigHeader = New DISMTools.ThemedLabel()
+        Me.RegionalSettingsPanel = New DISMTools.ThemedPanel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.RegionalSettings = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.ComboBox4 = New DISMTools.ThemedComboBox()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.ComboBox3 = New DISMTools.ThemedComboBox()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.ComboBox2 = New DISMTools.ThemedComboBox()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Button22 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.RadioButton2 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton1 = New DISMTools.ThemedRadioButton()
+        Me.RegionalSettingsHeader = New DISMTools.ThemedLabel()
+        Me.WelcomePanel = New DISMTools.ThemedPanel()
+        Me.LinkLabel10 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.WelcomeHeader = New DISMTools.ThemedLabel()
+        Me.WelcomeDesc = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.EditorPanelContainer = New DISMTools.ThemedPanel()
         Me.Scintilla1 = New ScintillaNET.Scintilla()
         Me.DarkToolStrip1 = New DarkUI.Controls.DarkToolStrip()
         Me.ToolStripButton2 = New System.Windows.Forms.ToolStripButton()
@@ -350,18 +301,18 @@ Partial Class NewUnattendWiz
         Me.ToolStripSeparator6 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripButton6 = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripButton1 = New System.Windows.Forms.ToolStripButton()
-        Me.HeaderPanel = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
-        Me.FooterContainer = New System.Windows.Forms.Panel()
-        Me.ExpressPanelFooter = New System.Windows.Forms.Panel()
-        Me.Button12 = New System.Windows.Forms.Button()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Back_Button = New System.Windows.Forms.Button()
-        Me.Next_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Help_Button = New System.Windows.Forms.Button()
+        Me.HeaderPanel = New DISMTools.ThemedPanel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.PictureBox3 = New DISMTools.ThemedPictureBox()
+        Me.FooterContainer = New DISMTools.ThemedPanel()
+        Me.ExpressPanelFooter = New DISMTools.ThemedPanel()
+        Me.Button12 = New DISMTools.ThemedButton()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Back_Button = New DISMTools.ThemedButton()
+        Me.Next_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Help_Button = New DISMTools.ThemedButton()
         Me.TimeZonePageTimer = New System.Windows.Forms.Timer(Me.components)
         Me.UnattendGeneratorBW = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
@@ -373,6 +324,21 @@ Partial Class NewUnattendWiz
         Me.ScriptEditorOFD = New System.Windows.Forms.OpenFileDialog()
         Me.CPUnattendGenFBD = New System.Windows.Forms.FolderBrowserDialog()
         Me.OpenFileDialog2 = New System.Windows.Forms.OpenFileDialog()
+        Me.sfdExportedAccountSlots = New System.Windows.Forms.SaveFileDialog()
+        Me.ofdExportedAccountSlots = New System.Windows.Forms.OpenFileDialog()
+        Me.WizardStep1 = New DISMTools.WizardStep()
+        Me.WizardStep2 = New DISMTools.WizardStep()
+        Me.WizardStep3 = New DISMTools.WizardStep()
+        Me.WizardStep4 = New DISMTools.WizardStep()
+        Me.WizardStep5 = New DISMTools.WizardStep()
+        Me.WizardStep6 = New DISMTools.WizardStep()
+        Me.WizardStep7 = New DISMTools.WizardStep()
+        Me.WizardStep8 = New DISMTools.WizardStep()
+        Me.WizardStep9 = New DISMTools.WizardStep()
+        Me.WizardStep10 = New DISMTools.WizardStep()
+        Me.WizardStep11 = New DISMTools.WizardStep()
+        Me.WizardStep12 = New DISMTools.WizardStep()
+        Me.WizardStep13 = New DISMTools.WizardStep()
         Me.SidePanel.SuspendLayout()
         Me.ExpressModeSteps.SuspendLayout()
         Me.flpWizardSteps.SuspendLayout()
@@ -385,13 +351,10 @@ Partial Class NewUnattendWiz
         Me.StepsContainer.SuspendLayout()
         Me.UserAccountPanel.SuspendLayout()
         Me.ManualAccountPanel.SuspendLayout()
-        Me.UserAccountListing.SuspendLayout()
-        Me.AccountsPanel.SuspendLayout()
-        Me.DisplayNamePanel5.SuspendLayout()
-        Me.DisplayNamePanel4.SuspendLayout()
-        Me.DisplayNamePanel3.SuspendLayout()
-        Me.DisplayNamePanel2.SuspendLayout()
-        Me.DisplayNamePanel1.SuspendLayout()
+        Me.UserAccountContainerPanel.SuspendLayout()
+        Me.DiscoveryAccountList.SuspendLayout()
+        Me.pnlAccountListOptions.SuspendLayout()
+        Me.Panel4.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         Me.AutoLogonSettingsPanel.SuspendLayout()
         Me.FinishPanel.SuspendLayout()
@@ -511,136 +474,6 @@ Partial Class NewUnattendWiz
         Me.flpWizardSteps.Name = "flpWizardSteps"
         Me.flpWizardSteps.Size = New System.Drawing.Size(244, 589)
         Me.flpWizardSteps.TabIndex = 1
-        '
-        'WizardStep1
-        '
-        Me.WizardStep1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep1.Location = New System.Drawing.Point(3, 3)
-        Me.WizardStep1.Name = "WizardStep1"
-        Me.WizardStep1.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep1.TabIndex = 0
-        Me.WizardStep1.WizardStepIsActive = False
-        Me.WizardStep1.WizardStepName = "Step"
-        '
-        'WizardStep2
-        '
-        Me.WizardStep2.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep2.Location = New System.Drawing.Point(3, 37)
-        Me.WizardStep2.Name = "WizardStep2"
-        Me.WizardStep2.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep2.TabIndex = 1
-        Me.WizardStep2.WizardStepIsActive = False
-        Me.WizardStep2.WizardStepName = "Step"
-        '
-        'WizardStep3
-        '
-        Me.WizardStep3.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep3.Location = New System.Drawing.Point(3, 71)
-        Me.WizardStep3.Name = "WizardStep3"
-        Me.WizardStep3.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep3.TabIndex = 2
-        Me.WizardStep3.WizardStepIsActive = False
-        Me.WizardStep3.WizardStepName = "Step"
-        '
-        'WizardStep4
-        '
-        Me.WizardStep4.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep4.Location = New System.Drawing.Point(3, 105)
-        Me.WizardStep4.Name = "WizardStep4"
-        Me.WizardStep4.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep4.TabIndex = 3
-        Me.WizardStep4.WizardStepIsActive = False
-        Me.WizardStep4.WizardStepName = "Step"
-        '
-        'WizardStep5
-        '
-        Me.WizardStep5.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep5.Location = New System.Drawing.Point(3, 139)
-        Me.WizardStep5.Name = "WizardStep5"
-        Me.WizardStep5.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep5.TabIndex = 4
-        Me.WizardStep5.WizardStepIsActive = False
-        Me.WizardStep5.WizardStepName = "Step"
-        '
-        'WizardStep6
-        '
-        Me.WizardStep6.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep6.Location = New System.Drawing.Point(3, 173)
-        Me.WizardStep6.Name = "WizardStep6"
-        Me.WizardStep6.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep6.TabIndex = 5
-        Me.WizardStep6.WizardStepIsActive = False
-        Me.WizardStep6.WizardStepName = "Step"
-        '
-        'WizardStep7
-        '
-        Me.WizardStep7.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep7.Location = New System.Drawing.Point(3, 207)
-        Me.WizardStep7.Name = "WizardStep7"
-        Me.WizardStep7.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep7.TabIndex = 6
-        Me.WizardStep7.WizardStepIsActive = False
-        Me.WizardStep7.WizardStepName = "Step"
-        '
-        'WizardStep8
-        '
-        Me.WizardStep8.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep8.Location = New System.Drawing.Point(3, 241)
-        Me.WizardStep8.Name = "WizardStep8"
-        Me.WizardStep8.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep8.TabIndex = 7
-        Me.WizardStep8.WizardStepIsActive = False
-        Me.WizardStep8.WizardStepName = "Step"
-        '
-        'WizardStep9
-        '
-        Me.WizardStep9.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep9.Location = New System.Drawing.Point(3, 275)
-        Me.WizardStep9.Name = "WizardStep9"
-        Me.WizardStep9.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep9.TabIndex = 8
-        Me.WizardStep9.WizardStepIsActive = False
-        Me.WizardStep9.WizardStepName = "Step"
-        '
-        'WizardStep10
-        '
-        Me.WizardStep10.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep10.Location = New System.Drawing.Point(3, 309)
-        Me.WizardStep10.Name = "WizardStep10"
-        Me.WizardStep10.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep10.TabIndex = 9
-        Me.WizardStep10.WizardStepIsActive = False
-        Me.WizardStep10.WizardStepName = "Step"
-        '
-        'WizardStep11
-        '
-        Me.WizardStep11.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep11.Location = New System.Drawing.Point(3, 343)
-        Me.WizardStep11.Name = "WizardStep11"
-        Me.WizardStep11.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep11.TabIndex = 10
-        Me.WizardStep11.WizardStepIsActive = False
-        Me.WizardStep11.WizardStepName = "Step"
-        '
-        'WizardStep12
-        '
-        Me.WizardStep12.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep12.Location = New System.Drawing.Point(3, 377)
-        Me.WizardStep12.Name = "WizardStep12"
-        Me.WizardStep12.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep12.TabIndex = 11
-        Me.WizardStep12.WizardStepIsActive = False
-        Me.WizardStep12.WizardStepName = "Step"
-        '
-        'WizardStep13
-        '
-        Me.WizardStep13.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.WizardStep13.Location = New System.Drawing.Point(3, 411)
-        Me.WizardStep13.Name = "WizardStep13"
-        Me.WizardStep13.Size = New System.Drawing.Size(244, 28)
-        Me.WizardStep13.TabIndex = 12
-        Me.WizardStep13.WizardStepIsActive = False
-        Me.WizardStep13.WizardStepName = "Step"
         '
         'EditorPanelTrigger
         '
@@ -789,515 +622,124 @@ Partial Class NewUnattendWiz
         Me.ManualAccountPanel.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ManualAccountPanel.AutoScroll = True
-        Me.ManualAccountPanel.Controls.Add(Me.UserAccountListing)
-        Me.ManualAccountPanel.Controls.Add(Me.GroupBox1)
-        Me.ManualAccountPanel.Controls.Add(Me.CheckBox7)
-        Me.ManualAccountPanel.Controls.Add(Me.CheckBox18)
-        Me.ManualAccountPanel.Enabled = False
-        Me.ManualAccountPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown
+        Me.ManualAccountPanel.Controls.Add(Me.UserAccountContainerPanel)
+        Me.ManualAccountPanel.Controls.Add(Me.Panel4)
         Me.ManualAccountPanel.Location = New System.Drawing.Point(65, 71)
         Me.ManualAccountPanel.Name = "ManualAccountPanel"
-        Me.ManualAccountPanel.Padding = New System.Windows.Forms.Padding(4, 6, 0, 0)
         Me.ManualAccountPanel.Size = New System.Drawing.Size(878, 425)
-        Me.ManualAccountPanel.TabIndex = 9
-        Me.ManualAccountPanel.WrapContents = False
-        '
-        'UserAccountListing
-        '
-        Me.UserAccountListing.Controls.Add(Me.AccountsPanel)
-        Me.UserAccountListing.Location = New System.Drawing.Point(7, 9)
-        Me.UserAccountListing.Name = "UserAccountListing"
-        Me.UserAccountListing.Size = New System.Drawing.Size(829, 153)
-        Me.UserAccountListing.TabIndex = 2
-        '
-        'AccountsPanel
-        '
-        Me.AccountsPanel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.AccountsPanel.CellBorderStyle = System.Windows.Forms.TableLayoutPanelCellBorderStyle.[Single]
-        Me.AccountsPanel.ColumnCount = 5
-        Me.AccountsPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0!))
-        Me.AccountsPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0!))
-        Me.AccountsPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0!))
-        Me.AccountsPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0!))
-        Me.AccountsPanel.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20.0!))
-        Me.AccountsPanel.Controls.Add(Me.DisplayNamePanel5, 2, 5)
-        Me.AccountsPanel.Controls.Add(Me.DisplayNamePanel4, 2, 4)
-        Me.AccountsPanel.Controls.Add(Me.DisplayNamePanel3, 2, 3)
-        Me.AccountsPanel.Controls.Add(Me.DisplayNamePanel2, 2, 2)
-        Me.AccountsPanel.Controls.Add(Me.TextBox17, 1, 5)
-        Me.AccountsPanel.Controls.Add(Me.TextBox14, 1, 4)
-        Me.AccountsPanel.Controls.Add(Me.TextBox11, 1, 3)
-        Me.AccountsPanel.Controls.Add(Me.TextBox8, 1, 2)
-        Me.AccountsPanel.Controls.Add(Me.Label35, 1, 0)
-        Me.AccountsPanel.Controls.Add(Me.Label38, 0, 1)
-        Me.AccountsPanel.Controls.Add(Me.CheckBox8, 0, 2)
-        Me.AccountsPanel.Controls.Add(Me.CheckBox9, 0, 3)
-        Me.AccountsPanel.Controls.Add(Me.CheckBox10, 0, 4)
-        Me.AccountsPanel.Controls.Add(Me.CheckBox11, 0, 5)
-        Me.AccountsPanel.Controls.Add(Me.TextBox4, 1, 1)
-        Me.AccountsPanel.Controls.Add(Me.UserListOverviewLabel, 0, 0)
-        Me.AccountsPanel.Controls.Add(Me.ComboBox12, 4, 5)
-        Me.AccountsPanel.Controls.Add(Me.ComboBox11, 4, 4)
-        Me.AccountsPanel.Controls.Add(Me.ComboBox10, 4, 3)
-        Me.AccountsPanel.Controls.Add(Me.ComboBox9, 4, 2)
-        Me.AccountsPanel.Controls.Add(Me.ComboBox7, 4, 1)
-        Me.AccountsPanel.Controls.Add(Me.Label37, 4, 0)
-        Me.AccountsPanel.Controls.Add(Me.Label36, 3, 0)
-        Me.AccountsPanel.Controls.Add(Me.TextBox6, 3, 1)
-        Me.AccountsPanel.Controls.Add(Me.TextBox9, 3, 2)
-        Me.AccountsPanel.Controls.Add(Me.TextBox12, 3, 3)
-        Me.AccountsPanel.Controls.Add(Me.TextBox15, 3, 4)
-        Me.AccountsPanel.Controls.Add(Me.TextBox18, 3, 5)
-        Me.AccountsPanel.Controls.Add(Me.Label69, 2, 0)
-        Me.AccountsPanel.Controls.Add(Me.DisplayNamePanel1, 2, 1)
-        Me.AccountsPanel.Location = New System.Drawing.Point(0, 0)
-        Me.AccountsPanel.Name = "AccountsPanel"
-        Me.AccountsPanel.RowCount = 6
-        Me.AccountsPanel.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.6666698!))
-        Me.AccountsPanel.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.6666698!))
-        Me.AccountsPanel.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.6666698!))
-        Me.AccountsPanel.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.6666698!))
-        Me.AccountsPanel.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.6666698!))
-        Me.AccountsPanel.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.6666698!))
-        Me.AccountsPanel.Size = New System.Drawing.Size(829, 153)
-        Me.AccountsPanel.TabIndex = 0
-        '
-        'DisplayNamePanel5
-        '
-        Me.DisplayNamePanel5.Controls.Add(Me.TextBox23)
-        Me.DisplayNamePanel5.Controls.Add(Me.CheckBox27)
-        Me.DisplayNamePanel5.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.DisplayNamePanel5.Enabled = False
-        Me.DisplayNamePanel5.Location = New System.Drawing.Point(331, 126)
-        Me.DisplayNamePanel5.Margin = New System.Windows.Forms.Padding(0)
-        Me.DisplayNamePanel5.Name = "DisplayNamePanel5"
-        Me.DisplayNamePanel5.Size = New System.Drawing.Size(164, 26)
-        Me.DisplayNamePanel5.TabIndex = 30
-        '
-        'TextBox23
-        '
-        Me.TextBox23.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox23.Enabled = False
-        Me.TextBox23.Location = New System.Drawing.Point(23, 0)
-        Me.TextBox23.MaxLength = 256
-        Me.TextBox23.Name = "TextBox23"
-        Me.TextBox23.Size = New System.Drawing.Size(141, 21)
-        Me.TextBox23.TabIndex = 5
-        '
-        'CheckBox27
-        '
-        Me.CheckBox27.AutoSize = True
-        Me.CheckBox27.Dock = System.Windows.Forms.DockStyle.Left
-        Me.CheckBox27.Location = New System.Drawing.Point(0, 0)
-        Me.CheckBox27.Name = "CheckBox27"
-        Me.CheckBox27.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.CheckBox27.Size = New System.Drawing.Size(23, 26)
-        Me.CheckBox27.TabIndex = 0
-        Me.CheckBox27.UseVisualStyleBackColor = True
-        '
-        'DisplayNamePanel4
-        '
-        Me.DisplayNamePanel4.Controls.Add(Me.TextBox22)
-        Me.DisplayNamePanel4.Controls.Add(Me.CheckBox26)
-        Me.DisplayNamePanel4.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.DisplayNamePanel4.Enabled = False
-        Me.DisplayNamePanel4.Location = New System.Drawing.Point(331, 101)
-        Me.DisplayNamePanel4.Margin = New System.Windows.Forms.Padding(0)
-        Me.DisplayNamePanel4.Name = "DisplayNamePanel4"
-        Me.DisplayNamePanel4.Size = New System.Drawing.Size(164, 24)
-        Me.DisplayNamePanel4.TabIndex = 29
-        '
-        'TextBox22
-        '
-        Me.TextBox22.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox22.Enabled = False
-        Me.TextBox22.Location = New System.Drawing.Point(23, 0)
-        Me.TextBox22.MaxLength = 256
-        Me.TextBox22.Name = "TextBox22"
-        Me.TextBox22.Size = New System.Drawing.Size(141, 21)
-        Me.TextBox22.TabIndex = 5
-        '
-        'CheckBox26
-        '
-        Me.CheckBox26.AutoSize = True
-        Me.CheckBox26.Dock = System.Windows.Forms.DockStyle.Left
-        Me.CheckBox26.Location = New System.Drawing.Point(0, 0)
-        Me.CheckBox26.Name = "CheckBox26"
-        Me.CheckBox26.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.CheckBox26.Size = New System.Drawing.Size(23, 24)
-        Me.CheckBox26.TabIndex = 0
-        Me.CheckBox26.UseVisualStyleBackColor = True
-        '
-        'DisplayNamePanel3
-        '
-        Me.DisplayNamePanel3.Controls.Add(Me.TextBox21)
-        Me.DisplayNamePanel3.Controls.Add(Me.CheckBox25)
-        Me.DisplayNamePanel3.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.DisplayNamePanel3.Enabled = False
-        Me.DisplayNamePanel3.Location = New System.Drawing.Point(331, 76)
-        Me.DisplayNamePanel3.Margin = New System.Windows.Forms.Padding(0)
-        Me.DisplayNamePanel3.Name = "DisplayNamePanel3"
-        Me.DisplayNamePanel3.Size = New System.Drawing.Size(164, 24)
-        Me.DisplayNamePanel3.TabIndex = 28
-        '
-        'TextBox21
-        '
-        Me.TextBox21.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox21.Enabled = False
-        Me.TextBox21.Location = New System.Drawing.Point(23, 0)
-        Me.TextBox21.MaxLength = 256
-        Me.TextBox21.Name = "TextBox21"
-        Me.TextBox21.Size = New System.Drawing.Size(141, 21)
-        Me.TextBox21.TabIndex = 5
-        '
-        'CheckBox25
-        '
-        Me.CheckBox25.AutoSize = True
-        Me.CheckBox25.Dock = System.Windows.Forms.DockStyle.Left
-        Me.CheckBox25.Location = New System.Drawing.Point(0, 0)
-        Me.CheckBox25.Name = "CheckBox25"
-        Me.CheckBox25.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.CheckBox25.Size = New System.Drawing.Size(23, 24)
-        Me.CheckBox25.TabIndex = 0
-        Me.CheckBox25.UseVisualStyleBackColor = True
-        '
-        'DisplayNamePanel2
-        '
-        Me.DisplayNamePanel2.Controls.Add(Me.TextBox20)
-        Me.DisplayNamePanel2.Controls.Add(Me.CheckBox24)
-        Me.DisplayNamePanel2.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.DisplayNamePanel2.Enabled = False
-        Me.DisplayNamePanel2.Location = New System.Drawing.Point(331, 51)
-        Me.DisplayNamePanel2.Margin = New System.Windows.Forms.Padding(0)
-        Me.DisplayNamePanel2.Name = "DisplayNamePanel2"
-        Me.DisplayNamePanel2.Size = New System.Drawing.Size(164, 24)
-        Me.DisplayNamePanel2.TabIndex = 27
-        '
-        'TextBox20
-        '
-        Me.TextBox20.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox20.Enabled = False
-        Me.TextBox20.Location = New System.Drawing.Point(23, 0)
-        Me.TextBox20.MaxLength = 256
-        Me.TextBox20.Name = "TextBox20"
-        Me.TextBox20.Size = New System.Drawing.Size(141, 21)
-        Me.TextBox20.TabIndex = 5
-        '
-        'CheckBox24
-        '
-        Me.CheckBox24.AutoSize = True
-        Me.CheckBox24.Dock = System.Windows.Forms.DockStyle.Left
-        Me.CheckBox24.Location = New System.Drawing.Point(0, 0)
-        Me.CheckBox24.Name = "CheckBox24"
-        Me.CheckBox24.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.CheckBox24.Size = New System.Drawing.Size(23, 24)
-        Me.CheckBox24.TabIndex = 0
-        Me.CheckBox24.UseVisualStyleBackColor = True
-        '
-        'TextBox17
-        '
-        Me.TextBox17.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox17.Enabled = False
-        Me.TextBox17.Location = New System.Drawing.Point(169, 129)
-        Me.TextBox17.MaxLength = 20
-        Me.TextBox17.Name = "TextBox17"
-        Me.TextBox17.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox17.TabIndex = 17
-        '
-        'TextBox14
-        '
-        Me.TextBox14.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox14.Enabled = False
-        Me.TextBox14.Location = New System.Drawing.Point(169, 104)
-        Me.TextBox14.MaxLength = 20
-        Me.TextBox14.Name = "TextBox14"
-        Me.TextBox14.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox14.TabIndex = 14
-        '
-        'TextBox11
-        '
-        Me.TextBox11.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox11.Enabled = False
-        Me.TextBox11.Location = New System.Drawing.Point(169, 79)
-        Me.TextBox11.MaxLength = 20
-        Me.TextBox11.Name = "TextBox11"
-        Me.TextBox11.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox11.TabIndex = 11
-        '
-        'TextBox8
-        '
-        Me.TextBox8.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox8.Enabled = False
-        Me.TextBox8.Location = New System.Drawing.Point(169, 54)
-        Me.TextBox8.MaxLength = 20
-        Me.TextBox8.Name = "TextBox8"
-        Me.TextBox8.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox8.TabIndex = 8
-        '
-        'Label35
-        '
-        Me.Label35.AutoEllipsis = True
-        Me.Label35.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label35.Location = New System.Drawing.Point(169, 1)
-        Me.Label35.Name = "Label35"
-        Me.Label35.Size = New System.Drawing.Size(158, 24)
-        Me.Label35.TabIndex = 0
-        Me.Label35.Text = "Account name:"
-        Me.Label35.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label38
-        '
-        Me.Label38.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label38.Location = New System.Drawing.Point(4, 26)
-        Me.Label38.Name = "Label38"
-        Me.Label38.Size = New System.Drawing.Size(158, 24)
-        Me.Label38.TabIndex = 2
-        Me.Label38.Text = "Account 1:"
-        Me.Label38.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'CheckBox8
-        '
-        Me.CheckBox8.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.CheckBox8.Location = New System.Drawing.Point(4, 54)
-        Me.CheckBox8.Name = "CheckBox8"
-        Me.CheckBox8.Size = New System.Drawing.Size(158, 18)
-        Me.CheckBox8.TabIndex = 3
-        Me.CheckBox8.Text = "Account 2:"
-        Me.CheckBox8.UseVisualStyleBackColor = True
-        '
-        'CheckBox9
-        '
-        Me.CheckBox9.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.CheckBox9.Location = New System.Drawing.Point(4, 79)
-        Me.CheckBox9.Name = "CheckBox9"
-        Me.CheckBox9.Size = New System.Drawing.Size(158, 18)
-        Me.CheckBox9.TabIndex = 3
-        Me.CheckBox9.Text = "Account 3:"
-        Me.CheckBox9.UseVisualStyleBackColor = True
-        '
-        'CheckBox10
-        '
-        Me.CheckBox10.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.CheckBox10.Location = New System.Drawing.Point(4, 104)
-        Me.CheckBox10.Name = "CheckBox10"
-        Me.CheckBox10.Size = New System.Drawing.Size(158, 18)
-        Me.CheckBox10.TabIndex = 3
-        Me.CheckBox10.Text = "Account 4:"
-        Me.CheckBox10.UseVisualStyleBackColor = True
-        '
-        'CheckBox11
-        '
-        Me.CheckBox11.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.CheckBox11.Location = New System.Drawing.Point(4, 129)
-        Me.CheckBox11.Name = "CheckBox11"
-        Me.CheckBox11.Size = New System.Drawing.Size(158, 20)
-        Me.CheckBox11.TabIndex = 3
-        Me.CheckBox11.Text = "Account 5:"
-        Me.CheckBox11.UseVisualStyleBackColor = True
-        '
-        'TextBox4
-        '
-        Me.TextBox4.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox4.Location = New System.Drawing.Point(169, 29)
-        Me.TextBox4.MaxLength = 20
-        Me.TextBox4.Name = "TextBox4"
-        Me.TextBox4.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox4.TabIndex = 4
-        Me.TextBox4.Text = "Admin"
-        '
-        'UserListOverviewLabel
-        '
-        Me.UserListOverviewLabel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.UserListOverviewLabel.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Bold)
-        Me.UserListOverviewLabel.Location = New System.Drawing.Point(4, 1)
-        Me.UserListOverviewLabel.Name = "UserListOverviewLabel"
-        Me.UserListOverviewLabel.Size = New System.Drawing.Size(158, 24)
-        Me.UserListOverviewLabel.TabIndex = 25
-        Me.UserListOverviewLabel.Text = "User accounts:"
-        Me.UserListOverviewLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'ComboBox12
-        '
-        Me.ComboBox12.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ComboBox12.Enabled = False
-        Me.ComboBox12.FormattingEnabled = True
-        Me.ComboBox12.Items.AddRange(New Object() {"Administrators", "Users"})
-        Me.ComboBox12.Location = New System.Drawing.Point(664, 129)
-        Me.ComboBox12.Name = "ComboBox12"
-        Me.ComboBox12.Size = New System.Drawing.Size(161, 21)
-        Me.ComboBox12.TabIndex = 24
-        Me.ComboBox12.Text = "Users"
-        '
-        'ComboBox11
-        '
-        Me.ComboBox11.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ComboBox11.Enabled = False
-        Me.ComboBox11.FormattingEnabled = True
-        Me.ComboBox11.Items.AddRange(New Object() {"Administrators", "Users"})
-        Me.ComboBox11.Location = New System.Drawing.Point(664, 104)
-        Me.ComboBox11.Name = "ComboBox11"
-        Me.ComboBox11.Size = New System.Drawing.Size(161, 21)
-        Me.ComboBox11.TabIndex = 23
-        Me.ComboBox11.Text = "Users"
-        '
-        'ComboBox10
-        '
-        Me.ComboBox10.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ComboBox10.Enabled = False
-        Me.ComboBox10.FormattingEnabled = True
-        Me.ComboBox10.Items.AddRange(New Object() {"Administrators", "Users"})
-        Me.ComboBox10.Location = New System.Drawing.Point(664, 79)
-        Me.ComboBox10.Name = "ComboBox10"
-        Me.ComboBox10.Size = New System.Drawing.Size(161, 21)
-        Me.ComboBox10.TabIndex = 22
-        Me.ComboBox10.Text = "Users"
-        '
-        'ComboBox9
-        '
-        Me.ComboBox9.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ComboBox9.Enabled = False
-        Me.ComboBox9.FormattingEnabled = True
-        Me.ComboBox9.Items.AddRange(New Object() {"Administrators", "Users"})
-        Me.ComboBox9.Location = New System.Drawing.Point(664, 54)
-        Me.ComboBox9.Name = "ComboBox9"
-        Me.ComboBox9.Size = New System.Drawing.Size(161, 21)
-        Me.ComboBox9.TabIndex = 21
-        Me.ComboBox9.Text = "Users"
-        '
-        'ComboBox7
-        '
-        Me.ComboBox7.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.ComboBox7.FormattingEnabled = True
-        Me.ComboBox7.Items.AddRange(New Object() {"Administrators", "Users"})
-        Me.ComboBox7.Location = New System.Drawing.Point(664, 29)
-        Me.ComboBox7.Name = "ComboBox7"
-        Me.ComboBox7.Size = New System.Drawing.Size(161, 21)
-        Me.ComboBox7.TabIndex = 19
-        Me.ComboBox7.Text = "Administrators"
-        '
-        'Label37
-        '
-        Me.Label37.AutoEllipsis = True
-        Me.Label37.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label37.Location = New System.Drawing.Point(664, 1)
-        Me.Label37.Name = "Label37"
-        Me.Label37.Size = New System.Drawing.Size(161, 24)
-        Me.Label37.TabIndex = 1
-        Me.Label37.Text = "Account group:"
-        Me.Label37.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'Label36
-        '
-        Me.Label36.AutoEllipsis = True
-        Me.Label36.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label36.Location = New System.Drawing.Point(499, 1)
-        Me.Label36.Name = "Label36"
-        Me.Label36.Size = New System.Drawing.Size(158, 24)
-        Me.Label36.TabIndex = 1
-        Me.Label36.Text = "Account password:"
-        Me.Label36.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'TextBox6
-        '
-        Me.TextBox6.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox6.Location = New System.Drawing.Point(499, 29)
-        Me.TextBox6.Name = "TextBox6"
-        Me.TextBox6.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
-        Me.TextBox6.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox6.TabIndex = 6
-        '
-        'TextBox9
-        '
-        Me.TextBox9.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox9.Enabled = False
-        Me.TextBox9.Location = New System.Drawing.Point(499, 54)
-        Me.TextBox9.Name = "TextBox9"
-        Me.TextBox9.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
-        Me.TextBox9.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox9.TabIndex = 9
-        '
-        'TextBox12
-        '
-        Me.TextBox12.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox12.Enabled = False
-        Me.TextBox12.Location = New System.Drawing.Point(499, 79)
-        Me.TextBox12.Name = "TextBox12"
-        Me.TextBox12.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
-        Me.TextBox12.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox12.TabIndex = 12
-        '
-        'TextBox15
-        '
-        Me.TextBox15.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox15.Enabled = False
-        Me.TextBox15.Location = New System.Drawing.Point(499, 104)
-        Me.TextBox15.Name = "TextBox15"
-        Me.TextBox15.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
-        Me.TextBox15.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox15.TabIndex = 15
-        '
-        'TextBox18
-        '
-        Me.TextBox18.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox18.Enabled = False
-        Me.TextBox18.Location = New System.Drawing.Point(499, 129)
-        Me.TextBox18.Name = "TextBox18"
-        Me.TextBox18.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
-        Me.TextBox18.Size = New System.Drawing.Size(158, 21)
-        Me.TextBox18.TabIndex = 18
-        '
-        'Label69
-        '
-        Me.Label69.AutoEllipsis = True
-        Me.Label69.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Label69.Location = New System.Drawing.Point(334, 1)
-        Me.Label69.Name = "Label69"
-        Me.Label69.Size = New System.Drawing.Size(158, 24)
-        Me.Label69.TabIndex = 1
-        Me.Label69.Text = "Account display name:"
-        Me.Label69.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'DisplayNamePanel1
-        '
-        Me.DisplayNamePanel1.Controls.Add(Me.TextBox19)
-        Me.DisplayNamePanel1.Controls.Add(Me.CheckBox23)
-        Me.DisplayNamePanel1.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.DisplayNamePanel1.Location = New System.Drawing.Point(331, 26)
-        Me.DisplayNamePanel1.Margin = New System.Windows.Forms.Padding(0)
-        Me.DisplayNamePanel1.Name = "DisplayNamePanel1"
-        Me.DisplayNamePanel1.Size = New System.Drawing.Size(164, 24)
-        Me.DisplayNamePanel1.TabIndex = 26
-        '
-        'TextBox19
-        '
-        Me.TextBox19.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.TextBox19.Enabled = False
-        Me.TextBox19.Location = New System.Drawing.Point(23, 0)
-        Me.TextBox19.MaxLength = 256
-        Me.TextBox19.Name = "TextBox19"
-        Me.TextBox19.Size = New System.Drawing.Size(141, 21)
-        Me.TextBox19.TabIndex = 5
-        '
-        'CheckBox23
-        '
-        Me.CheckBox23.AutoSize = True
-        Me.CheckBox23.Dock = System.Windows.Forms.DockStyle.Left
-        Me.CheckBox23.Location = New System.Drawing.Point(0, 0)
-        Me.CheckBox23.Name = "CheckBox23"
-        Me.CheckBox23.Padding = New System.Windows.Forms.Padding(4, 0, 4, 0)
-        Me.CheckBox23.Size = New System.Drawing.Size(23, 24)
-        Me.CheckBox23.TabIndex = 0
-        Me.CheckBox23.UseVisualStyleBackColor = True
+        Me.ManualAccountPanel.TabIndex = 14
+        '
+        'UserAccountContainerPanel
+        '
+        Me.UserAccountContainerPanel.Controls.Add(Me.DiscoveryAccountList)
+        Me.UserAccountContainerPanel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.UserAccountContainerPanel.Location = New System.Drawing.Point(0, 0)
+        Me.UserAccountContainerPanel.Name = "UserAccountContainerPanel"
+        Me.UserAccountContainerPanel.Size = New System.Drawing.Size(878, 216)
+        Me.UserAccountContainerPanel.TabIndex = 15
+        '
+        'DiscoveryAccountList
+        '
+        Me.DiscoveryAccountList.Controls.Add(Me.AccountCardContainerPanel)
+        Me.DiscoveryAccountList.Controls.Add(Me.pnlAccountListOptions)
+        Me.DiscoveryAccountList.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.DiscoveryAccountList.Location = New System.Drawing.Point(0, 0)
+        Me.DiscoveryAccountList.Name = "DiscoveryAccountList"
+        Me.DiscoveryAccountList.Size = New System.Drawing.Size(878, 216)
+        Me.DiscoveryAccountList.TabIndex = 0
+        '
+        'AccountCardContainerPanel
+        '
+        Me.AccountCardContainerPanel.AutoScroll = True
+        Me.AccountCardContainerPanel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.AccountCardContainerPanel.Location = New System.Drawing.Point(0, 0)
+        Me.AccountCardContainerPanel.Name = "AccountCardContainerPanel"
+        Me.AccountCardContainerPanel.Size = New System.Drawing.Size(878, 184)
+        Me.AccountCardContainerPanel.TabIndex = 1
+        '
+        'pnlAccountListOptions
+        '
+        Me.pnlAccountListOptions.Controls.Add(Me.btnImportAccountSlots)
+        Me.pnlAccountListOptions.Controls.Add(Me.btnExportAccountSlots)
+        Me.pnlAccountListOptions.Controls.Add(Me.btnAddNewAccountCard)
+        Me.pnlAccountListOptions.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.pnlAccountListOptions.Location = New System.Drawing.Point(0, 184)
+        Me.pnlAccountListOptions.Name = "pnlAccountListOptions"
+        Me.pnlAccountListOptions.Size = New System.Drawing.Size(878, 32)
+        Me.pnlAccountListOptions.TabIndex = 0
+        '
+        'btnImportAccountSlots
+        '
+        Me.btnImportAccountSlots.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.btnImportAccountSlots.Location = New System.Drawing.Point(275, 4)
+        Me.btnImportAccountSlots.Name = "btnImportAccountSlots"
+        Me.btnImportAccountSlots.Size = New System.Drawing.Size(128, 23)
+        Me.btnImportAccountSlots.TabIndex = 0
+        Me.btnImportAccountSlots.Text = "Import Account Slots..."
+        Me.btnImportAccountSlots.UseVisualStyleBackColor = True
+        '
+        'btnExportAccountSlots
+        '
+        Me.btnExportAccountSlots.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.btnExportAccountSlots.Location = New System.Drawing.Point(141, 4)
+        Me.btnExportAccountSlots.Name = "btnExportAccountSlots"
+        Me.btnExportAccountSlots.Size = New System.Drawing.Size(128, 23)
+        Me.btnExportAccountSlots.TabIndex = 0
+        Me.btnExportAccountSlots.Text = "Export Account Slots..."
+        Me.btnExportAccountSlots.UseVisualStyleBackColor = True
+        '
+        'btnAddNewAccountCard
+        '
+        Me.btnAddNewAccountCard.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.btnAddNewAccountCard.Location = New System.Drawing.Point(7, 4)
+        Me.btnAddNewAccountCard.Name = "btnAddNewAccountCard"
+        Me.btnAddNewAccountCard.Size = New System.Drawing.Size(128, 23)
+        Me.btnAddNewAccountCard.TabIndex = 0
+        Me.btnAddNewAccountCard.Text = "Add New User"
+        Me.btnAddNewAccountCard.UseVisualStyleBackColor = True
+        '
+        'Panel4
+        '
+        Me.Panel4.Controls.Add(Me.CheckBox7)
+        Me.Panel4.Controls.Add(Me.CheckBox18)
+        Me.Panel4.Controls.Add(Me.GroupBox1)
+        Me.Panel4.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.Panel4.Location = New System.Drawing.Point(0, 216)
+        Me.Panel4.Name = "Panel4"
+        Me.Panel4.Size = New System.Drawing.Size(878, 209)
+        Me.Panel4.TabIndex = 14
+        '
+        'CheckBox7
+        '
+        Me.CheckBox7.AutoSize = True
+        Me.CheckBox7.Checked = True
+        Me.CheckBox7.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.CheckBox7.Location = New System.Drawing.Point(12, 153)
+        Me.CheckBox7.Name = "CheckBox7"
+        Me.CheckBox7.Size = New System.Drawing.Size(181, 17)
+        Me.CheckBox7.TabIndex = 12
+        Me.CheckBox7.Text = "Obscure passwords with Base64"
+        Me.CheckBox7.UseVisualStyleBackColor = True
+        '
+        'CheckBox18
+        '
+        Me.CheckBox18.AutoSize = True
+        Me.CheckBox18.Location = New System.Drawing.Point(12, 176)
+        Me.CheckBox18.Name = "CheckBox18"
+        Me.CheckBox18.Size = New System.Drawing.Size(219, 17)
+        Me.CheckBox18.TabIndex = 13
+        Me.CheckBox18.Text = "Ask for a Microsoft account interactively"
+        Me.CheckBox18.UseVisualStyleBackColor = True
         '
         'GroupBox1
         '
+        Me.GroupBox1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.GroupBox1.Controls.Add(Me.AutoLogonSettingsPanel)
         Me.GroupBox1.Controls.Add(Me.CheckBox12)
-        Me.GroupBox1.Location = New System.Drawing.Point(7, 168)
+        Me.GroupBox1.Location = New System.Drawing.Point(12, 6)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(829, 140)
+        Me.GroupBox1.Size = New System.Drawing.Size(850, 140)
         Me.GroupBox1.TabIndex = 4
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "First log on"
@@ -1312,7 +754,7 @@ Partial Class NewUnattendWiz
         Me.AutoLogonSettingsPanel.Enabled = False
         Me.AutoLogonSettingsPanel.Location = New System.Drawing.Point(34, 43)
         Me.AutoLogonSettingsPanel.Name = "AutoLogonSettingsPanel"
-        Me.AutoLogonSettingsPanel.Size = New System.Drawing.Size(782, 89)
+        Me.AutoLogonSettingsPanel.Size = New System.Drawing.Size(803, 89)
         Me.AutoLogonSettingsPanel.TabIndex = 1
         '
         'TextBox5
@@ -1323,7 +765,7 @@ Partial Class NewUnattendWiz
         Me.TextBox5.Location = New System.Drawing.Point(29, 55)
         Me.TextBox5.Name = "TextBox5"
         Me.TextBox5.PasswordChar = Global.Microsoft.VisualBasic.ChrW(9679)
-        Me.TextBox5.Size = New System.Drawing.Size(732, 21)
+        Me.TextBox5.Size = New System.Drawing.Size(753, 21)
         Me.TextBox5.TabIndex = 7
         '
         'RadioButton16
@@ -1357,28 +799,6 @@ Partial Class NewUnattendWiz
         Me.CheckBox12.TabIndex = 0
         Me.CheckBox12.Text = "Log on automatically to an Administrator account"
         Me.CheckBox12.UseVisualStyleBackColor = True
-        '
-        'CheckBox7
-        '
-        Me.CheckBox7.AutoSize = True
-        Me.CheckBox7.Checked = True
-        Me.CheckBox7.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.CheckBox7.Location = New System.Drawing.Point(7, 314)
-        Me.CheckBox7.Name = "CheckBox7"
-        Me.CheckBox7.Size = New System.Drawing.Size(181, 17)
-        Me.CheckBox7.TabIndex = 3
-        Me.CheckBox7.Text = "Obscure passwords with Base64"
-        Me.CheckBox7.UseVisualStyleBackColor = True
-        '
-        'CheckBox18
-        '
-        Me.CheckBox18.AutoSize = True
-        Me.CheckBox18.Location = New System.Drawing.Point(7, 337)
-        Me.CheckBox18.Name = "CheckBox18"
-        Me.CheckBox18.Size = New System.Drawing.Size(219, 17)
-        Me.CheckBox18.TabIndex = 5
-        Me.CheckBox18.Text = "Ask for a Microsoft account interactively"
-        Me.CheckBox18.UseVisualStyleBackColor = True
         '
         'FillerLabel2
         '
@@ -1765,6 +1185,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox15.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox15.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox15.FormattingEnabled = True
         Me.ComboBox15.Location = New System.Drawing.Point(57, 2)
         Me.ComboBox15.Name = "ComboBox15"
@@ -1794,6 +1215,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox14.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox14.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox14.FormattingEnabled = True
         Me.ComboBox14.Location = New System.Drawing.Point(121, 2)
         Me.ComboBox14.Name = "ComboBox14"
@@ -2054,6 +1476,7 @@ Partial Class NewUnattendWiz
         '
         'ComboBox16
         '
+        Me.ComboBox16.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox16.FormattingEnabled = True
         Me.ComboBox16.Items.AddRange(New Object() {"PowerShell", "Batch", "VBScript"})
         Me.ComboBox16.Location = New System.Drawing.Point(89, 5)
@@ -2455,6 +1878,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox13.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox13.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox13.FormattingEnabled = True
         Me.ComboBox13.Items.AddRange(New Object() {"Open (least secure)", "WPA2-PSK", "WPA3-SAE"})
         Me.ComboBox13.Location = New System.Drawing.Point(277, 66)
@@ -2624,6 +2048,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox8.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox8.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox8.FormattingEnabled = True
         Me.ComboBox8.Items.AddRange(New Object() {"VirtualBox Guest Additions", "VMware Tools", "VirtIO Guest Tools", "Parallels Tools"})
         Me.ComboBox8.Location = New System.Drawing.Point(162, 19)
@@ -3119,6 +2544,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox6.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox6.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox6.FormattingEnabled = True
         Me.ComboBox6.Items.AddRange(New Object() {"Education", "Education N", "Home", "Home N", "Home Single Language", "Pro", "Pro Education", "Pro Education N", "Pro for Workstations", "Pro N", "Pro N for Workstations", "Enterprise", "Enterprise N"})
         Me.ComboBox6.Location = New System.Drawing.Point(262, 8)
@@ -3424,6 +2850,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox5.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox5.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox5.FormattingEnabled = True
         Me.ComboBox5.Location = New System.Drawing.Point(99, 16)
         Me.ComboBox5.Name = "ComboBox5"
@@ -3475,9 +2902,7 @@ Partial Class NewUnattendWiz
         'SysConfigPanel
         '
         Me.SysConfigPanel.Controls.Add(Me.CheckedListBox1)
-        Me.SysConfigPanel.Controls.Add(Me.CheckBox19)
         Me.SysConfigPanel.Controls.Add(Me.CheckBox3)
-        Me.SysConfigPanel.Controls.Add(Me.Label62)
         Me.SysConfigPanel.Controls.Add(Me.ComputerNamePanel)
         Me.SysConfigPanel.Controls.Add(Me.WinSVSettingsPanel)
         Me.SysConfigPanel.Controls.Add(Me.Label13)
@@ -3502,16 +2927,6 @@ Partial Class NewUnattendWiz
         Me.CheckedListBox1.Size = New System.Drawing.Size(761, 68)
         Me.CheckedListBox1.TabIndex = 10
         '
-        'CheckBox19
-        '
-        Me.CheckBox19.AutoSize = True
-        Me.CheckBox19.Location = New System.Drawing.Point(54, 480)
-        Me.CheckBox19.Name = "CheckBox19"
-        Me.CheckBox19.Size = New System.Drawing.Size(236, 17)
-        Me.CheckBox19.TabIndex = 9
-        Me.CheckBox19.Text = "Use a configuration set or distribution share"
-        Me.CheckBox19.UseVisualStyleBackColor = True
-        '
         'CheckBox3
         '
         Me.CheckBox3.AutoSize = True
@@ -3523,17 +2938,6 @@ Partial Class NewUnattendWiz
         Me.CheckBox3.TabIndex = 8
         Me.CheckBox3.Text = "Let Windows set a random computer name"
         Me.CheckBox3.UseVisualStyleBackColor = True
-        '
-        'Label62
-        '
-        Me.Label62.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Label62.AutoEllipsis = True
-        Me.Label62.Location = New System.Drawing.Point(70, 503)
-        Me.Label62.Name = "Label62"
-        Me.Label62.Size = New System.Drawing.Size(872, 33)
-        Me.Label62.TabIndex = 1
-        Me.Label62.Text = resources.GetString("Label62.Text")
         '
         'ComputerNamePanel
         '
@@ -3819,6 +3223,7 @@ Partial Class NewUnattendWiz
         'ComboBox4
         '
         Me.ComboBox4.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox4.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox4.FormattingEnabled = True
         Me.ComboBox4.Location = New System.Drawing.Point(234, 81)
         Me.ComboBox4.Name = "ComboBox4"
@@ -3841,6 +3246,7 @@ Partial Class NewUnattendWiz
         '
         Me.TableLayoutPanel2.SetColumnSpan(Me.ComboBox3, 2)
         Me.ComboBox3.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox3.FormattingEnabled = True
         Me.ComboBox3.Location = New System.Drawing.Point(234, 55)
         Me.ComboBox3.Name = "ComboBox3"
@@ -3863,6 +3269,7 @@ Partial Class NewUnattendWiz
         '
         Me.TableLayoutPanel2.SetColumnSpan(Me.ComboBox2, 2)
         Me.ComboBox2.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox2.FormattingEnabled = True
         Me.ComboBox2.Location = New System.Drawing.Point(234, 29)
         Me.ComboBox2.Name = "ComboBox2"
@@ -3874,6 +3281,7 @@ Partial Class NewUnattendWiz
         '
         Me.TableLayoutPanel2.SetColumnSpan(Me.ComboBox1, 2)
         Me.ComboBox1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Location = New System.Drawing.Point(234, 3)
         Me.ComboBox1.Name = "ComboBox1"
@@ -4344,9 +3752,147 @@ Partial Class NewUnattendWiz
         Me.OpenFileDialog2.Filter = "DISMTools Starter Scripts|*.dtss"
         Me.OpenFileDialog2.Title = "Pick a Starter Script"
         '
+        'sfdExportedAccountSlots
+        '
+        Me.sfdExportedAccountSlots.Filter = "XML Files|*.xml"
+        '
+        'ofdExportedAccountSlots
+        '
+        Me.ofdExportedAccountSlots.Filter = "XML Files|*.xml"
+        '
+        'WizardStep1
+        '
+        Me.WizardStep1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep1.Location = New System.Drawing.Point(3, 3)
+        Me.WizardStep1.Name = "WizardStep1"
+        Me.WizardStep1.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep1.TabIndex = 0
+        Me.WizardStep1.WizardStepIsActive = False
+        Me.WizardStep1.WizardStepName = "Step"
+        '
+        'WizardStep2
+        '
+        Me.WizardStep2.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep2.Location = New System.Drawing.Point(3, 37)
+        Me.WizardStep2.Name = "WizardStep2"
+        Me.WizardStep2.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep2.TabIndex = 1
+        Me.WizardStep2.WizardStepIsActive = False
+        Me.WizardStep2.WizardStepName = "Step"
+        '
+        'WizardStep3
+        '
+        Me.WizardStep3.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep3.Location = New System.Drawing.Point(3, 71)
+        Me.WizardStep3.Name = "WizardStep3"
+        Me.WizardStep3.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep3.TabIndex = 2
+        Me.WizardStep3.WizardStepIsActive = False
+        Me.WizardStep3.WizardStepName = "Step"
+        '
+        'WizardStep4
+        '
+        Me.WizardStep4.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep4.Location = New System.Drawing.Point(3, 105)
+        Me.WizardStep4.Name = "WizardStep4"
+        Me.WizardStep4.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep4.TabIndex = 3
+        Me.WizardStep4.WizardStepIsActive = False
+        Me.WizardStep4.WizardStepName = "Step"
+        '
+        'WizardStep5
+        '
+        Me.WizardStep5.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep5.Location = New System.Drawing.Point(3, 139)
+        Me.WizardStep5.Name = "WizardStep5"
+        Me.WizardStep5.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep5.TabIndex = 4
+        Me.WizardStep5.WizardStepIsActive = False
+        Me.WizardStep5.WizardStepName = "Step"
+        '
+        'WizardStep6
+        '
+        Me.WizardStep6.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep6.Location = New System.Drawing.Point(3, 173)
+        Me.WizardStep6.Name = "WizardStep6"
+        Me.WizardStep6.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep6.TabIndex = 5
+        Me.WizardStep6.WizardStepIsActive = False
+        Me.WizardStep6.WizardStepName = "Step"
+        '
+        'WizardStep7
+        '
+        Me.WizardStep7.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep7.Location = New System.Drawing.Point(3, 207)
+        Me.WizardStep7.Name = "WizardStep7"
+        Me.WizardStep7.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep7.TabIndex = 6
+        Me.WizardStep7.WizardStepIsActive = False
+        Me.WizardStep7.WizardStepName = "Step"
+        '
+        'WizardStep8
+        '
+        Me.WizardStep8.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep8.Location = New System.Drawing.Point(3, 241)
+        Me.WizardStep8.Name = "WizardStep8"
+        Me.WizardStep8.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep8.TabIndex = 7
+        Me.WizardStep8.WizardStepIsActive = False
+        Me.WizardStep8.WizardStepName = "Step"
+        '
+        'WizardStep9
+        '
+        Me.WizardStep9.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep9.Location = New System.Drawing.Point(3, 275)
+        Me.WizardStep9.Name = "WizardStep9"
+        Me.WizardStep9.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep9.TabIndex = 8
+        Me.WizardStep9.WizardStepIsActive = False
+        Me.WizardStep9.WizardStepName = "Step"
+        '
+        'WizardStep10
+        '
+        Me.WizardStep10.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep10.Location = New System.Drawing.Point(3, 309)
+        Me.WizardStep10.Name = "WizardStep10"
+        Me.WizardStep10.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep10.TabIndex = 9
+        Me.WizardStep10.WizardStepIsActive = False
+        Me.WizardStep10.WizardStepName = "Step"
+        '
+        'WizardStep11
+        '
+        Me.WizardStep11.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep11.Location = New System.Drawing.Point(3, 343)
+        Me.WizardStep11.Name = "WizardStep11"
+        Me.WizardStep11.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep11.TabIndex = 10
+        Me.WizardStep11.WizardStepIsActive = False
+        Me.WizardStep11.WizardStepName = "Step"
+        '
+        'WizardStep12
+        '
+        Me.WizardStep12.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep12.Location = New System.Drawing.Point(3, 377)
+        Me.WizardStep12.Name = "WizardStep12"
+        Me.WizardStep12.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep12.TabIndex = 11
+        Me.WizardStep12.WizardStepIsActive = False
+        Me.WizardStep12.WizardStepName = "Step"
+        '
+        'WizardStep13
+        '
+        Me.WizardStep13.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.WizardStep13.Location = New System.Drawing.Point(3, 411)
+        Me.WizardStep13.Name = "WizardStep13"
+        Me.WizardStep13.Size = New System.Drawing.Size(244, 28)
+        Me.WizardStep13.TabIndex = 12
+        Me.WizardStep13.WizardStepIsActive = False
+        Me.WizardStep13.WizardStepName = "Step"
+        '
         'NewUnattendWiz
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(96.0!, 96.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(96!, 96!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi
         Me.ClientSize = New System.Drawing.Size(1264, 681)
         Me.Controls.Add(Me.ExpressPanelContainer)
@@ -4354,178 +3900,169 @@ Partial Class NewUnattendWiz
         Me.Controls.Add(Me.HeaderPanel)
         Me.Controls.Add(Me.FooterContainer)
         Me.Controls.Add(Me.SidePanel)
-        Me.DoubleBuffered = True
-        Me.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
+        Me.DoubleBuffered = true
+        Me.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0,Byte))
+        Me.Icon = CType(resources.GetObject("$this.Icon"),System.Drawing.Icon)
         Me.MinimumSize = New System.Drawing.Size(1280, 720)
         Me.Name = "NewUnattendWiz"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Unattended answer file creation wizard"
-        Me.SidePanel.ResumeLayout(False)
-        Me.ExpressModeSteps.ResumeLayout(False)
-        Me.flpWizardSteps.ResumeLayout(False)
-        Me.EditorPanelTrigger.ResumeLayout(False)
-        Me.EditorPanelTrigger.PerformLayout()
-        CType(Me.PictureBox2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ExpressPanelTrigger.ResumeLayout(False)
-        Me.ExpressPanelTrigger.PerformLayout()
-        CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ExpressPanelContainer.ResumeLayout(False)
-        Me.ExperimentalPanel.ResumeLayout(False)
-        Me.StepsContainer.ResumeLayout(False)
-        Me.UserAccountPanel.ResumeLayout(False)
-        Me.UserAccountPanel.PerformLayout()
-        Me.ManualAccountPanel.ResumeLayout(False)
-        Me.ManualAccountPanel.PerformLayout()
-        Me.UserAccountListing.ResumeLayout(False)
-        Me.AccountsPanel.ResumeLayout(False)
-        Me.AccountsPanel.PerformLayout()
-        Me.DisplayNamePanel5.ResumeLayout(False)
-        Me.DisplayNamePanel5.PerformLayout()
-        Me.DisplayNamePanel4.ResumeLayout(False)
-        Me.DisplayNamePanel4.PerformLayout()
-        Me.DisplayNamePanel3.ResumeLayout(False)
-        Me.DisplayNamePanel3.PerformLayout()
-        Me.DisplayNamePanel2.ResumeLayout(False)
-        Me.DisplayNamePanel2.PerformLayout()
-        Me.DisplayNamePanel1.ResumeLayout(False)
-        Me.DisplayNamePanel1.PerformLayout()
-        Me.GroupBox1.ResumeLayout(False)
-        Me.GroupBox1.PerformLayout()
-        Me.AutoLogonSettingsPanel.ResumeLayout(False)
-        Me.AutoLogonSettingsPanel.PerformLayout()
-        Me.FinishPanel.ResumeLayout(False)
-        Me.FinishPanel.PerformLayout()
-        Me.UnattendProgressPanel.ResumeLayout(False)
-        Me.UnattendProgressPanel.PerformLayout()
-        Me.FinalReviewPanel.ResumeLayout(False)
-        Me.FinalReviewPanel.PerformLayout()
-        Me.ComponentPanel.ResumeLayout(False)
-        Me.ComponentPanel.PerformLayout()
-        Me.SystemComponentPanel.ResumeLayout(False)
-        Me.ComponentBodyPanel.ResumeLayout(False)
-        Me.NoSpecifiedComponentsPanel.ResumeLayout(False)
-        CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ComponentEditorPanel.ResumeLayout(False)
-        Me.CompConfigPanel.ResumeLayout(False)
-        Me.Panel3.ResumeLayout(False)
-        Me.Panel2.ResumeLayout(False)
-        Me.ComponentSwitcherPanel.ResumeLayout(False)
-        Me.PostInstallPanel.ResumeLayout(False)
-        Me.PostInstallPanel.PerformLayout()
-        Me.ScriptEditorContainerPanel.ResumeLayout(False)
-        Me.ScriptEditContainer.ResumeLayout(False)
-        Me.ScriptEditorPanel.ResumeLayout(False)
-        Me.Panel1.ResumeLayout(False)
-        Me.Panel1.PerformLayout()
-        Me.NoSpecifiedScriptsPanel.ResumeLayout(False)
-        CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.Panel5.ResumeLayout(False)
-        Me.ScriptStagePanel.ResumeLayout(False)
-        Me.FlowLayoutPanel1.ResumeLayout(False)
-        Me.FlowLayoutPanel1.PerformLayout()
-        Me.SystemTelemetryPanel.ResumeLayout(False)
-        Me.SystemTelemetryPanel.PerformLayout()
-        Me.TelemetryOptionsPanel.ResumeLayout(False)
-        Me.TelemetryOptionsPanel.PerformLayout()
-        Me.NetworkConnectionPanel.ResumeLayout(False)
-        Me.NetworkConnectionPanel.PerformLayout()
-        Me.ManualNetworkConfigPanel.ResumeLayout(False)
-        Me.ManualNetworkConfigPanel.PerformLayout()
-        Me.WirelessNetworkSettingsPanel.ResumeLayout(False)
-        Me.WirelessNetworkSettingsPanel.PerformLayout()
-        Me.VirtualMachinePanel.ResumeLayout(False)
-        Me.VirtualMachinePanel.PerformLayout()
-        Me.VMProviderPanel.ResumeLayout(False)
-        Me.VMProviderPanel.PerformLayout()
-        Me.AccountLockoutPanel.ResumeLayout(False)
-        Me.AccountLockoutPanel.PerformLayout()
-        Me.EnabledAccountLockoutPanel.ResumeLayout(False)
-        Me.EnabledAccountLockoutPanel.PerformLayout()
-        Me.AccountLockoutParametersPanel.ResumeLayout(False)
-        Me.AccountLockoutParametersPanel.PerformLayout()
-        CType(Me.NumericUpDown8, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.NumericUpDown6, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.NumericUpDown7, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PWExpirationPanel.ResumeLayout(False)
-        Me.PWExpirationPanel.PerformLayout()
-        Me.AutoExpirationPanel.ResumeLayout(False)
-        Me.AutoExpirationPanel.PerformLayout()
-        Me.TimedExpirationPanel.ResumeLayout(False)
-        Me.TimedExpirationPanel.PerformLayout()
-        CType(Me.NumericUpDown5, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.ProductKeyPanel.ResumeLayout(False)
-        Me.ProductKeyPanel.PerformLayout()
-        Me.ManualProductKeyOptionsPanel.ResumeLayout(False)
-        Me.ManualProductKeyOptionsPanel.PerformLayout()
-        Me.ManualKeyPanel.ResumeLayout(False)
-        Me.ManualKeyPanel.PerformLayout()
-        Me.KeyVerifyWarningPanel.ResumeLayout(False)
-        Me.KeyVerifyWarningPanel.PerformLayout()
-        Me.GenericKeyPanel.ResumeLayout(False)
-        Me.GenericKeyPanel.PerformLayout()
-        Me.DiskConfigurationPanel.ResumeLayout(False)
-        Me.DiskConfigurationPanel.PerformLayout()
-        Me.AutoDiskConfigPanel.ResumeLayout(False)
-        Me.AutoDiskConfigPanel.PerformLayout()
-        Me.RESizePanel.ResumeLayout(False)
-        CType(Me.NumericUpDown2, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.PartTablePanel.ResumeLayout(False)
-        Me.PartTablePanel.PerformLayout()
-        Me.ESPPanel.ResumeLayout(False)
-        CType(Me.NumericUpDown1, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.TimeZonePanel.ResumeLayout(False)
-        Me.TimeZonePanel.PerformLayout()
-        Me.TimeZoneSettings.ResumeLayout(False)
-        Me.TimeZoneSettings.PerformLayout()
-        Me.SysConfigPanel.ResumeLayout(False)
-        Me.SysConfigPanel.PerformLayout()
-        Me.ComputerNamePanel.ResumeLayout(False)
-        Me.ComputerNamePanel.PerformLayout()
-        Me.ScriptedComputerNamePanel.ResumeLayout(False)
-        Me.ScriptedComputerNamePanel.PerformLayout()
-        Me.ManualComputerNamePanel.ResumeLayout(False)
-        Me.ManualComputerNamePanel.PerformLayout()
-        Me.WinSVSettingsPanel.ResumeLayout(False)
-        Me.WinSVSettingsPanel.PerformLayout()
-        Me.RegionalSettingsPanel.ResumeLayout(False)
-        Me.RegionalSettingsPanel.PerformLayout()
-        Me.RegionalSettings.ResumeLayout(False)
-        Me.TableLayoutPanel2.ResumeLayout(False)
-        Me.WelcomePanel.ResumeLayout(False)
-        Me.EditorPanelContainer.ResumeLayout(False)
-        Me.DarkToolStrip1.ResumeLayout(False)
-        Me.DarkToolStrip1.PerformLayout()
-        Me.HeaderPanel.ResumeLayout(False)
-        Me.HeaderPanel.PerformLayout()
-        CType(Me.PictureBox3, System.ComponentModel.ISupportInitialize).EndInit()
-        Me.FooterContainer.ResumeLayout(False)
-        Me.ExpressPanelFooter.ResumeLayout(False)
-        Me.TableLayoutPanel1.ResumeLayout(False)
-        Me.ResumeLayout(False)
+        Me.SidePanel.ResumeLayout(false)
+        Me.ExpressModeSteps.ResumeLayout(false)
+        Me.flpWizardSteps.ResumeLayout(false)
+        Me.EditorPanelTrigger.ResumeLayout(false)
+        Me.EditorPanelTrigger.PerformLayout
+        CType(Me.PictureBox2,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ExpressPanelTrigger.ResumeLayout(false)
+        Me.ExpressPanelTrigger.PerformLayout
+        CType(Me.PictureBox1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ExpressPanelContainer.ResumeLayout(false)
+        Me.ExperimentalPanel.ResumeLayout(false)
+        Me.StepsContainer.ResumeLayout(false)
+        Me.UserAccountPanel.ResumeLayout(false)
+        Me.UserAccountPanel.PerformLayout
+        Me.ManualAccountPanel.ResumeLayout(false)
+        Me.UserAccountContainerPanel.ResumeLayout(false)
+        Me.DiscoveryAccountList.ResumeLayout(false)
+        Me.pnlAccountListOptions.ResumeLayout(false)
+        Me.Panel4.ResumeLayout(false)
+        Me.Panel4.PerformLayout
+        Me.GroupBox1.ResumeLayout(false)
+        Me.GroupBox1.PerformLayout
+        Me.AutoLogonSettingsPanel.ResumeLayout(false)
+        Me.AutoLogonSettingsPanel.PerformLayout
+        Me.FinishPanel.ResumeLayout(false)
+        Me.FinishPanel.PerformLayout
+        Me.UnattendProgressPanel.ResumeLayout(false)
+        Me.UnattendProgressPanel.PerformLayout
+        Me.FinalReviewPanel.ResumeLayout(false)
+        Me.FinalReviewPanel.PerformLayout
+        Me.ComponentPanel.ResumeLayout(false)
+        Me.ComponentPanel.PerformLayout
+        Me.SystemComponentPanel.ResumeLayout(false)
+        Me.ComponentBodyPanel.ResumeLayout(false)
+        Me.NoSpecifiedComponentsPanel.ResumeLayout(false)
+        CType(Me.PictureBox4,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ComponentEditorPanel.ResumeLayout(false)
+        Me.CompConfigPanel.ResumeLayout(false)
+        Me.Panel3.ResumeLayout(false)
+        Me.Panel2.ResumeLayout(false)
+        Me.ComponentSwitcherPanel.ResumeLayout(false)
+        Me.PostInstallPanel.ResumeLayout(false)
+        Me.PostInstallPanel.PerformLayout
+        Me.ScriptEditorContainerPanel.ResumeLayout(false)
+        Me.ScriptEditContainer.ResumeLayout(false)
+        Me.ScriptEditorPanel.ResumeLayout(false)
+        Me.Panel1.ResumeLayout(false)
+        Me.Panel1.PerformLayout
+        Me.NoSpecifiedScriptsPanel.ResumeLayout(false)
+        CType(Me.PictureBox5,System.ComponentModel.ISupportInitialize).EndInit
+        Me.Panel5.ResumeLayout(false)
+        Me.ScriptStagePanel.ResumeLayout(false)
+        Me.FlowLayoutPanel1.ResumeLayout(false)
+        Me.FlowLayoutPanel1.PerformLayout
+        Me.SystemTelemetryPanel.ResumeLayout(false)
+        Me.SystemTelemetryPanel.PerformLayout
+        Me.TelemetryOptionsPanel.ResumeLayout(false)
+        Me.TelemetryOptionsPanel.PerformLayout
+        Me.NetworkConnectionPanel.ResumeLayout(false)
+        Me.NetworkConnectionPanel.PerformLayout
+        Me.ManualNetworkConfigPanel.ResumeLayout(false)
+        Me.ManualNetworkConfigPanel.PerformLayout
+        Me.WirelessNetworkSettingsPanel.ResumeLayout(false)
+        Me.WirelessNetworkSettingsPanel.PerformLayout
+        Me.VirtualMachinePanel.ResumeLayout(false)
+        Me.VirtualMachinePanel.PerformLayout
+        Me.VMProviderPanel.ResumeLayout(false)
+        Me.VMProviderPanel.PerformLayout
+        Me.AccountLockoutPanel.ResumeLayout(false)
+        Me.AccountLockoutPanel.PerformLayout
+        Me.EnabledAccountLockoutPanel.ResumeLayout(false)
+        Me.EnabledAccountLockoutPanel.PerformLayout
+        Me.AccountLockoutParametersPanel.ResumeLayout(false)
+        Me.AccountLockoutParametersPanel.PerformLayout
+        CType(Me.NumericUpDown8,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.NumericUpDown6,System.ComponentModel.ISupportInitialize).EndInit
+        CType(Me.NumericUpDown7,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PWExpirationPanel.ResumeLayout(false)
+        Me.PWExpirationPanel.PerformLayout
+        Me.AutoExpirationPanel.ResumeLayout(false)
+        Me.AutoExpirationPanel.PerformLayout
+        Me.TimedExpirationPanel.ResumeLayout(false)
+        Me.TimedExpirationPanel.PerformLayout
+        CType(Me.NumericUpDown5,System.ComponentModel.ISupportInitialize).EndInit
+        Me.ProductKeyPanel.ResumeLayout(false)
+        Me.ProductKeyPanel.PerformLayout
+        Me.ManualProductKeyOptionsPanel.ResumeLayout(false)
+        Me.ManualProductKeyOptionsPanel.PerformLayout
+        Me.ManualKeyPanel.ResumeLayout(false)
+        Me.ManualKeyPanel.PerformLayout
+        Me.KeyVerifyWarningPanel.ResumeLayout(false)
+        Me.KeyVerifyWarningPanel.PerformLayout
+        Me.GenericKeyPanel.ResumeLayout(false)
+        Me.GenericKeyPanel.PerformLayout
+        Me.DiskConfigurationPanel.ResumeLayout(false)
+        Me.DiskConfigurationPanel.PerformLayout
+        Me.AutoDiskConfigPanel.ResumeLayout(false)
+        Me.AutoDiskConfigPanel.PerformLayout
+        Me.RESizePanel.ResumeLayout(false)
+        CType(Me.NumericUpDown2,System.ComponentModel.ISupportInitialize).EndInit
+        Me.PartTablePanel.ResumeLayout(false)
+        Me.PartTablePanel.PerformLayout
+        Me.ESPPanel.ResumeLayout(false)
+        CType(Me.NumericUpDown1,System.ComponentModel.ISupportInitialize).EndInit
+        Me.TimeZonePanel.ResumeLayout(false)
+        Me.TimeZonePanel.PerformLayout
+        Me.TimeZoneSettings.ResumeLayout(false)
+        Me.TimeZoneSettings.PerformLayout
+        Me.SysConfigPanel.ResumeLayout(false)
+        Me.SysConfigPanel.PerformLayout
+        Me.ComputerNamePanel.ResumeLayout(false)
+        Me.ComputerNamePanel.PerformLayout
+        Me.ScriptedComputerNamePanel.ResumeLayout(false)
+        Me.ScriptedComputerNamePanel.PerformLayout
+        Me.ManualComputerNamePanel.ResumeLayout(false)
+        Me.ManualComputerNamePanel.PerformLayout
+        Me.WinSVSettingsPanel.ResumeLayout(false)
+        Me.WinSVSettingsPanel.PerformLayout
+        Me.RegionalSettingsPanel.ResumeLayout(false)
+        Me.RegionalSettingsPanel.PerformLayout
+        Me.RegionalSettings.ResumeLayout(false)
+        Me.TableLayoutPanel2.ResumeLayout(false)
+        Me.WelcomePanel.ResumeLayout(false)
+        Me.EditorPanelContainer.ResumeLayout(false)
+        Me.DarkToolStrip1.ResumeLayout(false)
+        Me.DarkToolStrip1.PerformLayout
+        Me.HeaderPanel.ResumeLayout(false)
+        Me.HeaderPanel.PerformLayout
+        CType(Me.PictureBox3,System.ComponentModel.ISupportInitialize).EndInit
+        Me.FooterContainer.ResumeLayout(false)
+        Me.ExpressPanelFooter.ResumeLayout(false)
+        Me.TableLayoutPanel1.ResumeLayout(false)
+        Me.ResumeLayout(false)
 
-    End Sub
-    Friend WithEvents SidePanel As System.Windows.Forms.Panel
-    Friend WithEvents EditorPanelTrigger As System.Windows.Forms.Panel
-    Friend WithEvents ExpressPanelTrigger As System.Windows.Forms.Panel
-    Friend WithEvents ExpressPanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents EditorPanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents ExpressModeSteps As System.Windows.Forms.Panel
-    Friend WithEvents PictureBox2 As System.Windows.Forms.PictureBox
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents HeaderPanel As System.Windows.Forms.Panel
-    Friend WithEvents FooterContainer As System.Windows.Forms.Panel
-    Friend WithEvents ExpressPanelFooter As System.Windows.Forms.Panel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox3 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Back_Button As System.Windows.Forms.Button
-    Friend WithEvents Next_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Help_Button As System.Windows.Forms.Button
+End Sub
+    Friend WithEvents SidePanel As DISMTools.ThemedPanel
+    Friend WithEvents EditorPanelTrigger As DISMTools.ThemedPanel
+    Friend WithEvents ExpressPanelTrigger As DISMTools.ThemedPanel
+    Friend WithEvents ExpressPanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents EditorPanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents ExpressModeSteps As DISMTools.ThemedPanel
+    Friend WithEvents PictureBox2 As DISMTools.ThemedPictureBox
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents HeaderPanel As DISMTools.ThemedPanel
+    Friend WithEvents FooterContainer As DISMTools.ThemedPanel
+    Friend WithEvents ExpressPanelFooter As DISMTools.ThemedPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox3 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Back_Button As DISMTools.ThemedButton
+    Friend WithEvents Next_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Help_Button As DISMTools.ThemedButton
     Friend WithEvents Scintilla1 As ScintillaNET.Scintilla
     Friend WithEvents DarkToolStrip1 As DarkUI.Controls.DarkToolStrip
     Friend WithEvents ToolStripButton2 As System.Windows.Forms.ToolStripButton
@@ -4538,309 +4075,262 @@ Partial Class NewUnattendWiz
     Friend WithEvents ToolStripButton5 As System.Windows.Forms.ToolStripButton
     Friend WithEvents ToolStripSeparator6 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents ToolStripButton6 As System.Windows.Forms.ToolStripButton
-    Friend WithEvents ExperimentalPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents StepsContainer As System.Windows.Forms.Panel
-    Friend WithEvents RegionalSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents RegionalSettings As System.Windows.Forms.Panel
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox4 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox3 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox2 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents RadioButton2 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton1 As System.Windows.Forms.RadioButton
-    Friend WithEvents RegionalSettingsHeader As System.Windows.Forms.Label
-    Friend WithEvents WelcomePanel As System.Windows.Forms.Panel
-    Friend WithEvents WelcomeDesc As System.Windows.Forms.Label
-    Friend WithEvents SysConfigPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents ComputerNamePanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents WinSVSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents SysConfigHeader As System.Windows.Forms.Label
-    Friend WithEvents TimeZonePanel As System.Windows.Forms.Panel
-    Friend WithEvents TimeZoneSettings As System.Windows.Forms.Panel
-    Friend WithEvents RadioButton4 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton3 As System.Windows.Forms.RadioButton
-    Friend WithEvents TimeZoneHeader As System.Windows.Forms.Label
-    Friend WithEvents CurrentTimeSelTZ As System.Windows.Forms.Label
-    Friend WithEvents CurrentTimeUTC As System.Windows.Forms.Label
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents Label18 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox5 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label17 As System.Windows.Forms.Label
+    Friend WithEvents ExperimentalPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents StepsContainer As DISMTools.ThemedPanel
+    Friend WithEvents RegionalSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents RegionalSettings As DISMTools.ThemedPanel
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox4 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox3 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox2 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents RadioButton2 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton1 As DISMTools.ThemedRadioButton
+    Friend WithEvents RegionalSettingsHeader As DISMTools.ThemedLabel
+    Friend WithEvents WelcomePanel As DISMTools.ThemedPanel
+    Friend WithEvents WelcomeDesc As DISMTools.ThemedLabel
+    Friend WithEvents SysConfigPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents ComputerNamePanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents WinSVSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents SysConfigHeader As DISMTools.ThemedLabel
+    Friend WithEvents TimeZonePanel As DISMTools.ThemedPanel
+    Friend WithEvents TimeZoneSettings As DISMTools.ThemedPanel
+    Friend WithEvents RadioButton4 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton3 As DISMTools.ThemedRadioButton
+    Friend WithEvents TimeZoneHeader As DISMTools.ThemedLabel
+    Friend WithEvents CurrentTimeSelTZ As DISMTools.ThemedLabel
+    Friend WithEvents CurrentTimeUTC As DISMTools.ThemedLabel
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents Label18 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox5 As DISMTools.ThemedComboBox
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
     Friend WithEvents TimeZonePageTimer As System.Windows.Forms.Timer
-    Friend WithEvents DiskConfigurationPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label20 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox4 As System.Windows.Forms.CheckBox
-    Friend WithEvents DiskConfigurationHeader As System.Windows.Forms.Label
-    Friend WithEvents AutoDiskConfigPanel As System.Windows.Forms.Panel
-    Friend WithEvents RESizePanel As System.Windows.Forms.Panel
-    Friend WithEvents NumericUpDown2 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label23 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox5 As System.Windows.Forms.CheckBox
-    Friend WithEvents PartTablePanel As System.Windows.Forms.Panel
-    Friend WithEvents ESPPanel As System.Windows.Forms.Panel
-    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label22 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton8 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton7 As System.Windows.Forms.RadioButton
-    Friend WithEvents Label21 As System.Windows.Forms.Label
-    Friend WithEvents ProductKeyPanel As System.Windows.Forms.Panel
-    Friend WithEvents RadioButton13 As System.Windows.Forms.RadioButton
-    Friend WithEvents ProductKeyHeader As System.Windows.Forms.Label
-    Friend WithEvents ManualKeyPanel As System.Windows.Forms.Panel
-    Friend WithEvents KeyVerifyWarningPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label32 As System.Windows.Forms.Label
-    Friend WithEvents Label31 As System.Windows.Forms.Label
-    Friend WithEvents Label33 As System.Windows.Forms.Label
-    Friend WithEvents Label30 As System.Windows.Forms.Label
-    Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
-    Friend WithEvents GenericKeyPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label29 As System.Windows.Forms.Label
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents ComboBox6 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label28 As System.Windows.Forms.Label
-    Friend WithEvents Label27 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton14 As System.Windows.Forms.RadioButton
-    Friend WithEvents UserAccountPanel As System.Windows.Forms.Panel
-    Friend WithEvents UserAccountHeader As System.Windows.Forms.Label
-    Friend WithEvents Label34 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox6 As System.Windows.Forms.CheckBox
-    Friend WithEvents ManualAccountPanel As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents UserAccountListing As System.Windows.Forms.Panel
-    Friend WithEvents AccountsPanel As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents CheckBox7 As System.Windows.Forms.CheckBox
-    Friend WithEvents ComboBox12 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox11 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox10 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox9 As System.Windows.Forms.ComboBox
-    Friend WithEvents TextBox18 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox17 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox15 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox14 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox12 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox11 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox9 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox8 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox6 As System.Windows.Forms.TextBox
-    Friend WithEvents Label35 As System.Windows.Forms.Label
-    Friend WithEvents Label36 As System.Windows.Forms.Label
-    Friend WithEvents Label37 As System.Windows.Forms.Label
-    Friend WithEvents Label38 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox8 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox9 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox10 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox11 As System.Windows.Forms.CheckBox
-    Friend WithEvents TextBox4 As System.Windows.Forms.TextBox
-    Friend WithEvents ComboBox7 As System.Windows.Forms.ComboBox
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents AutoLogonSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox5 As System.Windows.Forms.TextBox
-    Friend WithEvents RadioButton16 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton15 As System.Windows.Forms.RadioButton
-    Friend WithEvents CheckBox12 As System.Windows.Forms.CheckBox
-    Friend WithEvents PWExpirationPanel As System.Windows.Forms.Panel
-    Friend WithEvents FillerLabel2 As System.Windows.Forms.Label
-    Friend WithEvents AutoExpirationPanel As System.Windows.Forms.Panel
-    Friend WithEvents TimedExpirationPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label39 As System.Windows.Forms.Label
-    Friend WithEvents NumericUpDown5 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents RadioButton20 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton19 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton18 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton17 As System.Windows.Forms.RadioButton
-    Friend WithEvents PWExpirationHeader As System.Windows.Forms.Label
-    Friend WithEvents AccountLockoutPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label44 As System.Windows.Forms.Label
-    Friend WithEvents EnabledAccountLockoutPanel As System.Windows.Forms.Panel
-    Friend WithEvents AccountLockoutParametersPanel As System.Windows.Forms.Panel
-    Friend WithEvents NumericUpDown8 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents NumericUpDown7 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents NumericUpDown6 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label43 As System.Windows.Forms.Label
-    Friend WithEvents Label42 As System.Windows.Forms.Label
-    Friend WithEvents Label41 As System.Windows.Forms.Label
-    Friend WithEvents Label40 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton22 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton21 As System.Windows.Forms.RadioButton
-    Friend WithEvents CheckBox13 As System.Windows.Forms.CheckBox
-    Friend WithEvents AccountLockdownHeader As System.Windows.Forms.Label
-    Friend WithEvents VirtualMachinePanel As System.Windows.Forms.Panel
-    Friend WithEvents VMProviderPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox8 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label45 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton24 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton23 As System.Windows.Forms.RadioButton
-    Friend WithEvents VirtualMachineHeader As System.Windows.Forms.Label
-    Friend WithEvents Label46 As System.Windows.Forms.Label
-    Friend WithEvents NetworkConnectionPanel As System.Windows.Forms.Panel
-    Friend WithEvents NetworkConnectionHeader As System.Windows.Forms.Label
-    Friend WithEvents CheckBox14 As System.Windows.Forms.CheckBox
-    Friend WithEvents ManualNetworkConfigPanel As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents RadioButton25 As System.Windows.Forms.RadioButton
-    Friend WithEvents WirelessNetworkSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox13 As System.Windows.Forms.ComboBox
-    Friend WithEvents TextBox10 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox7 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox15 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label49 As System.Windows.Forms.Label
-    Friend WithEvents Label48 As System.Windows.Forms.Label
-    Friend WithEvents Label50 As System.Windows.Forms.Label
-    Friend WithEvents Label47 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton30 As System.Windows.Forms.RadioButton
-    Friend WithEvents Label53 As System.Windows.Forms.Label
-    Friend WithEvents SystemTelemetryPanel As System.Windows.Forms.Panel
-    Friend WithEvents SystemTelemetryHeader As System.Windows.Forms.Label
-    Friend WithEvents TelemetryOptionsPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox16 As System.Windows.Forms.CheckBox
-    Friend WithEvents RadioButton27 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton26 As System.Windows.Forms.RadioButton
-    Friend WithEvents FinalReviewPanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox13 As System.Windows.Forms.TextBox
-    Friend WithEvents FinalReviewHeader As System.Windows.Forms.Label
-    Friend WithEvents ComponentPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label52 As System.Windows.Forms.Label
-    Friend WithEvents ComponentHeader As System.Windows.Forms.Label
-    Friend WithEvents PostInstallPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label51 As System.Windows.Forms.Label
-    Friend WithEvents PostInstallHeader As System.Windows.Forms.Label
-    Friend WithEvents Label54 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox17 As System.Windows.Forms.CheckBox
-    Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label55 As System.Windows.Forms.Label
-    Friend WithEvents UnattendProgressPanel As System.Windows.Forms.Panel
-    Friend WithEvents ProgressBar1 As System.Windows.Forms.ProgressBar
-    Friend WithEvents Label56 As System.Windows.Forms.Label
-    Friend WithEvents UnattendProgressHeader As System.Windows.Forms.Label
+    Friend WithEvents DiskConfigurationPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label20 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox4 As DISMTools.ThemedCheckBox
+    Friend WithEvents DiskConfigurationHeader As DISMTools.ThemedLabel
+    Friend WithEvents AutoDiskConfigPanel As DISMTools.ThemedPanel
+    Friend WithEvents RESizePanel As DISMTools.ThemedPanel
+    Friend WithEvents NumericUpDown2 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label23 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox5 As DISMTools.ThemedCheckBox
+    Friend WithEvents PartTablePanel As DISMTools.ThemedPanel
+    Friend WithEvents ESPPanel As DISMTools.ThemedPanel
+    Friend WithEvents NumericUpDown1 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label22 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton8 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton7 As DISMTools.ThemedRadioButton
+    Friend WithEvents Label21 As DISMTools.ThemedLabel
+    Friend WithEvents ProductKeyPanel As DISMTools.ThemedPanel
+    Friend WithEvents RadioButton13 As DISMTools.ThemedRadioButton
+    Friend WithEvents ProductKeyHeader As DISMTools.ThemedLabel
+    Friend WithEvents ManualKeyPanel As DISMTools.ThemedPanel
+    Friend WithEvents KeyVerifyWarningPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label32 As DISMTools.ThemedLabel
+    Friend WithEvents Label31 As DISMTools.ThemedLabel
+    Friend WithEvents Label33 As DISMTools.ThemedLabel
+    Friend WithEvents Label30 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox3 As DISMTools.ThemedTextBox
+    Friend WithEvents GenericKeyPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label29 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents ComboBox6 As DISMTools.ThemedComboBox
+    Friend WithEvents Label28 As DISMTools.ThemedLabel
+    Friend WithEvents Label27 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton14 As DISMTools.ThemedRadioButton
+    Friend WithEvents UserAccountPanel As DISMTools.ThemedPanel
+    Friend WithEvents UserAccountHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label34 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox6 As DISMTools.ThemedCheckBox
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents AutoLogonSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox5 As DISMTools.ThemedTextBox
+    Friend WithEvents RadioButton16 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton15 As DISMTools.ThemedRadioButton
+    Friend WithEvents CheckBox12 As DISMTools.ThemedCheckBox
+    Friend WithEvents PWExpirationPanel As DISMTools.ThemedPanel
+    Friend WithEvents FillerLabel2 As DISMTools.ThemedLabel
+    Friend WithEvents AutoExpirationPanel As DISMTools.ThemedPanel
+    Friend WithEvents TimedExpirationPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label39 As DISMTools.ThemedLabel
+    Friend WithEvents NumericUpDown5 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents RadioButton20 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton19 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton18 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton17 As DISMTools.ThemedRadioButton
+    Friend WithEvents PWExpirationHeader As DISMTools.ThemedLabel
+    Friend WithEvents AccountLockoutPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label44 As DISMTools.ThemedLabel
+    Friend WithEvents EnabledAccountLockoutPanel As DISMTools.ThemedPanel
+    Friend WithEvents AccountLockoutParametersPanel As DISMTools.ThemedPanel
+    Friend WithEvents NumericUpDown8 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents NumericUpDown7 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents NumericUpDown6 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label43 As DISMTools.ThemedLabel
+    Friend WithEvents Label42 As DISMTools.ThemedLabel
+    Friend WithEvents Label41 As DISMTools.ThemedLabel
+    Friend WithEvents Label40 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton22 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton21 As DISMTools.ThemedRadioButton
+    Friend WithEvents CheckBox13 As DISMTools.ThemedCheckBox
+    Friend WithEvents AccountLockdownHeader As DISMTools.ThemedLabel
+    Friend WithEvents VirtualMachinePanel As DISMTools.ThemedPanel
+    Friend WithEvents VMProviderPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox8 As DISMTools.ThemedComboBox
+    Friend WithEvents Label45 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton24 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton23 As DISMTools.ThemedRadioButton
+    Friend WithEvents VirtualMachineHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label46 As DISMTools.ThemedLabel
+    Friend WithEvents NetworkConnectionPanel As DISMTools.ThemedPanel
+    Friend WithEvents NetworkConnectionHeader As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox14 As DISMTools.ThemedCheckBox
+    Friend WithEvents ManualNetworkConfigPanel As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents RadioButton25 As DISMTools.ThemedRadioButton
+    Friend WithEvents WirelessNetworkSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox13 As DISMTools.ThemedComboBox
+    Friend WithEvents TextBox10 As DISMTools.ThemedTextBox
+    Friend WithEvents TextBox7 As DISMTools.ThemedTextBox
+    Friend WithEvents CheckBox15 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label49 As DISMTools.ThemedLabel
+    Friend WithEvents Label48 As DISMTools.ThemedLabel
+    Friend WithEvents Label50 As DISMTools.ThemedLabel
+    Friend WithEvents Label47 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton30 As DISMTools.ThemedRadioButton
+    Friend WithEvents Label53 As DISMTools.ThemedLabel
+    Friend WithEvents SystemTelemetryPanel As DISMTools.ThemedPanel
+    Friend WithEvents SystemTelemetryHeader As DISMTools.ThemedLabel
+    Friend WithEvents TelemetryOptionsPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox16 As DISMTools.ThemedCheckBox
+    Friend WithEvents RadioButton27 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton26 As DISMTools.ThemedRadioButton
+    Friend WithEvents FinalReviewPanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox13 As DISMTools.ThemedTextBox
+    Friend WithEvents FinalReviewHeader As DISMTools.ThemedLabel
+    Friend WithEvents ComponentPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label52 As DISMTools.ThemedLabel
+    Friend WithEvents ComponentHeader As DISMTools.ThemedLabel
+    Friend WithEvents PostInstallPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label51 As DISMTools.ThemedLabel
+    Friend WithEvents PostInstallHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label54 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox17 As DISMTools.ThemedCheckBox
+    Friend WithEvents LinkLabel1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label55 As DISMTools.ThemedLabel
+    Friend WithEvents UnattendProgressPanel As DISMTools.ThemedPanel
+    Friend WithEvents ProgressBar1 As DISMTools.ThemedProgressBar
+    Friend WithEvents Label56 As DISMTools.ThemedLabel
+    Friend WithEvents UnattendProgressHeader As DISMTools.ThemedLabel
     Friend WithEvents UnattendGeneratorBW As System.ComponentModel.BackgroundWorker
     Friend WithEvents SaveFileDialog1 As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents Label57 As System.Windows.Forms.Label
-    Friend WithEvents FinishPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label58 As System.Windows.Forms.Label
-    Friend WithEvents FinishHeader As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel4 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel3 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel2 As System.Windows.Forms.LinkLabel
-    Friend WithEvents WelcomeHeader As System.Windows.Forms.Label
-    Friend WithEvents Label59 As System.Windows.Forms.Label
+    Friend WithEvents Label57 As DISMTools.ThemedLabel
+    Friend WithEvents FinishPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label58 As DISMTools.ThemedLabel
+    Friend WithEvents FinishHeader As DISMTools.ThemedLabel
+    Friend WithEvents LinkLabel4 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel3 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel2 As DISMTools.ThemedLinkLabel
+    Friend WithEvents WelcomeHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label59 As DISMTools.ThemedLabel
     Friend WithEvents UnattendGenBW As System.ComponentModel.BackgroundWorker
     Friend WithEvents UGNotify As System.Windows.Forms.NotifyIcon
     Friend WithEvents EditorModeOFD As System.Windows.Forms.OpenFileDialog
     Friend WithEvents EditorModeSFD As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents UserListOverviewLabel As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel5 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel6 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel7 As System.Windows.Forms.LinkLabel
-    Friend WithEvents CheckBox18 As System.Windows.Forms.CheckBox
-    Friend WithEvents Button3 As System.Windows.Forms.Button
+    Friend WithEvents LinkLabel5 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel6 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel7 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Button3 As DISMTools.ThemedButton
     Friend WithEvents CNameTTip As System.Windows.Forms.ToolTip
-    Friend WithEvents CheckBox19 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label62 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox20 As System.Windows.Forms.CheckBox
-    Friend WithEvents ScriptEditorContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents ScriptEditorPanel As System.Windows.Forms.Panel
+    Friend WithEvents CheckBox20 As DISMTools.ThemedCheckBox
+    Friend WithEvents ScriptEditorContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents ScriptEditorPanel As DISMTools.ThemedPanel
     Friend WithEvents Scintilla3 As ScintillaNET.Scintilla
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents ScriptStagePanel As System.Windows.Forms.Panel
-    Friend WithEvents FlowLayoutPanel1 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents StageEditorDescriptionLabel As System.Windows.Forms.Label
-    Friend WithEvents StageLink1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents StageLink2 As System.Windows.Forms.LinkLabel
-    Friend WithEvents StageLink3 As System.Windows.Forms.LinkLabel
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents ScriptStagePanel As DISMTools.ThemedPanel
+    Friend WithEvents FlowLayoutPanel1 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents StageEditorDescriptionLabel As DISMTools.ThemedLabel
+    Friend WithEvents StageLink1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents StageLink2 As DISMTools.ThemedLinkLabel
+    Friend WithEvents StageLink3 As DISMTools.ThemedLinkLabel
     Friend WithEvents ScriptEditorOFD As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents Label63 As System.Windows.Forms.Label
-    Friend WithEvents CheckedListBox1 As System.Windows.Forms.CheckedListBox
+    Friend WithEvents Label63 As DISMTools.ThemedLabel
+    Friend WithEvents CheckedListBox1 As DISMTools.ThemedCheckedListBox
     Friend WithEvents ToolStripButton1 As System.Windows.Forms.ToolStripButton
-    Friend WithEvents CheckBox21 As System.Windows.Forms.CheckBox
-    Friend WithEvents ManualProductKeyOptionsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents ScriptedComputerNamePanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox16 As System.Windows.Forms.TextBox
-    Friend WithEvents RadioButton29 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton28 As System.Windows.Forms.RadioButton
-    Friend WithEvents ManualComputerNamePanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox22 As System.Windows.Forms.CheckBox
-    Friend WithEvents LinkLabel8 As System.Windows.Forms.LinkLabel
-    Friend WithEvents SystemComponentPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComponentBodyPanel As System.Windows.Forms.Panel
-    Friend WithEvents NoSpecifiedComponentsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox4 As System.Windows.Forms.PictureBox
-    Friend WithEvents ComponentEditorPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComponentSwitcherPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label60 As System.Windows.Forms.Label
-    Friend WithEvents Button6 As System.Windows.Forms.Button
-    Friend WithEvents Button7 As System.Windows.Forms.Button
-    Friend WithEvents Button8 As System.Windows.Forms.Button
-    Friend WithEvents Button9 As System.Windows.Forms.Button
+    Friend WithEvents CheckBox21 As DISMTools.ThemedCheckBox
+    Friend WithEvents ManualProductKeyOptionsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents ScriptedComputerNamePanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox16 As DISMTools.ThemedTextBox
+    Friend WithEvents RadioButton29 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton28 As DISMTools.ThemedRadioButton
+    Friend WithEvents ManualComputerNamePanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox22 As DISMTools.ThemedCheckBox
+    Friend WithEvents LinkLabel8 As DISMTools.ThemedLinkLabel
+    Friend WithEvents SystemComponentPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComponentBodyPanel As DISMTools.ThemedPanel
+    Friend WithEvents NoSpecifiedComponentsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox4 As DISMTools.ThemedPictureBox
+    Friend WithEvents ComponentEditorPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComponentSwitcherPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label60 As DISMTools.ThemedLabel
+    Friend WithEvents Button6 As DISMTools.ThemedButton
+    Friend WithEvents Button7 As DISMTools.ThemedButton
+    Friend WithEvents Button8 As DISMTools.ThemedButton
+    Friend WithEvents Button9 As DISMTools.ThemedButton
     Friend WithEvents Scintilla4 As ScintillaNET.Scintilla
-    Friend WithEvents CompConfigPanel As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox15 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label64 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox14 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label61 As System.Windows.Forms.Label
-    Friend WithEvents Button10 As System.Windows.Forms.Button
-    Friend WithEvents Button11 As System.Windows.Forms.Button
-    Friend WithEvents LinkLabel9 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Button12 As System.Windows.Forms.Button
-    Friend WithEvents LinkLabel10 As System.Windows.Forms.LinkLabel
+    Friend WithEvents CompConfigPanel As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox15 As DISMTools.ThemedComboBox
+    Friend WithEvents Label64 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox14 As DISMTools.ThemedComboBox
+    Friend WithEvents Label61 As DISMTools.ThemedLabel
+    Friend WithEvents Button10 As DISMTools.ThemedButton
+    Friend WithEvents Button11 As DISMTools.ThemedButton
+    Friend WithEvents LinkLabel9 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Button12 As DISMTools.ThemedButton
+    Friend WithEvents LinkLabel10 As DISMTools.ThemedLinkLabel
     Friend WithEvents CPUnattendGenFBD As System.Windows.Forms.FolderBrowserDialog
-    Friend WithEvents Label65 As System.Windows.Forms.Label
-    Friend WithEvents ScriptEditContainer As System.Windows.Forms.Panel
-    Friend WithEvents NoSpecifiedScriptsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label68 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox5 As System.Windows.Forms.PictureBox
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Button13 As System.Windows.Forms.Button
-    Friend WithEvents Button14 As System.Windows.Forms.Button
-    Friend WithEvents Button15 As System.Windows.Forms.Button
-    Friend WithEvents Button16 As System.Windows.Forms.Button
-    Friend WithEvents Button17 As System.Windows.Forms.Button
-    Friend WithEvents Button18 As System.Windows.Forms.Button
-    Friend WithEvents Label66 As System.Windows.Forms.Label
-    Friend WithEvents Label67 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox16 As System.Windows.Forms.ComboBox
-    Friend WithEvents Button19 As System.Windows.Forms.Button
+    Friend WithEvents Label65 As DISMTools.ThemedLabel
+    Friend WithEvents ScriptEditContainer As DISMTools.ThemedPanel
+    Friend WithEvents NoSpecifiedScriptsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label68 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox5 As DISMTools.ThemedPictureBox
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Button13 As DISMTools.ThemedButton
+    Friend WithEvents Button14 As DISMTools.ThemedButton
+    Friend WithEvents Button15 As DISMTools.ThemedButton
+    Friend WithEvents Button16 As DISMTools.ThemedButton
+    Friend WithEvents Button17 As DISMTools.ThemedButton
+    Friend WithEvents Button18 As DISMTools.ThemedButton
+    Friend WithEvents Label66 As DISMTools.ThemedLabel
+    Friend WithEvents Label67 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox16 As DISMTools.ThemedComboBox
+    Friend WithEvents Button19 As DISMTools.ThemedButton
     Friend WithEvents OpenFileDialog2 As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents Button20 As System.Windows.Forms.Button
-    Friend WithEvents Button21 As System.Windows.Forms.Button
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Button22 As System.Windows.Forms.Button
-    Friend WithEvents DisplayNamePanel5 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox23 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox27 As System.Windows.Forms.CheckBox
-    Friend WithEvents DisplayNamePanel4 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox22 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox26 As System.Windows.Forms.CheckBox
-    Friend WithEvents DisplayNamePanel3 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox21 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox25 As System.Windows.Forms.CheckBox
-    Friend WithEvents DisplayNamePanel2 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox20 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox24 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label69 As System.Windows.Forms.Label
-    Friend WithEvents DisplayNamePanel1 As System.Windows.Forms.Panel
-    Friend WithEvents TextBox19 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox23 As System.Windows.Forms.CheckBox
-    Friend WithEvents Button23 As System.Windows.Forms.Button
+    Friend WithEvents Button20 As DISMTools.ThemedButton
+    Friend WithEvents Button21 As DISMTools.ThemedButton
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Button22 As DISMTools.ThemedButton
+    Friend WithEvents Button23 As DISMTools.ThemedButton
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Panel1 As Panel
-    Friend WithEvents flpWizardSteps As System.Windows.Forms.FlowLayoutPanel
+    Friend WithEvents flpWizardSteps As DISMTools.ThemedFlowLayoutPanel
     Friend WithEvents WizardStep1 As DISMTools.WizardStep
     Friend WithEvents WizardStep2 As DISMTools.WizardStep
     Friend WithEvents WizardStep3 As DISMTools.WizardStep
@@ -4854,4 +4344,17 @@ Partial Class NewUnattendWiz
     Friend WithEvents WizardStep11 As DISMTools.WizardStep
     Friend WithEvents WizardStep12 As DISMTools.WizardStep
     Friend WithEvents WizardStep13 As DISMTools.WizardStep
+    Friend WithEvents ManualAccountPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox7 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox18 As DISMTools.ThemedCheckBox
+    Friend WithEvents UserAccountContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents DiscoveryAccountList As DISMTools.ThemedPanel
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents AccountCardContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents pnlAccountListOptions As DISMTools.ThemedPanel
+    Friend WithEvents btnAddNewAccountCard As DISMTools.ThemedButton
+    Friend WithEvents btnExportAccountSlots As DISMTools.ThemedButton
+    Friend WithEvents sfdExportedAccountSlots As System.Windows.Forms.SaveFileDialog
+    Friend WithEvents btnImportAccountSlots As DISMTools.ThemedButton
+    Friend WithEvents ofdExportedAccountSlots As System.Windows.Forms.OpenFileDialog
 End Class

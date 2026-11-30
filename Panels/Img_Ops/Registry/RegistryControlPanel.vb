@@ -15,6 +15,8 @@ Public Class RegistryControlPanel
 
     Dim CustomHiveLoaded As Boolean
 
+    Private LoadedRegistryHiveRandomId As Integer
+
     Private Sub RegistryControlPanel_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Text = LocalizationService.ForSection("RegistryPanel")("Image.Hives.Label")
         LoadButtonText = LocalizationService.ForSection("RegistryPanel")("Load.Label")
@@ -61,13 +63,23 @@ Public Class RegistryControlPanel
         If RegHiveLocation <> "" Then
             OpenFileDialog1.InitialDirectory = RegHiveLocation
         End If
+
+        LoadedRegistryHiveRandomId = New Random().Next()
     End Sub
+
+    Private Function GetDestinationHiveName(HiveName As String) As String
+        Dim invalidChars As New List(Of Char) From {" "}
+        invalidChars.AddRange(Path.GetInvalidFileNameChars())
+        Return LoadedRegistryHiveRandomId & "_z" & HiveName.Trim(invalidChars.ToArray())
+    End Function
 
     Function ModifyRegistryHives(Load As Boolean, HiveLocation As String) As Boolean
         DynaLog.LogMessage("Modifying the state of the registry hives...")
         DynaLog.LogMessage("- Type of operation: " & If(Load, "load hive", "unload hive"))
         DynaLog.LogMessage("- Hive that will be affected by this operation: " & Path.GetFileName(HiveLocation))
-        Dim regName As String = "z" & Path.GetFileNameWithoutExtension(HiveLocation)
+        Dim invalidChars As New List(Of Char) From {" "}
+        invalidChars.AddRange(Path.GetInvalidFileNameChars())
+        Dim regName As String = GetDestinationHiveName(Path.GetFileNameWithoutExtension(HiveLocation))
         Dim regExitCode As Integer
         If Load Then
             If RegistryHelper.RegistryKeyExists(String.Format("HKLM\{0}", regName)) Then Return True
@@ -77,12 +89,7 @@ Public Class RegistryControlPanel
             regExitCode = RegistryHelper.UnloadRegistryHive(String.Format("HKLM\{0}", regName))
         End If
         DynaLog.LogMessage("The REG process finished with exit code " & Hex(regExitCode))
-        If regExitCode = 0 Then
-            Return True
-        Else
-            Debug.WriteLine("The registry process failed with exit code " & Hex(regExitCode))
-            Return False
-        End If
+        Return regExitCode = 0
     End Function
 
     Private Sub Button9_Click(sender As Object, e As EventArgs) Handles Button9.Click
@@ -137,44 +144,31 @@ Public Class RegistryControlPanel
         End If
     End Sub
 
-    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+    Private Sub OpenRegistryHive(HiveName As String)
         Try
             DynaLog.LogMessage("Setting registry key to be opened by the Registry Editor...")
-            RegistryHelper.AddRegistryItem(New RegistryItem("HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit", "LastKey", RegistryItem.ValueType.RegSz, Quote & "HKEY_LOCAL_MACHINE\zSOFTWARE" & Quote))
+            Dim regName As String = GetDestinationHiveName(HiveName)
+            RegistryHelper.AddRegistryItem(New RegistryItem("HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit", "LastKey", RegistryItem.ValueType.RegSz, Quote & "HKEY_LOCAL_MACHINE\" & regName & Quote))
         Catch ex As Exception
 
         End Try
         Process.Start(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\regedit.exe", "/m")
+    End Sub
+
+    Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
+        OpenRegistryHive("SOFTWARE")
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        Try
-            DynaLog.LogMessage("Setting registry key to be opened by the Registry Editor...")
-            RegistryHelper.AddRegistryItem(New RegistryItem("HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit", "LastKey", RegistryItem.ValueType.RegSz, Quote & "HKEY_LOCAL_MACHINE\zSYSTEM" & Quote))
-        Catch ex As Exception
-
-        End Try
-        Process.Start(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\regedit.exe", "/m")
+        OpenRegistryHive("SYSTEM")
     End Sub
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
-        Try
-            DynaLog.LogMessage("Setting registry key to be opened by the Registry Editor...")
-            RegistryHelper.AddRegistryItem(New RegistryItem("HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit", "LastKey", RegistryItem.ValueType.RegSz, Quote & "HKEY_LOCAL_MACHINE\zDEFAULT" & Quote))
-        Catch ex As Exception
-
-        End Try
-        Process.Start(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\regedit.exe", "/m")
+        OpenRegistryHive("DEFAULT")
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        Try
-            DynaLog.LogMessage("Setting registry key to be opened by the Registry Editor...")
-            RegistryHelper.AddRegistryItem(New RegistryItem("HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit", "LastKey", RegistryItem.ValueType.RegSz, Quote & "HKEY_LOCAL_MACHINE\zNTUSER" & Quote))
-        Catch ex As Exception
-
-        End Try
-        Process.Start(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\regedit.exe", "/m")
+        OpenRegistryHive("NTUSER")
     End Sub
 
     Private Sub RegistryControlPanel_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
@@ -182,7 +176,7 @@ Public Class RegistryControlPanel
         msg = LocalizationService.ForSection("RegistryPanel.Close")("HivesNeedUnload.Message")
         If LoadedHives > 0 Or CustomHiveLoaded Then
             DynaLog.LogMessage("Registry hives were loaded and need to be unloaded before closing the control panel.")
-            If MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbQuestion, Text) = MsgBoxResult.Yes Then
                 DynaLog.LogMessage("Unloading loaded hives...")
                 If Button9.Text <> LoadButtonText Then Button9.PerformClick()
                 If Button10.Text <> LoadButtonText Then Button10.PerformClick()
@@ -197,7 +191,7 @@ Public Class RegistryControlPanel
                 DynaLog.LogMessage("Some hives are still loaded.")
                 ' Some hives could not be unloaded
                 msg = LocalizationService.ForSection("RegistryPanel.Close")("HivesNotUnloaded.Message")
-                MsgBox(msg, vbOKOnly + vbCritical, Text)
+                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, Text)
                 e.Cancel = True
                 Exit Sub
             End If
@@ -238,14 +232,7 @@ Public Class RegistryControlPanel
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
-        ' Launch regedit on the loaded Hive
-        Try
-            DynaLog.LogMessage("Setting registry key to be opened by the Registry Editor...")
-            RegistryHelper.AddRegistryItem(New RegistryItem("HKCU\Software\Microsoft\Windows\CurrentVersion\Applets\Regedit", "LastKey", RegistryItem.ValueType.RegSz, Quote & TextBox2.Text & Quote))
-        Catch ex As Exception
-
-        End Try
-        Process.Start(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\regedit.exe", "/m")
+        OpenRegistryHive(TextBox2.Text)
     End Sub
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click

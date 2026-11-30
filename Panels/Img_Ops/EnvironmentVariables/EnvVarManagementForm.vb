@@ -128,9 +128,9 @@ Public Class EnvVarManagementForm
     Private Sub SaveAllChangesBtn_Click(sender As Object, e As EventArgs) Handles SaveAllChangesBtn.Click
         Cursor = Cursors.WaitCursor
         If EnvironmentVariableHelper.SaveEnvironmentVariables(MainForm.MountDir, envVarList) Then
-            MsgBox(LocalizationService.ForSection("EnvVars.Management")("InfoLoaded.Message"), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("EnvVars.Management")("InfoLoaded.Message"), vbOKOnly + vbInformation)
         Else
-            MsgBox(LocalizationService.ForSection("EnvVars.Management")("InfoSaved.Message"), vbOKOnly + vbExclamation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("EnvVars.Management")("InfoSaved.Message"), vbOKOnly + vbExclamation)
         End If
         Cursor = Cursors.Arrow
         EnvVarDetailsPanel.Enabled = False

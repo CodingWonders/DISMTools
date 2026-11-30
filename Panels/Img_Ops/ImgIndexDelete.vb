@@ -22,7 +22,7 @@ Public Class ImgIndexDelete
         DynaLog.LogMessage("Detecting indexes that are marked for removal...")
         If ListView1.CheckedItems.Count <= 0 Then
             DynaLog.LogMessage("No indexes have been marked for removal.")
-            MsgBox(LocalizationService.ForSection("ImageIndexDelete.Validation")("SelectImages.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("ImageIndexDelete.Validation")("Remove.Volume.Image.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageIndexDelete.Validation")("SelectImages.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("ImageIndexDelete.Validation")("Remove.Volume.Image.Title"))
             Exit Sub
         End If
         ProgressPanel.imgIndexDeletionSourceImg = TextBox1.Text
@@ -32,7 +32,7 @@ Public Class ImgIndexDelete
             DynaLog.LogMessage("The image selected for index removal is mounted and needs to be unmounted before proceeding with this task.")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImageIndexDelete.Validation")("ImageMounted.Message")
-            If MsgBox(msg, vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
+            If ThemedMessageBox.MsgBox(msg, vbYesNo + vbExclamation, ImageTaskHeader1.ItemText) = MsgBoxResult.Yes Then
                 Dim mountedImage As WindowsImage = MainForm.MountedImageList.FirstOrDefault(Function(image) image.ImageFile = TextBox1.Text)
                 If mountedImage IsNot Nothing Then
                     DynaLog.LogMessage("The image has been detected. Marking for unmount...")
@@ -162,7 +162,7 @@ Public Class ImgIndexDelete
             End Try
         End Try
         If infoCollection.Count <= 1 Then
-            MsgBox(LocalizationService.ForSection("ImageIndexDelete.IndexInfo")("Image.Only.Contains.Message"), vbOKOnly + vbExclamation, LocalizationService.ForSection("ImageIndexDelete.IndexInfo")("Remove.Volume.Image.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageIndexDelete.IndexInfo")("Image.Only.Contains.Message"), vbOKOnly + vbExclamation, LocalizationService.ForSection("ImageIndexDelete.IndexInfo")("Remove.Volume.Image.Title"))
             Label4.Visible = False
             OK_Button.Enabled = False
             Exit Sub

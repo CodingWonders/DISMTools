@@ -22,53 +22,53 @@ Partial Class DriverFilterAssistantDialog
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.FilterTypeContainerPanel = New System.Windows.Forms.Panel()
-        Me.ClassNameFilterPanel = New System.Windows.Forms.Panel()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.SelectedClassNamesLB = New System.Windows.Forms.ListBox()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.CNDetailsTLP = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
-        Me.DateFilterPanel = New System.Windows.Forms.Panel()
-        Me.DateFilterSuboperatorContainerPanel = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.YearMonthPanel = New System.Windows.Forms.Panel()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
-        Me.DatePanel = New System.Windows.Forms.Panel()
-        Me.DateTimePicker1 = New System.Windows.Forms.DateTimePicker()
-        Me.ComboBox4 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.SignatureStatusFilterPanel = New System.Windows.Forms.Panel()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.BootCriticalStatusFilterPanel = New System.Windows.Forms.Panel()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.InboxStatusFilterPanel = New System.Windows.Forms.Panel()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.ProviderNameFilterPanel = New System.Windows.Forms.Panel()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.OriginalFileNameFilterPanel = New System.Windows.Forms.Panel()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.PublishedNameFilterPanel = New System.Windows.Forms.Panel()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.NoFilterTypeSelectedPanel = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.FilterTypeContainerPanel = New DISMTools.ThemedPanel()
+        Me.ClassNameFilterPanel = New DISMTools.ThemedPanel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.SelectedClassNamesLB = New DISMTools.ThemedListBox()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.CNDetailsTLP = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.ComboBox2 = New DISMTools.ThemedComboBox()
+        Me.DateFilterPanel = New DISMTools.ThemedPanel()
+        Me.DateFilterSuboperatorContainerPanel = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.YearMonthPanel = New DISMTools.ThemedPanel()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown1 = New DISMTools.ThemedNumericUpDown()
+        Me.DatePanel = New DISMTools.ThemedPanel()
+        Me.DateTimePicker1 = New DISMTools.ThemedDateTimePicker()
+        Me.ComboBox4 = New DISMTools.ThemedComboBox()
+        Me.ComboBox3 = New DISMTools.ThemedComboBox()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.SignatureStatusFilterPanel = New DISMTools.ThemedPanel()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.BootCriticalStatusFilterPanel = New DISMTools.ThemedPanel()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.InboxStatusFilterPanel = New DISMTools.ThemedPanel()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.ProviderNameFilterPanel = New DISMTools.ThemedPanel()
+        Me.TextBox3 = New DISMTools.ThemedTextBox()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.OriginalFileNameFilterPanel = New DISMTools.ThemedPanel()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.PublishedNameFilterPanel = New DISMTools.ThemedPanel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.NoFilterTypeSelectedPanel = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.FilterTypeContainerPanel.SuspendLayout()
         Me.ClassNameFilterPanel.SuspendLayout()
@@ -138,6 +138,7 @@ Partial Class DriverFilterAssistantDialog
         '
         Me.ComboBox1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"Published Name", "Original File Name", "Provider Name", "Class Name", "Inbox Status", "Boot-Critical Status", "Signature Status", "Date"})
         Me.ComboBox1.Location = New System.Drawing.Point(15, 28)
@@ -273,6 +274,7 @@ Partial Class DriverFilterAssistantDialog
         'ComboBox2
         '
         Me.ComboBox2.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox2.FormattingEnabled = True
         Me.ComboBox2.Location = New System.Drawing.Point(133, 3)
         Me.ComboBox2.Name = "ComboBox2"
@@ -365,6 +367,7 @@ Partial Class DriverFilterAssistantDialog
         '
         Me.ComboBox4.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox4.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox4.FormattingEnabled = True
         Me.ComboBox4.Items.AddRange(New Object() {"Year", "Month", "Date"})
         Me.ComboBox4.Location = New System.Drawing.Point(12, 12)
@@ -376,6 +379,7 @@ Partial Class DriverFilterAssistantDialog
         '
         Me.ComboBox3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox3.FormattingEnabled = True
         Me.ComboBox3.Items.AddRange(New Object() {"Released on", "Not released on", "Released before", "Released on or before", "Released after", "Released on or after"})
         Me.ComboBox3.Location = New System.Drawing.Point(14, 32)
@@ -638,52 +642,52 @@ Partial Class DriverFilterAssistantDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents FilterTypeContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents ClassNameFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents ProviderNameFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents OriginalFileNameFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents PublishedNameFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents NoFilterTypeSelectedPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents CNDetailsTLP As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox2 As System.Windows.Forms.ComboBox
-    Friend WithEvents InboxStatusFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents DateFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents DateFilterSuboperatorContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox4 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox3 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents SignatureStatusFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents BootCriticalStatusFilterPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents YearMonthPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents DatePanel As System.Windows.Forms.Panel
-    Friend WithEvents DateTimePicker1 As System.Windows.Forms.DateTimePicker
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents SelectedClassNamesLB As System.Windows.Forms.ListBox
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents FilterTypeContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents ClassNameFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents ProviderNameFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox3 As DISMTools.ThemedTextBox
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents OriginalFileNameFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents PublishedNameFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents NoFilterTypeSelectedPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents CNDetailsTLP As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox2 As DISMTools.ThemedComboBox
+    Friend WithEvents InboxStatusFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents DateFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents DateFilterSuboperatorContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox4 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox3 As DISMTools.ThemedComboBox
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents SignatureStatusFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents BootCriticalStatusFilterPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents YearMonthPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents NumericUpDown1 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents DatePanel As DISMTools.ThemedPanel
+    Friend WithEvents DateTimePicker1 As DISMTools.ThemedDateTimePicker
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents SelectedClassNamesLB As DISMTools.ThemedListBox
 
 End Class

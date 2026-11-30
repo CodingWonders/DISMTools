@@ -25,7 +25,7 @@ Public Class ImgCleanup
                 DynaLog.LogMessage("Detecting state of component repair sources...")
                 If CheckBox4.Checked And RichTextBox1.Text = "" Then
                     DynaLog.LogMessage("No source has been provided.")
-                    MsgBox(LocalizationService.ForSection("ImgCleanup.Validation")("Source.Has.None.Message") & CrLf & CrLf & If(RichTextBox1.Text = "", LocalizationService.ForSection("ImgCleanup.Validation")("Provide.Source.Try.Message"), LocalizationService.ForSection("ImgCleanup.Validation")("Please.Make.Message")), vbOKOnly + vbCritical, LocalizationService.ForSection("ImgCleanup.Validation")("ImageCleanup.Message"))
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgCleanup.Validation")("Source.Has.None.Message") & CrLf & CrLf & If(RichTextBox1.Text = "", LocalizationService.ForSection("ImgCleanup.Validation")("Provide.Source.Try.Message"), LocalizationService.ForSection("ImgCleanup.Validation")("Please.Make.Message")), vbOKOnly + vbCritical, LocalizationService.ForSection("ImgCleanup.Validation")("ImageCleanup.Message"))
                     Exit Sub
                 End If
                 ProgressPanel.ComponentRepairSource = RichTextBox1.Text

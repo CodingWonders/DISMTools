@@ -62,7 +62,7 @@ Public Class UnattendMgr
                 Throw New Exception(errorMsg)
             End If
         Catch ex As Exception
-            MsgBox(ex.Message, vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(ex.Message, vbOKOnly + vbCritical, Text)
         End Try
     End Sub
 

@@ -3,9 +3,9 @@ Imports System.Windows.Forms
 Module ProgressReporter
 
     Private progressForm As Form
-    Private progressLabel As Label
-    Private progressBarContainer As Panel
-    Private progressBarCompletedProgress As Panel
+    Private progressLabel As ThemedLabel
+    Private progressBarContainer As ThemedPanel
+    Private progressBarCompletedProgress As ThemedPanel
 
     Private ProgressMessage As String = ""
 
@@ -24,7 +24,7 @@ Module ProgressReporter
             .Cursor = Cursors.WaitCursor,
             .AutoScaleMode = AutoScaleMode.Dpi
         }
-        progressLabel = New Label With {
+        progressLabel = New ThemedLabel With {
             .Location = WindowHelper.ScalePositionLogical(4, 4),
             .Size = WindowHelper.ScaleSizeLogical(374, 56),
             .TextAlign = ContentAlignment.MiddleCenter,
@@ -32,12 +32,12 @@ Module ProgressReporter
             .AutoSize = False,
             .Font = New Font("Segoe UI", 11.25)
         }
-        progressBarContainer = New Panel With {
+        progressBarContainer = New ThemedPanel With {
             .Location = WindowHelper.ScalePositionLogical(8, 62),
             .Size = WindowHelper.ScaleSizeLogical(368, 2),
             .BackColor = CurrentTheme.DisabledForegroundColor
         }
-        progressBarCompletedProgress = New Panel With {
+        progressBarCompletedProgress = New ThemedPanel With {
             .Location = WindowHelper.ScalePositionLogical(8, 62),
             .Size = WindowHelper.ScaleSizeLogical(0, 2),
             .BackColor = CurrentTheme.ForegroundColor

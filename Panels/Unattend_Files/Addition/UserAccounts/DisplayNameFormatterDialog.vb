@@ -173,7 +173,7 @@ Public Class DisplayNameFormatterDialog
     Private Sub btnCustomFormat_Click(sender As Object, e As EventArgs) Handles btnCustomFormat.Click
         If FormattedAccountName.Length > 20 Then
             Dim msg As String = "The specified account name contains more than 20 characters. If you continue with this name, it will be trimmed to the first 20 characters. Do you want to continue with this name?"
-            If MessageBox.Show(Me, msg, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
+            If ThemedMessageBox.Show(Me, msg, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
 
             FormattedAccountName = FormattedAccountName.Substring(0, 20)
         End If

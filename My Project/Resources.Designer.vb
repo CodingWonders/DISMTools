@@ -473,6 +473,16 @@ Namespace My.Resources
         '''<summary>
         '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         '''</summary>
+        Friend ReadOnly Property computers_on_network() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("computers_on_network", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
         Friend ReadOnly Property copy_img_to_wds() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("copy_img_to_wds", resourceCulture)
@@ -2077,6 +2087,26 @@ Namespace My.Resources
         '''<summary>
         '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         '''</summary>
+        Friend ReadOnly Property report_target_excel_dark() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("report_target_excel_dark", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property report_target_excel_light() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("report_target_excel_light", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
         Friend ReadOnly Property save_glyph() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("save_glyph", resourceCulture)
@@ -2405,18 +2435,17 @@ Namespace My.Resources
         End Property
         
         '''<summary>
-        '''  Busca una cadena traducida similar a Overall changes:
+        '''  Busca una cadena traducida similar a Bugfixes:
         '''
-        '''--- Bugfixes
+        '''- Fixed an issue with installer colors in light mode
+        '''- Fixed an issue where the PE Helper operating system installer would fail to load if no WIM files were added to the ISO file
+        '''- Fixed an issue with ICACLS commands invoked by the PE Helper on domain controllers
         '''
-        '''- Fixed an exception when launching the AppX package information dialog on Windows 8 systems
-        '''- Fixed an issue where component store repair tasks would fail if no sources were specified
-        '''- Fixed an issue where some service dependencies and dependents would not be displayed in the Service Manager
+        '''New features:
         '''
-        '''--- New features
-        '''
-        '''- HotInstall and the Sysprep Preparation Tool now create rollback environments to undo boot configuration changes and environment deployments
-        '''- The Sysprep [resto de la cadena truncado]&quot;;.
+        '''- DISM progress is now rendered with a custom progress bar in the WDS Helper Client
+        '''- The PE Helper can now perform a full format of the main system partition of a disk, configurable via policies
+        '''- Active Direct [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend ReadOnly Property WhatsNew() As String
             Get
