@@ -1730,6 +1730,8 @@ function Get-Partitions
             The partition table override mode
         .PARAMETER fullCleanDrive
             Whether to perform a full format on the main system partition
+        .PARAMETER fileSystem
+            The file system to use on the main system partition
         .EXAMPLE
             Get-Partitions 0
     #>
@@ -1882,7 +1884,8 @@ function Get-Partitions
 
         Get-Partitions $driveNum $override $fullCleanDrive $fileSystem
     }
-    elseif ($part -eq "FS") {
+    elseif ($part -eq "FS")
+    {
         Write-Host ""
         Write-Host "The system partition of the drive you select will be formatted using your preferred file system out of the"
         Write-Host "following options:"
