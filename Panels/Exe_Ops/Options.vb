@@ -823,6 +823,9 @@ Public Class Options
         Label17.Text = DesignerOptions("DarkMode.Label")
         CheckBox21.Text = DesignerOptions("Show.Date.Time.CheckBox")
         CheckBox24.Text = DesignerOptions("Set.Custom.CheckBox")
+        Button8.Text = DesignerOptions("Determine.Button")
+        CheckBox25.Text = DesignerOptions("Lock.BitLocker.Volumes.CheckBox")
+        CheckBox27.Text = LocalizationService.ForSection("Options")("Dont.Ask.Save.CheckBox")
 
         SaveLocations(0) = LocalizationService.ForSection("Options")("SettingsFile.Item")
         SaveLocations(1) = LocalizationService.ForSection("Options")("Registry.Item")

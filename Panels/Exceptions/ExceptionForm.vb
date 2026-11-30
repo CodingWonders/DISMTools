@@ -26,6 +26,7 @@ Public Class ExceptionForm
     Private Sub ExceptionForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Text = LocalizationService.ForSection("Exception")("DISM.Tools.Internal.Label")
         Label1.Text = LocalizationService.ForSection("Exception")("Sorry.Inconvenience.Message")
+        DynaViewer_Button.Text = LocalizationService.ForSection("Designer.ExceptionForm")("Copy.Inspect.Logs.Button")
         Label2.Text = LocalizationService.ForSection("Exception")("Help.Us.Fix.Label")
         Label3.Text = LocalizationService.ForSection("Exception")("Problem.Prevention.Message")
         Label4.Text = LocalizationService.ForSection("Exception")("Reporting.Issue.Message")

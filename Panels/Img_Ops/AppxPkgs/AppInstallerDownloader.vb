@@ -38,6 +38,7 @@ Public Class AppInstallerDownloader
         sw.Start()
         Text = LocalizationService.ForSection("AppInstaller")("DownloadPackage.Button")
         Label1.Text = LocalizationService.ForSection("AppInstaller")("Wait.Message")
+        CopyUri_Button.Text = LocalizationService.ForSection("Designer.AppInstaller")("CopyURI.Button")
         StatusLbl.Text = LocalizationService.ForSection("AppInstaller")("StatusLbl.Label")
         GroupBox1.Text = LocalizationService.ForSection("AppInstaller")("TransferDetails.Group")
         Label2.Text = LocalizationService.ForSection("AppInstaller")("DownloadURL.Label")

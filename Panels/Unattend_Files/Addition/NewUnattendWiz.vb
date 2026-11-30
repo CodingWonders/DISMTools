@@ -2656,7 +2656,7 @@ Public Class NewUnattendWiz
         DynaLog.LogMessage("Switching scripts...")
         DynaLog.LogMessage("- Current Script: " & CurrentlyEditedScript)
         DynaLog.LogMessage("- New Script to change to: " & NewIndex)
-        Label66.Text = String.Format("Script {0} of {1}", NewIndex + 1, CurrentlyConfiguredScripts.Count)
+        Label66.Text = LocalizationService.ForSection("Designer.Unattend")("Script.Count.Label").Replace("{{current}}", (NewIndex + 1).ToString()).Replace("{{count}}", CurrentlyConfiguredScripts.Count.ToString())
         Scintilla3.Text = CurrentlyConfiguredScripts(NewIndex).ScriptContents
         CurrentlyEditedScript = NewIndex
 
@@ -2817,7 +2817,7 @@ Public Class NewUnattendWiz
     Sub LoadCustomComponent(Index As Integer, Optional NewItem As Boolean = False)
         DynaLog.LogMessage("Loading custom component item...")
         DynaLog.LogMessage("Index: " & Index)
-        Label60.Text = String.Format("Component {0} of {1}", Index + 1, SystemComponentsEx.Count)
+        Label60.Text = LocalizationService.ForSection("Designer.Unattend")("Component.Count.Label").Replace("{{current}}", (Index + 1).ToString()).Replace("{{count}}", SystemComponentsEx.Count.ToString())
         If SystemComponentsEx(Index) IsNot Nothing Then
             If Not NewItem Then IsComponentBeingLoaded = True
             ComboBox14.SelectedItem = SystemComponentsEx(Index).Id

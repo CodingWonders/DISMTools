@@ -100,6 +100,11 @@ Public Class ServiceManagementForm
 
     Private Async Sub ServiceManagementForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Label1.Text = LocalizationService.ForSection("Designer.Services")("Intro.Message")
+        CheckBox2.Text = LocalizationService.ForSection("Designer.Services")("SafeMode.CheckBox")
+        TabPage6.Text = LocalizationService.ForSection("Designer.Services")("SafeMode.Tab")
+        ViewAsGraphBtn.Text = LocalizationService.ForSection("Designer.Services")("ViewAsDiagram.Button")
+        btnAllSafeModes.Text = LocalizationService.ForSection("Designer.Services")("AllSafeModes.Button")
+        btnNoSafeModes.Text = LocalizationService.ForSection("Designer.Services")("NoSafeModes.Button")
         ColumnHeader1.Text = LocalizationService.ForSection("Designer.Services")("ServiceName.Column")
         ColumnHeader2.Text = LocalizationService.ForSection("Designer.Services")("DisplayName.Column")
         ColumnHeader3.Text = LocalizationService.ForSection("Designer.Services")("Description.Column")

@@ -27,6 +27,7 @@ Public Class GetFeatureInfoDlg
         Text = LocalizationService.ForSection("GetFeatureInfo")("Get.Feature.Label")
         ImageTaskHeader1.ItemText = LocalizationService.ForSection("GetFeatureInfo").Format("Image.Task.Header.Label", Text)
         Label2.Text = LocalizationService.ForSection("GetFeatureInfo")("Ready.Label")
+        Button1.Text = LocalizationService.ForSection("Designer.GetFeatureInfo")("Look.Item.Online.Button")
         Label22.Text = LocalizationService.ForSection("GetFeatureInfo")("FeatureName.Label")
         Label24.Text = LocalizationService.ForSection("GetFeatureInfo")("DisplayName.Label")
         Label26.Text = LocalizationService.ForSection("GetFeatureInfo")("Description.Label")

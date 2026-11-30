@@ -13,6 +13,11 @@ Public Class ServiceNavigatorDialog
     End Sub
 
     Private Sub ServiceNavigatorDialog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Cancel_Button.Text = LocalizationService.ForSection("Services.Navigator")("Close.Button")
+        Label2.Text = LocalizationService.ForSection("Services.Navigator")("Dependencies.Label")
+        Label3.Text = LocalizationService.ForSection("Services.Navigator")("Dependents.Label")
+        ColumnHeader1.Text = LocalizationService.ForSection("Services.Navigator")("ServiceName.Column")
+        ColumnHeader2.Text = LocalizationService.ForSection("Services.Navigator")("ServiceName.Column")
         BackColor = CurrentTheme.SectionBackgroundColor
         ForeColor = CurrentTheme.ForegroundColor
         lvServiceDependencies.BackColor = BackColor
@@ -20,7 +25,7 @@ Public Class ServiceNavigatorDialog
         lvServiceDependents.BackColor = BackColor
         lvServiceDependents.ForeColor = ForeColor
 
-        lblNavigatorHeader.Text = String.Format("Navigate through the hierarchy of {0} by double-clicking an entry:", NameOfCurrentService)
+        lblNavigatorHeader.Text = LocalizationService.ForSection("Services.Navigator").Format("Header.Label", NameOfCurrentService)
 
         ColumnHeader1.Width = WindowHelper.ScaleLogical(512)
         ColumnHeader2.Width = WindowHelper.ScaleLogical(512)

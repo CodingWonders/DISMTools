@@ -385,31 +385,7 @@ Public Class GetPkgInfoDlg
 
         Await Task.Run(Sub()
                            Try
-                               Select Case displayLanguage
-                                   Case 0
-                                       Select Case My.Computer.Info.InstalledUICulture.ThreeLetterWindowsLanguageName
-                                           Case "ENU", "ENG"
-                                               SetStatusText("Preparing package information processes...")
-                                           Case "ESN"
-                                               SetStatusText("Preparando procesos de información de paquetes...")
-                                           Case "FRA"
-                                               SetStatusText("Préparation des processus d'information des paquets en cours...")
-                                           Case "PTB", "PTG"
-                                               SetStatusText("Preparar os processos de informação dos pacotes...")
-                                           Case "ITA"
-                                               SetStatusText("Preparazione per ottenere le informazioni sul pacchetto...")
-                                       End Select
-                                   Case 1
-                                       SetStatusText("Preparing package information processes...")
-                                   Case 2
-                                       SetStatusText("Preparando procesos de información de paquetes...")
-                                   Case 3
-                                       SetStatusText("Préparation des processus d'information des paquets en cours...")
-                                   Case 4
-                                       SetStatusText("Preparar os processos de informação dos pacotes...")
-                                   Case 5
-                                       SetStatusText("Preparazione per ottenere le informazioni sul pacchetto...")
-                               End Select
+                               SetStatusText(LocalizationService.ForSection("PackageInfo.File")("Preparing.Item"))
                                Try
                                    DynaLog.LogMessage("Initializing API...")
                                    DismApi.Initialize(DismLogLevel.LogErrors)
@@ -420,31 +396,7 @@ Public Class GetPkgInfoDlg
                                                DynaLog.LogMessage("Package file to get information about: " & Quote & Path.GetFileName(packageFiles(x)) & Quote)
                                                If File.Exists(packageFiles(x)) Then
                                                    DynaLog.LogMessage("Package file exists.")
-                                                   Select Case displayLanguage
-                                                       Case 0
-                                                           Select Case My.Computer.Info.InstalledUICulture.ThreeLetterWindowsLanguageName
-                                                               Case "ENU", "ENG"
-                                                                   SetStatusText("Getting information from package file " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                               Case "ESN"
-                                                                   SetStatusText("Obteniendo información del archivo de paquete " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                               Case "FRA"
-                                                                   SetStatusText("Obtention des informations du fichier paquet " & Quote & Path.GetFileName(packageFiles(x)) & Quote & " en cours...")
-                                                               Case "PTB", "PTG"
-                                                                   SetStatusText("Obter informações do ficheiro do pacote " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                               Case "ITA"
-                                                                   SetStatusText("Ottenere informazioni dal file del pacchetto " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                           End Select
-                                                       Case 1
-                                                           SetStatusText("Getting information from package file " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                       Case 2
-                                                           SetStatusText("Obteniendo información del archivo de paquete " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                       Case 3
-                                                           SetStatusText("Obtention des informations du fichier paquet " & Quote & Path.GetFileName(packageFiles(x)) & Quote & " en cours...")
-                                                       Case 4
-                                                           SetStatusText("Obter informações do ficheiro do pacote " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                       Case 5
-                                                           SetStatusText("Ottenere informazioni dal file del pacchetto " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "...")
-                                                   End Select
+                                                   SetStatusText(LocalizationService.ForSection("PackageInfo.File").Format("Loading.Package.Message", Path.GetFileName(packageFiles(x))))
                                                    Dim pkgInfoEx As DismPackageInfoEx = Nothing
                                                    Dim pkgInfo As DismPackageInfo = Nothing
                                                    DynaLog.LogMessage("Detecting conditions imposed by host system...")
