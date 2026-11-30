@@ -84,6 +84,7 @@ Public Class FfuCapture
 
         CompressionTypeStrings(0) = LocalizationService.ForSection("FfuCapture")("No.Compression.None.Message")
         CompressionTypeStrings(1) = LocalizationService.ForSection("FfuCapture")("Default.Compression.Item")
+        GroupBox2.Text = LocalizationService.ForSection("Designer.FFUCapture")("Options.Group")
         ImageTaskHeader1.SetColors()
         BackColor = CurrentTheme.SectionBackgroundColor
         ForeColor = CurrentTheme.ForegroundColor

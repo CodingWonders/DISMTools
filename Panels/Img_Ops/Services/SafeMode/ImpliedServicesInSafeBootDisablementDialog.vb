@@ -23,6 +23,19 @@ Public Class ImpliedServicesInSafeBootDisablementDialog
     End Sub
 
     Private Sub ImpliedServicesInSafeBootDisablementDialog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        OK_Button.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Yes.Button")
+        Cancel_Button.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("No.Button")
+        Label1.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Disable.Dependents.Message")
+        Label2.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Continue.Label")
+        Label3.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Disable.Dependencies.Message")
+        CheckBox1.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("DisableDependencies.CheckBox")
+        btnNoAdditionalServices.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("OnlySelected.Button")
+        ColumnHeader1.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("ServiceName.Column")
+        ColumnHeader2.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("DisplayName.Column")
+        ColumnHeader3.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("ServiceName.Column")
+        ColumnHeader4.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("DisplayName.Column")
+        ColumnHeader5.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Type.Column")
+        ColumnHeader6.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Type.Column")
         ServiceDependentDetailsLv.Items.Clear()
         ServiceDependencyDetailsLv.Items.Clear()
         BackColor = CurrentTheme.SectionBackgroundColor

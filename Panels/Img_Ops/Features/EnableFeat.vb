@@ -151,7 +151,7 @@ Public Class EnableFeat
         CheckBox3.Text = LocalizationService.ForSection("EnableFeat.EnableFeature")("ParentFeatures.CheckBox")
         CheckBox4.Text = LocalizationService.ForSection("EnableFeat.EnableFeature")("Contact.Win.Update.CheckBox")
         CheckBox5.Text = LocalizationService.ForSection("EnableFeat.EnableFeature")("CommitImage.CheckBox")
-        CheckBox6.Text = "Use this source only on features that require it"
+        CheckBox6.Text = LocalizationService.ForSection("EnableFeat.EnableFeature")("SourceOnlyRequired.CheckBox")
         ListView1.Columns(0).Text = LocalizationService.ForSection("EnableFeat.EnableFeature")("FeatureName.Column")
         ListView1.Columns(1).Text = LocalizationService.ForSection("EnableFeat.EnableFeature")("State.Column")
         FolderBrowserDialog1.Description = LocalizationService.ForSection("EnableFeat.EnableFeature")("SourceFolder.Description")

@@ -40,6 +40,7 @@ Public Class GetDriverInfo
         Text = LocalizationService.ForSection("GetDriverInfo")("Driver.Label")
         ImageTaskHeader1.ItemText = Text
         Label2.Text = LocalizationService.ForSection("GetDriverInfo")("Get.Label")
+        Label50.Text = LocalizationService.ForSection("GetDriverInfo")("Service.Label")
         Label3.Text = LocalizationService.ForSection("GetDriverInfo")("Get.Drivers.Message")
         Label4.Text = LocalizationService.ForSection("GetDriverInfo")("AddDrivers.Help.Message")
         Label5.Text = LocalizationService.ForSection("GetDriverInfo")("Ready.Label")
@@ -215,31 +216,7 @@ Public Class GetDriverInfo
                                        DynaLog.LogMessage("Driver file to get information about: " & Quote & Path.GetFileName(DriverFiles(x)) & Quote)
                                        If File.Exists(DriverFiles(x)) Then
                                            DynaLog.LogMessage("Driver file exists.")
-                                           Select Case displayLanguage
-                                               Case 0
-                                                   Select Case My.Computer.Info.InstalledUICulture.ThreeLetterWindowsLanguageName
-                                                       Case "ENU", "ENG"
-                                                           Label5.Text = "Getting information from driver file " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                                       Case "ESN"
-                                                           Label5.Text = "Obteniendo información del archivo de controlador " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                                       Case "FRA"
-                                                           Label5.Text = "Obtention des informations du fichier pilote " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & " en cours..."
-                                                       Case "PTB", "PTG"
-                                                           Label5.Text = "Obter informações do ficheiro do controlador " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                                       Case "ITA"
-                                                           Label5.Text = "Verifica informazioni file driver " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                                   End Select
-                                               Case 1
-                                                   Label5.Text = "Getting information from driver file " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                               Case 2
-                                                   Label5.Text = "Obteniendo información del archivo de controlador " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                               Case 3
-                                                   Label5.Text = "Obtention des informations du fichier pilote " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & " en cours..."
-                                               Case 4
-                                                   Label5.Text = "Obter informações do ficheiro do controlador " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                               Case 5
-                                                   Label5.Text = "Verifica informazioni file driver " & Quote & Path.GetFileName(DriverFiles(x)) & Quote & "..."
-                                           End Select
+                                           Label5.Text = LocalizationService.ForSection("GetDriverInfo.DriverInfo").Format("Driver.File.Message", Path.GetFileName(DriverFiles(x)))
                                            Application.DoEvents()
                                            ' Pesky computer manufacturer companies like HP have INF files that are not drivers. Work around
                                            ' those. HP: horrible products that are "oddly satisfying"
@@ -409,7 +386,7 @@ Public Class GetDriverInfo
             DisplayDriverInformation(CurrentHWTarget - 1)
             CurrentHWTarget -= 1
             Dim hwCount As Integer = DriverInfoList(ListBox1.SelectedIndex).Distinct().Count
-            Label7.Text = "Hardware target " & CurrentHWTarget & " of " & hwCount
+            Label7.Text = LocalizationService.ForSection("GetDriverInfo").Format("HardwareTarget.Label", CurrentHWTarget, hwCount)
             Button5.Enabled = True
             If CurrentHWTarget = 1 Then Button4.Enabled = False
         End If
@@ -421,7 +398,7 @@ Public Class GetDriverInfo
             DisplayDriverInformation(CurrentHWTarget + 1)
             CurrentHWTarget += 1
             Dim hwCount As Integer = DriverInfoList(ListBox1.SelectedIndex).Distinct().Count
-            Label7.Text = "Hardware target " & CurrentHWTarget & " of " & hwCount
+            Label7.Text = LocalizationService.ForSection("GetDriverInfo").Format("HardwareTarget.Label", CurrentHWTarget, hwCount)
             Button4.Enabled = True
             If CurrentHWTarget = DriverInfoList(ListBox1.SelectedIndex).Count Then Button5.Enabled = False
         End If
@@ -449,7 +426,7 @@ Public Class GetDriverInfo
         JumpTo = ComboBox1.SelectedIndex + 1
         If JumpTo < 1 Then Exit Sub
         Dim hwCount As Integer = DriverInfoList(ListBox1.SelectedIndex).Distinct().Count
-        Label7.Text = "Hardware target " & JumpTo & " of " & hwCount
+        Label7.Text = LocalizationService.ForSection("GetDriverInfo").Format("HardwareTarget.Label", JumpTo, hwCount)
         CurrentHWTarget = JumpTo
         DisplayDriverInformation(JumpTo)
         JumpToPanel.Visible = False

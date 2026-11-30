@@ -22,6 +22,7 @@ Public Class InfoSaveResults
     Private Async Sub InfoSaveResults_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Text = LocalizationService.ForSection("InfoSaveResults")("Image.Report.Label")
         Label1.Text = LocalizationService.ForSection("InfoSaveResults")("ReportSaved.Message")
+        CheckBox1.Text = LocalizationService.ForSection("Designer.InfoSaveResults")("Display.Content.Web.CheckBox")
         Button1.Text = LocalizationService.ForSection("InfoSaveResults.Actions")("Ok.Button")
         Button2.Text = LocalizationService.ForSection("InfoSaveResults")("SaveReport.Button")
         BackColor = CurrentTheme.SectionBackgroundColor

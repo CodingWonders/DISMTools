@@ -1710,6 +1710,7 @@
     <Content Include="language\fr-FR.ini" />
     <Content Include="language\it-IT.ini" />
     <Content Include="language\pt-PT.ini" />
+    <Content Include="language\tr-TR.ini" />
     <None Include="settings.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -61,6 +61,7 @@ Public Class OfflineInstDriveLister
     Private Sub OfflineInstDriveLister_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Text = LocalizationService.ForSection("OfflineDriveList")("Disk.Choose.Label")
         Label1.Text = LocalizationService.ForSection("OfflineDriveList")("Begin.Install.Message")
+        UnlockNoticeLabel.Text = LocalizationService.ForSection("Designer.OfflineDriveList")("UnlockNotice.Label")
         ListView1.Columns(0).Text = LocalizationService.ForSection("OfflineDriveList")("DriveLetter.Column")
         ListView1.Columns(1).Text = LocalizationService.ForSection("OfflineDriveList")("DriveLabel.Column")
         ListView1.Columns(2).Text = LocalizationService.ForSection("OfflineDriveList")("DriveType.Column")

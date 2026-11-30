@@ -382,31 +382,7 @@ Public Class GetPkgInfoDlg
                            PackageInfoExList.Clear()
                            Try
                                MainForm.StopMountedImageDetector()
-                               Select Case displayLanguage
-                                   Case 0
-                                       Select Case My.Computer.Info.InstalledUICulture.ThreeLetterWindowsLanguageName
-                                           Case "ENU", "ENG"
-                                               Label5.Text = "Preparing package information processes..."
-                                           Case "ESN"
-                                               Label5.Text = "Preparando procesos de información de paquetes..."
-                                           Case "FRA"
-                                               Label5.Text = "Préparation des processus d'information des paquets en cours..."
-                                           Case "PTB", "PTG"
-                                               Label5.Text = "Preparar os processos de informação dos pacotes..."
-                                           Case "ITA"
-                                               Label5.Text = "Preparazione per ottenere le informazioni sul pacchetto..."
-                                       End Select
-                                   Case 1
-                                       Label5.Text = "Preparing package information processes..."
-                                   Case 2
-                                       Label5.Text = "Preparando procesos de información de paquetes..."
-                                   Case 3
-                                       Label5.Text = "Préparation des processus d'information des paquets en cours..."
-                                   Case 4
-                                       Label5.Text = "Preparar os processos de informação dos pacotes..."
-                                   Case 5
-                                       Label5.Text = "Preparazione per ottenere le informazioni sul pacchetto..."
-                               End Select
+                               Label5.Text = LocalizationService.ForSection("PackageInfo.File")("Preparing.Item")
                                Application.DoEvents()
                                Try
                                    DynaLog.LogMessage("Initializing API...")
@@ -419,31 +395,7 @@ Public Class GetPkgInfoDlg
                                                DynaLog.LogMessage("Package file to get information about: " & Quote & Path.GetFileName(packageFiles(x)) & Quote)
                                                If File.Exists(packageFiles(x)) Then
                                                    DynaLog.LogMessage("Package file exists.")
-                                                   Select Case displayLanguage
-                                                       Case 0
-                                                           Select Case My.Computer.Info.InstalledUICulture.ThreeLetterWindowsLanguageName
-                                                               Case "ENU", "ENG"
-                                                                   Label5.Text = "Getting information from package file " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                               Case "ESN"
-                                                                   Label5.Text = "Obteniendo información del archivo de paquete " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                               Case "FRA"
-                                                                   Label5.Text = "Obtention des informations du fichier paquet " & Quote & Path.GetFileName(packageFiles(x)) & Quote & " en cours..."
-                                                               Case "PTB", "PTG"
-                                                                   Label5.Text = "Obter informações do ficheiro do pacote " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                               Case "ITA"
-                                                                   Label5.Text = "Ottenere informazioni dal file del pacchetto " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                           End Select
-                                                       Case 1
-                                                           Label5.Text = "Getting information from package file " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                       Case 2
-                                                           Label5.Text = "Obteniendo información del archivo de paquete " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                       Case 3
-                                                           Label5.Text = "Obtention des informations du fichier paquet " & Quote & Path.GetFileName(packageFiles(x)) & Quote & " en cours..."
-                                                       Case 4
-                                                           Label5.Text = "Obter informações do ficheiro do pacote " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                       Case 5
-                                                           Label5.Text = "Ottenere informazioni dal file del pacchetto " & Quote & Path.GetFileName(packageFiles(x)) & Quote & "..."
-                                                   End Select
+                                                   Label5.Text = LocalizationService.ForSection("PackageInfo.File").Format("Loading.Package.Message", Path.GetFileName(packageFiles(x)))
                                                    Application.DoEvents()
                                                    Dim pkgInfoEx As DismPackageInfoEx = Nothing
                                                    Dim pkgInfo As DismPackageInfo = Nothing

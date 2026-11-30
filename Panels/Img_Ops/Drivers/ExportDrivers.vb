@@ -106,6 +106,8 @@ Public Class ExportDrivers
         Text = LocalizationService.ForSection("ExportDrivers")("Title.Label")
         ImageTaskHeader1.ItemText = LocalizationService.ForSection("ExportDrivers").Format("Image.Task.Header.Label", Text)
         Label2.Text = LocalizationService.ForSection("ExportDrivers")("ExportTarget.Label")
+        RadioButton1.Text = LocalizationService.ForSection("Designer.ExportDrivers")("Image.Drivers.RadioButton")
+        RadioButton2.Text = LocalizationService.ForSection("ExportDrivers")("Matching.ClassNames.RadioButton")
         Button1.Text = LocalizationService.ForSection("ExportDrivers")("Browse.Button")
         OK_Button.Text = LocalizationService.ForSection("ExportDrivers")("Ok.Button")
         Cancel_Button.Text = LocalizationService.ForSection("ExportDrivers")("Cancel.Button")

@@ -22,6 +22,7 @@ Public Class GetCapabilityInfoDlg
         Text = LocalizationService.ForSection("CapabilityInfo")("Get.Label")
         ImageTaskHeader1.ItemText = LocalizationService.ForSection("CapabilityInfo").Format("Image.Task.Header.Label", Text)
         Label2.Text = LocalizationService.ForSection("CapabilityInfo")("Ready.Label")
+        Button1.Text = LocalizationService.ForSection("Designer.CapabilityInfo")("Look.Item.Online.Button")
         Label22.Text = LocalizationService.ForSection("CapabilityInfo")("Identity.Label")
         Label24.Text = LocalizationService.ForSection("CapabilityInfo")("CapabilityName.Label")
         Label26.Text = LocalizationService.ForSection("CapabilityInfo")("CapabilityState.Label")

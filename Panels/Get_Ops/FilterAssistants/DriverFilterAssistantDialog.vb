@@ -92,11 +92,11 @@ Public Class DriverFilterAssistantDialog
             Case 3
                 ' Class Name
                 If SelectedClassNamesLB.Items.Count < 1 Then
-                    MessageBox.Show("Please specify class names to export and try again.", Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                    MessageBox.Show(LocalizationService.ForSection("ImageOps.Drivers.Export")("Class.Names.Required.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
                     Exit Sub
                 End If
                 If SelectedClassNamesLB.Items.Contains("-----------------") Then
-                    MessageBox.Show("One or more class names are not valid.", Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
+                    MessageBox.Show(LocalizationService.ForSection("DriverFilter.Messages")("ClassNames.Invalid.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
                     Exit Sub
                 End If
                 AppliedQuery = String.Format("cn:{0}", String.Join(";", SelectedClassNamesLB.Items.Cast(Of String)().Distinct().ToArray()))
@@ -143,6 +143,8 @@ Public Class DriverFilterAssistantDialog
 
     Private Sub DriverFilterAssistantDialog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         OK_Button.Text = LocalizationService.ForSection("Designer.DriverFilter")("Apply.Button")
+        Button2.Text = LocalizationService.ForSection("Designer.ExportDrivers")("Add.ClassName.Button")
+        Button3.Text = LocalizationService.ForSection("Designer.ExportDrivers")("Remove.ClassName.Button")
         Cancel_Button.Text = LocalizationService.ForSection("Designer.DriverFilter")("Clear.Button")
         Label1.Text = LocalizationService.ForSection("Designer.DriverFilter")("FilterPrompt.Label")
         RemoveHandler ComboBox1.SelectedIndexChanged, AddressOf ComboBox1_SelectedIndexChanged

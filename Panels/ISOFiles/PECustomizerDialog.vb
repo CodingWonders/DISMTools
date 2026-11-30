@@ -150,6 +150,9 @@ Public Class PECustomizerDialog
 
     Private Sub PECustomizerDialog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         OK_Button.Text = LocalizationService.ForSection("Designer.PECustomizer")("Ok.Button")
+        Label16.Text = LocalizationService.ForSection("Designer.Options")("Example.Label")
+        CheckBox7.Text = LocalizationService.ForSection("Designer.PECustomizer")("Include.Boot.Images.CheckBox")
+        TabPage5.Text = LocalizationService.ForSection("Designer.PECustomizer")("InstallationMedia.Tab")
         Cancel_Button.Text = LocalizationService.ForSection("Designer.PECustomizer")("Cancel.Button")
         Label1.Text = LocalizationService.ForSection("Designer.PECustomizer")("Customize.Session.Label")
         GroupBox1.Text = LocalizationService.ForSection("Designer.PECustomizer")("Wallpaper.Group")

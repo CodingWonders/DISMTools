@@ -371,6 +371,11 @@ Public Class PrgSetup
             Text = LocalizationService.ForSection("PrgSetup")("Set.Up.DISM.Label")
             Label1.Text = Text
             Label2.Text = LocalizationService.ForSection("PrgSetup")("Welcome.DISM.Tools.Label")
+            Button3.Text = LocalizationService.ForSection("Designer.PrgSetup")("Install.Button")
+            Button4.Text = LocalizationService.ForSection("Designer.PrgSetup")("Install.Button")
+            Label12.Text = LocalizationService.ForSection("Designer.PrgSetup")("WimlibModule.Label")
+            Label15.Text = LocalizationService.ForSection("Designer.PrgSetup")("Windows.ADK.Module.Label")
+            Label19.Text = LocalizationService.ForSection("Designer.PrgSetup")("ExtendProgram.Label")
             Label3.Text = LocalizationService.ForSection("PrgSetup")("DISM.Tools.Free.Message")
             Label5.Text = LocalizationService.ForSection("PrgSetup")("Yours.Customize.Message")
             Label6.Text = LocalizationService.ForSection("PrgSetup")("CustomizeProgram.Label")

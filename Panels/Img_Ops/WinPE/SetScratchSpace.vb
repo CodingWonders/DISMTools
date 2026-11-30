@@ -63,6 +63,7 @@ Public Class SetPEScratchSpace
         Text = LocalizationService.ForSection("PE.Scratch")("Window.Title")
         ImageTaskHeader1.ItemText = LocalizationService.ForSection("PE.Scratch").Format("Header.Title", Text)
         Label2.Text = LocalizationService.ForSection("PE.Scratch")("Description.Message")
+        Label5.Text = LocalizationService.ForSection("Designer.Scratch")("ScratchSpace.Amount.Label")
         Label3.Text = LocalizationService.ForSection("PE.Scratch")("Space.Label")
         OK_Button.Text = LocalizationService.ForSection("PE.Scratch")("Ok.Button")
         Cancel_Button.Text = LocalizationService.ForSection("PE.Scratch")("Cancel.Button")
