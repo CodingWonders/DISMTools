@@ -285,3 +285,21 @@ Type: filesandordirs; Name: "{#pfDir}\logs"
 Type: filesandordirs; Name: "{#pfDir}\tempinfo"
 Type: files; Name: "{#pfDir}\settings.ini"
 Type: filesandordirs; Name: "{#pfDir}"
+
+[Code]
+// .NET dependency detection and download (https://github.com/DomGries/InnoDependencyInstaller)
+#include "CodeDependencies.iss"
+
+function InitializeSetup: Boolean;
+begin
+  // The SDS utilities (SDS Server, SDS Web and the SharpPXE GUI) are framework-dependent win-x64
+  // builds, so they need the x64 .NET 10 runtimes, including on ARM64 Windows (x64 emulation).
+  Dependency_ForceX64 := True;
+
+  // .NET Desktop Runtime 10 (also installs the base .NET Runtime 10) for the SharpPXE GUI
+  Dependency_AddDotNet100Desktop;
+  // ASP.NET Core Runtime 10 for SDS Server and SDS Web
+  Dependency_AddDotNet100Asp;
+
+  Result := True;
+end;
