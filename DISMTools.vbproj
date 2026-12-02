@@ -1186,6 +1186,7 @@
     <Compile Include="Utilities\DriverSignerViewer.vb" />
     <Compile Include="Utilities\DT_Utils.vb" />
     <Compile Include="Utilities\DynaLog.vb" />
+    <Compile Include="Utilities\ExceptionReportLink.vb" />
     <Compile Include="Utilities\NativeInterop\AdvancedAPI\AdvApi.vb" />
     <Compile Include="Utilities\NativeInterop\Kernel\Kernel32.vb" />
     <Compile Include="Utilities\NativeInterop\Network\Enums\NetApiStatus.vb" />

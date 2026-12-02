@@ -48,6 +48,7 @@ Namespace My
             DynaLog.LogMessage("Exception information:")
             DynaLog.LogMessage("- Message: " & e.Exception.Message)
             DynaLog.LogMessage("- Code (HRESULT): " & Hex(e.Exception.HResult))
+            ExceptionForm.ReportedException = e.Exception
             ExceptionForm.ErrorText.Text = e.Exception.ToString() & CrLf & CrLf &
                                            "Error Message: " & e.Exception.Message & CrLf & CrLf &
                                            "Error Code (HRESULT): " & Hex(e.Exception.HResult)

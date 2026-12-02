@@ -1,6 +1,6 @@
 ---
-name: Program exception
-about: Noticed an internal error? Please tell us more!
+name: Program exception (older versions)
+about: Only for reports opened from older versions of DISMTools. Otherwise, use "Program exception"
 title: 'Program exception'
 labels: bug, good first issue
 assignees: CodingWonders

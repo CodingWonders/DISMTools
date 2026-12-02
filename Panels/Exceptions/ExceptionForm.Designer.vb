@@ -129,9 +129,9 @@ Partial Class ExceptionForm
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(502, 42)
         Me.Label4.TabIndex = 0
-        Me.Label4.Text = "When reporting this issue, PLEASE paste the exception information on the left. Ot" & _
-    "herwise, standard closure policies will be applied which imply closing your issu" & _
-    "e after (at least) 4 hours."
+        Me.Label4.Text = "The main error details will be filled in for you on GitHub. Please add what you w" & _
+    "ere doing when the error happened, and then submit the form. Nothing is reported" & _
+    " until you do."
         '
         'LinkLabel1
         '
