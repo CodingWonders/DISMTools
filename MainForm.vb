@@ -10,6 +10,7 @@ Imports System.Xml
 Imports System.Xml.Serialization
 Imports System.ServiceModel.Syndication
 Imports DISMTools.Utilities
+Imports DISMTools.Utilities.DotNet
 Imports DISMTools.Utilities.NetworkUtilities
 Imports DISMTools.Elements
 Imports DISMTools.Elements.Contemporaneus
@@ -10134,6 +10135,29 @@ Public Class MainForm
         Process.Start(SelectedNewsItemSite)
     End Sub
 
+    ''' <summary>
+    ''' Makes sure that the .NET runtimes needed by SDS are installed, offering to install them if they are not
+    ''' </summary>
+    ''' <returns>Whether SDS can be started</returns>
+    Private Function EnsureSdsRuntimes() As Boolean
+        Dim missingRuntimes As List(Of DotNetRuntimePackage) = DotNetRuntimeHelper.GetMissingSdsRuntimes()
+        If Not missingRuntimes.Any() Then Return True
+
+        Dim runtimeNames As String = String.Join(CrLf, missingRuntimes.Select(Function(runtime) "- " & runtime.DisplayName))
+        If ThemedMessageBox.Show(Me, LocalizationService.ForSection("DotNetRuntime").Format("Install.Question", runtimeNames), "System Deployment Services",
+                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> Windows.Forms.DialogResult.Yes Then Return False
+
+        If NetworkCostHelper.IsNetworkConnectionMetered() Then
+            DynaLog.LogMessage("Network connection is METERED! You may be billed for this transfer.")
+            MeteredConnectionWarningDialog.WarnOnMetered = WarnOnMetered
+            If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Return False
+        End If
+
+        Using installerDialog As New DotNetRuntimeInstallerDialog(missingRuntimes)
+            Return installerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK
+        End Using
+    End Function
+
     Private Sub StartSdsHelperTSMI_Click(sender As Object, e As EventArgs) Handles StartSdsHelperTSMI.Click
         Dim sdsMarker As String = String.Format("{0}\SDSREMINST\__SDS__", Environment.GetEnvironmentVariable("SYSTEMDRIVE"))
         If File.Exists(sdsMarker) Then
@@ -10141,6 +10165,11 @@ Public Class MainForm
             Dim sdsPxeServerPath As String = String.Format("{0}\SDSREMINST\PXECORE\SharpPXE.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE")),
                 sdsCoreServerPath As String = String.Format("{0}\SDSSERVER\SERVER\SdsServer.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE")),
                 sdsWebServerPath As String = String.Format("{0}\SDSSERVER\WEBCLIENT\SdsWeb.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE"))
+
+            ' Servers prepared with older DISMTools versions carry their own .NET runtime
+            Dim isSelfContained As Boolean = File.Exists(Path.Combine(Path.GetDirectoryName(sdsCoreServerPath), "coreclr.dll"))
+            If Not isSelfContained AndAlso Not EnsureSdsRuntimes() Then Exit Sub
+
             If File.Exists(sdsPxeServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsPxeServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
             If File.Exists(sdsCoreServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsCoreServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
             If File.Exists(sdsWebServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsWebServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
@@ -10150,6 +10179,8 @@ Public Class MainForm
                             "The DISMTools System Deployment Services are designed so they are easy to get started with and don't incur a higher learning curve than WDS. We will first prepare your system to run the System Deployment Services, for which you will need to provide a DISMTools PE boot image. After preparation, you need to log off and back on." & CrLf & CrLf &
                             "We would like your feedback to make SDS better. We certainly have plans to do so, but this can only be done with your help." & CrLf & CrLf &
                             "Thanks!", "System Deployment Services", MessageBoxButtons.OK, MessageBoxIcon.Information)
+
+            If Not EnsureSdsRuntimes() Then Exit Sub
 
             Process.Start(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "README.txt"))
 
