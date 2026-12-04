@@ -22,34 +22,34 @@ Partial Class SelectDriversFromDriverPack
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.comboComputerSelect = New System.Windows.Forms.ComboBox()
-        Me.lvDriverFiles = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.comboComputerSelect = New DISMTools.ThemedComboBox()
+        Me.lvDriverFiles = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.tbComputerInfo = New System.Windows.Forms.TabControl()
-        Me.tpHardware = New System.Windows.Forms.TabPage()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.nudStorage = New System.Windows.Forms.NumericUpDown()
-        Me.nudMemory = New System.Windows.Forms.NumericUpDown()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.tbSysProcessor = New System.Windows.Forms.TextBox()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.tpSoftware = New System.Windows.Forms.TabPage()
-        Me.TableLayoutPanel3 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.tbSysOSName = New System.Windows.Forms.TextBox()
-        Me.tbSysOSSku = New System.Windows.Forms.TextBox()
-        Me.tbSysOSVer = New System.Windows.Forms.TextBox()
+        Me.tbComputerInfo = New DISMTools.ThemedTabControl()
+        Me.tpHardware = New DISMTools.ThemedTabPage()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.nudStorage = New DISMTools.ThemedNumericUpDown()
+        Me.nudMemory = New DISMTools.ThemedNumericUpDown()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.tbSysProcessor = New DISMTools.ThemedTextBox()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.tpSoftware = New DISMTools.ThemedTabPage()
+        Me.TableLayoutPanel3 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label17 = New DISMTools.ThemedLabel()
+        Me.Label18 = New DISMTools.ThemedLabel()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.tbSysOSName = New DISMTools.ThemedTextBox()
+        Me.tbSysOSSku = New DISMTools.ThemedTextBox()
+        Me.tbSysOSVer = New DISMTools.ThemedTextBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.tbComputerInfo.SuspendLayout()
         Me.tpHardware.SuspendLayout()
@@ -120,6 +120,7 @@ Partial Class SelectDriversFromDriverPack
         '
         'comboComputerSelect
         '
+        Me.comboComputerSelect.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.comboComputerSelect.FormattingEnabled = True
         Me.comboComputerSelect.Items.AddRange(New Object() {"Manual Driver Selection"})
         Me.comboComputerSelect.Location = New System.Drawing.Point(184, 53)
@@ -411,33 +412,33 @@ Partial Class SelectDriversFromDriverPack
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents comboComputerSelect As System.Windows.Forms.ComboBox
-    Friend WithEvents lvDriverFiles As System.Windows.Forms.ListView
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents comboComputerSelect As DISMTools.ThemedComboBox
+    Friend WithEvents lvDriverFiles As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents tbComputerInfo As System.Windows.Forms.TabControl
-    Friend WithEvents tpHardware As System.Windows.Forms.TabPage
-    Friend WithEvents tpSoftware As System.Windows.Forms.TabPage
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents nudStorage As System.Windows.Forms.NumericUpDown
-    Friend WithEvents nudMemory As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents tbSysProcessor As System.Windows.Forms.TextBox
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel3 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label17 As System.Windows.Forms.Label
-    Friend WithEvents Label18 As System.Windows.Forms.Label
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents tbSysOSName As System.Windows.Forms.TextBox
-    Friend WithEvents tbSysOSSku As System.Windows.Forms.TextBox
-    Friend WithEvents tbSysOSVer As System.Windows.Forms.TextBox
+    Friend WithEvents tbComputerInfo As DISMTools.ThemedTabControl
+    Friend WithEvents tpHardware As DISMTools.ThemedTabPage
+    Friend WithEvents tpSoftware As DISMTools.ThemedTabPage
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents nudStorage As DISMTools.ThemedNumericUpDown
+    Friend WithEvents nudMemory As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents tbSysProcessor As DISMTools.ThemedTextBox
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel3 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
+    Friend WithEvents Label18 As DISMTools.ThemedLabel
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents tbSysOSName As DISMTools.ThemedTextBox
+    Friend WithEvents tbSysOSSku As DISMTools.ThemedTextBox
+    Friend WithEvents tbSysOSVer As DISMTools.ThemedTextBox
 
 End Class

@@ -22,29 +22,29 @@ Partial Class ImgSwmToWim
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
+        Me.NumericUpDown1 = New DISMTools.ThemedNumericUpDown()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.GroupBox3 = New DISMTools.ThemedGroupBox()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
@@ -321,29 +321,29 @@ Partial Class ImgSwmToWim
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
     Friend WithEvents SaveFileDialog1 As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents LinkLabel1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents GroupBox3 As System.Windows.Forms.GroupBox
+    Friend WithEvents NumericUpDown1 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents GroupBox3 As DISMTools.ThemedGroupBox
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
 
 End Class

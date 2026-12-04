@@ -23,27 +23,27 @@ Partial Class WimScriptEditor
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(WimScriptEditor))
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.Label1 = New DISMTools.ThemedLabel()
         Me.Scintilla1 = New ScintillaNET.Scintilla()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.SplitContainer1 = New System.Windows.Forms.SplitContainer()
-        Me.ConfigFileSettingsPanel = New System.Windows.Forms.Panel()
-        Me.GroupBox3 = New System.Windows.Forms.GroupBox()
-        Me.ListView3 = New System.Windows.Forms.ListView()
-        Me.Button10 = New System.Windows.Forms.Button()
-        Me.Button9 = New System.Windows.Forms.Button()
-        Me.Button11 = New System.Windows.Forms.Button()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.ListView2 = New System.Windows.Forms.ListView()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.ListView1 = New System.Windows.Forms.ListView()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.SplitContainer1 = New DISMTools.ThemedSplitContainer()
+        Me.ConfigFileSettingsPanel = New DISMTools.ThemedPanel()
+        Me.GroupBox3 = New DISMTools.ThemedGroupBox()
+        Me.ListView3 = New DISMTools.ThemedListView()
+        Me.Button10 = New DISMTools.ThemedButton()
+        Me.Button9 = New DISMTools.ThemedButton()
+        Me.Button11 = New DISMTools.ThemedButton()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.ListView2 = New DISMTools.ThemedListView()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Button7 = New DISMTools.ThemedButton()
+        Me.Button6 = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.ListView1 = New DISMTools.ThemedListView()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
         Me.DarkToolStrip1 = New DarkUI.Controls.DarkToolStrip()
         Me.ToolStripButton2 = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripButton3 = New System.Windows.Forms.ToolStripButton()
@@ -499,27 +499,27 @@ Partial Class WimScriptEditor
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
     Friend WithEvents Scintilla1 As ScintillaNET.Scintilla
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents SplitContainer1 As System.Windows.Forms.SplitContainer
-    Friend WithEvents ConfigFileSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents GroupBox3 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListView3 As System.Windows.Forms.ListView
-    Friend WithEvents Button10 As System.Windows.Forms.Button
-    Friend WithEvents Button9 As System.Windows.Forms.Button
-    Friend WithEvents Button11 As System.Windows.Forms.Button
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListView2 As System.Windows.Forms.ListView
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents Button7 As System.Windows.Forms.Button
-    Friend WithEvents Button6 As System.Windows.Forms.Button
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button1 As System.Windows.Forms.Button
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents SplitContainer1 As DISMTools.ThemedSplitContainer
+    Friend WithEvents ConfigFileSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents GroupBox3 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListView3 As DISMTools.ThemedListView
+    Friend WithEvents Button10 As DISMTools.ThemedButton
+    Friend WithEvents Button9 As DISMTools.ThemedButton
+    Friend WithEvents Button11 As DISMTools.ThemedButton
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListView2 As DISMTools.ThemedListView
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents Button7 As DISMTools.ThemedButton
+    Friend WithEvents Button6 As DISMTools.ThemedButton
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button1 As DISMTools.ThemedButton
     Friend WithEvents DarkToolStrip1 As DarkUI.Controls.DarkToolStrip
     Friend WithEvents ToolStripButton2 As System.Windows.Forms.ToolStripButton
     Friend WithEvents ToolStripButton3 As System.Windows.Forms.ToolStripButton

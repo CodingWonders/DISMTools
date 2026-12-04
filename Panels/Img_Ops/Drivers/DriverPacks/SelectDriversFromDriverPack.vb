@@ -11,7 +11,7 @@ Public Class SelectDriversFromDriverPack
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         If lvDriverFiles.CheckedItems.Count = 0 Then
-            MessageBox.Show(Me, LocalizationService.ForSection("SelectDriversFromDriverPack")("NoSelectedDriversError"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("SelectDriversFromDriverPack")("NoSelectedDriversError"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         Else
             For i = 0 To lvDriverFiles.Items.Count - 1

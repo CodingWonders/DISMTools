@@ -74,15 +74,15 @@ Public Class ExportDrivers
             DynaLog.LogMessage("Export target does not exist.")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ExportDrivers.Validation")("Target.Required.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If RadioButton2.Checked AndAlso SelectedClassNamesLB.Items.Count < 1 Then
-            MessageBox.Show(LocalizationService.ForSection("ImageOps.Drivers.Export")("Class.Names.Required.Message"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            ThemedMessageBox.Show(LocalizationService.ForSection("ImageOps.Drivers.Export")("Class.Names.Required.Message"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Stop)
             Exit Sub
         End If
         If RadioButton2.Checked AndAlso SelectedClassNamesLB.Items.Contains("-----------------") Then
-            MessageBox.Show(LocalizationService.ForSection("ImageOps.Drivers.Export")("Class.Name.Message"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            ThemedMessageBox.Show(LocalizationService.ForSection("ImageOps.Drivers.Export")("Class.Name.Message"), ImageTaskHeader1.ItemText, MessageBoxButtons.OK, MessageBoxIcon.Stop)
             Exit Sub
         End If
         ProgressPanel.drvExportAllDrvs = RadioButton1.Checked
@@ -106,6 +106,8 @@ Public Class ExportDrivers
         Text = LocalizationService.ForSection("ExportDrivers")("Title.Label")
         ImageTaskHeader1.ItemText = LocalizationService.ForSection("ExportDrivers").Format("Image.Task.Header.Label", Text)
         Label2.Text = LocalizationService.ForSection("ExportDrivers")("ExportTarget.Label")
+        RadioButton1.Text = LocalizationService.ForSection("Designer.ExportDrivers")("Image.Drivers.RadioButton")
+        RadioButton2.Text = LocalizationService.ForSection("ExportDrivers")("Matching.ClassNames.RadioButton")
         Button1.Text = LocalizationService.ForSection("ExportDrivers")("Browse.Button")
         OK_Button.Text = LocalizationService.ForSection("ExportDrivers")("Ok.Button")
         Cancel_Button.Text = LocalizationService.ForSection("ExportDrivers")("Cancel.Button")

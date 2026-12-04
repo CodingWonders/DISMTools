@@ -22,8 +22,8 @@ Partial Class NewsFeedItemCard
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.FeedItemLinkLabel = New System.Windows.Forms.LinkLabel()
-        Me.FeedItemDateLabel = New System.Windows.Forms.Label()
+        Me.FeedItemLinkLabel = New DISMTools.ThemedLinkLabel()
+        Me.FeedItemDateLabel = New DISMTools.ThemedLabel()
         Me.SuspendLayout()
         '
         'FeedItemLinkLabel
@@ -67,7 +67,7 @@ Partial Class NewsFeedItemCard
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents FeedItemLinkLabel As System.Windows.Forms.LinkLabel
-    Friend WithEvents FeedItemDateLabel As System.Windows.Forms.Label
+    Friend WithEvents FeedItemLinkLabel As DISMTools.ThemedLinkLabel
+    Friend WithEvents FeedItemDateLabel As DISMTools.ThemedLabel
 
 End Class

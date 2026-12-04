@@ -13,7 +13,7 @@ Public Class ImgAppend
         If TextBox1.Text = "" Or Not Directory.Exists(TextBox1.Text) Then
             DynaLog.LogMessage("Either no source directory has been specified or it does not exist in the file system.")
             msg = LocalizationService.ForSection("ImgAppend.Validation")("SourceImage.Required.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         Else
             ProgressPanel.AppendixSourceDir = TextBox1.Text
@@ -22,7 +22,7 @@ Public Class ImgAppend
         If TextBox2.Text = "" Or Not File.Exists(TextBox2.Text) Then
             DynaLog.LogMessage("Either no destination image has been specified or it does not exist in the file system.")
             msg = LocalizationService.ForSection("ImgAppend.Validation")("ImageFile.Required.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         Else
             ProgressPanel.AppendixDestinationImage = TextBox2.Text
@@ -31,7 +31,7 @@ Public Class ImgAppend
         If TextBox3.Text = "" Then
             DynaLog.LogMessage("No name has been specified.")
             msg = LocalizationService.ForSection("ImgAppend.Validation")("NameDestination.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         Else
             ProgressPanel.AppendixName = TextBox3.Text
@@ -46,7 +46,7 @@ Public Class ImgAppend
                 DynaLog.LogMessage("Either no configuration list file has been specified or it does not exist in the file system.")
                 DynaLog.LogMessage("We can continue without it, but that may not be what the user wants. Asking...")
                 msg = LocalizationService.ForSection("ImgAppend.Validation")("Either.Config.List.Message")
-                If MsgBox(msg, vbYesNo + vbCritical, ImageTaskHeader1.ItemText) = MsgBoxResult.Ok Then
+                If ThemedMessageBox.MsgBox(msg, vbYesNo + vbCritical, ImageTaskHeader1.ItemText) = MsgBoxResult.Ok Then
                     DynaLog.LogMessage("The user does not mind if we continue without the configuration list file.")
                     ProgressPanel.AppendixWimScriptConfig = ""
                 Else
@@ -198,7 +198,7 @@ Public Class ImgAppend
             imageName = ImageInfoCollection.Last.ImageName
         Catch ex As Exception
             DynaLog.LogMessage("Could not get image file information. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("ImageOps.Append.Messages").Format("Grab.Last.Image.Label", ex.ToString()), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageOps.Append.Messages").Format("Grab.Last.Image.Label", ex.ToString()), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
         Finally
             Try
                 DynaLog.LogMessage("Shutting down API...")

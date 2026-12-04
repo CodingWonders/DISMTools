@@ -22,29 +22,29 @@ Partial Class AddPackageDlg
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.CheckedListBox1 = New System.Windows.Forms.CheckedListBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.CheckedListBox1 = New DISMTools.ThemedCheckedListBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.RadioButton2 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton1 = New DISMTools.ThemedRadioButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
         Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
         Me.ScanBW = New System.ComponentModel.BackgroundWorker()
-        Me.Button4 = New System.Windows.Forms.Button()
+        Me.Button4 = New DISMTools.ThemedButton()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
@@ -343,29 +343,29 @@ Partial Class AddPackageDlg
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents CheckedListBox1 As System.Windows.Forms.CheckedListBox
-    Friend WithEvents RadioButton2 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton1 As System.Windows.Forms.RadioButton
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button3 As System.Windows.Forms.Button
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents CheckedListBox1 As DISMTools.ThemedCheckedListBox
+    Friend WithEvents RadioButton2 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton1 As DISMTools.ThemedRadioButton
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button3 As DISMTools.ThemedButton
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
     Friend WithEvents FolderBrowserDialog1 As System.Windows.Forms.FolderBrowserDialog
     Friend WithEvents ScanBW As System.ComponentModel.BackgroundWorker
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
 
 End Class

@@ -23,17 +23,17 @@ Partial Class RegisteredServiceHostGroupsDialog
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(RegisteredServiceHostGroupsDialog))
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ServiceGroupDetailsLv = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ServiceGroupDetailsLv = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ServiceDetailsLv = New System.Windows.Forms.ListView()
+        Me.ServiceDetailsLv = New DISMTools.ThemedListView()
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label2 = New DISMTools.ThemedLabel()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -157,16 +157,16 @@ Partial Class RegisteredServiceHostGroupsDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ServiceGroupDetailsLv As System.Windows.Forms.ListView
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ServiceGroupDetailsLv As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents ServiceDetailsLv As System.Windows.Forms.ListView
+    Friend WithEvents ServiceDetailsLv As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Label2 As System.Windows.Forms.Label
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
 
 End Class

@@ -24,75 +24,75 @@ Partial Class ADDSJoinDialog
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ADDSJoinDialog))
-        Me.ExpressPanelContainer = New System.Windows.Forms.Panel()
-        Me.ExperimentalPanel = New System.Windows.Forms.Panel()
-        Me.StepsContainer = New System.Windows.Forms.Panel()
-        Me.DSDomainConfigPanel = New System.Windows.Forms.Panel()
-        Me.UserAccountModeSelectorContainerPanel = New System.Windows.Forms.Panel()
-        Me.ManualUserPickerPanel = New System.Windows.Forms.Panel()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.tbManualSamName = New System.Windows.Forms.TextBox()
-        Me.UserInDomainOuPickerPanel = New System.Windows.Forms.Panel()
-        Me.comboUserInOU = New System.Windows.Forms.ComboBox()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.comboOU = New System.Windows.Forms.ComboBox()
-        Me.UserInDomainPickerPanel = New System.Windows.Forms.Panel()
-        Me.tbSamNameInDomain = New System.Windows.Forms.TextBox()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.DsAccountObjectPickerBtn = New System.Windows.Forms.Button()
-        Me.comboAccountMode = New System.Windows.Forms.ComboBox()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.AddsUpnPathText = New System.Windows.Forms.Label()
-        Me.AddsNtLogonPathText = New System.Windows.Forms.Label()
-        Me.DSNoDomainPanel = New System.Windows.Forms.Panel()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.tbAccountPassword = New System.Windows.Forms.TextBox()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.tbDomainName = New System.Windows.Forms.TextBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.DSDomainConfigHeader = New System.Windows.Forms.Label()
-        Me.DNSConfigPanel = New System.Windows.Forms.Panel()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.comboDomainsInForest = New System.Windows.Forms.ComboBox()
-        Me.rbManualDomain = New System.Windows.Forms.RadioButton()
-        Me.rbAutoDomainsInForest = New System.Windows.Forms.RadioButton()
-        Me.tbManualDomainName = New System.Windows.Forms.TextBox()
-        Me.DnsToolsBtn = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.rtbDNSAddresses = New System.Windows.Forms.RichTextBox()
-        Me.DnsSyntaxCheckerBtn = New System.Windows.Forms.Button()
-        Me.tbManualNicName = New System.Windows.Forms.TextBox()
-        Me.tbNicPDS = New System.Windows.Forms.TextBox()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.cbNicsInSystem = New System.Windows.Forms.ComboBox()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.DNSConfigHeader = New System.Windows.Forms.Label()
-        Me.HeaderPanel = New System.Windows.Forms.Panel()
-        Me.DS7_Description = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.DS7_Header = New System.Windows.Forms.Label()
-        Me.FooterContainer = New System.Windows.Forms.Panel()
-        Me.ExpressPanelFooter = New System.Windows.Forms.Panel()
-        Me.DNS_Explanation_Link = New System.Windows.Forms.LinkLabel()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Back_Button = New System.Windows.Forms.Button()
-        Me.Next_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Help_Button = New System.Windows.Forms.Button()
+        Me.ExpressPanelContainer = New DISMTools.ThemedPanel()
+        Me.ExperimentalPanel = New DISMTools.ThemedPanel()
+        Me.StepsContainer = New DISMTools.ThemedPanel()
+        Me.DSDomainConfigPanel = New DISMTools.ThemedPanel()
+        Me.UserAccountModeSelectorContainerPanel = New DISMTools.ThemedPanel()
+        Me.ManualUserPickerPanel = New DISMTools.ThemedPanel()
+        Me.Label17 = New DISMTools.ThemedLabel()
+        Me.tbManualSamName = New DISMTools.ThemedTextBox()
+        Me.UserInDomainOuPickerPanel = New DISMTools.ThemedPanel()
+        Me.comboUserInOU = New DISMTools.ThemedComboBox()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.comboOU = New DISMTools.ThemedComboBox()
+        Me.UserInDomainPickerPanel = New DISMTools.ThemedPanel()
+        Me.tbSamNameInDomain = New DISMTools.ThemedTextBox()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.Label18 = New DISMTools.ThemedLabel()
+        Me.DsAccountObjectPickerBtn = New DISMTools.ThemedButton()
+        Me.comboAccountMode = New DISMTools.ThemedComboBox()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.AddsUpnPathText = New DISMTools.ThemedLabel()
+        Me.AddsNtLogonPathText = New DISMTools.ThemedLabel()
+        Me.DSNoDomainPanel = New DISMTools.ThemedPanel()
+        Me.PictureBox2 = New DISMTools.ThemedPictureBox()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.tbAccountPassword = New DISMTools.ThemedTextBox()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.tbDomainName = New DISMTools.ThemedTextBox()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.DSDomainConfigHeader = New DISMTools.ThemedLabel()
+        Me.DNSConfigPanel = New DISMTools.ThemedPanel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.comboDomainsInForest = New DISMTools.ThemedComboBox()
+        Me.rbManualDomain = New DISMTools.ThemedRadioButton()
+        Me.rbAutoDomainsInForest = New DISMTools.ThemedRadioButton()
+        Me.tbManualDomainName = New DISMTools.ThemedTextBox()
+        Me.DnsToolsBtn = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.rtbDNSAddresses = New DISMTools.ThemedRichTextBox()
+        Me.DnsSyntaxCheckerBtn = New DISMTools.ThemedButton()
+        Me.tbManualNicName = New DISMTools.ThemedTextBox()
+        Me.tbNicPDS = New DISMTools.ThemedTextBox()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.cbNicsInSystem = New DISMTools.ThemedComboBox()
+        Me.RadioButton2 = New DISMTools.ThemedRadioButton()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.RadioButton1 = New DISMTools.ThemedRadioButton()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.DNSConfigHeader = New DISMTools.ThemedLabel()
+        Me.HeaderPanel = New DISMTools.ThemedPanel()
+        Me.DS7_Description = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.DS7_Header = New DISMTools.ThemedLabel()
+        Me.FooterContainer = New DISMTools.ThemedPanel()
+        Me.ExpressPanelFooter = New DISMTools.ThemedPanel()
+        Me.DNS_Explanation_Link = New DISMTools.ThemedLinkLabel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Back_Button = New DISMTools.ThemedButton()
+        Me.Next_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Help_Button = New DISMTools.ThemedButton()
         Me.ADDSInitBW = New System.ComponentModel.BackgroundWorker()
         Me.DnsValidatorBW = New System.ComponentModel.BackgroundWorker()
         Me.DsJoinCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
@@ -227,6 +227,7 @@ Partial Class ADDSJoinDialog
         '
         Me.comboUserInOU.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.comboUserInOU.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.comboUserInOU.FormattingEnabled = True
         Me.comboUserInOU.Location = New System.Drawing.Point(130, 45)
         Me.comboUserInOU.Name = "comboUserInOU"
@@ -255,6 +256,7 @@ Partial Class ADDSJoinDialog
         '
         Me.comboOU.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.comboOU.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.comboOU.FormattingEnabled = True
         Me.comboOU.Location = New System.Drawing.Point(130, 18)
         Me.comboOU.Name = "comboOU"
@@ -320,6 +322,7 @@ Partial Class ADDSJoinDialog
         '
         Me.comboAccountMode.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.comboAccountMode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.comboAccountMode.FormattingEnabled = True
         Me.comboAccountMode.Items.AddRange(New Object() {"Specify a user manually", "Pick the following user from organizational units in my domain", "Pick the following user object from anywhere in my domain"})
         Me.comboAccountMode.Location = New System.Drawing.Point(211, 81)
@@ -516,6 +519,7 @@ Partial Class ADDSJoinDialog
         '
         'comboDomainsInForest
         '
+        Me.comboDomainsInForest.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.comboDomainsInForest.FormattingEnabled = True
         Me.comboDomainsInForest.Location = New System.Drawing.Point(31, 35)
         Me.comboDomainsInForest.Name = "comboDomainsInForest"
@@ -661,6 +665,7 @@ Partial Class ADDSJoinDialog
         '
         Me.cbNicsInSystem.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.cbNicsInSystem.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cbNicsInSystem.FormattingEnabled = True
         Me.cbNicsInSystem.Location = New System.Drawing.Point(302, 63)
         Me.cbNicsInSystem.Name = "cbNicsInSystem"
@@ -970,78 +975,78 @@ Partial Class ADDSJoinDialog
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents ExpressPanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents ExperimentalPanel As System.Windows.Forms.Panel
-    Friend WithEvents StepsContainer As System.Windows.Forms.Panel
-    Friend WithEvents HeaderPanel As System.Windows.Forms.Panel
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents DS7_Header As System.Windows.Forms.Label
-    Friend WithEvents DS7_Description As System.Windows.Forms.Label
-    Friend WithEvents FooterContainer As System.Windows.Forms.Panel
-    Friend WithEvents ExpressPanelFooter As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Back_Button As System.Windows.Forms.Button
-    Friend WithEvents Next_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Help_Button As System.Windows.Forms.Button
-    Friend WithEvents DNSConfigPanel As System.Windows.Forms.Panel
-    Friend WithEvents DSDomainConfigPanel As System.Windows.Forms.Panel
-    Friend WithEvents DNSConfigHeader As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents rtbDNSAddresses As System.Windows.Forms.RichTextBox
-    Friend WithEvents tbManualNicName As System.Windows.Forms.TextBox
-    Friend WithEvents tbNicPDS As System.Windows.Forms.TextBox
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents cbNicsInSystem As System.Windows.Forms.ComboBox
-    Friend WithEvents RadioButton2 As System.Windows.Forms.RadioButton
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton1 As System.Windows.Forms.RadioButton
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents tbManualDomainName As System.Windows.Forms.TextBox
+    Friend WithEvents ExpressPanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents ExperimentalPanel As DISMTools.ThemedPanel
+    Friend WithEvents StepsContainer As DISMTools.ThemedPanel
+    Friend WithEvents HeaderPanel As DISMTools.ThemedPanel
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents DS7_Header As DISMTools.ThemedLabel
+    Friend WithEvents DS7_Description As DISMTools.ThemedLabel
+    Friend WithEvents FooterContainer As DISMTools.ThemedPanel
+    Friend WithEvents ExpressPanelFooter As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Back_Button As DISMTools.ThemedButton
+    Friend WithEvents Next_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Help_Button As DISMTools.ThemedButton
+    Friend WithEvents DNSConfigPanel As DISMTools.ThemedPanel
+    Friend WithEvents DSDomainConfigPanel As DISMTools.ThemedPanel
+    Friend WithEvents DNSConfigHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents rtbDNSAddresses As DISMTools.ThemedRichTextBox
+    Friend WithEvents tbManualNicName As DISMTools.ThemedTextBox
+    Friend WithEvents tbNicPDS As DISMTools.ThemedTextBox
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents cbNicsInSystem As DISMTools.ThemedComboBox
+    Friend WithEvents RadioButton2 As DISMTools.ThemedRadioButton
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton1 As DISMTools.ThemedRadioButton
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents tbManualDomainName As DISMTools.ThemedTextBox
     Friend WithEvents ADDSInitBW As System.ComponentModel.BackgroundWorker
-    Friend WithEvents DSDomainConfigHeader As System.Windows.Forms.Label
-    Friend WithEvents DSNoDomainPanel As System.Windows.Forms.Panel
-    Friend WithEvents PictureBox2 As System.Windows.Forms.PictureBox
-    Friend WithEvents tbAccountPassword As System.Windows.Forms.TextBox
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents tbManualSamName As System.Windows.Forms.TextBox
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents tbDomainName As System.Windows.Forms.TextBox
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents DNS_Explanation_Link As System.Windows.Forms.LinkLabel
-    Friend WithEvents DnsSyntaxCheckerBtn As System.Windows.Forms.Button
+    Friend WithEvents DSDomainConfigHeader As DISMTools.ThemedLabel
+    Friend WithEvents DSNoDomainPanel As DISMTools.ThemedPanel
+    Friend WithEvents PictureBox2 As DISMTools.ThemedPictureBox
+    Friend WithEvents tbAccountPassword As DISMTools.ThemedTextBox
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents tbManualSamName As DISMTools.ThemedTextBox
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents tbDomainName As DISMTools.ThemedTextBox
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents DNS_Explanation_Link As DISMTools.ThemedLinkLabel
+    Friend WithEvents DnsSyntaxCheckerBtn As DISMTools.ThemedButton
     Friend WithEvents DnsValidatorBW As System.ComponentModel.BackgroundWorker
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents AddsNtLogonPathText As System.Windows.Forms.Label
-    Friend WithEvents AddsUpnPathText As System.Windows.Forms.Label
-    Friend WithEvents comboUserInOU As System.Windows.Forms.ComboBox
-    Friend WithEvents comboOU As System.Windows.Forms.ComboBox
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents DnsToolsBtn As System.Windows.Forms.Button
-    Friend WithEvents DsAccountObjectPickerBtn As System.Windows.Forms.Button
-    Friend WithEvents UserAccountModeSelectorContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents UserInDomainPickerPanel As System.Windows.Forms.Panel
-    Friend WithEvents tbSamNameInDomain As System.Windows.Forms.TextBox
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents Label18 As System.Windows.Forms.Label
-    Friend WithEvents ManualUserPickerPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label17 As System.Windows.Forms.Label
-    Friend WithEvents UserInDomainOuPickerPanel As System.Windows.Forms.Panel
-    Friend WithEvents comboAccountMode As System.Windows.Forms.ComboBox
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents AddsNtLogonPathText As DISMTools.ThemedLabel
+    Friend WithEvents AddsUpnPathText As DISMTools.ThemedLabel
+    Friend WithEvents comboUserInOU As DISMTools.ThemedComboBox
+    Friend WithEvents comboOU As DISMTools.ThemedComboBox
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents DnsToolsBtn As DISMTools.ThemedButton
+    Friend WithEvents DsAccountObjectPickerBtn As DISMTools.ThemedButton
+    Friend WithEvents UserAccountModeSelectorContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents UserInDomainPickerPanel As DISMTools.ThemedPanel
+    Friend WithEvents tbSamNameInDomain As DISMTools.ThemedTextBox
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents Label18 As DISMTools.ThemedLabel
+    Friend WithEvents ManualUserPickerPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
+    Friend WithEvents UserInDomainOuPickerPanel As DISMTools.ThemedPanel
+    Friend WithEvents comboAccountMode As DISMTools.ThemedComboBox
     Friend WithEvents DsJoinCMS As System.Windows.Forms.ContextMenuStrip
     Friend WithEvents DnsResolutionTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents DnsZoneTSMI As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents comboDomainsInForest As System.Windows.Forms.ComboBox
-    Friend WithEvents rbManualDomain As System.Windows.Forms.RadioButton
-    Friend WithEvents rbAutoDomainsInForest As System.Windows.Forms.RadioButton
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents comboDomainsInForest As DISMTools.ThemedComboBox
+    Friend WithEvents rbManualDomain As DISMTools.ThemedRadioButton
+    Friend WithEvents rbAutoDomainsInForest As DISMTools.ThemedRadioButton
 End Class

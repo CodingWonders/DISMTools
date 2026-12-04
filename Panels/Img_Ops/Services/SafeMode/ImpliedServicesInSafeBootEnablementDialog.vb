@@ -20,6 +20,14 @@ Public Class ImpliedServicesInSafeBootEnablementDialog
     End Sub
 
     Private Sub ImpliedServicesInSafeBootEnablementDialog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        OK_Button.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Yes.Button")
+        Cancel_Button.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("No.Button")
+        Label1.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Enable.Dependencies.Message")
+        Label2.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Continue.Label")
+        btnNoAdditionalServices.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("OnlySelected.Button")
+        ColumnHeader3.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("ServiceName.Column")
+        ColumnHeader4.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("DisplayName.Column")
+        ColumnHeader5.Text = LocalizationService.ForSection("Services.SafeMode.Implied")("Type.Column")
         ServiceDetailsLv.Items.Clear()
         BackColor = CurrentTheme.SectionBackgroundColor
         ForeColor = CurrentTheme.ForegroundColor

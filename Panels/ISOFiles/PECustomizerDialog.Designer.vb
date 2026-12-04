@@ -25,59 +25,59 @@ Partial Class PECustomizerDialog
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(PECustomizerDialog))
         Dim ListViewItem1 As System.Windows.Forms.ListViewItem = New System.Windows.Forms.ListViewItem(New String() {"install.wim", "7.83 GB", "29/07/2026"}, -1)
         Dim ListViewItem2 As System.Windows.Forms.ListViewItem = New System.Windows.Forms.ListViewItem(New String() {"install_apps.wim", "10.4 GB", "18/07/2026"}, -1)
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox4 = New System.Windows.Forms.CheckBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
-        Me.Label7 = New System.Windows.Forms.Label()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox4 = New DISMTools.ThemedCheckBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.ComboBox2 = New DISMTools.ThemedComboBox()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown1 = New DISMTools.ThemedNumericUpDown()
+        Me.Label7 = New DISMTools.ThemedLabel()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.CheckBox5 = New System.Windows.Forms.CheckBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.NumericUpDown2 = New System.Windows.Forms.NumericUpDown()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.CheckBox5 = New DISMTools.ThemedCheckBox()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown2 = New DISMTools.ThemedNumericUpDown()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.DefaultPolicySaveButton = New System.Windows.Forms.Button()
-        Me.TabControl1 = New System.Windows.Forms.TabControl()
-        Me.TabPage1 = New System.Windows.Forms.TabPage()
-        Me.TabPage2 = New System.Windows.Forms.TabPage()
-        Me.TabPage3 = New System.Windows.Forms.TabPage()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.CheckBox6 = New System.Windows.Forms.CheckBox()
-        Me.TabPage4 = New System.Windows.Forms.TabPage()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
-        Me.TabPage5 = New System.Windows.Forms.TabPage()
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.ListView2 = New System.Windows.Forms.ListView()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.DefaultPolicySaveButton = New DISMTools.ThemedButton()
+        Me.TabControl1 = New DISMTools.ThemedTabControl()
+        Me.TabPage1 = New DISMTools.ThemedTabPage()
+        Me.TabPage2 = New DISMTools.ThemedTabPage()
+        Me.TabPage3 = New DISMTools.ThemedTabPage()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.CheckBox6 = New DISMTools.ThemedCheckBox()
+        Me.TabPage4 = New DISMTools.ThemedTabPage()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.ComboBox3 = New DISMTools.ThemedComboBox()
+        Me.TabPage5 = New DISMTools.ThemedTabPage()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.ListView2 = New DISMTools.ThemedListView()
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.ComboBox4 = New System.Windows.Forms.ComboBox()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.CheckBox7 = New System.Windows.Forms.CheckBox()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.CheckBox8 = New System.Windows.Forms.CheckBox()
+        Me.ComboBox4 = New DISMTools.ThemedComboBox()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.CheckBox7 = New DISMTools.ThemedCheckBox()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.CheckBox8 = New DISMTools.ThemedCheckBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         CType(Me.NumericUpDown1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -245,6 +245,7 @@ Partial Class PECustomizerDialog
         '
         Me.ComboBox1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"Do not use a partition table override", "Default to using a MBR partition table regardless of the firmware type", "Default to using a GPT partition table regardless of the firmware type"})
         Me.ComboBox1.Location = New System.Drawing.Point(9, 125)
@@ -281,6 +282,7 @@ Partial Class PECustomizerDialog
         '
         Me.ComboBox2.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox2.FormattingEnabled = True
         Me.ComboBox2.Items.AddRange(New Object() {"Ask me which version of the boot binary to use", "Default to boot binaries signed with Microsoft Windows Production PCA 2011", "Default to boot binaries signed with Windows UEFI CA 2023, if available on my tar" & _
                 "get image"})
@@ -553,6 +555,7 @@ Partial Class PECustomizerDialog
         '
         Me.ComboBox3.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox3.FormattingEnabled = True
         Me.ComboBox3.Items.AddRange(New Object() {"Ask me how to resolve the conflict", "Handle the conflict by using the answer file of the ISO file", "Handle the conflict by using the answer file of the Windows image file"})
         Me.ComboBox3.Location = New System.Drawing.Point(12, 32)
@@ -624,6 +627,7 @@ Partial Class PECustomizerDialog
         '
         Me.ComboBox4.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox4.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox4.FormattingEnabled = True
         Me.ComboBox4.Items.AddRange(New Object() {"Allow me to select the image file to deploy", "Automatically deploy the biggest image file", "Automatically deploy the most recent image file (based on file modification dates" & _
                 ")"})
@@ -730,58 +734,58 @@ Partial Class PECustomizerDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox4 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox2 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label7 As System.Windows.Forms.Label
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox4 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox2 As DISMTools.ThemedComboBox
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents NumericUpDown1 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents CheckBox5 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents NumericUpDown2 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents CheckBox5 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents NumericUpDown2 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents DefaultPolicySaveButton As System.Windows.Forms.Button
-    Friend WithEvents TabControl1 As System.Windows.Forms.TabControl
-    Friend WithEvents TabPage1 As System.Windows.Forms.TabPage
-    Friend WithEvents TabPage2 As System.Windows.Forms.TabPage
-    Friend WithEvents TabPage3 As System.Windows.Forms.TabPage
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox6 As System.Windows.Forms.CheckBox
-    Friend WithEvents TabPage4 As System.Windows.Forms.TabPage
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox3 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents TabPage5 As System.Windows.Forms.TabPage
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListView2 As System.Windows.Forms.ListView
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents DefaultPolicySaveButton As DISMTools.ThemedButton
+    Friend WithEvents TabControl1 As DISMTools.ThemedTabControl
+    Friend WithEvents TabPage1 As DISMTools.ThemedTabPage
+    Friend WithEvents TabPage2 As DISMTools.ThemedTabPage
+    Friend WithEvents TabPage3 As DISMTools.ThemedTabPage
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox6 As DISMTools.ThemedCheckBox
+    Friend WithEvents TabPage4 As DISMTools.ThemedTabPage
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox3 As DISMTools.ThemedComboBox
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents TabPage5 As DISMTools.ThemedTabPage
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListView2 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents ComboBox4 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox7 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox8 As System.Windows.Forms.CheckBox
+    Friend WithEvents ComboBox4 As DISMTools.ThemedComboBox
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox7 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox8 As DISMTools.ThemedCheckBox
 
 End Class

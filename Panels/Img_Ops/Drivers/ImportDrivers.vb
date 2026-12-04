@@ -18,7 +18,7 @@ Public Class ImportDrivers
         If ComboBox1.SelectedItem = "" Then
             DynaLog.LogMessage("No source has been selected.")
             msg = "Choose an action and try again"
-            MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
             Exit Sub
         Else
             DynaLog.LogMessage("A source has been selected. Verifying inputs...")
@@ -35,20 +35,20 @@ Public Class ImportDrivers
                         If TextBox1.Text = MainForm.MountDir Then
                             DynaLog.LogMessage("The import source is the same as the import target.")
                             msg = "The import target can't be specified as the import source. Choose a different source and try again"
-                            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                             Exit Sub
                         End If
                     Else
                         DynaLog.LogMessage("No import source has been specified.")
                         msg = "No import source has been specified. Specify a source and try again"
-                        MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                        ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                         Exit Sub
                     End If
                 Case 1
                     DynaLog.LogMessage("Validating import source...")
                     If MainForm.OnlineManagement Then
                         msg = "The import target can't be specified as the import source. Choose a different source and try again"
-                        MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                        ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                         Exit Sub
                     End If
                 Case 2
@@ -60,21 +60,21 @@ Public Class ImportDrivers
                         If TextBox2.Text = DIList(ListView1.FocusedItem.Index).Name Then
                             DynaLog.LogMessage("The import source is the same as the import target.")
                             msg = "The import target can't be specified as the import source. Choose a different source and try again"
-                            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                             Exit Sub
                         End If
                         DynaLog.LogMessage("Checking drive format...")
-                        If DIList(ListView1.FocusedItem.Index).DriveFormat <> "NTFS" Then
-                            DynaLog.LogMessage("The source is not formatted with NTFS.")
-                            msg = "The import source needs to be a drive formatted with NTFS. Choose a different source and try again"
-                            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                        If Not {"NTFS", "ReFS"}.Contains(DIList(ListView1.FocusedItem.Index).DriveFormat) Then
+                            DynaLog.LogMessage("The source is not formatted with NTFS or ReFS.")
+                            msg = "The import source needs to be a drive formatted with NTFS or ReFS. Choose a different source and try again"
+                            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                             Exit Sub
                         End If
                         DynaLog.LogMessage("Checking Windows installation in the drive...")
                         If Not File.Exists(ListView1.FocusedItem.SubItems(0).Text & "\Windows\system32\ntoskrnl.exe") Then
                             DynaLog.LogMessage("The source drive does not contain ntoskrnl. There is either an utterly broken Windows installation or no installation at all.")
                             msg = "The import source doesn't contain a Windows installation. Choose a different source and try again"
-                            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                             Exit Sub
                         Else
                             DynaLog.LogMessage("The source drive contains ntoskrnl. Checking version...")
@@ -84,14 +84,14 @@ Public Class ImportDrivers
                                (sysVer.ProductMajorPart = 6 And sysVer.ProductMinorPart = 0) Then
                                 DynaLog.LogMessage("The import source contains Windows Vista or an earlier version of Windows.")
                                 msg = "The import source has an installation of Windows Vista or an earlier version of Windows. Choose a different source and try again"
-                                MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                                ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                                 Exit Sub
                             End If
                         End If
                     Else
                         DynaLog.LogMessage("No import source has been specified.")
                         msg = "No import source has been specified. Specify a source and try again"
-                        MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                        ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                         Exit Sub
                     End If
             End Select

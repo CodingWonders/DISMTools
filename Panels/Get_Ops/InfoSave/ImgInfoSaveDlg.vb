@@ -66,9 +66,14 @@ Public Class ImgInfoSaveDlg
     Private ReportedInformation As New ObtainedImageInformation()
 
     Private Sub ReportChanges(Message As String, ProgressPercentage As Double)
-        Label2.Text = Message
-        ProgressBar1.Value = ProgressPercentage
-        TaskbarHelper.SetIndicatorState(ProgressPercentage, Windows.Shell.TaskbarItemProgressState.Normal, MainForm.Handle)
+        ' This is called from background threads. Update the controls on the UI thread
+        UiThread.PostToUi(Me, Sub()
+                                  Label2.Text = Message
+                                  ProgressBar1.Value = ProgressPercentage
+                                  If MainForm.Current IsNot Nothing Then
+                                      TaskbarHelper.SetIndicatorState(ProgressPercentage, Windows.Shell.TaskbarItemProgressState.Normal, MainForm.Current.Handle)
+                                  End If
+                              End Sub)
     End Sub
 
     Private Sub WriteExceptionInfo(ex As Exception)
@@ -690,7 +695,7 @@ Public Class ImgInfoSaveDlg
             ImageToGetInfoFrom.ImageEditionId = " "
         End If
         ' Detect if the image is Windows 8 or later. If not, skip this task
-        If (Not OnlineMode And (Not MainForm.IsWindows8OrHigher(ImgMountDir & "\Windows\system32\ntoskrnl.exe") Or ImageToGetInfoFrom.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase))) Or (OnlineMode And Not MainForm.IsWindows8OrHigher(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe")) Then
+        If (Not OnlineMode And (Not MainForm.Current.IsWindows8OrHigher(ImgMountDir & "\Windows\system32\ntoskrnl.exe") Or ImageToGetInfoFrom.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase))) Or (OnlineMode And Not MainForm.Current.IsWindows8OrHigher(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe")) Then
             Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Task.Supported.Win.Message"), ParagraphStyle.Bold) & CrLf
             Exit Sub
         Else
@@ -729,8 +734,8 @@ Public Class ImgInfoSaveDlg
                         Else
                             registrationStatus = LocalizationService.ForSection("ImageInfoSave.Report")("No.Button")
                         End If
-                        Dim installationLocation As String = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName).Replace("\\", "\").Trim()
-                        Dim pkgDirs() As String = Directory.GetDirectories(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps", AppxPackage.PackageFullName & "*", SearchOption.TopDirectoryOnly)
+                        Dim installationLocation As String = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName).Replace("\\", "\").Trim()
+                        Dim pkgDirs() As String = Directory.GetDirectories(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps", AppxPackage.PackageFullName & "*", SearchOption.TopDirectoryOnly)
                         Dim instDir As String = ""
                         For Each folder In pkgDirs
                             If Not folder.Contains("neutral") Then
@@ -754,7 +759,7 @@ Public Class ImgInfoSaveDlg
                         Dim logoAssetDir As String = ""                         ' Use to pass final result to Markdown report
                         Dim assetDir As String = ""
                         Try
-                            assetDir = MainForm.GetSuitablePackageFolder(AppxPackage.PackageName)
+                            assetDir = MainForm.Current.GetSuitablePackageFolder(AppxPackage.PackageName)
                         Catch ex As Exception
                             ' Continue
                         End Try
@@ -773,15 +778,15 @@ Public Class ImgInfoSaveDlg
                                 Next
                             End If
                         Else
-                            If File.Exists(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml") Then
-                                Dim ManFileLines As String() = File.ReadAllLines(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml")
+                            If File.Exists(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml") Then
+                                Dim ManFileLines As String() = File.ReadAllLines(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml")
                                 For Each line In ManFileLines
                                     If line.Contains("<Logo>") Then
                                         Dim SplitPaths As New List(Of String)
                                         SplitPaths = line.Replace(" ", "").Trim().Replace("/", "").Trim().Replace("<Logo>", "").Trim().Split("\").ToList()
                                         SplitPaths.RemoveAt(SplitPaths.Count - 1)
                                         Dim newPath As String = String.Join("\", SplitPaths)
-                                        logoAssetDir = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\" & newPath).Replace("\\", "\").Trim()
+                                        logoAssetDir = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\" & newPath).Replace("\\", "\").Trim()
                                         Exit For
                                     End If
                                 Next
@@ -789,7 +794,7 @@ Public Class ImgInfoSaveDlg
                         End If
                         ' Since store logo assets can't be saved on plain text files, output their locations
                         Dim mainLogo As String = ""                         ' Use to pass final result to Markdown report
-                        Dim mainAsset As String = MainForm.GetStoreAppMainLogo(AppxPackage.PackageFullName)
+                        Dim mainAsset As String = MainForm.Current.GetStoreAppMainLogo(AppxPackage.PackageFullName)
                         If mainAsset <> "" And File.Exists(mainAsset) Then
                             mainLogo = mainAsset.Replace("\\", "\").Trim()
                         Else
@@ -864,8 +869,8 @@ Public Class ImgInfoSaveDlg
                                     Else
                                         registrationStatus = LocalizationService.ForSection("ImageInfoSave.Report")("No.Button")
                                     End If
-                                    Dim installationLocation As String = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName).Replace("\\", "\").Trim()
-                                    Dim pkgDirs() As String = Directory.GetDirectories(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps", AppxPackage.PackageFullName & "*", SearchOption.TopDirectoryOnly)
+                                    Dim installationLocation As String = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName).Replace("\\", "\").Trim()
+                                    Dim pkgDirs() As String = Directory.GetDirectories(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps", AppxPackage.PackageFullName & "*", SearchOption.TopDirectoryOnly)
                                     Dim instDir As String = ""
                                     For Each folder In pkgDirs
                                         If Not folder.Contains("neutral") Then
@@ -889,7 +894,7 @@ Public Class ImgInfoSaveDlg
                                     Dim logoAssetDir As String = ""                         ' Use to pass final result to Markdown report
                                     Dim assetDir As String = ""
                                     Try
-                                        assetDir = MainForm.GetSuitablePackageFolder(AppxPackage.PackageName)
+                                        assetDir = MainForm.Current.GetSuitablePackageFolder(AppxPackage.PackageName)
                                     Catch ex As Exception
                                         ' Continue
                                     End Try
@@ -908,15 +913,15 @@ Public Class ImgInfoSaveDlg
                                             Next
                                         End If
                                     Else
-                                        If File.Exists(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml") Then
-                                            Dim ManFileLines As String() = File.ReadAllLines(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml")
+                                        If File.Exists(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml") Then
+                                            Dim ManFileLines As String() = File.ReadAllLines(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\AppxManifest.xml")
                                             For Each line In ManFileLines
                                                 If line.Contains("<Logo>") Then
                                                     Dim SplitPaths As New List(Of String)
                                                     SplitPaths = line.Replace(" ", "").Trim().Replace("/", "").Trim().Replace("<Logo>", "").Trim().Split("\").ToList()
                                                     SplitPaths.RemoveAt(SplitPaths.Count - 1)
                                                     Dim newPath As String = String.Join("\", SplitPaths)
-                                                    logoAssetDir = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\" & newPath).Replace("\\", "\").Trim()
+                                                    logoAssetDir = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & AppxPackage.PackageFullName & "\" & newPath).Replace("\\", "\").Trim()
                                                     Exit For
                                                 End If
                                             Next
@@ -924,7 +929,7 @@ Public Class ImgInfoSaveDlg
                                     End If
                                     ' Since store logo assets can't be saved on plain text files, output their locations
                                     Dim mainLogo As String = ""                         ' Use to pass final result to Markdown report
-                                    Dim mainAsset As String = MainForm.GetStoreAppMainLogo(AppxPackage.PackageFullName)
+                                    Dim mainAsset As String = MainForm.Current.GetStoreAppMainLogo(AppxPackage.PackageFullName)
                                     If mainAsset <> "" And File.Exists(mainAsset) Then
                                         mainLogo = mainAsset.Replace("\\", "\").Trim()
                                     Else
@@ -989,7 +994,7 @@ Public Class ImgInfoSaveDlg
                                     Dim logoAssetDir As String = ""                         ' Use to pass final result to Markdown report
                                     Dim assetDir As String = ""
                                     Try
-                                        assetDir = MainForm.GetSuitablePackageFolder(appxPkg.DisplayName)
+                                        assetDir = MainForm.Current.GetSuitablePackageFolder(appxPkg.DisplayName)
                                     Catch ex As Exception
                                         ' Continue
                                     End Try
@@ -1008,15 +1013,15 @@ Public Class ImgInfoSaveDlg
                                             Next
                                         End If
                                     Else
-                                        If File.Exists(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & appxPkg.PackageName & "\AppxManifest.xml") Then
-                                            Dim ManFileLines As String() = File.ReadAllLines(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & appxPkg.PackageName & "\AppxManifest.xml")
+                                        If File.Exists(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & appxPkg.PackageName & "\AppxManifest.xml") Then
+                                            Dim ManFileLines As String() = File.ReadAllLines(If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & appxPkg.PackageName & "\AppxManifest.xml")
                                             For Each line In ManFileLines
                                                 If line.Contains("<Logo>") Then
                                                     Dim SplitPaths As New List(Of String)
                                                     SplitPaths = line.Replace(" ", "").Trim().Replace("/", "").Trim().Replace("<Logo>", "").Trim().Split("\").ToList()
                                                     SplitPaths.RemoveAt(SplitPaths.Count - 1)
                                                     Dim newPath As String = String.Join("\", SplitPaths)
-                                                    logoAssetDir = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.MountDir) & "\Program Files\WindowsApps\" & appxPkg.PackageName & "\" & newPath).Replace("\\", "\").Trim()
+                                                    logoAssetDir = (If(OnlineMode, Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), MainForm.Current.MountDir) & "\Program Files\WindowsApps\" & appxPkg.PackageName & "\" & newPath).Replace("\\", "\").Trim()
                                                     Exit For
                                                 End If
                                             Next
@@ -1024,7 +1029,7 @@ Public Class ImgInfoSaveDlg
                                     End If
                                     ' Since store logo assets can't be saved on plain text files, output their locations
                                     Dim mainLogo As String = ""                         ' Use to pass final result to Markdown report
-                                    Dim mainAsset As String = MainForm.GetStoreAppMainLogo(appxPkg.PackageName)
+                                    Dim mainAsset As String = MainForm.Current.GetStoreAppMainLogo(appxPkg.PackageName)
                                     If mainAsset <> "" And File.Exists(mainAsset) Then
                                         mainLogo = mainAsset.Replace("\\", "\").Trim()
                                     Else
@@ -1097,7 +1102,7 @@ Public Class ImgInfoSaveDlg
         If ImageToGetInfoFrom.ImageEditionId Is Nothing Then
             ImageToGetInfoFrom.ImageEditionId = " "
         End If
-        If (Not OnlineMode And (Not MainForm.IsWindows10OrHigher(ImgMountDir & "\Windows\system32\ntoskrnl.exe") Or ImageToGetInfoFrom.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase))) Or (OnlineMode And Not MainForm.IsWindows10OrHigher(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe")) Then
+        If (Not OnlineMode And (Not MainForm.Current.IsWindows10OrHigher(ImgMountDir & "\Windows\system32\ntoskrnl.exe") Or ImageToGetInfoFrom.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase))) Or (OnlineMode And Not MainForm.Current.IsWindows10OrHigher(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe")) Then
             Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Task.Supported.Message"), ParagraphStyle.Bold) & CrLf
             Exit Sub
         Else
@@ -1453,7 +1458,7 @@ Public Class ImgInfoSaveDlg
         If MainForm.ImgBW.IsBusy Then
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ImageInfoSave")("Wait.Background.Message")
-            MsgBox(msg, vbOKOnly + vbInformation, Text)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, Text)
             Label2.Text = LocalizationService.ForSection("ImageInfoSave")("Waiting.Bg.Procs.Item")
             TaskbarHelper.SetIndicatorState(0, Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
             While MainForm.ImgBW.IsBusy
@@ -1483,7 +1488,7 @@ Public Class ImgInfoSaveDlg
                 Dim msg As String() = New String(1) {"", ""}
                 msg(0) = LocalizationService.ForSection("ImageInfoSave")("Create.Target.Reason.Message")
                 msg(1) = LocalizationService.ForSection("ImageInfoSave")("OperationFailed.Message")
-                MsgBox(msg(0) & ex.ToString() & ": " & ex.Message, vbOKOnly + vbCritical, msg(1))
+                ThemedMessageBox.MsgBox(msg(0) & ex.ToString() & ": " & ex.Message, vbOKOnly + vbCritical, msg(1))
                 Exit Sub
             End Try
         End If
@@ -1529,35 +1534,35 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryPackage = False
                     Else
-                        GetEveryPackage = MessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryPackage = ThemedMessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Not SkipQuestions Or Not AutoCompleteInfo(1) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryFeature = False
                     Else
-                        GetEveryFeature = MessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryFeature = ThemedMessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Environment.OSVersion.Version.Major = 10 AndAlso (Not SkipQuestions Or Not AutoCompleteInfo(2)) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryAppxPackage = False
                     Else
-                        GetEveryAppxPackage = MessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryAppxPackage = ThemedMessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Not SkipQuestions Or Not AutoCompleteInfo(3) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryCapability = False
                     Else
-                        GetEveryCapability = MessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryCapability = ThemedMessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
                 If Not SkipQuestions Or Not AutoCompleteInfo(4) Then
                     If DoNotAskOnNonComplete Then
                         GetEveryDriver = False
                     Else
-                        GetEveryDriver = MessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryDriver = ThemedMessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 2
@@ -1565,7 +1570,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryPackage = False
                     Else
-                        GetEveryPackage = MessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryPackage = ThemedMessageBox.Show(TaskMessages(0), TaskTitles(0), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 4
@@ -1573,7 +1578,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryFeature = False
                     Else
-                        GetEveryFeature = MessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryFeature = ThemedMessageBox.Show(TaskMessages(1), TaskTitles(1), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 5
@@ -1581,7 +1586,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryAppxPackage = False
                     Else
-                        GetEveryAppxPackage = MessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryAppxPackage = ThemedMessageBox.Show(TaskMessages(2), TaskTitles(2), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 6
@@ -1589,7 +1594,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryCapability = False
                     Else
-                        GetEveryCapability = MessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryCapability = ThemedMessageBox.Show(TaskMessages(3), TaskTitles(3), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
             Case 7
@@ -1597,7 +1602,7 @@ Public Class ImgInfoSaveDlg
                     If DoNotAskOnNonComplete Then
                         GetEveryDriver = False
                     Else
-                        GetEveryDriver = MessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                        GetEveryDriver = ThemedMessageBox.Show(TaskMessages(4), TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
                     End If
                 End If
         End Select
@@ -1661,7 +1666,7 @@ Public Class ImgInfoSaveDlg
                 InboxDriverMessage = LocalizationService.ForSection("ImageInfoSave")("BgProcessDetect.Message") & LocalizationService.ForSection("ImageInfoSave")("Setting.Applied.Task.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave")("Get.Message")
 
                 Dim GetInboxDrivers As Boolean = True
-                If Not AllDrivers Then GetInboxDrivers = MessageBox.Show(InboxDriverMessage, TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
+                If Not AllDrivers Then GetInboxDrivers = ThemedMessageBox.Show(InboxDriverMessage, TaskTitles(4), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes
 
                 Await Task.Run(Sub()
                                    GetDriverInformation((SkipQuestions And AutoCompleteInfo(4)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(4)) And GetEveryDriver), GetInboxDrivers)

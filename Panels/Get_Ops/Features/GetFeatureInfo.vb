@@ -27,6 +27,7 @@ Public Class GetFeatureInfoDlg
         Text = LocalizationService.ForSection("GetFeatureInfo")("Get.Feature.Label")
         ImageTaskHeader1.ItemText = LocalizationService.ForSection("GetFeatureInfo").Format("Image.Task.Header.Label", Text)
         Label2.Text = LocalizationService.ForSection("GetFeatureInfo")("Ready.Label")
+        Button1.Text = LocalizationService.ForSection("Designer.GetFeatureInfo")("Look.Item.Online.Button")
         Label22.Text = LocalizationService.ForSection("GetFeatureInfo")("FeatureName.Label")
         Label24.Text = LocalizationService.ForSection("GetFeatureInfo")("DisplayName.Label")
         Label26.Text = LocalizationService.ForSection("GetFeatureInfo")("Description.Label")
@@ -113,7 +114,7 @@ Public Class GetFeatureInfoDlg
                     DynaLog.LogMessage("Background processes are busy. Stopping them...")
                     Dim msg As String = ""
                     msg = LocalizationService.ForSection("GetFeatureInfo")("Wait.Background.Message")
-                    MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
                     Label2.Text = LocalizationService.ForSection("GetFeatureInfo")("Waiting.Background.Label")
                     While MainForm.ImgBW.IsBusy
                         Await Task.Delay(500)
@@ -169,7 +170,7 @@ Public Class GetFeatureInfoDlg
         Catch ex As Exception
             DynaLog.LogMessage("Could not get feature information. Error message: " & ex.Message)
             Dim msg As String = LocalizationService.ForSection("GetFeatureInfo")("Reason.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Panel4.Visible = False
             Panel7.Visible = True
         End Try

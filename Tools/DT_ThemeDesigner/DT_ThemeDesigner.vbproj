@@ -79,10 +79,17 @@
   <ItemGroup>
     <Compile Include="ApplicationEvents.vb" />
     <Compile Include="Classes\ColorUtilities\ColorMode.vb" />
+    <Compile Include="Classes\ColorUtilities\ImagePaletteExtractor.vb" />
     <Compile Include="ColorModeRenderers\DarkModeRenderer.vb" />
     <Compile Include="ColorModeRenderers\LightModeRenderer.vb" />
     <Compile Include="ColorTables\DarkModeColorTable.vb" />
     <Compile Include="ColorTables\LightModeColorTable.vb" />
+    <Compile Include="Dialogs\CreatePaletteFromImageDialog.Designer.vb">
+      <DependentUpon>CreatePaletteFromImageDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\CreatePaletteFromImageDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainForm.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -111,6 +118,10 @@
     <Compile Include="Utilities\WindowHelper.vb" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Dialogs\CreatePaletteFromImageDialog.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>CreatePaletteFromImageDialog.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="MainForm.resx">
       <SubType>Designer</SubType>
       <DependentUpon>MainForm.vb</DependentUpon>
@@ -144,6 +155,7 @@
   <ItemGroup>
     <Content Include="logo.ico" />
     <None Include="Resources\colormode.png" />
+    <None Include="Resources\extract_from_image.png" />
     <Content Include="Resources\newtheme.png" />
     <Content Include="Resources\opentheme.png" />
     <Content Include="Resources\savetheme.png" />

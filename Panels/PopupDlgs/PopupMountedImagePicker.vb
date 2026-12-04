@@ -20,11 +20,11 @@ Public Class PopupMountedImagePicker
             .Icon = Icon.ExtractAssociatedIcon(System.Reflection.Assembly.GetExecutingAssembly().Location),
             .AutoScaleMode = AutoScaleMode.Dpi
         }
-        Dim pmipInstructionLabel As Label = New Label With {
+        Dim pmipInstructionLabel As ThemedLabel = New ThemedLabel With {
             .Location = WindowHelper.ScalePositionLogical(10, 10),
             .AutoSize = True
         }
-        Dim pmipMountedImageList As ListView = New ListView With {
+        Dim pmipMountedImageList As ThemedListView = New ThemedListView With {
             .Location = WindowHelper.ScalePositionLogical(12, 32),
             .Size = WindowHelper.ScaleSizeLogical(760, 260),
             .BackColor = pmipForm.BackColor,
@@ -34,14 +34,14 @@ Public Class PopupMountedImagePicker
             .MultiSelect = False,
             .View = View.Details
         }
-        Dim pmipOkButton As Button = New Button With {
+        Dim pmipOkButton As ThemedButton = New ThemedButton With {
             .Location = WindowHelper.ScalePositionLogical(616, 300),
             .Size = WindowHelper.ScaleSizeLogical(75, 23),
             .Anchor = CType((AnchorStyles.Bottom Or AnchorStyles.Right), AnchorStyles),
             .FlatStyle = FlatStyle.System,
             .Enabled = False
         }
-        Dim pmipCancelButton As Button = New Button With {
+        Dim pmipCancelButton As ThemedButton = New ThemedButton With {
             .Location = WindowHelper.ScalePositionLogical(698, 300),
             .Size = WindowHelper.ScaleSizeLogical(75, 23),
             .Anchor = CType((AnchorStyles.Bottom Or AnchorStyles.Right), AnchorStyles),
@@ -179,7 +179,7 @@ Public Class PopupMountedImagePicker
             mountedImages = MainForm.MountedImageList
         Catch ex As Exception
             DynaLog.LogMessage("Could not get mounted images. Error message: " & ex.Message)
-            MsgBox(ex.Message, vbOKOnly + vbCritical, "")
+            ThemedMessageBox.MsgBox(ex.Message, vbOKOnly + vbCritical, "")
         End Try
     End Sub
 

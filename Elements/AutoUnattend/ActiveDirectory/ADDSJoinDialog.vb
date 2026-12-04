@@ -221,14 +221,19 @@ Public Class ADDSJoinDialog
         tbNicPDS.Text = dsDomainName
     End Sub
 
+    ''' <summary>
+    ''' Initializes the wizard. This runs in the background, so controls are only updated on the UI thread
+    ''' </summary>
     Private Sub InitializeWizard()
         ProgressReporter.SetMessage("Checking if device is part of a domain...")
         ADDSInitBW.ReportProgress(5)
         dsIsInDomain = DomainServicesModule.DSIsInDomain()
         If dsIsInDomain Then
-            rbAutoDomainsInForest.Enabled = True
-            rbAutoDomainsInForest.Checked = True
-            rbManualDomain.Checked = False
+            UiThread.RunOnUi(Me, Sub()
+                                     rbAutoDomainsInForest.Enabled = True
+                                     rbAutoDomainsInForest.Checked = True
+                                     rbManualDomain.Checked = False
+                                 End Sub)
             ProgressReporter.SetMessage("Getting name of assigned domain...")
             ADDSInitBW.ReportProgress(20)
             dsDomainName = DomainServicesModule.DSGetDomainName()
@@ -236,12 +241,16 @@ Public Class ADDSJoinDialog
             ProgressReporter.SetMessage("Getting domains in current forest...")
             ADDSInitBW.ReportProgress(30)
             DomainsInForest = DomainServicesModule.DSGetDomainsInForest()
-            comboDomainsInForest.Items.AddRange(DomainsInForest.Select(Function(domain) domain.DnsPath).ToArray())
-            comboDomainsInForest.SelectedItem = dsDomainName
+            UiThread.RunOnUi(Me, Sub()
+                                     comboDomainsInForest.Items.AddRange(DomainsInForest.Select(Function(domain) domain.DnsPath).ToArray())
+                                     comboDomainsInForest.SelectedItem = dsDomainName
+                                 End Sub)
         Else
-            rbAutoDomainsInForest.Checked = False
-            rbManualDomain.Checked = True
-            rbAutoDomainsInForest.Enabled = False
+            UiThread.RunOnUi(Me, Sub()
+                                     rbAutoDomainsInForest.Checked = False
+                                     rbManualDomain.Checked = True
+                                     rbAutoDomainsInForest.Enabled = False
+                                 End Sub)
         End If
         ProgressReporter.SetMessage("Getting network adapters...")
         ADDSInitBW.ReportProgress(40)
@@ -254,23 +263,27 @@ Public Class ADDSJoinDialog
         NtLogonPathStart = DomainServicesModule.DSGetDomainControllerNetBIOSName()
         NtDefaultLogonPathStart = NtLogonPathStart
         If dsIsInDomain Then
-            comboAccountMode.SelectedIndex = 1
+            UiThread.RunOnUi(Me, Sub() comboAccountMode.SelectedIndex = 1)
             ProgressReporter.SetMessage("Mapping organizational units and users...")
             ADDSInitBW.ReportProgress(90)
             userMappings = DomainServicesModule.DSMapOrganizationalUnitsAndUsers(dsDomainName, NtLogonPathStart)
             If userMappings IsNot Nothing Then
-                comboOU.Items.AddRange(userMappings.Keys.OrderBy(Function(ou) ou).ToArray())
-                comboOU.SelectedIndex = 0
+                UiThread.RunOnUi(Me, Sub()
+                                         comboOU.Items.AddRange(userMappings.Keys.OrderBy(Function(ou) ou).ToArray())
+                                         comboOU.SelectedIndex = 0
+                                     End Sub)
             End If
         Else
-            comboAccountMode.SelectedIndex = 0
-            If comboAccountMode.Items.Count > 1 Then
-                ' We do this twice to get rid of both items
-                comboAccountMode.Items.RemoveAt(1)
-                comboAccountMode.Items.RemoveAt(1)
-            End If
+            UiThread.RunOnUi(Me, Sub()
+                                     comboAccountMode.SelectedIndex = 0
+                                     If comboAccountMode.Items.Count > 1 Then
+                                         ' We do this twice to get rid of both items
+                                         comboAccountMode.Items.RemoveAt(1)
+                                         comboAccountMode.Items.RemoveAt(1)
+                                     End If
+                                 End Sub)
         End If
-        DsAccountObjectPickerBtn.Enabled = dsIsInDomain
+        UiThread.RunOnUi(Me, Sub() DsAccountObjectPickerBtn.Enabled = dsIsInDomain)
         ProgressReporter.SetMessage("Initialization complete.")
         ADDSInitBW.ReportProgress(100)
     End Sub
@@ -400,7 +413,7 @@ Public Class ADDSJoinDialog
                                 DynaLog.LogMessage("Directory Services connection error: " & finalEx.Message)
                                 errorMessage = LocalizationService.ForSection("DomainJoin.Messages").Format("ConnectionToDomainFailed", comboDomainsInForest.SelectedItem, String.Format("{0} - {1}", finalEx.Message.TrimEnd(Environment.NewLine), finalEx.ExtendedErrorMessage))
 
-                                If MessageBox.Show(Me, errorMessage, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = Windows.Forms.DialogResult.No Then
+                                If ThemedMessageBox.Show(Me, errorMessage, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = Windows.Forms.DialogResult.No Then
                                     DynaLog.LogMessage("User chose not to retry the domain controller connectivity test.")
                                     Return False
                                 End If
@@ -409,7 +422,7 @@ Public Class ADDSJoinDialog
 
                                 DynaLog.LogMessage("Domain connection error: " & connectionException.Message)
                                 errorMessage = connectionException.Message
-                                MessageBox.Show(Me, errorMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+                                ThemedMessageBox.Show(Me, errorMessage, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
                                 Return False
                             End If
 
@@ -439,50 +452,50 @@ Public Class ADDSJoinDialog
                     ' Check if we have put anything in the manual domain field.
                     If dsDomainName = "" Then
                         DynaLog.LogMessage("Manual primary DNS suffix validation failed: no value was provided.")
-                        MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("PrimarySuffix.Required"), vbOKOnly + vbCritical)
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("PrimarySuffix.Required"), vbOKOnly + vbCritical)
                         Return False
                     End If
                 End If
 
                 If dnsAliasName = "" Then
                     DynaLog.LogMessage("DNS interface alias validation failed: no interface alias was provided.")
-                    MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("InterfaceAlias.Message"), vbOKOnly + vbCritical)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("InterfaceAlias.Message"), vbOKOnly + vbCritical)
                     Return False
                 End If
 
                 If rtbDNSAddresses.Text = "" Then
                     DynaLog.LogMessage("DNS server validation failed: no DNS server addresses were provided.")
-                    MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("No.DNSServer.None.Label"), vbOKOnly + vbCritical)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("No.DNSServer.None.Label"), vbOKOnly + vbCritical)
                     Return False
                 End If
 
                 DynaLog.LogMessage("DNS configuration options validated successfully.")
             Case WizardPage.DsConfigPage
                 If tbDomainName.Text = "" Then
-                    MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("DomainName.Label"), vbOKOnly + vbCritical)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("DomainName.Label"), vbOKOnly + vbCritical)
                     Return False
                 End If
                 If initialUserName = "" Then
-                    MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("User.Name.Label"), vbOKOnly + vbCritical)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("User.Name.Label"), vbOKOnly + vbCritical)
                     Return False
                 End If
                 If tbAccountPassword.Text = "" Then
                     Try
                         If DomainServicesModule.DSAccountRequiresPassword(dsDomainName, initialUserName) Then
-                            MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("Password.User.Message", initialUserName), vbOKOnly + vbCritical)
+                            ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("Password.User.Message", initialUserName), vbOKOnly + vbCritical)
                             Return False
                         End If
                     Catch ex As Exception
-                        MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("Password.User.Message", initialUserName), vbOKOnly + vbCritical)
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("Password.User.Message", initialUserName), vbOKOnly + vbCritical)
                         Return False
                     End Try
                 End If
                 If dsIsInDomain AndAlso Not DomainServicesModule.DSAccountExists(dsDomainName, initialUserName) Then
-                    If MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("User.Appear.Exist.Message", initialUserName), vbYesNo + vbExclamation, Text) = MsgBoxResult.No Then
+                    If ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("User.Appear.Exist.Message", initialUserName), vbYesNo + vbExclamation, Text) = MsgBoxResult.No Then
                         Return False
                     End If
                 End If
-                Return MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Verify.Typed.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("DomainJoin.Messages")("VerifySettings.Title")) = MsgBoxResult.Yes
+                Return ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Verify.Typed.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("DomainJoin.Messages")("VerifySettings.Title")) = MsgBoxResult.Yes
         End Select
         Return True
     End Function
@@ -500,11 +513,11 @@ Public Class ADDSJoinDialog
                 dsInfo = New DomainInformation(tbDomainName.Text, initialUserName, tbAccountPassword.Text)
             End If
             If ApplyDsSettings() Then
-                MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Domain.Settings.Message"))
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Domain.Settings.Message"))
                 SetDefaultSettings()
                 Close()
             Else
-                MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Add.Domain.Settings.Label"))
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Add.Domain.Settings.Label"))
             End If
         Else
             ChangePage(CurrentWizardPage + 1)
@@ -608,7 +621,7 @@ Public Class ADDSJoinDialog
     End Sub
 
     Private Sub DNS_Explanation_Link_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles DNS_Explanation_Link.LinkClicked
-        MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Dnsshort.DomainName.Message"),
+        ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Dnsshort.DomainName.Message"),
                vbOKOnly + vbInformation)
     End Sub
 
@@ -705,7 +718,7 @@ Public Class ADDSJoinDialog
     Private Sub DnsValidatorBW_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles DnsValidatorBW.RunWorkerCompleted
         ProgressReporter.Hide()
         If e.Error IsNot Nothing Then
-            MessageBox.Show(e.Error.Message,
+            ThemedMessageBox.Show(e.Error.Message,
                             LocalizationService.ForSection("DomainJoin.DNS")("AddressValidation.Title"),
                             MessageBoxButtons.OK,
                             If(e.Error.Message.StartsWith(LocalizationService.ForSection("DomainJoin.DNS")("Verification.Done.Label")), MessageBoxIcon.Information, MessageBoxIcon.Error))
@@ -747,7 +760,7 @@ Public Class ADDSJoinDialog
         initialUserName = referenceUser.SamAccountName
 
         If Not DomainServicesModule.DSAccountIsEnabled(dsDomainName, referenceUser.SamAccountName) Then
-            MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("UserDisabled.Message"), vbOKOnly + vbExclamation, LocalizationService.ForSection("DomainJoin.Messages")("AccountDisabled.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("UserDisabled.Message"), vbOKOnly + vbExclamation, LocalizationService.ForSection("DomainJoin.Messages")("AccountDisabled.Title"))
         End If
     End Sub
 
@@ -757,7 +770,7 @@ Public Class ADDSJoinDialog
 
     Private Sub DsAccountObjectPickerBtn_Click(sender As Object, e As EventArgs) Handles DsAccountObjectPickerBtn.Click
         If Not dsIsInDomain Then
-            MessageBox.Show(LocalizationService.ForSection("DomainJoin.Messages")("Computer.Belong.Domain.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
+            ThemedMessageBox.Show(LocalizationService.ForSection("DomainJoin.Messages")("Computer.Belong.Domain.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Stop)
             Exit Sub
         End If
         Dim dsaPicker As New DirectoryObjectPickerDialog() With {
@@ -777,7 +790,7 @@ Public Class ADDSJoinDialog
 
     Private Sub comboAccountMode_SelectedIndexChanged(sender As Object, e As EventArgs) Handles comboAccountMode.SelectedIndexChanged
         If {1, 2}.Contains(comboAccountMode.SelectedIndex) AndAlso Not rbAutoDomainsInForest.Checked Then
-            MessageBox.Show(Me, LocalizationService.ForSection("Designer.DomainJoin")("AccountMode_ManualDomainNotice"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("Designer.DomainJoin")("AccountMode_ManualDomainNotice"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             comboAccountMode.SelectedIndex = 0
             Exit Sub
         End If
@@ -824,7 +837,7 @@ Public Class ADDSJoinDialog
 
     Private Sub DnsResolutionTSMI_Click(sender As Object, e As EventArgs) Handles DnsResolutionTSMI.Click
         If String.IsNullOrEmpty(dsDomainName) OrElse String.IsNullOrWhiteSpace(dsDomainName) Then
-            MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Provide.Domain.Label"), vbOKOnly + vbExclamation, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages")("Provide.Domain.Label"), vbOKOnly + vbExclamation, Text)
             Exit Sub
         End If
 
@@ -854,7 +867,7 @@ Public Class ADDSJoinDialog
         nslookupOut = nslookupProc.StandardOutput.ReadToEnd() & nslookupProc.StandardError.ReadToEnd()
         nslookupProc.WaitForExit()
         Cursor = Cursors.Arrow
-        MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("Nslookupoutput.Label", nslookupOut), vbOKOnly + vbInformation, LocalizationService.ForSection("DomainJoin.Messages")("DomainResolution.Title"))
+        ThemedMessageBox.MsgBox(LocalizationService.ForSection("DomainJoin.Messages").Format("Nslookupoutput.Label", nslookupOut), vbOKOnly + vbInformation, LocalizationService.ForSection("DomainJoin.Messages")("DomainResolution.Title"))
     End Sub
 
     Private Sub DnsZoneTSMI_Click(sender As Object, e As EventArgs) Handles DnsZoneTSMI.Click

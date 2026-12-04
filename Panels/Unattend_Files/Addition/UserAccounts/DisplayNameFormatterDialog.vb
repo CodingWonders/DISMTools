@@ -48,6 +48,11 @@ Public Class DisplayNameFormatterDialog
     End Sub
 
     Private Sub DisplayNameFormatterDialog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Label2.Text = LocalizationService.ForSection("Unattend.DisplayNameFormatter")("CustomFormat.Label")
+        btnCustomFormat.Text = LocalizationService.ForSection("Unattend.DisplayNameFormatter")("CustomFormat.Button")
+        GroupBox1.Text = LocalizationService.ForSection("Unattend.DisplayNameFormatter")("FormatHelp.Group")
+        Label4.Text = LocalizationService.ForSection("Unattend.DisplayNameFormatter")("DisplayName.Label")
+        Label5.Text = LocalizationService.ForSection("Unattend.DisplayNameFormatter")("FormattedName.Label")
         BackColor = CurrentTheme.SectionBackgroundColor
         ForeColor = CurrentTheme.ForegroundColor
         GroupBox1.ForeColor = ForeColor
@@ -71,11 +76,12 @@ Public Class DisplayNameFormatterDialog
         If wordParts.Count >= 4 Then FourWordFormat = String.Format("{0}{1}{2}{3}", wordParts(0).ToLower().Substring(0, 1), wordParts(1).ToLower().Substring(0, 1), wordParts(2).ToLower().Substring(0, 1), wordParts(3).ToLower().Substring(0, Math.Min(5, wordParts(3).Length)))
         If wordParts.Count >= 5 Then FiveWordFormat = String.Format("{0}{1}{2}{3}{4}", wordParts(0).ToLower().Substring(0, 1), wordParts(1).ToLower().Substring(0, 1), wordParts(2).ToLower().Substring(0, 1), wordParts(3).ToLower().Substring(0, 1), wordParts(4).ToLower().Substring(0, Math.Min(5, wordParts(4).Length)))
 
-        btnOneWord.Text = String.Format("Continue with {0}{1}{0}", Quote, OneWordFormat)
-        btnTwoWords.Text = If(wordParts.Count >= 2, String.Format("Continue with {0}{1}{0}", Quote, TwoWordFormat), "A minimum of 2 words is required to use this option")
-        btnThreeWords.Text = If(wordParts.Count >= 3, String.Format("Continue with {0}{1}{0}", Quote, ThreeWordFormat), "A minimum of 3 words is required to use this option")
-        btnFourWords.Text = If(wordParts.Count >= 4, String.Format("Continue with {0}{1}{0}", Quote, FourWordFormat), "A minimum of 4 words is required to use this option")
-        btnFiveWords.Text = If(wordParts.Count >= 5, String.Format("Continue with {0}{1}{0}", Quote, FiveWordFormat), "A minimum of 5 words is required to use this option")
+        Dim FormatterText = LocalizationService.ForSection("Unattend.DisplayNameFormatter")
+        btnOneWord.Text = FormatterText.Format("ContinueWith.Button", OneWordFormat)
+        btnTwoWords.Text = If(wordParts.Count >= 2, FormatterText.Format("ContinueWith.Button", TwoWordFormat), FormatterText.Format("MinimumWords.Message", 2))
+        btnThreeWords.Text = If(wordParts.Count >= 3, FormatterText.Format("ContinueWith.Button", ThreeWordFormat), FormatterText.Format("MinimumWords.Message", 3))
+        btnFourWords.Text = If(wordParts.Count >= 4, FormatterText.Format("ContinueWith.Button", FourWordFormat), FormatterText.Format("MinimumWords.Message", 4))
+        btnFiveWords.Text = If(wordParts.Count >= 5, FormatterText.Format("ContinueWith.Button", FiveWordFormat), FormatterText.Format("MinimumWords.Message", 5))
 
         lblSourceDispName.Text = SourceDisplayName
 
@@ -167,7 +173,7 @@ Public Class DisplayNameFormatterDialog
     Private Sub btnCustomFormat_Click(sender As Object, e As EventArgs) Handles btnCustomFormat.Click
         If FormattedAccountName.Length > 20 Then
             Dim msg As String = "The specified account name contains more than 20 characters. If you continue with this name, it will be trimmed to the first 20 characters. Do you want to continue with this name?"
-            If MessageBox.Show(Me, msg, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
+            If ThemedMessageBox.Show(Me, msg, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then Exit Sub
 
             FormattedAccountName = FormattedAccountName.Substring(0, 20)
         End If

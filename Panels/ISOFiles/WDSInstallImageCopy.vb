@@ -13,18 +13,18 @@ Public Class WDSInstallImageCopy
         DynaLog.LogMessage("- Source image to add to WDS: " & Quote & tbSourceImageFile.Text & Quote)
         DynaLog.LogMessage("- Group to add image to: " & Quote & tbDestinationWdsImageGroup.Text & Quote)
         If tbSourceImageFile.Text = "" OrElse Not File.Exists(tbSourceImageFile.Text) Then
-            MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Either.Source.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Either.Source.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If tbDestinationWdsImageGroup.Text = "" Then
-            MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Group.Has.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Group.Has.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         If lvImages.CheckedItems.Count < 1 Then
-            MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Images.Have.None.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Images.Have.None.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
-        If MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Image.Add.Message"), vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
+        If ThemedMessageBox.MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Image.Add.Message"), vbYesNo + vbQuestion, ImageTaskHeader1.ItemText) = MsgBoxResult.No Then
             Exit Sub
         End If
         OK_Button.Enabled = False
@@ -66,7 +66,7 @@ Public Class WDSInstallImageCopy
 
         If WindowsServiceHelper.GetOnlineSystemServiceInformationByName("WDSServer") Is Nothing Then
             ' We are either not running this on Windows Server, or we are, but without the WDS role
-            MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Wizard.Support.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Wizard.Support.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Close()
             Exit Sub
         End If
@@ -165,14 +165,14 @@ Public Class WDSInstallImageCopy
 
                 ' Block all boot images (or at least warn)
                 If ImageInfoCollection.Any(Function(ImageInfo) ImageInfo.EditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase)) Then
-                    MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Boot.Image.Detected.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("WDSImageCopy.Messages")("Boot.Image.Detected.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
                 End If
             End If
         Catch ex As Exception
             DynaLog.LogMessage("Could not get image file information. Error message: " & ex.Message)
             Dim msg As String = ""
             msg = LocalizationService.ForSection("WDSImageCopy.ImageInfo").Format("Gather.ImageFile.Message", ex.ToString(), ex.Message, Hex(ex.HResult))
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
         Finally
             DynaLog.LogMessage("Shutting down API...")
             Try
@@ -202,13 +202,16 @@ Public Class WDSInstallImageCopy
 
     Private Sub BackgroundWorker1_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles BackgroundWorker1.DoWork
         BackgroundWorker1.ReportProgress(0)
+        ' Read the options on the UI thread
+        Dim wdsImageGroup As String = UiThread.RunOnUi(Of String)(Me, Function() tbDestinationWdsImageGroup.Text)
+        Dim sourceImageFile As String = UiThread.RunOnUi(Of String)(Me, Function() tbSourceImageFile.Text)
         DynaLog.LogMessage("Starting WDS image addition...")
         Dim WDSUploader As New Process()
         WDSUploader.StartInfo.FileName = Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\WindowsPowerShell\v1.0\powershell.exe"
         WDSUploader.StartInfo.WorkingDirectory = Application.StartupPath & "\bin\extps1\PE_Helper\files"
         If UploadAllImages Then
             WDSUploader.StartInfo.Arguments = "-noprofile -nologo -executionpolicy unrestricted -file " & Quote & Application.StartupPath & "\bin\extps1\PE_Helper\files\install_image_to_wds.ps1" & Quote &
-                " -imageGroup " & Quote & tbDestinationWdsImageGroup.Text & Quote & " -installImagePath " & Quote & tbSourceImageFile.Text & Quote
+                " -imageGroup " & Quote & wdsImageGroup & Quote & " -installImagePath " & Quote & sourceImageFile & Quote
             WDSUploader.Start()
             WDSUploader.WaitForExit()
             DynaLog.LogMessage("The process finished with exit code " & Hex(WDSUploader.ExitCode))
@@ -219,7 +222,7 @@ Public Class WDSInstallImageCopy
 
             For i = 0 To SelectedIndexes.Count - 1
                 WDSUploader.StartInfo.Arguments = "-noprofile -nologo -executionpolicy unrestricted -file " & Quote & Application.StartupPath & "\bin\extps1\PE_Helper\files\install_image_to_wds.ps1" & Quote &
-                    " -imageGroup " & Quote & tbDestinationWdsImageGroup.Text & Quote & " -installImagePath " & Quote & tbSourceImageFile.Text & Quote & " -installImageIndex " & SelectedIndexes(i) + 1
+                    " -imageGroup " & Quote & wdsImageGroup & Quote & " -installImagePath " & Quote & sourceImageFile & Quote & " -installImageIndex " & SelectedIndexes(i) + 1
                 WDSUploader.Start()
                 WDSUploader.WaitForExit()
                 DynaLog.LogMessage("The process finished with exit code " & Hex(WDSUploader.ExitCode))
@@ -255,7 +258,7 @@ Public Class WDSInstallImageCopy
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         DynaLog.LogMessage("The process has finished.")
         DynaLog.LogMessage("- Did it succeed? " & If(success, "Yes", "No"))
-        MsgBox(If(success, LocalizationService.ForSection("WDSImageCopy.Messages")("UploadSuccessful.Label"), LocalizationService.ForSection("WDSImageCopy.Messages")("Images.Uploaded.Done.Label")),
+        ThemedMessageBox.MsgBox(If(success, LocalizationService.ForSection("WDSImageCopy.Messages")("UploadSuccessful.Label"), LocalizationService.ForSection("WDSImageCopy.Messages")("Images.Uploaded.Done.Label")),
                vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
         OK_Button.Enabled = True
         Cancel_Button.Enabled = True

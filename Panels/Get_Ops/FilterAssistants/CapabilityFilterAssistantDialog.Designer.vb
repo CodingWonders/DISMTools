@@ -22,15 +22,15 @@ Partial Class CapabilityFilterAssistantDialog
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Label1 = New System.Windows.Forms.Label()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Label1 = New DISMTools.ThemedLabel()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.TableLayoutPanel2.SuspendLayout()
         Me.SuspendLayout()
@@ -124,6 +124,7 @@ Partial Class CapabilityFilterAssistantDialog
         'ComboBox1
         '
         Me.ComboBox1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"Any state", "Installed", "Installation Pending", "Removed"})
         Me.ComboBox1.Location = New System.Drawing.Point(126, 30)
@@ -165,14 +166,14 @@ Partial Class CapabilityFilterAssistantDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
 
 End Class

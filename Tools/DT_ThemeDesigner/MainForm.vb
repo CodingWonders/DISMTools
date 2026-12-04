@@ -314,4 +314,17 @@ Public Class MainForm
     Private Sub ToolStripButton5_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton5.Click
         EnableWriteAccess()
     End Sub
+
+    Private Sub ToolStripButton6_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton6.Click
+        Using paletteDialog As New CreatePaletteFromImageDialog()
+            paletteDialog.SetColorMode(CurrentColorMode = ColorThemeMode.Dark, BackColor, ForeColor)
+            paletteDialog.LoadThemeColors(NewTheme)
+            If paletteDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                paletteDialog.ApplyThemeColors(NewTheme)
+                CheckBox1.Checked = NewTheme.IsDark
+                ChangeColorPreviews()
+                LoadCurrentTheme()
+            End If
+        End Using
+    End Sub
 End Class

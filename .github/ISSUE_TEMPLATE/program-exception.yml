@@ -1,0 +1,53 @@
+name: Program exception
+description: Noticed an internal error? Please tell us more!
+title: "Program exception: "
+labels: ["bug", "good first issue"]
+assignees: ["CodingWonders"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this error. **Nothing is sent until you submit this form.**
+
+        Newer versions of DISMTools fill in the error information for you. If it's empty, click the first box and press **Ctrl+V**: DISMTools copied the information when the error appeared.
+
+  - type: textarea
+    id: exception
+    attributes:
+      label: Exception information
+      description: If it's no longer on your clipboard, open the newest file in `<program directory>\logs\errors` and paste its contents here.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you doing when it happened?
+      description: A sentence or two is enough. Any language is fine.
+      placeholder: "Example: I mounted install.wim, opened the feature information dialog, and the error appeared."
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: DISMTools and Windows versions
+      description: You can leave this empty if you pasted the full error information above.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log file
+      description: |
+        Optional, but it helps a lot. Drag `DT_DynaLog.log` into this box. You can find it here:
+
+        - Installed copy: `\Program Files\DISMTools\<Stable or Preview>\logs`
+        - Portable copy: `<startup location>\logs`
+
+        The log can contain file paths and user names. Check it before attaching it, because issues are public.
+    validations:
+      required: false

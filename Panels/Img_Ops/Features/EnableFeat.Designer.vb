@@ -22,30 +22,30 @@ Partial Class EnableFeat
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader2 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.GroupBox2 = New System.Windows.Forms.GroupBox()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.Panel9 = New System.Windows.Forms.Panel()
+        Me.GroupBox2 = New DISMTools.ThemedGroupBox()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.Panel9 = New DISMTools.ThemedPanel()
         Me.WimFileSourcePanel = New DISMTools.WimFileSourceControl()
-        Me.TextBoxSourcePanel = New System.Windows.Forms.Panel()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.CheckBox5 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox4 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox6 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
+        Me.TextBoxSourcePanel = New DISMTools.ThemedPanel()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.CheckBox5 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox4 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox6 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
         Me.FolderBrowserDialog1 = New System.Windows.Forms.FolderBrowserDialog()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -361,31 +361,31 @@ Partial Class EnableFeat
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader2 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents GroupBox2 As System.Windows.Forms.GroupBox
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Button2 As System.Windows.Forms.Button
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox5 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox4 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
+    Friend WithEvents GroupBox2 As DISMTools.ThemedGroupBox
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Button2 As DISMTools.ThemedButton
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox5 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox4 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
     Friend WithEvents FolderBrowserDialog1 As System.Windows.Forms.FolderBrowserDialog
-    Friend WithEvents Panel9 As System.Windows.Forms.Panel
-    Friend WithEvents TextBoxSourcePanel As System.Windows.Forms.Panel
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Button3 As System.Windows.Forms.Button
+    Friend WithEvents Panel9 As DISMTools.ThemedPanel
+    Friend WithEvents TextBoxSourcePanel As DISMTools.ThemedPanel
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Button3 As DISMTools.ThemedButton
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
     Friend WithEvents WimFileSourcePanel As DISMTools.WimFileSourceControl
-    Friend WithEvents CheckBox6 As System.Windows.Forms.CheckBox
+    Friend WithEvents CheckBox6 As DISMTools.ThemedCheckBox
 
 End Class

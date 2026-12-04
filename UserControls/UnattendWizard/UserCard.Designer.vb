@@ -23,18 +23,18 @@ Partial Class UserCard
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.tbUserDisplayName = New DISMTools.CuedTextBox()
-        Me.tlpCardBody = New System.Windows.Forms.TableLayoutPanel()
-        Me.pnlAccountDisplayName = New System.Windows.Forms.Panel()
-        Me.pnlAccountPassword = New System.Windows.Forms.Panel()
-        Me.cbShowPassword = New System.Windows.Forms.CheckBox()
+        Me.tlpCardBody = New DISMTools.ThemedTableLayoutPanel()
+        Me.pnlAccountDisplayName = New DISMTools.ThemedPanel()
+        Me.pnlAccountPassword = New DISMTools.ThemedPanel()
+        Me.cbShowPassword = New DISMTools.ThemedCheckBox()
         Me.tbUserPassword = New DISMTools.CuedTextBox()
-        Me.pnlSystemAccountName = New System.Windows.Forms.Panel()
-        Me.btnGenerateUserName = New System.Windows.Forms.Button()
+        Me.pnlSystemAccountName = New DISMTools.ThemedPanel()
+        Me.btnGenerateUserName = New DISMTools.ThemedButton()
         Me.tbUserAccountName = New DISMTools.CuedTextBox()
-        Me.pnlAccountGroup = New System.Windows.Forms.Panel()
-        Me.comboUserGroup = New System.Windows.Forms.ComboBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.btnRemoveUser = New System.Windows.Forms.Button()
+        Me.pnlAccountGroup = New DISMTools.ThemedPanel()
+        Me.comboUserGroup = New DISMTools.ThemedComboBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.btnRemoveUser = New DISMTools.ThemedButton()
         Me.tlpCardBody.SuspendLayout()
         Me.pnlAccountDisplayName.SuspendLayout()
         Me.pnlAccountPassword.SuspendLayout()
@@ -163,6 +163,7 @@ Partial Class UserCard
         '
         Me.comboUserGroup.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.comboUserGroup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.comboUserGroup.FormattingEnabled = True
         Me.comboUserGroup.Items.AddRange(New Object() {"Administrators", "Users"})
         Me.comboUserGroup.Location = New System.Drawing.Point(111, 4)
@@ -214,18 +215,18 @@ Partial Class UserCard
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents tlpCardBody As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents pnlAccountPassword As System.Windows.Forms.Panel
-    Friend WithEvents pnlSystemAccountName As System.Windows.Forms.Panel
-    Friend WithEvents pnlAccountGroup As System.Windows.Forms.Panel
-    Friend WithEvents pnlAccountDisplayName As System.Windows.Forms.Panel
+    Friend WithEvents tlpCardBody As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents pnlAccountPassword As DISMTools.ThemedPanel
+    Friend WithEvents pnlSystemAccountName As DISMTools.ThemedPanel
+    Friend WithEvents pnlAccountGroup As DISMTools.ThemedPanel
+    Friend WithEvents pnlAccountDisplayName As DISMTools.ThemedPanel
     Private WithEvents tbUserDisplayName As DISMTools.CuedTextBox
     Private WithEvents tbUserPassword As DISMTools.CuedTextBox
-    Private WithEvents btnGenerateUserName As System.Windows.Forms.Button
+    Private WithEvents btnGenerateUserName As DISMTools.ThemedButton
     Private WithEvents tbUserAccountName As DISMTools.CuedTextBox
-    Private WithEvents cbShowPassword As System.Windows.Forms.CheckBox
-    Private WithEvents comboUserGroup As System.Windows.Forms.ComboBox
-    Private WithEvents Label2 As System.Windows.Forms.Label
-    Private WithEvents btnRemoveUser As System.Windows.Forms.Button
+    Private WithEvents cbShowPassword As DISMTools.ThemedCheckBox
+    Private WithEvents comboUserGroup As DISMTools.ThemedComboBox
+    Private WithEvents Label2 As DISMTools.ThemedLabel
+    Private WithEvents btnRemoveUser As DISMTools.ThemedButton
 
 End Class

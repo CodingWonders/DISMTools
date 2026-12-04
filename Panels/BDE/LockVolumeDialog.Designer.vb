@@ -22,11 +22,11 @@ Partial Class LockVolumeDialog
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.DrLetterLabel = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.PersistentVolumeIdLabel = New System.Windows.Forms.Label()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.DrLetterLabel = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.PersistentVolumeIdLabel = New DISMTools.ThemedLabel()
         Me.SuspendLayout()
         '
         'Label1
@@ -99,10 +99,10 @@ Partial Class LockVolumeDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents DrLetterLabel As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents PersistentVolumeIdLabel As System.Windows.Forms.Label
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents DrLetterLabel As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents PersistentVolumeIdLabel As DISMTools.ThemedLabel
 
 End Class

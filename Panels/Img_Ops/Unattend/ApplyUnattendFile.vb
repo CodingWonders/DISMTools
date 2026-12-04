@@ -15,7 +15,7 @@ Public Class ApplyUnattendFile
             DynaLog.LogMessage("Either no unattended answer file has been specified or it does not exist in the file system.")
             Dim msg As String = ""
             msg = LocalizationService.ForSection("ApplyUnattend.Validation")("AnswerFile.Choose.Message")
-            MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.OperationNum = 79

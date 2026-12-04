@@ -15,13 +15,13 @@ Public Class FfuSplit
                 ProgressPanel.SFUSplitTargetFile = TextBox2.Text
             Else
                 DynaLog.LogMessage("Either no target file has been specified or its directory does not exist in the file system.")
-                MsgBox(LocalizationService.ForSection("FfuSplit.Validation")("Name.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("FfuSplit.Validation")("Name.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                 Exit Sub
             End If
             ProgressPanel.SFUSplitCheckIntegrity = CheckBox1.Checked
         Else
             DynaLog.LogMessage("Either no source FFU file has been specified or it does not exist in the file system.")
-            MsgBox(LocalizationService.ForSection("FfuSplit.Validation")("Source.File.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("FfuSplit.Validation")("Source.File.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.OperationNum = 19

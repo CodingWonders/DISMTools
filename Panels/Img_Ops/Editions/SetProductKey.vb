@@ -11,7 +11,7 @@ Public Class SetImageKey
         Dim key As ProductKey = ProductKeyValidator.ValidateProductKey(TextBox1.Text)
         If Not key.Valid Then
             DynaLog.LogMessage("Syntactically, the product key is bad.")
-            MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Has.Label"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Has.Label"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.OperationNum = 72
@@ -33,7 +33,7 @@ Public Class SetImageKey
         Dim key As ProductKey = ProductKeyValidator.ValidateProductKey(TextBox1.Text)
         If Not key.Valid Then
             DynaLog.LogMessage("Syntactically, the product key is bad.")
-            MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Has.Label"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Has.Label"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         DynaLog.LogMessage("Syntactically, the product key is good. Passing to stage 2...")
@@ -48,14 +48,14 @@ Public Class SetImageKey
             End Using
             If validKey Then
                 DynaLog.LogMessage("The product key can be applied to this Windows image.")
-                MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Windows.Label"), vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Windows.Label"), vbOKOnly + vbInformation, ImageTaskHeader1.ItemText)
             Else
                 DynaLog.LogMessage("The product key cannot be applied to this Windows image.")
-                MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Valid.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("SetImageKey.Messages")("ProductKey.Valid.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             End If
         Catch ex As Exception
             DynaLog.LogMessage("Could not validate product key. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("SetImageKey.Validation")("ProductKey.Valid.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("SetImageKey.Validation")("ProductKey.Valid.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
         Finally
             Try
                 DismApi.Shutdown()
@@ -70,7 +70,7 @@ Public Class SetImageKey
         If MainForm.CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) Then
             DynaLog.LogMessage("Image edition is WindowsPE. This is a Windows PE image.")
             msg = LocalizationService.ForSection("SetImageKey.Initialize")("Windows.Message")
-            MsgBox(msg, vbOKOnly + vbInformation, Text)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, Text)
             Return False
         End If
         Return True

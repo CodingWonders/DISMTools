@@ -23,23 +23,23 @@ Partial Class DisplayNameFormatterDialog
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(DisplayNameFormatterDialog))
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.tlpDefaultOptions = New System.Windows.Forms.TableLayoutPanel()
-        Me.btnOneWord = New System.Windows.Forms.Button()
-        Me.btnTwoWords = New System.Windows.Forms.Button()
-        Me.btnThreeWords = New System.Windows.Forms.Button()
-        Me.btnFourWords = New System.Windows.Forms.Button()
-        Me.btnFiveWords = New System.Windows.Forms.Button()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.tbCustomUserFormat = New System.Windows.Forms.TextBox()
-        Me.btnCustomFormat = New System.Windows.Forms.Button()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.lblSourceDispName = New System.Windows.Forms.Label()
-        Me.lblTargetFormattedName = New System.Windows.Forms.Label()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.tlpDefaultOptions = New DISMTools.ThemedTableLayoutPanel()
+        Me.btnOneWord = New DISMTools.ThemedButton()
+        Me.btnTwoWords = New DISMTools.ThemedButton()
+        Me.btnThreeWords = New DISMTools.ThemedButton()
+        Me.btnFourWords = New DISMTools.ThemedButton()
+        Me.btnFiveWords = New DISMTools.ThemedButton()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.tbCustomUserFormat = New DISMTools.ThemedTextBox()
+        Me.btnCustomFormat = New DISMTools.ThemedButton()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.lblSourceDispName = New DISMTools.ThemedLabel()
+        Me.lblTargetFormattedName = New DISMTools.ThemedLabel()
         Me.tlpDefaultOptions.SuspendLayout()
         Me.GroupBox1.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -276,22 +276,22 @@ Partial Class DisplayNameFormatterDialog
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents tlpDefaultOptions As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents btnOneWord As System.Windows.Forms.Button
-    Friend WithEvents btnTwoWords As System.Windows.Forms.Button
-    Friend WithEvents btnThreeWords As System.Windows.Forms.Button
-    Friend WithEvents btnFourWords As System.Windows.Forms.Button
-    Friend WithEvents btnFiveWords As System.Windows.Forms.Button
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents tbCustomUserFormat As System.Windows.Forms.TextBox
-    Friend WithEvents btnCustomFormat As System.Windows.Forms.Button
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents lblSourceDispName As System.Windows.Forms.Label
-    Friend WithEvents lblTargetFormattedName As System.Windows.Forms.Label
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents tlpDefaultOptions As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents btnOneWord As DISMTools.ThemedButton
+    Friend WithEvents btnTwoWords As DISMTools.ThemedButton
+    Friend WithEvents btnThreeWords As DISMTools.ThemedButton
+    Friend WithEvents btnFourWords As DISMTools.ThemedButton
+    Friend WithEvents btnFiveWords As DISMTools.ThemedButton
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents tbCustomUserFormat As DISMTools.ThemedTextBox
+    Friend WithEvents btnCustomFormat As DISMTools.ThemedButton
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents lblSourceDispName As DISMTools.ThemedLabel
+    Friend WithEvents lblTargetFormattedName As DISMTools.ThemedLabel
 
 End Class

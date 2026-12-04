@@ -23,17 +23,17 @@ Partial Class ExceptionForm
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ExceptionForm))
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.ErrorText = New System.Windows.Forms.TextBox()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Issue_Btn = New System.Windows.Forms.Button()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
-        Me.DynaViewer_Button = New System.Windows.Forms.Button()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.ErrorText = New DISMTools.ThemedTextBox()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Issue_Btn = New DISMTools.ThemedButton()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel2 = New DISMTools.ThemedLinkLabel()
+        Me.DynaViewer_Button = New DISMTools.ThemedButton()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -129,9 +129,9 @@ Partial Class ExceptionForm
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(502, 42)
         Me.Label4.TabIndex = 0
-        Me.Label4.Text = "When reporting this issue, PLEASE paste the exception information on the left. Ot" & _
-    "herwise, standard closure policies will be applied which imply closing your issu" & _
-    "e after (at least) 4 hours."
+        Me.Label4.Text = "The main error details will be filled in for you on GitHub. Please add what you w" & _
+    "ere doing when the error happened, and then submit the form. Nothing is reported" & _
+    " until you do."
         '
         'LinkLabel1
         '
@@ -200,15 +200,15 @@ Partial Class ExceptionForm
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents ErrorText As System.Windows.Forms.TextBox
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents Issue_Btn As System.Windows.Forms.Button
-    Friend WithEvents Label5 As System.Windows.Forms.Label
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents ErrorText As DISMTools.ThemedTextBox
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents Issue_Btn As DISMTools.ThemedButton
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
     Friend WithEvents Label4 As Label
     Friend WithEvents LinkLabel1 As LinkLabel
     Friend WithEvents LinkLabel2 As LinkLabel
-    Friend WithEvents DynaViewer_Button As System.Windows.Forms.Button
+    Friend WithEvents DynaViewer_Button As DISMTools.ThemedButton
 End Class

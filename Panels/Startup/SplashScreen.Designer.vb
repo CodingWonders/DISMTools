@@ -23,10 +23,10 @@ Partial Class SplashScreen
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Me.LogoPic = New System.Windows.Forms.PictureBox()
+        Me.LogoPic = New DISMTools.ThemedPictureBox()
         Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
-        Me.PreviewFlag = New System.Windows.Forms.PictureBox()
-        Me.VersionLabel = New System.Windows.Forms.Label()
+        Me.PreviewFlag = New DISMTools.ThemedPictureBox()
+        Me.VersionLabel = New DISMTools.ThemedLabel()
         CType(Me.LogoPic, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.PreviewFlag, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -101,8 +101,8 @@ Partial Class SplashScreen
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents LogoPic As System.Windows.Forms.PictureBox
+    Friend WithEvents LogoPic As DISMTools.ThemedPictureBox
     Friend WithEvents Timer1 As System.Windows.Forms.Timer
-    Friend WithEvents PreviewFlag As System.Windows.Forms.PictureBox
-    Friend WithEvents VersionLabel As System.Windows.Forms.Label
+    Friend WithEvents PreviewFlag As DISMTools.ThemedPictureBox
+    Friend WithEvents VersionLabel As DISMTools.ThemedLabel
 End Class

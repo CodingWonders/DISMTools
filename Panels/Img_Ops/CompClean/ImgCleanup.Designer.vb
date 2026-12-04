@@ -22,40 +22,40 @@ Partial Class ImgCleanup
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Panel6 = New System.Windows.Forms.Panel()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Panel8 = New System.Windows.Forms.Panel()
-        Me.Panel9 = New System.Windows.Forms.Panel()
-        Me.TextBoxSourcePanel = New System.Windows.Forms.Panel()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.CheckBox5 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox4 = New System.Windows.Forms.CheckBox()
-        Me.Button2 = New System.Windows.Forms.Button()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Panel6 = New DISMTools.ThemedPanel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Panel7 = New DISMTools.ThemedPanel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Panel8 = New DISMTools.ThemedPanel()
+        Me.Panel9 = New DISMTools.ThemedPanel()
+        Me.TextBoxSourcePanel = New DISMTools.ThemedPanel()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.CheckBox5 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox4 = New DISMTools.ThemedCheckBox()
+        Me.Button2 = New DISMTools.ThemedButton()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
         Me.HealthRestoreSourceOFD = New System.Windows.Forms.OpenFileDialog()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.WimFileSourcePanel = New DISMTools.WimFileSourceControl()
@@ -120,6 +120,7 @@ Partial Class ImgCleanup
         '
         'ComboBox1
         '
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"Revert pending actions", "Clean up Service Pack backup files", "Clean up component store", "Analyze component store", "Check component store", "Scan component store for corruption", "Repair component store"})
         Me.ComboBox1.Location = New System.Drawing.Point(97, 55)
@@ -506,41 +507,41 @@ Partial Class ImgCleanup
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Panel6 As System.Windows.Forms.Panel
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Panel7 As System.Windows.Forms.Panel
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Panel8 As System.Windows.Forms.Panel
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox5 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox4 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Panel6 As DISMTools.ThemedPanel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Panel7 As DISMTools.ThemedPanel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents Panel8 As DISMTools.ThemedPanel
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox5 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox4 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
     Friend WithEvents HealthRestoreSourceOFD As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents Panel9 As System.Windows.Forms.Panel
-    Friend WithEvents TextBoxSourcePanel As System.Windows.Forms.Panel
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents Button2 As System.Windows.Forms.Button
+    Friend WithEvents Panel9 As DISMTools.ThemedPanel
+    Friend WithEvents TextBoxSourcePanel As DISMTools.ThemedPanel
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents Button2 As DISMTools.ThemedButton
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
     Friend WithEvents WimFileSourcePanel As DISMTools.WimFileSourceControl
 

@@ -3,6 +3,11 @@ Imports System.IO
 
 Public Class ExceptionForm
 
+    ''' <summary>
+    ''' The exception that will be included when reporting the issue
+    ''' </summary>
+    Public Property ReportedException As Exception
+
     Dim copySuccess As String = String.Empty
     Dim copyFail As String = String.Empty
 
@@ -10,8 +15,28 @@ Public Class ExceptionForm
 
     Private Sub Issue_Btn_Click(sender As Object, e As EventArgs) Handles Issue_Btn.Click
         DialogResult = Windows.Forms.DialogResult.None
-        Process.Start("https://github.com/CodingWonders/DISMTools/issues/new?assignees=CodingWonders&labels=bug%2C+good+first+issue&projects=&template=program-exception.md&title=Program+exception")
+        Try
+            Process.Start(GetReportUrl())
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not open the issue form with exception information. Error message: " & ex.Message)
+            Try
+                Process.Start(ExceptionReportLink.EmptyFormUrl)
+            Catch ex2 As Exception
+                DynaLog.LogMessage("Could not open the issue form. Error message: " & ex2.Message)
+            End Try
+        End Try
     End Sub
+
+    Private Function GetReportUrl() As String
+        ' Hardware information is left out on purpose. Users can remove it from the clipboard before sharing it, but not from a link
+        Dim version As String = My.Application.Info.Version.ToString()
+        Dim environmentInfo As String = "DISMTools version: " & version & CrLf &
+                                        "Branch: " & MainForm.dtBranch & CrLf &
+                                        "Build time: " & RetrieveLinkerTimestamp().ToString("yyMMdd-HHmm") & CrLf &
+                                        "Portable copy? " & If(File.Exists(Path.Combine(My.Application.Info.DirectoryPath, "portable")), "Yes", "No") & CrLf &
+                                        "OS: " & My.Computer.Info.OSFullName & " (" & My.Computer.Info.OSVersion & ")"
+        Return ExceptionReportLink.Build(ReportedException, version, environmentInfo)
+    End Function
 
     Private Sub LinkLabel1_Click(sender As Object, e As EventArgs) Handles LinkLabel1.Click
         DialogResult = Windows.Forms.DialogResult.OK
@@ -26,6 +51,7 @@ Public Class ExceptionForm
     Private Sub ExceptionForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Text = LocalizationService.ForSection("Exception")("DISM.Tools.Internal.Label")
         Label1.Text = LocalizationService.ForSection("Exception")("Sorry.Inconvenience.Message")
+        DynaViewer_Button.Text = LocalizationService.ForSection("Designer.ExceptionForm")("Copy.Inspect.Logs.Button")
         Label2.Text = LocalizationService.ForSection("Exception")("Help.Us.Fix.Label")
         Label3.Text = LocalizationService.ForSection("Exception")("Problem.Prevention.Message")
         Label4.Text = LocalizationService.ForSection("Exception")("Reporting.Issue.Message")

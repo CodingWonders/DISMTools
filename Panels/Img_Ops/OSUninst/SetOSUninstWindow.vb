@@ -35,7 +35,7 @@ Public Class SetOSUninstWindow
             End If
         Else
             DynaLog.LogMessage("The active installation is not being managed right now.")
-            MsgBox(LocalizationService.ForSection("RollbackWindow.Init")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("RollbackWindow.Init")("OnlineOnly.Message"), vbOKOnly + vbCritical, Text)
             Return False
         End If
         Return True
@@ -59,7 +59,7 @@ Public Class SetOSUninstWindow
             uninstWindow = CInt(osUninstReg.GetValue("UninstallWindow").ToString())
             osUninstReg.Close()
         Catch ex As Exception
-            MsgBox(ex.ToString() & " - " & ex.Message & String.Format(LocalizationService.ForSection("OSRollback.Messages")("Hresult.Label"), ex.HResult), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(ex.ToString() & " - " & ex.Message & String.Format(LocalizationService.ForSection("OSRollback.Messages")("Hresult.Label"), ex.HResult), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Close()
         End Try
         DynaLog.LogMessage("Uninstall window: " & uninstWindow)

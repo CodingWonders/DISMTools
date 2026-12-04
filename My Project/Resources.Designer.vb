@@ -2437,15 +2437,16 @@ Namespace My.Resources
         '''<summary>
         '''  Busca una cadena traducida similar a Bugfixes:
         '''
-        '''- Fixed an issue with installer colors in light mode
-        '''- Fixed an issue where the PE Helper operating system installer would fail to load if no WIM files were added to the ISO file
-        '''- Fixed an issue with ICACLS commands invoked by the PE Helper on domain controllers
+        '''- Overall reliability has been improved
+        '''- Fixed a UI issue where disabled controls would be unreadable in dark color themes
         '''
         '''New features:
         '''
-        '''- DISM progress is now rendered with a custom progress bar in the WDS Helper Client
-        '''- The PE Helper can now perform a full format of the main system partition of a disk, configurable via policies
-        '''- Active Direct [resto de la cadena truncado]&quot;;.
+        '''- The DISMTools System Deployment Services have been introduced as the successor to WDS
+        '''- Recovery partitions created during disk configuration are now 2 GB in size
+        '''- Support for formatting and deploying to ReFS volumes has been added
+        '''- DISMTools now lets you manage installations in ReFS drives
+        '''- Driver exports can now be performed from installatio [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend ReadOnly Property WhatsNew() As String
             Get

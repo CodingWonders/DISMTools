@@ -22,83 +22,83 @@ Partial Class ProjProperties
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.LanguageList = New System.Windows.Forms.ListBox()
-        Me.RemountImgBtn = New System.Windows.Forms.Button()
-        Me.RecoverButton = New System.Windows.Forms.Button()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label58 = New System.Windows.Forms.Label()
-        Me.Label60 = New System.Windows.Forms.Label()
-        Me.Label57 = New System.Windows.Forms.Label()
-        Me.Label55 = New System.Windows.Forms.Label()
-        Me.Label53 = New System.Windows.Forms.Label()
-        Me.Label51 = New System.Windows.Forms.Label()
-        Me.Label49 = New System.Windows.Forms.Label()
-        Me.Label47 = New System.Windows.Forms.Label()
-        Me.Label45 = New System.Windows.Forms.Label()
-        Me.Label43 = New System.Windows.Forms.Label()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label39 = New System.Windows.Forms.Label()
-        Me.Label37 = New System.Windows.Forms.Label()
-        Me.Label35 = New System.Windows.Forms.Label()
-        Me.Label33 = New System.Windows.Forms.Label()
-        Me.Label22 = New System.Windows.Forms.Label()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.Label31 = New System.Windows.Forms.Label()
-        Me.Label29 = New System.Windows.Forms.Label()
-        Me.Label27 = New System.Windows.Forms.Label()
-        Me.Label25 = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.imgFormat = New System.Windows.Forms.Label()
-        Me.imgModification = New System.Windows.Forms.Label()
-        Me.imgCreation = New System.Windows.Forms.Label()
-        Me.imgFiles = New System.Windows.Forms.Label()
-        Me.imgDirs = New System.Windows.Forms.Label()
-        Me.imgSysRoot = New System.Windows.Forms.Label()
-        Me.imgPSuite = New System.Windows.Forms.Label()
-        Me.imgPType = New System.Windows.Forms.Label()
-        Me.imgEdition = New System.Windows.Forms.Label()
-        Me.imgSPLvl = New System.Windows.Forms.Label()
-        Me.imgSPBuild = New System.Windows.Forms.Label()
-        Me.imgHal = New System.Windows.Forms.Label()
-        Me.imgMountDir = New System.Windows.Forms.Label()
-        Me.imgArch = New System.Windows.Forms.Label()
-        Me.imgWimBootStatus = New System.Windows.Forms.Label()
-        Me.imgMountedStatus = New System.Windows.Forms.Label()
-        Me.imgSize = New System.Windows.Forms.Label()
-        Me.imgMountedDesc = New System.Windows.Forms.Label()
-        Me.imgMountedName = New System.Windows.Forms.Label()
-        Me.imgVersion = New System.Windows.Forms.Label()
-        Me.imgIndex = New System.Windows.Forms.Label()
-        Me.imgName = New System.Windows.Forms.Label()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.FfuInfoBtn = New System.Windows.Forms.Button()
-        Me.FlowLayoutPanel1 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.ProjPropertiesTLP = New System.Windows.Forms.TableLayoutPanel()
-        Me.ImagePropertiesTLP = New System.Windows.Forms.TableLayoutPanel()
-        Me.RWRemountBtn = New System.Windows.Forms.Button()
-        Me.imgRW = New System.Windows.Forms.Label()
-        Me.Label62 = New System.Windows.Forms.Label()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.imgInstType = New System.Windows.Forms.Label()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.LanguageList = New DISMTools.ThemedListBox()
+        Me.RemountImgBtn = New DISMTools.ThemedButton()
+        Me.RecoverButton = New DISMTools.ThemedButton()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label58 = New DISMTools.ThemedLabel()
+        Me.Label60 = New DISMTools.ThemedLabel()
+        Me.Label57 = New DISMTools.ThemedLabel()
+        Me.Label55 = New DISMTools.ThemedLabel()
+        Me.Label53 = New DISMTools.ThemedLabel()
+        Me.Label51 = New DISMTools.ThemedLabel()
+        Me.Label49 = New DISMTools.ThemedLabel()
+        Me.Label47 = New DISMTools.ThemedLabel()
+        Me.Label45 = New DISMTools.ThemedLabel()
+        Me.Label43 = New DISMTools.ThemedLabel()
+        Me.Label41 = New DISMTools.ThemedLabel()
+        Me.Label39 = New DISMTools.ThemedLabel()
+        Me.Label37 = New DISMTools.ThemedLabel()
+        Me.Label35 = New DISMTools.ThemedLabel()
+        Me.Label33 = New DISMTools.ThemedLabel()
+        Me.Label22 = New DISMTools.ThemedLabel()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.Label31 = New DISMTools.ThemedLabel()
+        Me.Label29 = New DISMTools.ThemedLabel()
+        Me.Label27 = New DISMTools.ThemedLabel()
+        Me.Label25 = New DISMTools.ThemedLabel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.imgFormat = New DISMTools.ThemedLabel()
+        Me.imgModification = New DISMTools.ThemedLabel()
+        Me.imgCreation = New DISMTools.ThemedLabel()
+        Me.imgFiles = New DISMTools.ThemedLabel()
+        Me.imgDirs = New DISMTools.ThemedLabel()
+        Me.imgSysRoot = New DISMTools.ThemedLabel()
+        Me.imgPSuite = New DISMTools.ThemedLabel()
+        Me.imgPType = New DISMTools.ThemedLabel()
+        Me.imgEdition = New DISMTools.ThemedLabel()
+        Me.imgSPLvl = New DISMTools.ThemedLabel()
+        Me.imgSPBuild = New DISMTools.ThemedLabel()
+        Me.imgHal = New DISMTools.ThemedLabel()
+        Me.imgMountDir = New DISMTools.ThemedLabel()
+        Me.imgArch = New DISMTools.ThemedLabel()
+        Me.imgWimBootStatus = New DISMTools.ThemedLabel()
+        Me.imgMountedStatus = New DISMTools.ThemedLabel()
+        Me.imgSize = New DISMTools.ThemedLabel()
+        Me.imgMountedDesc = New DISMTools.ThemedLabel()
+        Me.imgMountedName = New DISMTools.ThemedLabel()
+        Me.imgVersion = New DISMTools.ThemedLabel()
+        Me.imgIndex = New DISMTools.ThemedLabel()
+        Me.imgName = New DISMTools.ThemedLabel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.FfuInfoBtn = New DISMTools.ThemedButton()
+        Me.FlowLayoutPanel1 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.ProjPropertiesTLP = New DISMTools.ThemedTableLayoutPanel()
+        Me.ImagePropertiesTLP = New DISMTools.ThemedTableLayoutPanel()
+        Me.RWRemountBtn = New DISMTools.ThemedButton()
+        Me.imgRW = New DISMTools.ThemedLabel()
+        Me.Label62 = New DISMTools.ThemedLabel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.imgInstType = New DISMTools.ThemedLabel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label20 = New DISMTools.ThemedLabel()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.PictureBox2 = New DISMTools.ThemedPictureBox()
+        Me.LinkLabel2 = New DISMTools.ThemedLinkLabel()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel1.SuspendLayout()
@@ -1213,83 +1213,83 @@ Partial Class ProjProperties
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents Label58 As System.Windows.Forms.Label
-    Friend WithEvents Label60 As System.Windows.Forms.Label
-    Friend WithEvents Label57 As System.Windows.Forms.Label
-    Friend WithEvents Label55 As System.Windows.Forms.Label
-    Friend WithEvents Label53 As System.Windows.Forms.Label
-    Friend WithEvents Label51 As System.Windows.Forms.Label
-    Friend WithEvents Label49 As System.Windows.Forms.Label
-    Friend WithEvents Label47 As System.Windows.Forms.Label
-    Friend WithEvents Label45 As System.Windows.Forms.Label
-    Friend WithEvents Label43 As System.Windows.Forms.Label
-    Friend WithEvents Label41 As System.Windows.Forms.Label
-    Friend WithEvents Label39 As System.Windows.Forms.Label
-    Friend WithEvents Label37 As System.Windows.Forms.Label
-    Friend WithEvents Label35 As System.Windows.Forms.Label
-    Friend WithEvents Label33 As System.Windows.Forms.Label
-    Friend WithEvents Label22 As System.Windows.Forms.Label
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents Label31 As System.Windows.Forms.Label
-    Friend WithEvents Label29 As System.Windows.Forms.Label
-    Friend WithEvents Label27 As System.Windows.Forms.Label
-    Friend WithEvents Label25 As System.Windows.Forms.Label
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents imgFormat As System.Windows.Forms.Label
-    Friend WithEvents imgModification As System.Windows.Forms.Label
-    Friend WithEvents imgCreation As System.Windows.Forms.Label
-    Friend WithEvents imgFiles As System.Windows.Forms.Label
-    Friend WithEvents imgDirs As System.Windows.Forms.Label
-    Friend WithEvents imgSysRoot As System.Windows.Forms.Label
-    Friend WithEvents imgPSuite As System.Windows.Forms.Label
-    Friend WithEvents imgPType As System.Windows.Forms.Label
-    Friend WithEvents imgEdition As System.Windows.Forms.Label
-    Friend WithEvents imgSPLvl As System.Windows.Forms.Label
-    Friend WithEvents imgSPBuild As System.Windows.Forms.Label
-    Friend WithEvents imgHal As System.Windows.Forms.Label
-    Friend WithEvents imgMountDir As System.Windows.Forms.Label
-    Friend WithEvents imgArch As System.Windows.Forms.Label
-    Friend WithEvents imgWimBootStatus As System.Windows.Forms.Label
-    Friend WithEvents imgMountedStatus As System.Windows.Forms.Label
-    Friend WithEvents imgSize As System.Windows.Forms.Label
-    Friend WithEvents imgMountedDesc As System.Windows.Forms.Label
-    Friend WithEvents imgMountedName As System.Windows.Forms.Label
-    Friend WithEvents imgVersion As System.Windows.Forms.Label
-    Friend WithEvents imgIndex As System.Windows.Forms.Label
-    Friend WithEvents imgName As System.Windows.Forms.Label
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents RecoverButton As System.Windows.Forms.Button
-    Friend WithEvents RemountImgBtn As System.Windows.Forms.Button
-    Friend WithEvents LanguageList As System.Windows.Forms.ListBox
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents FlowLayoutPanel1 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents PictureBox2 As System.Windows.Forms.PictureBox
-    Friend WithEvents LinkLabel2 As System.Windows.Forms.LinkLabel
-    Friend WithEvents ProjPropertiesTLP As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents ImagePropertiesTLP As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents imgInstType As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Label20 As System.Windows.Forms.Label
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents RWRemountBtn As System.Windows.Forms.Button
-    Friend WithEvents imgRW As System.Windows.Forms.Label
-    Friend WithEvents Label62 As System.Windows.Forms.Label
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents Label58 As DISMTools.ThemedLabel
+    Friend WithEvents Label60 As DISMTools.ThemedLabel
+    Friend WithEvents Label57 As DISMTools.ThemedLabel
+    Friend WithEvents Label55 As DISMTools.ThemedLabel
+    Friend WithEvents Label53 As DISMTools.ThemedLabel
+    Friend WithEvents Label51 As DISMTools.ThemedLabel
+    Friend WithEvents Label49 As DISMTools.ThemedLabel
+    Friend WithEvents Label47 As DISMTools.ThemedLabel
+    Friend WithEvents Label45 As DISMTools.ThemedLabel
+    Friend WithEvents Label43 As DISMTools.ThemedLabel
+    Friend WithEvents Label41 As DISMTools.ThemedLabel
+    Friend WithEvents Label39 As DISMTools.ThemedLabel
+    Friend WithEvents Label37 As DISMTools.ThemedLabel
+    Friend WithEvents Label35 As DISMTools.ThemedLabel
+    Friend WithEvents Label33 As DISMTools.ThemedLabel
+    Friend WithEvents Label22 As DISMTools.ThemedLabel
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents Label31 As DISMTools.ThemedLabel
+    Friend WithEvents Label29 As DISMTools.ThemedLabel
+    Friend WithEvents Label27 As DISMTools.ThemedLabel
+    Friend WithEvents Label25 As DISMTools.ThemedLabel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents imgFormat As DISMTools.ThemedLabel
+    Friend WithEvents imgModification As DISMTools.ThemedLabel
+    Friend WithEvents imgCreation As DISMTools.ThemedLabel
+    Friend WithEvents imgFiles As DISMTools.ThemedLabel
+    Friend WithEvents imgDirs As DISMTools.ThemedLabel
+    Friend WithEvents imgSysRoot As DISMTools.ThemedLabel
+    Friend WithEvents imgPSuite As DISMTools.ThemedLabel
+    Friend WithEvents imgPType As DISMTools.ThemedLabel
+    Friend WithEvents imgEdition As DISMTools.ThemedLabel
+    Friend WithEvents imgSPLvl As DISMTools.ThemedLabel
+    Friend WithEvents imgSPBuild As DISMTools.ThemedLabel
+    Friend WithEvents imgHal As DISMTools.ThemedLabel
+    Friend WithEvents imgMountDir As DISMTools.ThemedLabel
+    Friend WithEvents imgArch As DISMTools.ThemedLabel
+    Friend WithEvents imgWimBootStatus As DISMTools.ThemedLabel
+    Friend WithEvents imgMountedStatus As DISMTools.ThemedLabel
+    Friend WithEvents imgSize As DISMTools.ThemedLabel
+    Friend WithEvents imgMountedDesc As DISMTools.ThemedLabel
+    Friend WithEvents imgMountedName As DISMTools.ThemedLabel
+    Friend WithEvents imgVersion As DISMTools.ThemedLabel
+    Friend WithEvents imgIndex As DISMTools.ThemedLabel
+    Friend WithEvents imgName As DISMTools.ThemedLabel
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents RecoverButton As DISMTools.ThemedButton
+    Friend WithEvents RemountImgBtn As DISMTools.ThemedButton
+    Friend WithEvents LanguageList As DISMTools.ThemedListBox
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents FlowLayoutPanel1 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents PictureBox2 As DISMTools.ThemedPictureBox
+    Friend WithEvents LinkLabel2 As DISMTools.ThemedLinkLabel
+    Friend WithEvents ProjPropertiesTLP As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents ImagePropertiesTLP As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents imgInstType As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Label20 As DISMTools.ThemedLabel
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents RWRemountBtn As DISMTools.ThemedButton
+    Friend WithEvents imgRW As DISMTools.ThemedLabel
+    Friend WithEvents Label62 As DISMTools.ThemedLabel
     Friend WithEvents ImageTaskHeader1 As DISMTools.ImageTaskHeader
-    Friend WithEvents FfuInfoBtn As System.Windows.Forms.Button
+    Friend WithEvents FfuInfoBtn As DISMTools.ThemedButton
 
 End Class

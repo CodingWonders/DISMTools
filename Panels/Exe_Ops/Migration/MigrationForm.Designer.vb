@@ -23,9 +23,9 @@ Partial Class MigrationForm
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(MigrationForm))
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.ProgressBar1 = New System.Windows.Forms.ProgressBar()
-        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.ProgressBar1 = New DISMTools.ThemedProgressBar()
+        Me.Label2 = New DISMTools.ThemedLabel()
         Me.BackgroundWorker1 = New System.ComponentModel.BackgroundWorker()
         Me.SuspendLayout()
         '
@@ -83,8 +83,8 @@ Partial Class MigrationForm
         Me.PerformLayout()
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents ProgressBar1 As System.Windows.Forms.ProgressBar
-    Friend WithEvents Label2 As System.Windows.Forms.Label
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents ProgressBar1 As DISMTools.ThemedProgressBar
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
     Friend WithEvents BackgroundWorker1 As System.ComponentModel.BackgroundWorker
 End Class

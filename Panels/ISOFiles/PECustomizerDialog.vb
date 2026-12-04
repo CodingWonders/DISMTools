@@ -139,7 +139,7 @@ Public Class PECustomizerDialog
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         If Not SavePolicies() Then
-            MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("PoliciesSaved.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("PoliciesSaved.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
             Exit Sub
         End If
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
@@ -153,6 +153,9 @@ Public Class PECustomizerDialog
 
     Private Sub PECustomizerDialog_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         OK_Button.Text = LocalizationService.ForSection("Designer.PECustomizer")("Ok.Button")
+        Label16.Text = LocalizationService.ForSection("Designer.Options")("Example.Label")
+        CheckBox7.Text = LocalizationService.ForSection("Designer.PECustomizer")("Include.Boot.Images.CheckBox")
+        TabPage5.Text = LocalizationService.ForSection("Designer.PECustomizer")("InstallationMedia.Tab")
         Cancel_Button.Text = LocalizationService.ForSection("Designer.PECustomizer")("Cancel.Button")
         Label1.Text = LocalizationService.ForSection("Designer.PECustomizer")("Customize.Session.Label")
         GroupBox1.Text = LocalizationService.ForSection("Designer.PECustomizer")("Wallpaper.Group")
@@ -316,18 +319,18 @@ Public Class PECustomizerDialog
     Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs) Handles TextBox1.TextChanged
         If TextBox1.Text <> "" Then
             If Not File.Exists(TextBox1.Text) Then
-                MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Exist.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Exist.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                 TextBox1.Text = ""
                 Exit Sub
             End If
 
             If Not Path.GetExtension(TextBox1.Text).Equals(".jpg", StringComparison.OrdinalIgnoreCase) Then
-                MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Supported.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("Wallpaper.Supported.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                 TextBox1.Text = ""
                 Exit Sub
             End If
 
-            MessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("WallpaperOverride.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("ISOFiles.PECustomizer")("WallpaperOverride.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
         End If
     End Sub
 
@@ -358,9 +361,9 @@ Public Class PECustomizerDialog
     Private Sub DefaultPolicySaveButton_Click(sender As Object, e As EventArgs) Handles DefaultPolicySaveButton.Click
         If SaveDefaultPolicies() Then
             MainForm.WriteDefaultPEPolicy()
-            MessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Default.Policies.Saved.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Default.Policies.Saved.Label"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
         Else
-            MessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Policies.SaveFailed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            ThemedMessageBox.Show(LocalizationService.ForSection("PECustomizer.Messages")("Policies.SaveFailed.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
         End If
     End Sub
 

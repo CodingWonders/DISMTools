@@ -22,8 +22,8 @@ Partial Class ImageTaskHeader
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.ItemPictureBox = New System.Windows.Forms.PictureBox()
-        Me.ItemTitle = New System.Windows.Forms.Label()
+        Me.ItemPictureBox = New DISMTools.ThemedPictureBox()
+        Me.ItemTitle = New DISMTools.ThemedLabel()
         CType(Me.ItemPictureBox, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -65,7 +65,7 @@ Partial Class ImageTaskHeader
         Me.ResumeLayout(False)
 
     End Sub
-    Private WithEvents ItemPictureBox As System.Windows.Forms.PictureBox
-    Private WithEvents ItemTitle As System.Windows.Forms.Label
+    Private WithEvents ItemPictureBox As DISMTools.ThemedPictureBox
+    Private WithEvents ItemTitle As DISMTools.ThemedLabel
 
 End Class

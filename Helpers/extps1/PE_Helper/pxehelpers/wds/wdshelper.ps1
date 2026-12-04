@@ -75,6 +75,11 @@ enum PartitionTableOverride {
     AlwaysGPT = 2
 }
 
+enum BootPartitionFileSystem {
+    NTFS = 0
+    ReFS = 1
+}
+
 $global:override = [PartitionTableOverride]::NoOverride
 
 $pxeReplySettings = $null
@@ -303,13 +308,16 @@ function Get-Partitions
             The partition table override mode
         .PARAMETER fullCleanDrive
             Whether to perform a full format on the main system partition
+        .PARAMETER fileSystem
+            The file system to use on the main system partition
         .EXAMPLE
             Get-Partitions 0
     #>
     param (
         [Parameter(Mandatory = $true, Position = 0)] [int]$driveNum,
         [Parameter(Position = 1)] [PartitionTableOverride]$override = [PartitionTableOverride]::NoOverride,
-        [Parameter(Position = 2)] [bool]$fullCleanDrive = $false
+        [Parameter(Position = 2)] [bool]$fullCleanDrive = $false,
+        [Parameter(Position = 3)] [BootPartitionFileSystem]$fileSystem = [BootPartitionFileSystem]::NTFS
     )
     
     Show-SectionMessage -sectionTitle "Perform disk configuration" -sectionDescription "These are the partitions in disk $($driveNum)."
@@ -332,6 +340,7 @@ function Get-Partitions
         Write-Host "`n    The main system partition on the drive you select will be formatted using a quick format.`n"
     }
     Write-Host "- To change the system partition format behavior, press F."
+    Write-Host "- To change the system partition file system, press FS."
     switch ($override) {
         NoOverride {
             Write-Host "`n    No partition table overrides have been set. The selected disk will use MBR on BIOS systems and GPT on UEFI systems.`n"
@@ -352,11 +361,11 @@ function Get-Partitions
     $part = Read-Host -Prompt "Please choose the partition to apply the image to"
     if ($part -eq -1)
     {
-        return @{"partitionNumber" = $part; "selectedOverride" = $override; "fullClean" = $fullCleanDrive}
+        return @{"partitionNumber" = $part; "selectedOverride" = $override; "fullClean" = $fullCleanDrive; "fstype" = $fileSystem}
     }
     elseif ($part -eq "B")
     {
-        return @{"partitionNumber" = $part; "selectedOverride" = $override; "fullClean" = $fullCleanDrive}
+        return @{"partitionNumber" = $part; "selectedOverride" = $override; "fullClean" = $fullCleanDrive; "fstype" = $fileSystem}
     }
     elseif ($part -eq "O")
     {
@@ -413,7 +422,7 @@ function Get-Partitions
                 }
             }
         }
-        Get-Partitions $driveNum $override $fullCleanDrive
+        Get-Partitions $driveNum $override $fullCleanDrive $fileSystem
     }
     elseif ($part -eq "F")
     {
@@ -448,25 +457,76 @@ function Get-Partitions
             "F" { $fullCleanDrive = $true }
         }
 
-        Get-Partitions $driveNum $override $fullCleanDrive
+        Get-Partitions $driveNum $override $fullCleanDrive $fileSystem
+    }
+    elseif ($part -eq "FS")
+    {
+        Write-Host ""
+        Write-Host "The system partition of the drive you select will be formatted using your preferred file system out of the"
+        Write-Host "following options:"
+        Write-Host "1. NTFS"
+        Write-Host "2. Resilient File System (ReFS)"
+        Write-Host ""
+        Write-Host "Currently, " -NoNewline
+        switch ($fileSystem) {
+            NTFS { Write-Host "NTFS will be used. This is the default option." }
+            ReFS { Write-Host "ReFS will be used." }
+        }
+        Write-Host ""
+        Write-Host "Note that ReFS boot support is provided as experimental at an image level. This means that the image you"
+        Write-Host "deploy here may support booting a ReFS volume correctly, with issues, or not at all. If you continue with"
+        Write-Host "ReFS, the system partition will first be formatted as NTFS and, if the current environment supports it, will"
+        Write-Host "be re-formatted as ReFS **following your format options**. For example, if you perform a full format with"
+        Write-Host "ReFS, the installer will perform a full format twice."
+        Write-Host ""
+        Write-Host "Also note that the options you set here will be reset if you switch drives."
+        Write-Host ""
+        $fsOption = Read-Host -Prompt "Select the file system you would like to use by typing it (NTFS or ReFS) and press ENTER, or press B to go back"
+        if ($fsOption -ne "B") {
+            # if we typed anything other than ReFS we go with NTFS
+            if ($fsOption -eq "ReFS") {
+                $fileSystem = [BootPartitionFileSystem]::ReFS
+            } else {
+                $fileSystem = [BootPartitionFileSystem]::NTFS
+            }
+        }
+
+        Get-Partitions $driveNum $override $fullCleanDrive $fileSystem
     }
     elseif ($part -eq "R")
     {
-        Get-Partitions $driveNum $override $fullCleanDrive
+        Get-Partitions $driveNum $override $fullCleanDrive $fileSystem
     }
     else
     {
         try
         {
             $partition = [int]$part
-            return @{"partitionNumber" = $partition; "selectedOverride" = $override; "fullClean" = $fullCleanDrive}
+            return @{"partitionNumber" = $partition; "selectedOverride" = $override; "fullClean" = $fullCleanDrive; "fstype" = $fileSystem}
         }
         catch
         {
             Write-Host "Please specify a number and try again.`n"
-            Get-Partitions $driveNum $override $fullCleanDrive
+            Get-Partitions $driveNum $override $fullCleanDrive $fileSystem
         }
     }
+}
+
+function Get-ReFSFormatAbility {
+    param (
+        [Parameter(Mandatory, Position = 0)] [string]$volumeLetter
+    )
+
+    $checkerScript = @"
+    sel vol $volumeLetter
+    REM fil = filesystems
+    fil
+    exi
+"@
+
+    $checkerScript | Out-File "$env:SYSTEMDRIVE\files\diskpart\refscheck.dp" -Force -Encoding utf8
+
+    return $null -ne (diskpart /s "$env:SYSTEMDRIVE\files\diskpart\refscheck.dp" | Select-String "REFS")
 }
 
 function Write-DiskConfiguration
@@ -484,6 +544,8 @@ function Write-DiskConfiguration
             The partition table override mode
         .PARAMETER fullOSPartFormat
             Determine whether to perform a full format of the system partition
+        .PARAMETER useRefs
+            Determine whether to use ReFS
         .NOTES
             The partition ID is 0 if the user decides to clean a drive
         .EXAMPLE
@@ -496,7 +558,8 @@ function Write-DiskConfiguration
         [Parameter(Mandatory = $true, Position = 1)] [bool]$cleanDrive,
         [Parameter(Mandatory = $true, Position = 2)] [int]$partId,
         [Parameter(Mandatory = $true, Position = 3)] [PartitionTableOverride]$override,
-        [Parameter(Position = 4)] [bool]$fullOSPartFormat = $false
+        [Parameter(Position = 4)] [bool]$fullOSPartFormat = $false,
+        [Parameter(Position = 5)] [bool]$useRefs = $false
     )
     
     Show-SectionMessage -sectionTitle "Performing disk configuration..." -sectionDescription "Please wait while changes made to disk configuration are saved to disk $($diskId)."
@@ -599,7 +662,7 @@ function Write-DiskConfiguration
         cre par msr size=16
         cre par pri
         REM Prevent updates from failing to update WinRE
-        shr minimum=1024
+        shr minimum=2048
         $formatCommand label="Windows"
         ass letter $bootLetter
         cre par pri
@@ -616,7 +679,7 @@ function Write-DiskConfiguration
         act
         cre par pri
         REM Prevent updates from failing to update WinRE
-        shr minimum=1024
+        shr minimum=2048
         $formatCommand label="Windows"
         ass letter $bootLetter
         cre par pri
@@ -652,6 +715,21 @@ function Write-DiskConfiguration
         $formatter | Out-File "$env:SYSTEMDRIVE\files\diskpart\dp_format.dp" -Force -Encoding utf8
         $dpProc = Start-Process -FilePath "$env:SYSTEMROOT\system32\diskpart.exe" -ArgumentList "/s `"$env:SYSTEMDRIVE\files\diskpart\dp_format.dp`"" -Wait -PassThru -NoNewWindow
         $finalLayout = [DiskLayout]::new($espLetter, $bootLetter, $recoveryLetter)
+
+        # If we chose to format with ReFS we'll see if we can do ReFS formatting and we'll proceed if we can.
+        if ($useRefs) {
+            if (Get-ReFSFormatAbility -volumeLetter $bootLetter) {
+                Write-Host "Formatting volume with ReFS..."
+
+                if ($fullOSPartFormat) {
+                    format "$($bootLetter):" /fs:refs /x /y
+                } else {
+                    format "$($bootLetter):" /fs:refs /q /x /y
+                }
+            } else {
+                Write-Host "This volume cannot be formatted as ReFS."
+            }
+        }
     }
     else
     {
@@ -831,11 +909,12 @@ function Start-OSApplication {
     $partNumber = $partitionOptions["partitionNumber"]
     $global:override = $partitionOptions["selectedOverride"]
     $sysPartFullFormat = $partitionOptions["fullClean"]
+    $useRefs = $partitionOptions["fstype"] -eq [BootPartitionFileSystem]::ReFS
     
     if ($partNumber -eq 0)
     {
         # Proceed with default disk configuration
-        $diskLayout = Write-DiskConfiguration $drive $true $partNumber $global:override $sysPartFullFormat
+        $diskLayout = Write-DiskConfiguration $drive $true $partNumber $global:override $sysPartFullFormat $useRefs
         if ($diskLayout -ne $null) {
             # Get the volume letter that was stored in the function
             $driveLetter = $diskLayout.bootVolume
@@ -849,7 +928,7 @@ function Start-OSApplication {
     else
     {
         # Proceed with custom disk configuration
-        Write-DiskConfiguration $drive $false $partNumber [PartitionTableOverride]::NoOverride $sysPartFullFormat
+        Write-DiskConfiguration $drive $false $partNumber [PartitionTableOverride]::NoOverride $sysPartFullFormat $useRefs
         $volLister = @'
         lis vol
         exit

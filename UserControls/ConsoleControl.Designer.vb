@@ -22,7 +22,7 @@ Partial Class ConsoleControl
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
         Me.SuspendLayout()
         '
         'RichTextBox1
@@ -46,6 +46,6 @@ Partial Class ConsoleControl
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
 
 End Class

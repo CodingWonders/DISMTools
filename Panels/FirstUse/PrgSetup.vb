@@ -149,7 +149,7 @@ Public Class PrgSetup
                 MainForm.AutoLogs = CheckBox1.Checked
                 If Not CheckBox1.Checked And Not Directory.Exists(Path.GetDirectoryName(TextBox2.Text)) Then
                     Dim msg As String = LocalizationService.ForSection("PrgSetup.Next.Actions")("Folder.Log.File.Message")
-                    MsgBox(msg, vbOKOnly + vbCritical, Text)
+                    ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, Text)
                     Exit Sub
                 End If
                 MainForm.LogFile = TextBox2.Text
@@ -371,6 +371,11 @@ Public Class PrgSetup
             Text = LocalizationService.ForSection("PrgSetup")("Set.Up.DISM.Label")
             Label1.Text = Text
             Label2.Text = LocalizationService.ForSection("PrgSetup")("Welcome.DISM.Tools.Label")
+            Button3.Text = LocalizationService.ForSection("Designer.PrgSetup")("Install.Button")
+            Button4.Text = LocalizationService.ForSection("Designer.PrgSetup")("Install.Button")
+            Label12.Text = LocalizationService.ForSection("Designer.PrgSetup")("WimlibModule.Label")
+            Label15.Text = LocalizationService.ForSection("Designer.PrgSetup")("Windows.ADK.Module.Label")
+            Label19.Text = LocalizationService.ForSection("Designer.PrgSetup")("ExtendProgram.Label")
             Label3.Text = LocalizationService.ForSection("PrgSetup")("DISM.Tools.Free.Message")
             Label5.Text = LocalizationService.ForSection("PrgSetup")("Yours.Customize.Message")
             Label6.Text = LocalizationService.ForSection("PrgSetup")("CustomizeProgram.Label")
@@ -570,7 +575,7 @@ Public Class PrgSetup
         Dim selectedLanguageCode As String = GetSelectedLanguageCode(ComboBox2, previousLanguageCode)
         Dim validationMessage As String = ""
         If Not LocalizationService.ValidateLanguage(selectedLanguageCode, validationMessage) Then
-            MessageBox.Show(validationMessage,
+            ThemedMessageBox.Show(validationMessage,
                             "Incompatible or invalid DISMTools language file",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error)
@@ -641,7 +646,7 @@ Public Class PrgSetup
             End Using
         Catch ex As WebException
             DynaLog.LogMessage("Could not get updater. Error message: " & ex.Status.ToString())
-            MsgBox(LocalizationService.ForSection("PrgSetup.Validation").Format("DownloadFailure.Message", ex.Status.ToString()), vbOKOnly + vbCritical, LocalizationService.ForSection("PrgSetup.Actions")("UpdateChecker.Title"))
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("PrgSetup.Validation").Format("DownloadFailure.Message", ex.Status.ToString()), vbOKOnly + vbCritical, LocalizationService.ForSection("PrgSetup.Actions")("UpdateChecker.Title"))
             Exit Sub
         End Try
         DynaLog.LogMessage("Information to pass to updater:")

@@ -23,28 +23,28 @@ Partial Class ScriptReorderDialog
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ScriptReorderDialog))
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.OK_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.ScriptReorderContainerPanel = New System.Windows.Forms.Panel()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.RichTextBox1 = New System.Windows.Forms.RichTextBox()
-        Me.Panel7 = New System.Windows.Forms.Panel()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.ListView1 = New System.Windows.Forms.ListView()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.OK_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.ScriptReorderContainerPanel = New DISMTools.ThemedPanel()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.RichTextBox1 = New DISMTools.ThemedRichTextBox()
+        Me.Panel7 = New DISMTools.ThemedPanel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.ListView1 = New DISMTools.ThemedListView()
         Me.ColumnHeader1 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.Panel6 = New System.Windows.Forms.Panel()
-        Me.MoveLastBtn = New System.Windows.Forms.Button()
-        Me.MoveNextBtn = New System.Windows.Forms.Button()
-        Me.MovePreviousBtn = New System.Windows.Forms.Button()
-        Me.MoveFirstBtn = New System.Windows.Forms.Button()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
+        Me.Panel6 = New DISMTools.ThemedPanel()
+        Me.MoveLastBtn = New DISMTools.ThemedButton()
+        Me.MoveNextBtn = New DISMTools.ThemedButton()
+        Me.MovePreviousBtn = New DISMTools.ThemedButton()
+        Me.MoveFirstBtn = New DISMTools.ThemedButton()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel1.SuspendLayout()
         Me.Panel2.SuspendLayout()
@@ -321,27 +321,27 @@ Partial Class ScriptReorderDialog
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents OK_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Panel1 As System.Windows.Forms.Panel
-    Friend WithEvents Panel2 As System.Windows.Forms.Panel
-    Friend WithEvents ScriptReorderContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents ListView1 As System.Windows.Forms.ListView
-    Friend WithEvents Panel6 As System.Windows.Forms.Panel
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents MoveLastBtn As System.Windows.Forms.Button
-    Friend WithEvents MoveNextBtn As System.Windows.Forms.Button
-    Friend WithEvents MovePreviousBtn As System.Windows.Forms.Button
-    Friend WithEvents MoveFirstBtn As System.Windows.Forms.Button
-    Friend WithEvents Panel7 As System.Windows.Forms.Panel
-    Friend WithEvents Label3 As System.Windows.Forms.Label
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents OK_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Panel1 As DISMTools.ThemedPanel
+    Friend WithEvents Panel2 As DISMTools.ThemedPanel
+    Friend WithEvents ScriptReorderContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents ListView1 As DISMTools.ThemedListView
+    Friend WithEvents Panel6 As DISMTools.ThemedPanel
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents MoveLastBtn As DISMTools.ThemedButton
+    Friend WithEvents MoveNextBtn As DISMTools.ThemedButton
+    Friend WithEvents MovePreviousBtn As DISMTools.ThemedButton
+    Friend WithEvents MoveFirstBtn As DISMTools.ThemedButton
+    Friend WithEvents Panel7 As DISMTools.ThemedPanel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
     Friend WithEvents ColumnHeader1 As System.Windows.Forms.ColumnHeader
-    Friend WithEvents RichTextBox1 As System.Windows.Forms.RichTextBox
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
+    Friend WithEvents RichTextBox1 As DISMTools.ThemedRichTextBox
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
 
 End Class

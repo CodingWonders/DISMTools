@@ -119,6 +119,8 @@ Public Class ProjProperties
 
     Private Sub ProjProperties_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Label4.Text = LocalizationService.ForSection("ProjProps")("Getting.Project.Image.Label")
+        FfuInfoBtn.Text = LocalizationService.ForSection("Designer.ProjProps")("View.Ffuinformation.Label")
+        Label37.Text = LocalizationService.ForSection("Designer.ProjProps")("HAL.Label")
         Label5.Text = LocalizationService.ForSection("ProjProps")("Name.Label")
         Label6.Text = LocalizationService.ForSection("ProjProps")("Location.Label")
         Label7.Text = LocalizationService.ForSection("ProjProps")("Creation.Time.Date.Label")

@@ -29,12 +29,12 @@ Public Class ImgUMount
                     ProgressPanel.RandomMountDir = TextBox1.Text
                 Else
                     DynaLog.LogMessage("No image is mounted there. This is not a valid mount directory.")
-                    MsgBox(LocalizationService.ForSection("ImgUMount.Validation")("Dir.Invalid.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgUMount.Validation")("Dir.Invalid.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                     Exit Sub
                 End If
             Else
                 DynaLog.LogMessage("The provided mount directory does not exist.")
-                MsgBox(LocalizationService.ForSection("ImgUMount.Validation")("Dir.Missing.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImgUMount.Validation")("Dir.Missing.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                 Exit Sub
             End If
         End If

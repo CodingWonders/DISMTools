@@ -16,14 +16,14 @@ Public Class SetImageEdition
             ProgressPanel.imgEditionAcceptEula = RadioButton2.Checked
             If RadioButton1.Checked Then
                 If (TextBox1.Text = "" Or Not Directory.Exists(TextBox1.Text)) Then
-                    MsgBox(LocalizationService.ForSection("ImageOps.Editions.Set")("DirectoryMissing.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageOps.Editions.Set")("DirectoryMissing.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
                     Exit Sub
                 End If
                 ProgressPanel.imgEditionEulaDestination = TextBox1.Text
             Else
                 Dim productKey As ProductKey = ProductKeyValidator.ValidateProductKey(TextBox2.Text)
                 If Not productKey.Valid Then
-                    MsgBox(LocalizationService.ForSection("ImageOps.Editions.Set")("ProductKey.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageOps.Editions.Set")("ProductKey.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
                     Exit Sub
                 End If
                 ProgressPanel.imgEditionEditionKey = productKey.Key
@@ -66,7 +66,7 @@ Public Class SetImageEdition
                     ' This image has been upgraded to its highest edition
                     DynaLog.LogMessage("There are no target editions. This image is already rocking the best edition")
                     msg = LocalizationService.ForSection("ImageEdition.Initialize")("Image.Cannot.Message")
-                    MsgBox(msg, vbOKOnly + vbInformation, Text)
+                    ThemedMessageBox.MsgBox(msg, vbOKOnly + vbInformation, Text)
                 End If
             End Using
         Catch ex As Exception
@@ -77,7 +77,7 @@ Public Class SetImageEdition
             Else
                 msg = ex.ToString()
             End If
-            MsgBox(msg, vbOKOnly + vbExclamation, Text)
+            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbExclamation, Text)
         Finally
             Try
                 DismApi.Shutdown()

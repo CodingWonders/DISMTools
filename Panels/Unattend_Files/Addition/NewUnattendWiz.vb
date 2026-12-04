@@ -908,6 +908,7 @@ Public Class NewUnattendWiz
         ComboBox6.BackColor = BackColor
         ComboBox8.BackColor = BackColor
         ComboBox13.BackColor = BackColor
+        ComboBox16.BackColor = BackColor
         CheckedListBox1.BackColor = BackColor
         TextBox1.BackColor = BackColor
         TextBox2.BackColor = BackColor
@@ -932,6 +933,7 @@ Public Class NewUnattendWiz
         ComboBox6.ForeColor = ForeColor
         ComboBox8.ForeColor = ForeColor
         ComboBox13.ForeColor = ForeColor
+        ComboBox16.ForeColor = ForeColor
         CheckedListBox1.ForeColor = ForeColor
         TextBox1.ForeColor = ForeColor
         TextBox2.ForeColor = ForeColor
@@ -1059,7 +1061,7 @@ Public Class NewUnattendWiz
         If Not DotNetRuntimeSupported Then
             DynaLog.LogMessage("Detections have concluded with no recognized .NET Core-based installations. The included copy of UnattendGen cannot be used.")
             DynaLog.LogMessage("Asking user whether or not to download self-contained UnattendGen...")
-            If MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = Windows.Forms.DialogResult.Yes Then
+            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = Windows.Forms.DialogResult.Yes Then
                 DynaLog.LogMessage("Proceeding to download self-contained UnattendGen...")
                 ExpressPanelFooter.Enabled = False
                 UnattendGenBW.RunWorkerAsync()
@@ -1289,7 +1291,7 @@ Public Class NewUnattendWiz
                 DynaLog.LogMessage("Checking selected architectures...")
                 If CheckedListBox1.CheckedItems.Count = 0 Then
                     DynaLog.LogMessage("No architectures have been selected.")
-                    MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Arch.Try.Label"), LocalizationService.ForSection("Unattend.Validation")("ValidationError.Title"))
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Arch.Try.Label"), LocalizationService.ForSection("Unattend.Validation")("ValidationError.Title"))
                     Return False
                 End If
                 If RadioButton28.Checked Then
@@ -1298,7 +1300,7 @@ Public Class NewUnattendWiz
                         Dim testerPC As ComputerName = ComputerNameValidator.ValidateComputerName(TextBox1.Text)
                         If Not testerPC.Valid AndAlso testerPC.ErrorMessage <> "" Then
                             DynaLog.LogMessage("This computer name is not valid. Look above for reasons why.")
-                            MessageBox.Show(testerPC.ErrorMessage, LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
+                            ThemedMessageBox.Show(testerPC.ErrorMessage, LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
                             Return False
                         End If
                     End If
@@ -1306,7 +1308,7 @@ Public Class NewUnattendWiz
                     DynaLog.LogMessage("Checking if a computer name script has been specified...")
                     If String.IsNullOrEmpty(PCNameScript) Then
                         DynaLog.LogMessage("No script has been provided")
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Script.Has.None.Label"), LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Script.Has.None.Label"), LocalizationService.ForSection("Unattend.Validation")("Computer.Name.Error.Title"))
                         Return False
                     End If
                 End If
@@ -1315,18 +1317,18 @@ Public Class NewUnattendWiz
                     DynaLog.LogMessage("Checking user-specified product key...")
                     If TextBox3.Text = "" Then
                         DynaLog.LogMessage("No product key has been specified.")
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.ProductKey.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.ProductKey.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
                         Return False
                     ElseIf TextBox3.Text <> "" And TextBox3.Text.Length <> 29 Then
                         DynaLog.LogMessage("Not all characters of the product key have been typed. Expected length: 29; Current length: " & TextBox3.Text.Length)
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.Product.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Type.Product.Label"), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
                         Return False
                     ElseIf TextBox3.Text <> "" And TextBox3.Text.Length = 29 Then
                         DynaLog.LogMessage("Validating product key...")
                         Dim pKey As ProductKey = ProductKeyValidator.ValidateProductKey(TextBox3.Text)
                         If Not pKey.Valid Then
                             DynaLog.LogMessage("Previously run regex match did not return results. This product key is bad.")
-                            MessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("ProductKey.Entered.Ill.Label", TextBox3.Text), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
+                            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("ProductKey.Entered.Ill.Label", TextBox3.Text), LocalizationService.ForSection("Unattend.Validation")("ProductKeyError.Title"))
                             Return False
                         End If
                     End If
@@ -1353,7 +1355,7 @@ Public Class NewUnattendWiz
                 Dim validationResults As UserValidationResults = UserValidator.ValidateUsers(UserCardList, PCName)
                 If Not UserAccountsInteractive AndAlso Not MicrosoftAccountInteractive AndAlso Not validationResults.IsValid Then
                     DynaLog.LogMessage("Validation has failed due to the reasons that appear above this line.")
-                    MessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("Problem.One.Message", validationResults.ValidationErrorReason), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation").Format("Problem.One.Message", validationResults.ValidationErrorReason), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
                     Return False
                 End If
                 Dim invalidChars As Char() = {"/", "\", "[", "]", ":", ";", "|", "=", ",", "+", "*", "?", "<", ">", Quote, "%"}
@@ -1370,7 +1372,7 @@ Public Class NewUnattendWiz
                     If Not AtLeastOneAdmin Then
                         DynaLog.LogMessage("No users have been detected as part of the Administrators group. All users are part of the Users group.")
                         DynaLog.LogMessage("At least one user must be part of the Administrators group.")
-                        MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Least.One.Account.Message"), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"))
+                        ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Least.One.Account.Message"), LocalizationService.ForSection("Unattend.Validation")("User.Accounts.Error.Title"))
                         Return False
                     End If
                 End If
@@ -1378,7 +1380,7 @@ Public Class NewUnattendWiz
                 DynaLog.LogMessage("Validating wireless settings if they have been specified...")
                 If Not NetworkConfigInteractive AndAlso Not NetworkConfigManualSkip AndAlso Not WirelessValidator.ValidateWiFi(SelectedNetworkConfiguration) Then
                     DynaLog.LogMessage("Wireless setting validation has failed.")
-                    MessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Problem.Wireless.Message"), LocalizationService.ForSection("Unattend.Validation")("WirelessError.Title"))
+                    ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Validation")("Problem.Wireless.Message"), LocalizationService.ForSection("Unattend.Validation")("WirelessError.Title"))
                     Return False
                 End If
         End Select
@@ -1831,7 +1833,7 @@ Public Class NewUnattendWiz
         If e Is Nothing Then Exit Sub
         If e.Id < 1 OrElse e.Id > UserCardList.Count Then Exit Sub
         If e.Name = "" Then
-            MessageBox.Show(Me, "Please provide a display name for the account.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+            ThemedMessageBox.Show(Me, "Please provide a display name for the account.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
 
@@ -1978,6 +1980,9 @@ Public Class NewUnattendWiz
     End Function
 
     Private Sub UnattendGeneratorBW_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles UnattendGeneratorBW.DoWork
+        ' This runs in the background. Read the options that come from controls on the UI thread
+        Dim useComputerName As Boolean = UiThread.RunOnUi(Of Boolean)(Me, Function() RadioButton28.Checked)
+        Dim selectedGenericEdition As String = UiThread.RunOnUi(Of String)(Me, Function() CStr(ComboBox6.SelectedItem))
         DynaLog.LogMessage("Preparing file generation...")
         ReportMessage(LocalizationService.ForSection("Unattend.Progress")("Preparing.Generate.Label"), 0)
         DynaLog.LogMessage("Checking save target...")
@@ -2062,7 +2067,7 @@ Public Class NewUnattendWiz
             End If
             ReportMessage(LocalizationService.ForSection("Unattend.Progress")("Saving.User.Settings.Label"), 8)
             DynaLog.LogMessage("Saving computer settings...")
-            If RadioButton28.Checked Then
+            If useComputerName Then
                 If Not PCName.DefaultName Then
                     UnattendGen.StartInfo.Arguments &= " --computername=" & PCName.Name
                 End If
@@ -2102,7 +2107,7 @@ Public Class NewUnattendWiz
                 UnattendGen.StartInfo.Arguments &= " --generic"
                 Dim genericEditionContents As String = "<?xml version=" & Quote & "1.0" & Quote & " ?>" & CrLf &
                     "<root>" & CrLf &
-                    "   <Edition Id=" & Quote & EditionIDFromDisplayName(ComboBox6.SelectedItem) & Quote & " DisplayName=" & Quote & ComboBox6.SelectedItem & Quote & " Key=" & Quote & SelectedKey.Key & Quote & " />" & CrLf &
+                    "   <Edition Id=" & Quote & EditionIDFromDisplayName(selectedGenericEdition) & Quote & " DisplayName=" & Quote & selectedGenericEdition & Quote & " Key=" & Quote & SelectedKey.Key & Quote & " />" & CrLf &
                     "</root>"
                 File.WriteAllText(Path.Combine(UnattendGen.StartInfo.WorkingDirectory, "edition.xml"), genericEditionContents, UTF8)
             Else
@@ -2306,14 +2311,14 @@ Public Class NewUnattendWiz
             DynaLog.LogMessage("Deleting temporary scripts...")
             Directory.Delete(Path.Combine(UnattendGen.StartInfo.WorkingDirectory, "Scripts"), True)
             If UnattendGen.ExitCode <> 0 Then
-                MessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("GeneratorExit.Message", Hex(UnattendGen.ExitCode)))
+                UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("GeneratorExit.Message", Hex(UnattendGen.ExitCode))))
                 e.Cancel = True
             End If
             ReportMessage(LocalizationService.ForSection("Unattend.Progress")("Generation.Completed.Label"), 100)
         Catch ex As Exception
             DynaLog.LogMessage("Could not generate the answer file. Error message: " & ex.Message)
             If UnattendGen.ExitCode <> 0 Then
-                MessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("Generator.Message", ex.Message))
+                UiThread.RunOnUi(Of DialogResult)(Me, Function() ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("Generator.Message", ex.Message)))
                 e.Cancel = True
             End If
         End Try
@@ -2342,7 +2347,7 @@ Public Class NewUnattendWiz
     End Sub
 
     Private Sub LinkLabel2_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel2.LinkClicked
-        If MsgBox(LocalizationService.ForSection("Unattend.Messages")("Reuse.Settings.Ve.Message"), vbQuestion + vbYesNo, Text) = MsgBoxResult.No Then
+        If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Reuse.Settings.Ve.Message"), vbQuestion + vbYesNo, Text) = MsgBoxResult.No Then
             ' Refresh the settings
             ReloadSettings()
         End If
@@ -2361,7 +2366,7 @@ Public Class NewUnattendWiz
             ApplyUnattendFile.ShowDialog(MainForm)
             WindowState = FormWindowState.Normal
         Else
-            MsgBox(LocalizationService.ForSection("Unattend.Messages")("Load.Project.Order.Label"), vbOKOnly + vbExclamation, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Load.Project.Order.Label"), vbOKOnly + vbExclamation, Text)
             Exit Sub
         End If
     End Sub
@@ -2419,7 +2424,7 @@ Public Class NewUnattendWiz
             End If
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
 
-                If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
             End If
             Using UnattClient As New WebClient()
                 DynaLog.LogMessage("Downloading UnattendGen installer from the UnattendGen repository...")
@@ -2465,7 +2470,7 @@ Public Class NewUnattendWiz
 
     Private Sub UnattendGenBW_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles UnattendGenBW.RunWorkerCompleted
         If e.Error IsNot Nothing Then
-            MessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("PrepareFailed.Label", e.Error.Message), LocalizationService.ForSection("NewUnattend.Validation")("Gen.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages").Format("PrepareFailed.Label", e.Error.Message), LocalizationService.ForSection("NewUnattend.Validation")("Gen.Error.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             If Directory.Exists(Path.Combine(Application.StartupPath, "Tools\UnattendGen\SelfContained")) Then
                 Try
                     Directory.Delete(Path.Combine(Application.StartupPath, "Tools\UnattendGen\SelfContained"), True)
@@ -2496,7 +2501,7 @@ Public Class NewUnattendWiz
             Scintilla1.Text = File.ReadAllText(EditorModeOFD.FileName)
         Catch ex As Exception
             DynaLog.LogMessage("Could not load file. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
         End Try
     End Sub
 
@@ -2511,7 +2516,7 @@ Public Class NewUnattendWiz
             File.WriteAllText(EditorModeSFD.FileName, Scintilla1.Text, UTF8)
         Catch ex As Exception
             DynaLog.LogMessage("Could not save file. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("SaveFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("SaveFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
         End Try
     End Sub
 
@@ -2542,7 +2547,7 @@ Public Class NewUnattendWiz
             Scintilla1.Text = File.ReadAllText(SaveTarget)
         Catch ex As Exception
             DynaLog.LogMessage("Could not load file. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("OpenFile.Label", ex.Message), vbOKOnly + vbCritical, Text)
             Exit Sub
         End Try
 
@@ -2651,7 +2656,7 @@ Public Class NewUnattendWiz
         DynaLog.LogMessage("Switching scripts...")
         DynaLog.LogMessage("- Current Script: " & CurrentlyEditedScript)
         DynaLog.LogMessage("- New Script to change to: " & NewIndex)
-        Label66.Text = String.Format("Script {0} of {1}", NewIndex + 1, CurrentlyConfiguredScripts.Count)
+        Label66.Text = LocalizationService.ForSection("Designer.Unattend")("Script.Count.Label").Replace("{{current}}", (NewIndex + 1).ToString()).Replace("{{count}}", CurrentlyConfiguredScripts.Count.ToString())
         Scintilla3.Text = CurrentlyConfiguredScripts(NewIndex).ScriptContents
         CurrentlyEditedScript = NewIndex
 
@@ -2749,10 +2754,10 @@ Public Class NewUnattendWiz
             DynaLog.LogMessage("Copying key to clipboard...")
             My.Computer.Clipboard.SetText(TextBox2.Text)
             DynaLog.LogMessage("Key copied successfully.")
-            MsgBox(LocalizationService.ForSection("Unattend.Messages")("ProductKey.Copied.Done.Label"), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("ProductKey.Copied.Done.Label"), vbOKOnly + vbInformation)
         Catch ex As Exception
             DynaLog.LogMessage("Could not copy key. Error message: " & ex.Message)
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Copy.Key.Clipboard.Label", ex.Message), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Copy.Key.Clipboard.Label", ex.Message), vbOKOnly + vbInformation)
         End Try
     End Sub
 
@@ -2812,7 +2817,7 @@ Public Class NewUnattendWiz
     Sub LoadCustomComponent(Index As Integer, Optional NewItem As Boolean = False)
         DynaLog.LogMessage("Loading custom component item...")
         DynaLog.LogMessage("Index: " & Index)
-        Label60.Text = String.Format("Component {0} of {1}", Index + 1, SystemComponentsEx.Count)
+        Label60.Text = LocalizationService.ForSection("Designer.Unattend")("Component.Count.Label").Replace("{{current}}", (Index + 1).ToString()).Replace("{{count}}", SystemComponentsEx.Count.ToString())
         If SystemComponentsEx(Index) IsNot Nothing Then
             If Not NewItem Then IsComponentBeingLoaded = True
             ComboBox14.SelectedItem = SystemComponentsEx(Index).Id
@@ -2839,7 +2844,7 @@ Public Class NewUnattendWiz
 
     Sub ShowReservedComponentStatusMessage(SelectedComponentIndex As Integer)
         If IsAReservedComponent(SystemComponentsEx(SelectedComponentIndex).Id, SystemComponentsEx(SelectedComponentIndex).Pass) Then
-            MessageBox.Show(LocalizationService.ForSection("Unattend.Messages")("Component.Already.Message"), LocalizationService.ForSection("Unattend.Messages")("ComponentUse.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+            ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Messages")("Component.Already.Message"), LocalizationService.ForSection("Unattend.Messages")("ComponentUse.Title"), MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
         End If
     End Sub
 
@@ -2966,7 +2971,7 @@ Public Class NewUnattendWiz
                     DynaLog.LogMessage("Could not copy this file. Error message: " & ex.Message)
                 End Try
             Next
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Cross.Platform.Label", CPUnattendGenFBD.SelectedPath), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("Cross.Platform.Label", CPUnattendGenFBD.SelectedPath), vbOKOnly + vbInformation)
         End If
     End Sub
 
@@ -3072,7 +3077,7 @@ Public Class NewUnattendWiz
             DynaLog.LogMessage("Detemining contents of current Scintilla control...")
             If Scintilla3.Text <> "" Then
                 DynaLog.LogMessage("Current Scintilla control is not empty. Asking before proceeding...")
-                If MsgBox(LocalizationService.ForSection("Unattend.Messages")("ImportOverwrite.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
+                If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("ImportOverwrite.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
                     DynaLog.LogMessage("User said no. Exiting...")
                     Exit Sub
                 End If
@@ -3127,7 +3132,7 @@ Public Class NewUnattendWiz
         If EditionMapping.ContainsKey(MainForm.CurrentImage.ImageEditionId) Then
             ComboBox6.SelectedItem = EditionMapping(MainForm.CurrentImage.ImageEditionId)
         Else
-            MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("ProductKey.None.Label", MainForm.CurrentImage.ImageEditionId), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages").Format("ProductKey.None.Label", MainForm.CurrentImage.ImageEditionId), vbOKOnly + vbInformation)
         End If
     End Sub
 

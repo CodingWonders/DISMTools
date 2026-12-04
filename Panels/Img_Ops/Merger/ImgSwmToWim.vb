@@ -44,6 +44,9 @@ Public Class ImgSwmToWim
         Text = LocalizationService.ForSection("Img.Swm")("MergeSwmfiles.Label")
         ImageTaskHeader1.ItemText = LocalizationService.ForSection("Img.Swm").Format("Image.Task.Header.Label", Text)
         Label2.Text = LocalizationService.ForSection("Img.Swm")("SourceSwmfile.Label")
+        GroupBox1.Text = LocalizationService.ForSection("Designer.Img.SWM")("Source.Group")
+        GroupBox2.Text = LocalizationService.ForSection("Designer.Img.SWM")("Options.Group")
+        GroupBox3.Text = LocalizationService.ForSection("Designer.Img.SWM")("Destination.Group")
         Label3.Text = LocalizationService.ForSection("Img.Swm")("Notewhen.Specifying.Message")
         Label4.Text = LocalizationService.ForSection("Img.Swm")("Destination.WIM.File.Label")
         Label5.Text = LocalizationService.ForSection("Img.Swm")("Index.Label")
@@ -103,7 +106,7 @@ Public Class ImgSwmToWim
                 ListView1.Items.AddRange(imgInfoCollection.Select(Function(imgInfo) New ListViewItem(New String() {imgInfo.ImageIndex, imgInfo.ImageName, imgInfo.ImageDescription, imgInfo.ProductVersion.ToString()})).ToArray())
             Catch ex As Exception
                 DynaLog.LogMessage("Could not get image file information. Error message: " & ex.Message)
-                MsgBox(LocalizationService.ForSection("ImageConversion.SwmToWim")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("ImageConversion.SwmToWim")("Get.Index.Image.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Finally
                 DynaLog.LogMessage("Shutting down API...")
                 Try

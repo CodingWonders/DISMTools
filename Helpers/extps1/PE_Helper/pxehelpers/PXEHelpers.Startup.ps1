@@ -150,6 +150,7 @@ Write-Host "`n    Portions (c) CT Tech Group LLC; (c) JJ Fullmer"
 Write-Progress -Activity "PXE Helpers starting up..." -Status "Loading PXE Helper providers..." -PercentComplete 50
 
 $providerList = [List[PxeHelperProvider]]::new()
+$providerList.Add([PxeHelperProvider]::new("DISMTools System Deployment Services Helper", "Select this provider to deploy a Windows image using an SDS deployment server.", "0.9+", "sds\sdshelper.ps1", $false, ""))
 $providerList.Add([PxeHelperProvider]::new("Windows Deployment Services Helper", "Select this provider to deploy a Windows image using a WDS server.", "0.7+", "wds\wdshelper.ps1", $true, ""))
 $providerList.Add([PxeHelperProvider]::new("FOG Helper", "Select this provider to deploy a Windows image using a FOG server.", "0.7.1+", "fog\foghelper.ps1", $true, "This provider is divided into 2 stages: a Windows stage and a Linux stage."))
 
@@ -190,23 +191,6 @@ function Show-PxeProviders {
         } else {
             Write-Host "$nameString" -BackgroundColor DarkGreen -ForegroundColor Black
         }
-        Write-Host "     $($provider.ProviderDescription)" -ForegroundColor DarkGray
-        Write-Host "     This provider is supported on DISMTools versions $($provider.ProviderVersionCompatibility)"
-        Write-Host "     " -NoNewline
-        $csReqMessage = ""
-        if ($provider.ProviderRequiresClientServer) {
-            $csReqMessage = "This provider requires a server component to be launched. You should find the server component of the matching provider in this install disc. Otherwise, do not use this provider."
-        } else {
-            $csReqMessage = "This provider does not require a server component to be launched."
-        }
-        Write-Host "$csReqMessage" -BackgroundColor DarkBlue -ForegroundColor White
-        $noteMessage = ""
-        if ($provider.ProviderNotes -eq "") {
-            $noteMessage = "none"
-        } else {
-            $noteMessage = $provider.ProviderNotes
-        }
-        Write-Host "     Notes: $noteMessage -- Make sure that the device can contact the server hosting the deployment solution."
         $idx++
         Write-Host ""
     }
@@ -217,14 +201,52 @@ function Show-PxeProviders {
     Write-Host ""
 }
 
+function Get-PxeProviderChoiceResponse {
+    param (
+        [Parameter(Mandatory, Position = 0)] [int] $index
+    )
+    
+    $provider = $providerList[$index - 1]
+    Show-SectionMessage -sectionTitle "Use this PXE provider?" -sectionDescription "Read information about the selected provider: $($provider.ProviderName)"
+    
+    if (-not (Test-Path "$($provider.ProviderPath)" -PathType Leaf)) {
+        return $false
+    }
+        
+    Write-Host "     $($provider.ProviderDescription)" -ForegroundColor DarkGray
+    Write-Host "     This provider is supported on DISMTools versions $($provider.ProviderVersionCompatibility)"
+    Write-Host "     " -NoNewline
+    $csReqMessage = ""
+    if ($provider.ProviderRequiresClientServer) {
+        $csReqMessage = "This provider requires a server component to be launched. You should find the server component of the matching provider in this install disc. Otherwise, do not use this provider."
+    } else {
+        $csReqMessage = "This provider does not require a server component to be launched."
+    }
+    Write-Host "$csReqMessage" -BackgroundColor DarkBlue -ForegroundColor White
+    $noteMessage = ""
+    if ($provider.ProviderNotes -eq "") {
+        $noteMessage = "none"
+    } else {
+        $noteMessage = $provider.ProviderNotes
+    }
+    Write-Host "     Notes: $noteMessage -- Make sure that the device can contact the server hosting the deployment solution."
+    
+    Write-Host ""
+    $option = Read-Host -Prompt "Do you want to perform a network deployment with this provider? (Y/n)"
+    if ($option -eq "") {
+        $option = "Y"
+    }
+    return ($option -eq "Y")
+}
+
 Write-Progress -Activity "PXE Helpers starting up..." -Completed
-Show-SectionMessage -sectionTitle "Choose your provider" -sectionDescription "Choose the helper for the PXE provider you use."
 
 if ($providerList.Count -gt 0) {
-    Show-PxeProviders
     $validated = $false
     $util = -1
     do {
+        Show-SectionMessage -sectionTitle "Choose your provider" -sectionDescription "Choose the helper for the PXE provider you use."
+        Show-PxeProviders
         $utilStr = Read-Host -Prompt "Choose a utility from the list above and press ENTER"
         
         if ($utilStr -eq "") {
@@ -232,6 +254,7 @@ if ($providerList.Count -gt 0) {
         }
 
         if ($utilStr -eq "N") {
+            $networkAdapters = Get-CimInstance Win32_NetworkAdapter | Where-Object { $_.ServiceName -ne "kdnic" }    # there's no reason to add a kernel debugger to the network adapters list
             Show-InstallNetAdapterScreen
 
             Show-SectionMessage -sectionTitle "Choose your provider" -sectionDescription "Choose the helper for the PXE provider you use."
@@ -245,8 +268,18 @@ if ($providerList.Count -gt 0) {
         try {
             $util = [int]$utilStr
             $validated = $true
+            
+            if (($util -lt 1) -or ($util -gt $providerList.Count)) {
+                throw
+            }
+            
+            $proceedWithOption = Get-PxeProviderChoiceResponse -index $util
+            if (-not $proceedWithOption) {
+                throw
+            }
         } catch {
             Write-Host "Could not validate your option."
+            Start-Sleep -Seconds 2
             $validated = $false
         }
     } until ($validated -eq $true)

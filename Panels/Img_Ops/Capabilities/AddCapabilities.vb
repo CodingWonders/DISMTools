@@ -33,7 +33,7 @@ Public Class AddCapabilities
                 If ListView1.CheckedItems(x).SubItems(1).Text = LocalizationService.ForSection("Casters.Cast.DISM")("Present.Label") Then
                     If CheckBox1.Checked And RichTextBox1.Text = "" Or Not Directory.Exists(RichTextBox1.Text) Then
                         DynaLog.LogMessage("No source has been specified or it does not exist.")
-                        If MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("SourceRequired.Message") & CrLf & CrLf & If(RichTextBox1.Text = "", LocalizationService.ForSection("AddCapabilities.Validation")("Source.Required.Message"), LocalizationService.ForSection("AddCapabilities.Validation")("Source.Message")), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText) = MsgBoxResult.Ok Then
+                        If ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("SourceRequired.Message") & CrLf & CrLf & If(RichTextBox1.Text = "", LocalizationService.ForSection("AddCapabilities.Validation")("Source.Required.Message"), LocalizationService.ForSection("AddCapabilities.Validation")("Source.Message")), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText) = MsgBoxResult.Ok Then
                             CheckBox1.Checked = True
                             Button1.PerformClick()
                         End If
@@ -50,12 +50,12 @@ Public Class AddCapabilities
                         ProgressPanel.capAdditionSource = RichTextBox1.Text         ' Don't know if it would work on cases where it begins with "wim:\"
                     Else
                         DynaLog.LogMessage("The specified source does not exist in the file system.")
-                        MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("Source.Exist.File.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("Source.Exist.File.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                         Exit Sub
                     End If
                 Else
                     DynaLog.LogMessage("No source has been specified.")
-                    MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("Source.Required.No.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("Source.Required.No.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                     Exit Sub
                 End If
             End If
@@ -71,7 +71,7 @@ Public Class AddCapabilities
             End If
         Else
             DynaLog.LogMessage("No items have been added to the queue.")
-            MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("Selected.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("Selected.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
         ProgressPanel.capAdditionCount = capCount
@@ -91,7 +91,7 @@ Public Class AddCapabilities
         DynaLog.LogMessage("Checking edition and version information for any unmet requirements...")
         If MainForm.CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) Or Not MainForm.IsWindows10OrHigher(MainForm.MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("The image is not supported")
-            MsgBox(LocalizationService.ForSection("AddCapabilities.Initialize")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddCapabilities.Initialize")("UnsupportedImage.Message"), vbOKOnly + vbCritical, Text)
             Return False
         End If
         DynaLog.LogMessage("All requirements are met. Continuing with the task...")

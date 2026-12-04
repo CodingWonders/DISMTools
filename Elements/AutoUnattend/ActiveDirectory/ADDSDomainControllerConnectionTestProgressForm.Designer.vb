@@ -22,9 +22,9 @@ Partial Class ADDSDomainControllerConnectionTestProgressForm
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.lblDomainName = New System.Windows.Forms.Label()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.lblDomainName = New DISMTools.ThemedLabel()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
@@ -83,7 +83,7 @@ Partial Class ADDSDomainControllerConnectionTestProgressForm
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents lblDomainName As System.Windows.Forms.Label
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents lblDomainName As DISMTools.ThemedLabel
 End Class

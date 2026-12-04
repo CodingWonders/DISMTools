@@ -346,7 +346,7 @@ Public Class GetAppxPkgInfoDlg
                 End If
             Catch ex As Exception
                 DynaLog.LogMessage("Could not get some information about this application. Error message: " & ex.Message)
-                MsgBox(LocalizationService.ForSection("AppxPackages.Info.Messages")("Get.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxPackages.Info.Messages")("Get.Label"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             End Try
             Panel4.Visible = True
             Panel7.Visible = False

@@ -23,29 +23,29 @@ Partial Class ProgressPanel
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(ProgressPanel))
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.CurrentPB = New System.Windows.Forms.ProgressBar()
-        Me.AllPB = New System.Windows.Forms.ProgressBar()
-        Me.currentTask = New System.Windows.Forms.Label()
-        Me.allTasks = New System.Windows.Forms.Label()
-        Me.taskCountLbl = New System.Windows.Forms.Label()
-        Me.LogTextContainer = New System.Windows.Forms.Panel()
-        Me.DISM_OpLogs = New System.Windows.Forms.Panel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.CurrentPB = New DISMTools.ThemedProgressBar()
+        Me.AllPB = New DISMTools.ThemedProgressBar()
+        Me.currentTask = New DISMTools.ThemedLabel()
+        Me.allTasks = New DISMTools.ThemedLabel()
+        Me.taskCountLbl = New DISMTools.ThemedLabel()
+        Me.LogTextContainer = New DISMTools.ThemedPanel()
+        Me.DISM_OpLogs = New DISMTools.ThemedPanel()
         Me.DISM_LogView = New DISMTools.ConsoleControl()
-        Me.DT_OpLogs = New System.Windows.Forms.Panel()
-        Me.LogView = New System.Windows.Forms.TextBox()
-        Me.LogButton = New System.Windows.Forms.Button()
+        Me.DT_OpLogs = New DISMTools.ThemedPanel()
+        Me.LogView = New DISMTools.ThemedTextBox()
+        Me.LogButton = New DISMTools.ThemedButton()
         Me.ProgressBW = New System.ComponentModel.BackgroundWorker()
-        Me.BodyPanel = New System.Windows.Forms.Panel()
-        Me.LogContainerPanel = New System.Windows.Forms.Panel()
-        Me.LogSidePanel = New System.Windows.Forms.Panel()
-        Me.LogSwitchers = New System.Windows.Forms.FlowLayoutPanel()
-        Me.LogSwitcherPic1 = New System.Windows.Forms.Button()
-        Me.LogSwitcherPic2 = New System.Windows.Forms.Button()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.BodyPanel = New DISMTools.ThemedPanel()
+        Me.LogContainerPanel = New DISMTools.ThemedPanel()
+        Me.LogSidePanel = New DISMTools.ThemedPanel()
+        Me.LogSwitchers = New DISMTools.ThemedFlowLayoutPanel()
+        Me.LogSwitcherPic1 = New DISMTools.ThemedButton()
+        Me.LogSwitcherPic2 = New DISMTools.ThemedButton()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
         Me.DISMProc = New System.Diagnostics.Process()
         Me.LogTextContainer.SuspendLayout()
         Me.DISM_OpLogs.SuspendLayout()
@@ -347,28 +347,28 @@ Partial Class ProgressPanel
         Me.ResumeLayout(False)
 
     End Sub
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents CurrentPB As System.Windows.Forms.ProgressBar
-    Friend WithEvents AllPB As System.Windows.Forms.ProgressBar
-    Friend WithEvents currentTask As System.Windows.Forms.Label
-    Friend WithEvents allTasks As System.Windows.Forms.Label
-    Friend WithEvents taskCountLbl As System.Windows.Forms.Label
-    Friend WithEvents LogTextContainer As System.Windows.Forms.Panel
-    Friend WithEvents LogButton As System.Windows.Forms.Button
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents CurrentPB As DISMTools.ThemedProgressBar
+    Friend WithEvents AllPB As DISMTools.ThemedProgressBar
+    Friend WithEvents currentTask As DISMTools.ThemedLabel
+    Friend WithEvents allTasks As DISMTools.ThemedLabel
+    Friend WithEvents taskCountLbl As DISMTools.ThemedLabel
+    Friend WithEvents LogTextContainer As DISMTools.ThemedPanel
+    Friend WithEvents LogButton As DISMTools.ThemedButton
     Friend WithEvents ProgressBW As System.ComponentModel.BackgroundWorker
-    Friend WithEvents LogView As System.Windows.Forms.TextBox
-    Friend WithEvents BodyPanel As System.Windows.Forms.Panel
+    Friend WithEvents LogView As DISMTools.ThemedTextBox
+    Friend WithEvents BodyPanel As DISMTools.ThemedPanel
     Friend WithEvents DISMProc As System.Diagnostics.Process
-    Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LogContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents LogSidePanel As System.Windows.Forms.Panel
-    Friend WithEvents LogSwitchers As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents DISM_OpLogs As System.Windows.Forms.Panel
-    Friend WithEvents DT_OpLogs As System.Windows.Forms.Panel
+    Friend WithEvents LinkLabel1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LogContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents LogSidePanel As DISMTools.ThemedPanel
+    Friend WithEvents LogSwitchers As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents DISM_OpLogs As DISMTools.ThemedPanel
+    Friend WithEvents DT_OpLogs As DISMTools.ThemedPanel
     Friend WithEvents DISM_LogView As DISMTools.ConsoleControl
-    Friend WithEvents LogSwitcherPic1 As System.Windows.Forms.Button
-    Friend WithEvents LogSwitcherPic2 As System.Windows.Forms.Button
+    Friend WithEvents LogSwitcherPic1 As DISMTools.ThemedButton
+    Friend WithEvents LogSwitcherPic2 As DISMTools.ThemedButton
 End Class

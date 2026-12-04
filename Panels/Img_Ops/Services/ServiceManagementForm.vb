@@ -100,6 +100,11 @@ Public Class ServiceManagementForm
 
     Private Async Sub ServiceManagementForm_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Label1.Text = LocalizationService.ForSection("Designer.Services")("Intro.Message")
+        CheckBox2.Text = LocalizationService.ForSection("Designer.Services")("SafeMode.CheckBox")
+        TabPage6.Text = LocalizationService.ForSection("Designer.Services")("SafeMode.Tab")
+        ViewAsGraphBtn.Text = LocalizationService.ForSection("Designer.Services")("ViewAsDiagram.Button")
+        btnAllSafeModes.Text = LocalizationService.ForSection("Designer.Services")("AllSafeModes.Button")
+        btnNoSafeModes.Text = LocalizationService.ForSection("Designer.Services")("NoSafeModes.Button")
         ColumnHeader1.Text = LocalizationService.ForSection("Designer.Services")("ServiceName.Column")
         ColumnHeader2.Text = LocalizationService.ForSection("Designer.Services")("DisplayName.Column")
         ColumnHeader3.Text = LocalizationService.ForSection("Designer.Services")("Description.Column")
@@ -284,7 +289,7 @@ Public Class ServiceManagementForm
 
             If ForbiddenTypesForNonServices.Contains(ServiceList(selectedIndex).Type) AndAlso
                 ForbiddenStartTypesForNonServices.Contains(ComboBox1.SelectedIndex) Then
-                If MsgBox(LocalizationService.ForSection("Services.Messages")("StartType.Message"), vbYesNo + vbExclamation) = MsgBoxResult.Yes Then
+                If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("StartType.Message"), vbYesNo + vbExclamation) = MsgBoxResult.Yes Then
                     ComboBox1.SelectedIndex = ServiceList(selectedIndex).StartType
                     Exit Sub
                 End If
@@ -323,9 +328,9 @@ Public Class ServiceManagementForm
                                                                                                                    ReportServiceSave(current, count)
                                                                                                                End Sub)
                           End Function) Then
-            MsgBox(LocalizationService.ForSection("Services.Messages")("System.Done.Message"), vbOKOnly + vbInformation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("System.Done.Message"), vbOKOnly + vbInformation)
         Else
-            MsgBox(LocalizationService.ForSection("Services.Messages")("InfoSaved.Message"), vbOKOnly + vbExclamation)
+            ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("InfoSaved.Message"), vbOKOnly + vbExclamation)
         End If
         WindowHelper.EnableCloseCapability(Handle)
         Cursor = Cursors.Arrow
@@ -347,7 +352,7 @@ Public Class ServiceManagementForm
         End If
 
         If isModified Then
-            If MsgBox(LocalizationService.ForSection("Services.Messages")("UnsavedClose.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
+            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("UnsavedClose.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
                 e.Cancel = True
                 Beep()
                 Exit Sub
@@ -383,7 +388,7 @@ Public Class ServiceManagementForm
         If isBusy Then Exit Sub
 
         If isModified Then
-            If MsgBox(LocalizationService.ForSection("Services.Messages")("UnsavedReload.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
+            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("UnsavedReload.Message"), vbYesNo + vbQuestion) = MsgBoxResult.No Then
                 Exit Sub
             End If
         End If
@@ -430,7 +435,7 @@ Public Class ServiceManagementForm
                 Exit Sub
             End If
 
-            If MessageBox.Show(LocalizationService.ForSection("ServiceMgmt.Messages")("Continui.Removal.Svc.Message"),
+            If ThemedMessageBox.Show(LocalizationService.ForSection("ServiceMgmt.Messages")("Continui.Removal.Svc.Message"),
                                LocalizationService.ForSection("Services.Messages")("RemoveService.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = Windows.Forms.DialogResult.No Then Exit Sub
 
             Dim selectedIndex As Integer = ListView1.FocusedItem.Index
@@ -447,7 +452,7 @@ Public Class ServiceManagementForm
                 ModifiedServiceList.Add(newService)
             End If
 
-            MessageBox.Show(LocalizationService.ForSection("Services.Messages")("Scheduled.Deletion.Message"),
+            ThemedMessageBox.Show(LocalizationService.ForSection("Services.Messages")("Scheduled.Deletion.Message"),
                             LocalizationService.ForSection("Services.Messages")("RemoveService.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
 
             ' Force refresh of service information
@@ -475,7 +480,7 @@ Public Class ServiceManagementForm
     End Sub
 
     Private Sub DisplayCriticalServiceWarning()
-        MessageBox.Show(Me, "This service can only be viewed because it is critical for core Windows components to function. Improper configuration of this service will result in an unstable system.", Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+        ThemedMessageBox.Show(Me, "This service can only be viewed because it is critical for core Windows components to function. Improper configuration of this service will result in an unstable system.", Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
     End Sub
 
     Private Sub CheckBox2_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox2.CheckedChanged

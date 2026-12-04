@@ -24,270 +24,270 @@ Partial Class NewUnattendWiz
     Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(NewUnattendWiz))
-        Me.SidePanel = New System.Windows.Forms.Panel()
-        Me.ExpressModeSteps = New System.Windows.Forms.Panel()
-        Me.flpWizardSteps = New System.Windows.Forms.FlowLayoutPanel()
-        Me.EditorPanelTrigger = New System.Windows.Forms.Panel()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.PictureBox2 = New System.Windows.Forms.PictureBox()
-        Me.ExpressPanelTrigger = New System.Windows.Forms.Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.PictureBox1 = New System.Windows.Forms.PictureBox()
-        Me.ExpressPanelContainer = New System.Windows.Forms.Panel()
-        Me.ExperimentalPanel = New System.Windows.Forms.Panel()
-        Me.StepsContainer = New System.Windows.Forms.Panel()
-        Me.UserAccountPanel = New System.Windows.Forms.Panel()
-        Me.Label34 = New System.Windows.Forms.Label()
-        Me.CheckBox6 = New System.Windows.Forms.CheckBox()
-        Me.ManualAccountPanel = New System.Windows.Forms.Panel()
-        Me.UserAccountContainerPanel = New System.Windows.Forms.Panel()
-        Me.DiscoveryAccountList = New System.Windows.Forms.Panel()
-        Me.AccountCardContainerPanel = New System.Windows.Forms.Panel()
-        Me.pnlAccountListOptions = New System.Windows.Forms.Panel()
-        Me.btnImportAccountSlots = New System.Windows.Forms.Button()
-        Me.btnExportAccountSlots = New System.Windows.Forms.Button()
-        Me.btnAddNewAccountCard = New System.Windows.Forms.Button()
-        Me.Panel4 = New System.Windows.Forms.Panel()
-        Me.CheckBox7 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox18 = New System.Windows.Forms.CheckBox()
-        Me.GroupBox1 = New System.Windows.Forms.GroupBox()
-        Me.AutoLogonSettingsPanel = New System.Windows.Forms.Panel()
-        Me.TextBox5 = New System.Windows.Forms.TextBox()
-        Me.RadioButton16 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton15 = New System.Windows.Forms.RadioButton()
-        Me.CheckBox12 = New System.Windows.Forms.CheckBox()
-        Me.FillerLabel2 = New System.Windows.Forms.Label()
-        Me.UserAccountHeader = New System.Windows.Forms.Label()
-        Me.FinishPanel = New System.Windows.Forms.Panel()
-        Me.Label59 = New System.Windows.Forms.Label()
-        Me.LinkLabel7 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel6 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel4 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel2 = New System.Windows.Forms.LinkLabel()
-        Me.Label58 = New System.Windows.Forms.Label()
-        Me.FinishHeader = New System.Windows.Forms.Label()
-        Me.UnattendProgressPanel = New System.Windows.Forms.Panel()
-        Me.ProgressBar1 = New System.Windows.Forms.ProgressBar()
-        Me.Label57 = New System.Windows.Forms.Label()
-        Me.Label56 = New System.Windows.Forms.Label()
-        Me.UnattendProgressHeader = New System.Windows.Forms.Label()
-        Me.FinalReviewPanel = New System.Windows.Forms.Panel()
-        Me.Label54 = New System.Windows.Forms.Label()
-        Me.CheckBox17 = New System.Windows.Forms.CheckBox()
-        Me.TextBox13 = New System.Windows.Forms.TextBox()
-        Me.FinalReviewHeader = New System.Windows.Forms.Label()
-        Me.ComponentPanel = New System.Windows.Forms.Panel()
-        Me.SystemComponentPanel = New System.Windows.Forms.Panel()
-        Me.ComponentBodyPanel = New System.Windows.Forms.Panel()
-        Me.NoSpecifiedComponentsPanel = New System.Windows.Forms.Panel()
-        Me.Label65 = New System.Windows.Forms.Label()
-        Me.Label15 = New System.Windows.Forms.Label()
-        Me.LinkLabel5 = New System.Windows.Forms.LinkLabel()
-        Me.PictureBox4 = New System.Windows.Forms.PictureBox()
-        Me.ComponentEditorPanel = New System.Windows.Forms.Panel()
+        Me.SidePanel = New DISMTools.ThemedPanel()
+        Me.ExpressModeSteps = New DISMTools.ThemedPanel()
+        Me.flpWizardSteps = New DISMTools.ThemedFlowLayoutPanel()
+        Me.EditorPanelTrigger = New DISMTools.ThemedPanel()
+        Me.Label2 = New DISMTools.ThemedLabel()
+        Me.PictureBox2 = New DISMTools.ThemedPictureBox()
+        Me.ExpressPanelTrigger = New DISMTools.ThemedPanel()
+        Me.Label1 = New DISMTools.ThemedLabel()
+        Me.PictureBox1 = New DISMTools.ThemedPictureBox()
+        Me.ExpressPanelContainer = New DISMTools.ThemedPanel()
+        Me.ExperimentalPanel = New DISMTools.ThemedPanel()
+        Me.StepsContainer = New DISMTools.ThemedPanel()
+        Me.UserAccountPanel = New DISMTools.ThemedPanel()
+        Me.Label34 = New DISMTools.ThemedLabel()
+        Me.CheckBox6 = New DISMTools.ThemedCheckBox()
+        Me.ManualAccountPanel = New DISMTools.ThemedPanel()
+        Me.UserAccountContainerPanel = New DISMTools.ThemedPanel()
+        Me.DiscoveryAccountList = New DISMTools.ThemedPanel()
+        Me.AccountCardContainerPanel = New DISMTools.ThemedPanel()
+        Me.pnlAccountListOptions = New DISMTools.ThemedPanel()
+        Me.btnImportAccountSlots = New DISMTools.ThemedButton()
+        Me.btnExportAccountSlots = New DISMTools.ThemedButton()
+        Me.btnAddNewAccountCard = New DISMTools.ThemedButton()
+        Me.Panel4 = New DISMTools.ThemedPanel()
+        Me.CheckBox7 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox18 = New DISMTools.ThemedCheckBox()
+        Me.GroupBox1 = New DISMTools.ThemedGroupBox()
+        Me.AutoLogonSettingsPanel = New DISMTools.ThemedPanel()
+        Me.TextBox5 = New DISMTools.ThemedTextBox()
+        Me.RadioButton16 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton15 = New DISMTools.ThemedRadioButton()
+        Me.CheckBox12 = New DISMTools.ThemedCheckBox()
+        Me.FillerLabel2 = New DISMTools.ThemedLabel()
+        Me.UserAccountHeader = New DISMTools.ThemedLabel()
+        Me.FinishPanel = New DISMTools.ThemedPanel()
+        Me.Label59 = New DISMTools.ThemedLabel()
+        Me.LinkLabel7 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel6 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel4 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel3 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel2 = New DISMTools.ThemedLinkLabel()
+        Me.Label58 = New DISMTools.ThemedLabel()
+        Me.FinishHeader = New DISMTools.ThemedLabel()
+        Me.UnattendProgressPanel = New DISMTools.ThemedPanel()
+        Me.ProgressBar1 = New DISMTools.ThemedProgressBar()
+        Me.Label57 = New DISMTools.ThemedLabel()
+        Me.Label56 = New DISMTools.ThemedLabel()
+        Me.UnattendProgressHeader = New DISMTools.ThemedLabel()
+        Me.FinalReviewPanel = New DISMTools.ThemedPanel()
+        Me.Label54 = New DISMTools.ThemedLabel()
+        Me.CheckBox17 = New DISMTools.ThemedCheckBox()
+        Me.TextBox13 = New DISMTools.ThemedTextBox()
+        Me.FinalReviewHeader = New DISMTools.ThemedLabel()
+        Me.ComponentPanel = New DISMTools.ThemedPanel()
+        Me.SystemComponentPanel = New DISMTools.ThemedPanel()
+        Me.ComponentBodyPanel = New DISMTools.ThemedPanel()
+        Me.NoSpecifiedComponentsPanel = New DISMTools.ThemedPanel()
+        Me.Label65 = New DISMTools.ThemedLabel()
+        Me.Label15 = New DISMTools.ThemedLabel()
+        Me.LinkLabel5 = New DISMTools.ThemedLinkLabel()
+        Me.PictureBox4 = New DISMTools.ThemedPictureBox()
+        Me.ComponentEditorPanel = New DISMTools.ThemedPanel()
         Me.Scintilla4 = New ScintillaNET.Scintilla()
-        Me.CompConfigPanel = New System.Windows.Forms.TableLayoutPanel()
-        Me.Panel3 = New System.Windows.Forms.Panel()
-        Me.ComboBox15 = New System.Windows.Forms.ComboBox()
-        Me.Label64 = New System.Windows.Forms.Label()
-        Me.Panel2 = New System.Windows.Forms.Panel()
-        Me.ComboBox14 = New System.Windows.Forms.ComboBox()
-        Me.Label61 = New System.Windows.Forms.Label()
-        Me.ComponentSwitcherPanel = New System.Windows.Forms.Panel()
-        Me.Button10 = New System.Windows.Forms.Button()
-        Me.Button8 = New System.Windows.Forms.Button()
-        Me.Button7 = New System.Windows.Forms.Button()
-        Me.Button11 = New System.Windows.Forms.Button()
-        Me.Button9 = New System.Windows.Forms.Button()
-        Me.Button6 = New System.Windows.Forms.Button()
-        Me.Label60 = New System.Windows.Forms.Label()
-        Me.LinkLabel9 = New System.Windows.Forms.LinkLabel()
-        Me.Label52 = New System.Windows.Forms.Label()
-        Me.ComponentHeader = New System.Windows.Forms.Label()
-        Me.PostInstallPanel = New System.Windows.Forms.Panel()
-        Me.CheckBox22 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox20 = New System.Windows.Forms.CheckBox()
-        Me.ScriptEditorContainerPanel = New System.Windows.Forms.Panel()
-        Me.ScriptEditContainer = New System.Windows.Forms.Panel()
-        Me.ScriptEditorPanel = New System.Windows.Forms.Panel()
+        Me.CompConfigPanel = New DISMTools.ThemedTableLayoutPanel()
+        Me.Panel3 = New DISMTools.ThemedPanel()
+        Me.ComboBox15 = New DISMTools.ThemedComboBox()
+        Me.Label64 = New DISMTools.ThemedLabel()
+        Me.Panel2 = New DISMTools.ThemedPanel()
+        Me.ComboBox14 = New DISMTools.ThemedComboBox()
+        Me.Label61 = New DISMTools.ThemedLabel()
+        Me.ComponentSwitcherPanel = New DISMTools.ThemedPanel()
+        Me.Button10 = New DISMTools.ThemedButton()
+        Me.Button8 = New DISMTools.ThemedButton()
+        Me.Button7 = New DISMTools.ThemedButton()
+        Me.Button11 = New DISMTools.ThemedButton()
+        Me.Button9 = New DISMTools.ThemedButton()
+        Me.Button6 = New DISMTools.ThemedButton()
+        Me.Label60 = New DISMTools.ThemedLabel()
+        Me.LinkLabel9 = New DISMTools.ThemedLinkLabel()
+        Me.Label52 = New DISMTools.ThemedLabel()
+        Me.ComponentHeader = New DISMTools.ThemedLabel()
+        Me.PostInstallPanel = New DISMTools.ThemedPanel()
+        Me.CheckBox22 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox20 = New DISMTools.ThemedCheckBox()
+        Me.ScriptEditorContainerPanel = New DISMTools.ThemedPanel()
+        Me.ScriptEditContainer = New DISMTools.ThemedPanel()
+        Me.ScriptEditorPanel = New DISMTools.ThemedPanel()
         Me.Scintilla3 = New ScintillaNET.Scintilla()
-        Me.Panel1 = New System.Windows.Forms.Panel()
-        Me.Button20 = New System.Windows.Forms.Button()
-        Me.Button19 = New System.Windows.Forms.Button()
-        Me.ComboBox16 = New System.Windows.Forms.ComboBox()
-        Me.Label67 = New System.Windows.Forms.Label()
-        Me.Button4 = New System.Windows.Forms.Button()
-        Me.NoSpecifiedScriptsPanel = New System.Windows.Forms.Panel()
-        Me.Label68 = New System.Windows.Forms.Label()
-        Me.PictureBox5 = New System.Windows.Forms.PictureBox()
-        Me.Panel5 = New System.Windows.Forms.Panel()
-        Me.Button23 = New System.Windows.Forms.Button()
-        Me.Button13 = New System.Windows.Forms.Button()
-        Me.Button14 = New System.Windows.Forms.Button()
-        Me.Button15 = New System.Windows.Forms.Button()
-        Me.Button16 = New System.Windows.Forms.Button()
-        Me.Button17 = New System.Windows.Forms.Button()
-        Me.Button18 = New System.Windows.Forms.Button()
-        Me.Label66 = New System.Windows.Forms.Label()
-        Me.ScriptStagePanel = New System.Windows.Forms.Panel()
-        Me.FlowLayoutPanel1 = New System.Windows.Forms.FlowLayoutPanel()
-        Me.StageEditorDescriptionLabel = New System.Windows.Forms.Label()
-        Me.StageLink1 = New System.Windows.Forms.LinkLabel()
-        Me.StageLink2 = New System.Windows.Forms.LinkLabel()
-        Me.StageLink3 = New System.Windows.Forms.LinkLabel()
-        Me.Label51 = New System.Windows.Forms.Label()
-        Me.PostInstallHeader = New System.Windows.Forms.Label()
-        Me.SystemTelemetryPanel = New System.Windows.Forms.Panel()
-        Me.TelemetryOptionsPanel = New System.Windows.Forms.Panel()
-        Me.RadioButton27 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton26 = New System.Windows.Forms.RadioButton()
-        Me.CheckBox16 = New System.Windows.Forms.CheckBox()
-        Me.SystemTelemetryHeader = New System.Windows.Forms.Label()
-        Me.NetworkConnectionPanel = New System.Windows.Forms.Panel()
-        Me.ManualNetworkConfigPanel = New System.Windows.Forms.FlowLayoutPanel()
-        Me.RadioButton25 = New System.Windows.Forms.RadioButton()
-        Me.WirelessNetworkSettingsPanel = New System.Windows.Forms.Panel()
-        Me.LinkLabel8 = New System.Windows.Forms.LinkLabel()
-        Me.ComboBox13 = New System.Windows.Forms.ComboBox()
-        Me.TextBox10 = New System.Windows.Forms.TextBox()
-        Me.TextBox7 = New System.Windows.Forms.TextBox()
-        Me.CheckBox15 = New System.Windows.Forms.CheckBox()
-        Me.Label49 = New System.Windows.Forms.Label()
-        Me.Label48 = New System.Windows.Forms.Label()
-        Me.Label50 = New System.Windows.Forms.Label()
-        Me.Label47 = New System.Windows.Forms.Label()
-        Me.RadioButton30 = New System.Windows.Forms.RadioButton()
-        Me.Label55 = New System.Windows.Forms.Label()
-        Me.Label53 = New System.Windows.Forms.Label()
-        Me.CheckBox14 = New System.Windows.Forms.CheckBox()
-        Me.NetworkConnectionHeader = New System.Windows.Forms.Label()
-        Me.VirtualMachinePanel = New System.Windows.Forms.Panel()
-        Me.VMProviderPanel = New System.Windows.Forms.Panel()
-        Me.Label46 = New System.Windows.Forms.Label()
-        Me.ComboBox8 = New System.Windows.Forms.ComboBox()
-        Me.Label45 = New System.Windows.Forms.Label()
-        Me.RadioButton24 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton23 = New System.Windows.Forms.RadioButton()
-        Me.VirtualMachineHeader = New System.Windows.Forms.Label()
-        Me.AccountLockoutPanel = New System.Windows.Forms.Panel()
-        Me.Label44 = New System.Windows.Forms.Label()
-        Me.EnabledAccountLockoutPanel = New System.Windows.Forms.Panel()
-        Me.AccountLockoutParametersPanel = New System.Windows.Forms.Panel()
-        Me.Label41 = New System.Windows.Forms.Label()
-        Me.Label43 = New System.Windows.Forms.Label()
-        Me.NumericUpDown8 = New System.Windows.Forms.NumericUpDown()
-        Me.Label40 = New System.Windows.Forms.Label()
-        Me.NumericUpDown6 = New System.Windows.Forms.NumericUpDown()
-        Me.Label42 = New System.Windows.Forms.Label()
-        Me.NumericUpDown7 = New System.Windows.Forms.NumericUpDown()
-        Me.RadioButton22 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton21 = New System.Windows.Forms.RadioButton()
-        Me.CheckBox13 = New System.Windows.Forms.CheckBox()
-        Me.AccountLockdownHeader = New System.Windows.Forms.Label()
-        Me.PWExpirationPanel = New System.Windows.Forms.Panel()
-        Me.AutoExpirationPanel = New System.Windows.Forms.Panel()
-        Me.TimedExpirationPanel = New System.Windows.Forms.Panel()
-        Me.Label39 = New System.Windows.Forms.Label()
-        Me.NumericUpDown5 = New System.Windows.Forms.NumericUpDown()
-        Me.RadioButton20 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton19 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton18 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton17 = New System.Windows.Forms.RadioButton()
-        Me.PWExpirationHeader = New System.Windows.Forms.Label()
-        Me.ProductKeyPanel = New System.Windows.Forms.Panel()
-        Me.CheckBox21 = New System.Windows.Forms.CheckBox()
-        Me.ManualProductKeyOptionsPanel = New System.Windows.Forms.Panel()
-        Me.ManualKeyPanel = New System.Windows.Forms.Panel()
-        Me.KeyVerifyWarningPanel = New System.Windows.Forms.Panel()
-        Me.Label32 = New System.Windows.Forms.Label()
-        Me.Label31 = New System.Windows.Forms.Label()
-        Me.Label33 = New System.Windows.Forms.Label()
-        Me.Label30 = New System.Windows.Forms.Label()
-        Me.TextBox3 = New System.Windows.Forms.TextBox()
-        Me.GenericKeyPanel = New System.Windows.Forms.Panel()
-        Me.Button21 = New System.Windows.Forms.Button()
-        Me.Button5 = New System.Windows.Forms.Button()
-        Me.Label29 = New System.Windows.Forms.Label()
-        Me.TextBox2 = New System.Windows.Forms.TextBox()
-        Me.ComboBox6 = New System.Windows.Forms.ComboBox()
-        Me.Label28 = New System.Windows.Forms.Label()
-        Me.Label27 = New System.Windows.Forms.Label()
-        Me.RadioButton14 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton13 = New System.Windows.Forms.RadioButton()
-        Me.ProductKeyHeader = New System.Windows.Forms.Label()
-        Me.DiskConfigurationPanel = New System.Windows.Forms.Panel()
-        Me.AutoDiskConfigPanel = New System.Windows.Forms.Panel()
-        Me.RESizePanel = New System.Windows.Forms.Panel()
-        Me.NumericUpDown2 = New System.Windows.Forms.NumericUpDown()
-        Me.Label23 = New System.Windows.Forms.Label()
-        Me.CheckBox5 = New System.Windows.Forms.CheckBox()
-        Me.PartTablePanel = New System.Windows.Forms.Panel()
-        Me.ESPPanel = New System.Windows.Forms.Panel()
-        Me.NumericUpDown1 = New System.Windows.Forms.NumericUpDown()
-        Me.Label22 = New System.Windows.Forms.Label()
-        Me.RadioButton8 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton7 = New System.Windows.Forms.RadioButton()
-        Me.Label21 = New System.Windows.Forms.Label()
-        Me.Label20 = New System.Windows.Forms.Label()
-        Me.CheckBox4 = New System.Windows.Forms.CheckBox()
-        Me.DiskConfigurationHeader = New System.Windows.Forms.Label()
-        Me.TimeZonePanel = New System.Windows.Forms.Panel()
-        Me.TimeZoneSettings = New System.Windows.Forms.Panel()
-        Me.CurrentTimeSelTZ = New System.Windows.Forms.Label()
-        Me.CurrentTimeUTC = New System.Windows.Forms.Label()
-        Me.Label19 = New System.Windows.Forms.Label()
-        Me.Label18 = New System.Windows.Forms.Label()
-        Me.ComboBox5 = New System.Windows.Forms.ComboBox()
-        Me.Label17 = New System.Windows.Forms.Label()
-        Me.RadioButton4 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton3 = New System.Windows.Forms.RadioButton()
-        Me.TimeZoneHeader = New System.Windows.Forms.Label()
-        Me.SysConfigPanel = New System.Windows.Forms.Panel()
-        Me.CheckedListBox1 = New System.Windows.Forms.CheckedListBox()
-        Me.CheckBox3 = New System.Windows.Forms.CheckBox()
-        Me.ComputerNamePanel = New System.Windows.Forms.Panel()
-        Me.ScriptedComputerNamePanel = New System.Windows.Forms.Panel()
-        Me.TextBox16 = New System.Windows.Forms.TextBox()
-        Me.RadioButton29 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton28 = New System.Windows.Forms.RadioButton()
-        Me.ManualComputerNamePanel = New System.Windows.Forms.Panel()
-        Me.Button3 = New System.Windows.Forms.Button()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
-        Me.Label16 = New System.Windows.Forms.Label()
-        Me.Label63 = New System.Windows.Forms.Label()
-        Me.WinSVSettingsPanel = New System.Windows.Forms.Panel()
-        Me.Label14 = New System.Windows.Forms.Label()
-        Me.CheckBox2 = New System.Windows.Forms.CheckBox()
-        Me.CheckBox1 = New System.Windows.Forms.CheckBox()
-        Me.Label13 = New System.Windows.Forms.Label()
-        Me.Label12 = New System.Windows.Forms.Label()
-        Me.Label11 = New System.Windows.Forms.Label()
-        Me.SysConfigHeader = New System.Windows.Forms.Label()
-        Me.RegionalSettingsPanel = New System.Windows.Forms.Panel()
-        Me.Label10 = New System.Windows.Forms.Label()
-        Me.RegionalSettings = New System.Windows.Forms.Panel()
-        Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Label6 = New System.Windows.Forms.Label()
-        Me.Label7 = New System.Windows.Forms.Label()
-        Me.ComboBox4 = New System.Windows.Forms.ComboBox()
-        Me.Label9 = New System.Windows.Forms.Label()
-        Me.ComboBox3 = New System.Windows.Forms.ComboBox()
-        Me.Label8 = New System.Windows.Forms.Label()
-        Me.ComboBox2 = New System.Windows.Forms.ComboBox()
-        Me.ComboBox1 = New System.Windows.Forms.ComboBox()
-        Me.Button22 = New System.Windows.Forms.Button()
-        Me.Button1 = New System.Windows.Forms.Button()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.RegionalSettingsHeader = New System.Windows.Forms.Label()
-        Me.WelcomePanel = New System.Windows.Forms.Panel()
-        Me.LinkLabel10 = New System.Windows.Forms.LinkLabel()
-        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
-        Me.WelcomeHeader = New System.Windows.Forms.Label()
-        Me.WelcomeDesc = New System.Windows.Forms.Label()
-        Me.Label5 = New System.Windows.Forms.Label()
-        Me.EditorPanelContainer = New System.Windows.Forms.Panel()
+        Me.Panel1 = New DISMTools.ThemedPanel()
+        Me.Button20 = New DISMTools.ThemedButton()
+        Me.Button19 = New DISMTools.ThemedButton()
+        Me.ComboBox16 = New DISMTools.ThemedComboBox()
+        Me.Label67 = New DISMTools.ThemedLabel()
+        Me.Button4 = New DISMTools.ThemedButton()
+        Me.NoSpecifiedScriptsPanel = New DISMTools.ThemedPanel()
+        Me.Label68 = New DISMTools.ThemedLabel()
+        Me.PictureBox5 = New DISMTools.ThemedPictureBox()
+        Me.Panel5 = New DISMTools.ThemedPanel()
+        Me.Button23 = New DISMTools.ThemedButton()
+        Me.Button13 = New DISMTools.ThemedButton()
+        Me.Button14 = New DISMTools.ThemedButton()
+        Me.Button15 = New DISMTools.ThemedButton()
+        Me.Button16 = New DISMTools.ThemedButton()
+        Me.Button17 = New DISMTools.ThemedButton()
+        Me.Button18 = New DISMTools.ThemedButton()
+        Me.Label66 = New DISMTools.ThemedLabel()
+        Me.ScriptStagePanel = New DISMTools.ThemedPanel()
+        Me.FlowLayoutPanel1 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.StageEditorDescriptionLabel = New DISMTools.ThemedLabel()
+        Me.StageLink1 = New DISMTools.ThemedLinkLabel()
+        Me.StageLink2 = New DISMTools.ThemedLinkLabel()
+        Me.StageLink3 = New DISMTools.ThemedLinkLabel()
+        Me.Label51 = New DISMTools.ThemedLabel()
+        Me.PostInstallHeader = New DISMTools.ThemedLabel()
+        Me.SystemTelemetryPanel = New DISMTools.ThemedPanel()
+        Me.TelemetryOptionsPanel = New DISMTools.ThemedPanel()
+        Me.RadioButton27 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton26 = New DISMTools.ThemedRadioButton()
+        Me.CheckBox16 = New DISMTools.ThemedCheckBox()
+        Me.SystemTelemetryHeader = New DISMTools.ThemedLabel()
+        Me.NetworkConnectionPanel = New DISMTools.ThemedPanel()
+        Me.ManualNetworkConfigPanel = New DISMTools.ThemedFlowLayoutPanel()
+        Me.RadioButton25 = New DISMTools.ThemedRadioButton()
+        Me.WirelessNetworkSettingsPanel = New DISMTools.ThemedPanel()
+        Me.LinkLabel8 = New DISMTools.ThemedLinkLabel()
+        Me.ComboBox13 = New DISMTools.ThemedComboBox()
+        Me.TextBox10 = New DISMTools.ThemedTextBox()
+        Me.TextBox7 = New DISMTools.ThemedTextBox()
+        Me.CheckBox15 = New DISMTools.ThemedCheckBox()
+        Me.Label49 = New DISMTools.ThemedLabel()
+        Me.Label48 = New DISMTools.ThemedLabel()
+        Me.Label50 = New DISMTools.ThemedLabel()
+        Me.Label47 = New DISMTools.ThemedLabel()
+        Me.RadioButton30 = New DISMTools.ThemedRadioButton()
+        Me.Label55 = New DISMTools.ThemedLabel()
+        Me.Label53 = New DISMTools.ThemedLabel()
+        Me.CheckBox14 = New DISMTools.ThemedCheckBox()
+        Me.NetworkConnectionHeader = New DISMTools.ThemedLabel()
+        Me.VirtualMachinePanel = New DISMTools.ThemedPanel()
+        Me.VMProviderPanel = New DISMTools.ThemedPanel()
+        Me.Label46 = New DISMTools.ThemedLabel()
+        Me.ComboBox8 = New DISMTools.ThemedComboBox()
+        Me.Label45 = New DISMTools.ThemedLabel()
+        Me.RadioButton24 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton23 = New DISMTools.ThemedRadioButton()
+        Me.VirtualMachineHeader = New DISMTools.ThemedLabel()
+        Me.AccountLockoutPanel = New DISMTools.ThemedPanel()
+        Me.Label44 = New DISMTools.ThemedLabel()
+        Me.EnabledAccountLockoutPanel = New DISMTools.ThemedPanel()
+        Me.AccountLockoutParametersPanel = New DISMTools.ThemedPanel()
+        Me.Label41 = New DISMTools.ThemedLabel()
+        Me.Label43 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown8 = New DISMTools.ThemedNumericUpDown()
+        Me.Label40 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown6 = New DISMTools.ThemedNumericUpDown()
+        Me.Label42 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown7 = New DISMTools.ThemedNumericUpDown()
+        Me.RadioButton22 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton21 = New DISMTools.ThemedRadioButton()
+        Me.CheckBox13 = New DISMTools.ThemedCheckBox()
+        Me.AccountLockdownHeader = New DISMTools.ThemedLabel()
+        Me.PWExpirationPanel = New DISMTools.ThemedPanel()
+        Me.AutoExpirationPanel = New DISMTools.ThemedPanel()
+        Me.TimedExpirationPanel = New DISMTools.ThemedPanel()
+        Me.Label39 = New DISMTools.ThemedLabel()
+        Me.NumericUpDown5 = New DISMTools.ThemedNumericUpDown()
+        Me.RadioButton20 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton19 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton18 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton17 = New DISMTools.ThemedRadioButton()
+        Me.PWExpirationHeader = New DISMTools.ThemedLabel()
+        Me.ProductKeyPanel = New DISMTools.ThemedPanel()
+        Me.CheckBox21 = New DISMTools.ThemedCheckBox()
+        Me.ManualProductKeyOptionsPanel = New DISMTools.ThemedPanel()
+        Me.ManualKeyPanel = New DISMTools.ThemedPanel()
+        Me.KeyVerifyWarningPanel = New DISMTools.ThemedPanel()
+        Me.Label32 = New DISMTools.ThemedLabel()
+        Me.Label31 = New DISMTools.ThemedLabel()
+        Me.Label33 = New DISMTools.ThemedLabel()
+        Me.Label30 = New DISMTools.ThemedLabel()
+        Me.TextBox3 = New DISMTools.ThemedTextBox()
+        Me.GenericKeyPanel = New DISMTools.ThemedPanel()
+        Me.Button21 = New DISMTools.ThemedButton()
+        Me.Button5 = New DISMTools.ThemedButton()
+        Me.Label29 = New DISMTools.ThemedLabel()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
+        Me.ComboBox6 = New DISMTools.ThemedComboBox()
+        Me.Label28 = New DISMTools.ThemedLabel()
+        Me.Label27 = New DISMTools.ThemedLabel()
+        Me.RadioButton14 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton13 = New DISMTools.ThemedRadioButton()
+        Me.ProductKeyHeader = New DISMTools.ThemedLabel()
+        Me.DiskConfigurationPanel = New DISMTools.ThemedPanel()
+        Me.AutoDiskConfigPanel = New DISMTools.ThemedPanel()
+        Me.RESizePanel = New DISMTools.ThemedPanel()
+        Me.NumericUpDown2 = New DISMTools.ThemedNumericUpDown()
+        Me.Label23 = New DISMTools.ThemedLabel()
+        Me.CheckBox5 = New DISMTools.ThemedCheckBox()
+        Me.PartTablePanel = New DISMTools.ThemedPanel()
+        Me.ESPPanel = New DISMTools.ThemedPanel()
+        Me.NumericUpDown1 = New DISMTools.ThemedNumericUpDown()
+        Me.Label22 = New DISMTools.ThemedLabel()
+        Me.RadioButton8 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton7 = New DISMTools.ThemedRadioButton()
+        Me.Label21 = New DISMTools.ThemedLabel()
+        Me.Label20 = New DISMTools.ThemedLabel()
+        Me.CheckBox4 = New DISMTools.ThemedCheckBox()
+        Me.DiskConfigurationHeader = New DISMTools.ThemedLabel()
+        Me.TimeZonePanel = New DISMTools.ThemedPanel()
+        Me.TimeZoneSettings = New DISMTools.ThemedPanel()
+        Me.CurrentTimeSelTZ = New DISMTools.ThemedLabel()
+        Me.CurrentTimeUTC = New DISMTools.ThemedLabel()
+        Me.Label19 = New DISMTools.ThemedLabel()
+        Me.Label18 = New DISMTools.ThemedLabel()
+        Me.ComboBox5 = New DISMTools.ThemedComboBox()
+        Me.Label17 = New DISMTools.ThemedLabel()
+        Me.RadioButton4 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton3 = New DISMTools.ThemedRadioButton()
+        Me.TimeZoneHeader = New DISMTools.ThemedLabel()
+        Me.SysConfigPanel = New DISMTools.ThemedPanel()
+        Me.CheckedListBox1 = New DISMTools.ThemedCheckedListBox()
+        Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.ComputerNamePanel = New DISMTools.ThemedPanel()
+        Me.ScriptedComputerNamePanel = New DISMTools.ThemedPanel()
+        Me.TextBox16 = New DISMTools.ThemedTextBox()
+        Me.RadioButton29 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton28 = New DISMTools.ThemedRadioButton()
+        Me.ManualComputerNamePanel = New DISMTools.ThemedPanel()
+        Me.Button3 = New DISMTools.ThemedButton()
+        Me.TextBox1 = New DISMTools.ThemedTextBox()
+        Me.Label16 = New DISMTools.ThemedLabel()
+        Me.Label63 = New DISMTools.ThemedLabel()
+        Me.WinSVSettingsPanel = New DISMTools.ThemedPanel()
+        Me.Label14 = New DISMTools.ThemedLabel()
+        Me.CheckBox2 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox1 = New DISMTools.ThemedCheckBox()
+        Me.Label13 = New DISMTools.ThemedLabel()
+        Me.Label12 = New DISMTools.ThemedLabel()
+        Me.Label11 = New DISMTools.ThemedLabel()
+        Me.SysConfigHeader = New DISMTools.ThemedLabel()
+        Me.RegionalSettingsPanel = New DISMTools.ThemedPanel()
+        Me.Label10 = New DISMTools.ThemedLabel()
+        Me.RegionalSettings = New DISMTools.ThemedPanel()
+        Me.TableLayoutPanel2 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Label6 = New DISMTools.ThemedLabel()
+        Me.Label7 = New DISMTools.ThemedLabel()
+        Me.ComboBox4 = New DISMTools.ThemedComboBox()
+        Me.Label9 = New DISMTools.ThemedLabel()
+        Me.ComboBox3 = New DISMTools.ThemedComboBox()
+        Me.Label8 = New DISMTools.ThemedLabel()
+        Me.ComboBox2 = New DISMTools.ThemedComboBox()
+        Me.ComboBox1 = New DISMTools.ThemedComboBox()
+        Me.Button22 = New DISMTools.ThemedButton()
+        Me.Button1 = New DISMTools.ThemedButton()
+        Me.RadioButton2 = New DISMTools.ThemedRadioButton()
+        Me.RadioButton1 = New DISMTools.ThemedRadioButton()
+        Me.RegionalSettingsHeader = New DISMTools.ThemedLabel()
+        Me.WelcomePanel = New DISMTools.ThemedPanel()
+        Me.LinkLabel10 = New DISMTools.ThemedLinkLabel()
+        Me.LinkLabel1 = New DISMTools.ThemedLinkLabel()
+        Me.WelcomeHeader = New DISMTools.ThemedLabel()
+        Me.WelcomeDesc = New DISMTools.ThemedLabel()
+        Me.Label5 = New DISMTools.ThemedLabel()
+        Me.EditorPanelContainer = New DISMTools.ThemedPanel()
         Me.Scintilla1 = New ScintillaNET.Scintilla()
         Me.DarkToolStrip1 = New DarkUI.Controls.DarkToolStrip()
         Me.ToolStripButton2 = New System.Windows.Forms.ToolStripButton()
@@ -301,18 +301,18 @@ Partial Class NewUnattendWiz
         Me.ToolStripSeparator6 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripButton6 = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripButton1 = New System.Windows.Forms.ToolStripButton()
-        Me.HeaderPanel = New System.Windows.Forms.Panel()
-        Me.Label4 = New System.Windows.Forms.Label()
-        Me.Label3 = New System.Windows.Forms.Label()
-        Me.PictureBox3 = New System.Windows.Forms.PictureBox()
-        Me.FooterContainer = New System.Windows.Forms.Panel()
-        Me.ExpressPanelFooter = New System.Windows.Forms.Panel()
-        Me.Button12 = New System.Windows.Forms.Button()
-        Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
-        Me.Back_Button = New System.Windows.Forms.Button()
-        Me.Next_Button = New System.Windows.Forms.Button()
-        Me.Cancel_Button = New System.Windows.Forms.Button()
-        Me.Help_Button = New System.Windows.Forms.Button()
+        Me.HeaderPanel = New DISMTools.ThemedPanel()
+        Me.Label4 = New DISMTools.ThemedLabel()
+        Me.Label3 = New DISMTools.ThemedLabel()
+        Me.PictureBox3 = New DISMTools.ThemedPictureBox()
+        Me.FooterContainer = New DISMTools.ThemedPanel()
+        Me.ExpressPanelFooter = New DISMTools.ThemedPanel()
+        Me.Button12 = New DISMTools.ThemedButton()
+        Me.TableLayoutPanel1 = New DISMTools.ThemedTableLayoutPanel()
+        Me.Back_Button = New DISMTools.ThemedButton()
+        Me.Next_Button = New DISMTools.ThemedButton()
+        Me.Cancel_Button = New DISMTools.ThemedButton()
+        Me.Help_Button = New DISMTools.ThemedButton()
         Me.TimeZonePageTimer = New System.Windows.Forms.Timer(Me.components)
         Me.UnattendGeneratorBW = New System.ComponentModel.BackgroundWorker()
         Me.SaveFileDialog1 = New System.Windows.Forms.SaveFileDialog()
@@ -1185,6 +1185,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox15.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox15.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox15.FormattingEnabled = True
         Me.ComboBox15.Location = New System.Drawing.Point(57, 2)
         Me.ComboBox15.Name = "ComboBox15"
@@ -1214,6 +1215,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox14.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox14.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox14.FormattingEnabled = True
         Me.ComboBox14.Location = New System.Drawing.Point(121, 2)
         Me.ComboBox14.Name = "ComboBox14"
@@ -1474,6 +1476,7 @@ Partial Class NewUnattendWiz
         '
         'ComboBox16
         '
+        Me.ComboBox16.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox16.FormattingEnabled = True
         Me.ComboBox16.Items.AddRange(New Object() {"PowerShell", "Batch", "VBScript"})
         Me.ComboBox16.Location = New System.Drawing.Point(89, 5)
@@ -1875,6 +1878,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox13.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox13.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox13.FormattingEnabled = True
         Me.ComboBox13.Items.AddRange(New Object() {"Open (least secure)", "WPA2-PSK", "WPA3-SAE"})
         Me.ComboBox13.Location = New System.Drawing.Point(277, 66)
@@ -2044,6 +2048,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox8.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox8.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox8.FormattingEnabled = True
         Me.ComboBox8.Items.AddRange(New Object() {"VirtualBox Guest Additions", "VMware Tools", "VirtIO Guest Tools", "Parallels Tools"})
         Me.ComboBox8.Location = New System.Drawing.Point(162, 19)
@@ -2539,6 +2544,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox6.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox6.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox6.FormattingEnabled = True
         Me.ComboBox6.Items.AddRange(New Object() {"Education", "Education N", "Home", "Home N", "Home Single Language", "Pro", "Pro Education", "Pro Education N", "Pro for Workstations", "Pro N", "Pro N for Workstations", "Enterprise", "Enterprise N"})
         Me.ComboBox6.Location = New System.Drawing.Point(262, 8)
@@ -2844,6 +2850,7 @@ Partial Class NewUnattendWiz
         '
         Me.ComboBox5.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox5.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox5.FormattingEnabled = True
         Me.ComboBox5.Location = New System.Drawing.Point(99, 16)
         Me.ComboBox5.Name = "ComboBox5"
@@ -3216,6 +3223,7 @@ Partial Class NewUnattendWiz
         'ComboBox4
         '
         Me.ComboBox4.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox4.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox4.FormattingEnabled = True
         Me.ComboBox4.Location = New System.Drawing.Point(234, 81)
         Me.ComboBox4.Name = "ComboBox4"
@@ -3238,6 +3246,7 @@ Partial Class NewUnattendWiz
         '
         Me.TableLayoutPanel2.SetColumnSpan(Me.ComboBox3, 2)
         Me.ComboBox3.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox3.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox3.FormattingEnabled = True
         Me.ComboBox3.Location = New System.Drawing.Point(234, 55)
         Me.ComboBox3.Name = "ComboBox3"
@@ -3260,6 +3269,7 @@ Partial Class NewUnattendWiz
         '
         Me.TableLayoutPanel2.SetColumnSpan(Me.ComboBox2, 2)
         Me.ComboBox2.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox2.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox2.FormattingEnabled = True
         Me.ComboBox2.Location = New System.Drawing.Point(234, 29)
         Me.ComboBox2.Name = "ComboBox2"
@@ -3271,6 +3281,7 @@ Partial Class NewUnattendWiz
         '
         Me.TableLayoutPanel2.SetColumnSpan(Me.ComboBox1, 2)
         Me.ComboBox1.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.ComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Location = New System.Drawing.Point(234, 3)
         Me.ComboBox1.Name = "ComboBox1"
@@ -4031,27 +4042,27 @@ Partial Class NewUnattendWiz
         Me.ResumeLayout(false)
 
 End Sub
-    Friend WithEvents SidePanel As System.Windows.Forms.Panel
-    Friend WithEvents EditorPanelTrigger As System.Windows.Forms.Panel
-    Friend WithEvents ExpressPanelTrigger As System.Windows.Forms.Panel
-    Friend WithEvents ExpressPanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents EditorPanelContainer As System.Windows.Forms.Panel
-    Friend WithEvents ExpressModeSteps As System.Windows.Forms.Panel
-    Friend WithEvents PictureBox2 As System.Windows.Forms.PictureBox
-    Friend WithEvents PictureBox1 As System.Windows.Forms.PictureBox
-    Friend WithEvents HeaderPanel As System.Windows.Forms.Panel
-    Friend WithEvents FooterContainer As System.Windows.Forms.Panel
-    Friend WithEvents ExpressPanelFooter As System.Windows.Forms.Panel
-    Friend WithEvents Label2 As System.Windows.Forms.Label
-    Friend WithEvents Label1 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox3 As System.Windows.Forms.PictureBox
-    Friend WithEvents Label4 As System.Windows.Forms.Label
-    Friend WithEvents Label3 As System.Windows.Forms.Label
-    Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Back_Button As System.Windows.Forms.Button
-    Friend WithEvents Next_Button As System.Windows.Forms.Button
-    Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Help_Button As System.Windows.Forms.Button
+    Friend WithEvents SidePanel As DISMTools.ThemedPanel
+    Friend WithEvents EditorPanelTrigger As DISMTools.ThemedPanel
+    Friend WithEvents ExpressPanelTrigger As DISMTools.ThemedPanel
+    Friend WithEvents ExpressPanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents EditorPanelContainer As DISMTools.ThemedPanel
+    Friend WithEvents ExpressModeSteps As DISMTools.ThemedPanel
+    Friend WithEvents PictureBox2 As DISMTools.ThemedPictureBox
+    Friend WithEvents PictureBox1 As DISMTools.ThemedPictureBox
+    Friend WithEvents HeaderPanel As DISMTools.ThemedPanel
+    Friend WithEvents FooterContainer As DISMTools.ThemedPanel
+    Friend WithEvents ExpressPanelFooter As DISMTools.ThemedPanel
+    Friend WithEvents Label2 As DISMTools.ThemedLabel
+    Friend WithEvents Label1 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox3 As DISMTools.ThemedPictureBox
+    Friend WithEvents Label4 As DISMTools.ThemedLabel
+    Friend WithEvents Label3 As DISMTools.ThemedLabel
+    Friend WithEvents TableLayoutPanel1 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Back_Button As DISMTools.ThemedButton
+    Friend WithEvents Next_Button As DISMTools.ThemedButton
+    Friend WithEvents Cancel_Button As DISMTools.ThemedButton
+    Friend WithEvents Help_Button As DISMTools.ThemedButton
     Friend WithEvents Scintilla1 As ScintillaNET.Scintilla
     Friend WithEvents DarkToolStrip1 As DarkUI.Controls.DarkToolStrip
     Friend WithEvents ToolStripButton2 As System.Windows.Forms.ToolStripButton
@@ -4064,262 +4075,262 @@ End Sub
     Friend WithEvents ToolStripButton5 As System.Windows.Forms.ToolStripButton
     Friend WithEvents ToolStripSeparator6 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents ToolStripButton6 As System.Windows.Forms.ToolStripButton
-    Friend WithEvents ExperimentalPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label5 As System.Windows.Forms.Label
-    Friend WithEvents StepsContainer As System.Windows.Forms.Panel
-    Friend WithEvents RegionalSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label10 As System.Windows.Forms.Label
-    Friend WithEvents RegionalSettings As System.Windows.Forms.Panel
-    Friend WithEvents Button1 As System.Windows.Forms.Button
-    Friend WithEvents Label9 As System.Windows.Forms.Label
-    Friend WithEvents Label8 As System.Windows.Forms.Label
-    Friend WithEvents Label7 As System.Windows.Forms.Label
-    Friend WithEvents Label6 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox4 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox3 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox2 As System.Windows.Forms.ComboBox
-    Friend WithEvents ComboBox1 As System.Windows.Forms.ComboBox
-    Friend WithEvents RadioButton2 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton1 As System.Windows.Forms.RadioButton
-    Friend WithEvents RegionalSettingsHeader As System.Windows.Forms.Label
-    Friend WithEvents WelcomePanel As System.Windows.Forms.Panel
-    Friend WithEvents WelcomeDesc As System.Windows.Forms.Label
-    Friend WithEvents SysConfigPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox3 As System.Windows.Forms.CheckBox
-    Friend WithEvents ComputerNamePanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
-    Friend WithEvents Label16 As System.Windows.Forms.Label
-    Friend WithEvents WinSVSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label14 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox2 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox1 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label13 As System.Windows.Forms.Label
-    Friend WithEvents Label12 As System.Windows.Forms.Label
-    Friend WithEvents Label11 As System.Windows.Forms.Label
-    Friend WithEvents SysConfigHeader As System.Windows.Forms.Label
-    Friend WithEvents TimeZonePanel As System.Windows.Forms.Panel
-    Friend WithEvents TimeZoneSettings As System.Windows.Forms.Panel
-    Friend WithEvents RadioButton4 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton3 As System.Windows.Forms.RadioButton
-    Friend WithEvents TimeZoneHeader As System.Windows.Forms.Label
-    Friend WithEvents CurrentTimeSelTZ As System.Windows.Forms.Label
-    Friend WithEvents CurrentTimeUTC As System.Windows.Forms.Label
-    Friend WithEvents Label19 As System.Windows.Forms.Label
-    Friend WithEvents Label18 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox5 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label17 As System.Windows.Forms.Label
+    Friend WithEvents ExperimentalPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label5 As DISMTools.ThemedLabel
+    Friend WithEvents StepsContainer As DISMTools.ThemedPanel
+    Friend WithEvents RegionalSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label10 As DISMTools.ThemedLabel
+    Friend WithEvents RegionalSettings As DISMTools.ThemedPanel
+    Friend WithEvents Button1 As DISMTools.ThemedButton
+    Friend WithEvents Label9 As DISMTools.ThemedLabel
+    Friend WithEvents Label8 As DISMTools.ThemedLabel
+    Friend WithEvents Label7 As DISMTools.ThemedLabel
+    Friend WithEvents Label6 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox4 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox3 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox2 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox1 As DISMTools.ThemedComboBox
+    Friend WithEvents RadioButton2 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton1 As DISMTools.ThemedRadioButton
+    Friend WithEvents RegionalSettingsHeader As DISMTools.ThemedLabel
+    Friend WithEvents WelcomePanel As DISMTools.ThemedPanel
+    Friend WithEvents WelcomeDesc As DISMTools.ThemedLabel
+    Friend WithEvents SysConfigPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox3 As DISMTools.ThemedCheckBox
+    Friend WithEvents ComputerNamePanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox1 As DISMTools.ThemedTextBox
+    Friend WithEvents Label16 As DISMTools.ThemedLabel
+    Friend WithEvents WinSVSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label14 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox2 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox1 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label13 As DISMTools.ThemedLabel
+    Friend WithEvents Label12 As DISMTools.ThemedLabel
+    Friend WithEvents Label11 As DISMTools.ThemedLabel
+    Friend WithEvents SysConfigHeader As DISMTools.ThemedLabel
+    Friend WithEvents TimeZonePanel As DISMTools.ThemedPanel
+    Friend WithEvents TimeZoneSettings As DISMTools.ThemedPanel
+    Friend WithEvents RadioButton4 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton3 As DISMTools.ThemedRadioButton
+    Friend WithEvents TimeZoneHeader As DISMTools.ThemedLabel
+    Friend WithEvents CurrentTimeSelTZ As DISMTools.ThemedLabel
+    Friend WithEvents CurrentTimeUTC As DISMTools.ThemedLabel
+    Friend WithEvents Label19 As DISMTools.ThemedLabel
+    Friend WithEvents Label18 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox5 As DISMTools.ThemedComboBox
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
     Friend WithEvents TimeZonePageTimer As System.Windows.Forms.Timer
-    Friend WithEvents DiskConfigurationPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label20 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox4 As System.Windows.Forms.CheckBox
-    Friend WithEvents DiskConfigurationHeader As System.Windows.Forms.Label
-    Friend WithEvents AutoDiskConfigPanel As System.Windows.Forms.Panel
-    Friend WithEvents RESizePanel As System.Windows.Forms.Panel
-    Friend WithEvents NumericUpDown2 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label23 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox5 As System.Windows.Forms.CheckBox
-    Friend WithEvents PartTablePanel As System.Windows.Forms.Panel
-    Friend WithEvents ESPPanel As System.Windows.Forms.Panel
-    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label22 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton8 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton7 As System.Windows.Forms.RadioButton
-    Friend WithEvents Label21 As System.Windows.Forms.Label
-    Friend WithEvents ProductKeyPanel As System.Windows.Forms.Panel
-    Friend WithEvents RadioButton13 As System.Windows.Forms.RadioButton
-    Friend WithEvents ProductKeyHeader As System.Windows.Forms.Label
-    Friend WithEvents ManualKeyPanel As System.Windows.Forms.Panel
-    Friend WithEvents KeyVerifyWarningPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label32 As System.Windows.Forms.Label
-    Friend WithEvents Label31 As System.Windows.Forms.Label
-    Friend WithEvents Label33 As System.Windows.Forms.Label
-    Friend WithEvents Label30 As System.Windows.Forms.Label
-    Friend WithEvents TextBox3 As System.Windows.Forms.TextBox
-    Friend WithEvents GenericKeyPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label29 As System.Windows.Forms.Label
-    Friend WithEvents TextBox2 As System.Windows.Forms.TextBox
-    Friend WithEvents ComboBox6 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label28 As System.Windows.Forms.Label
-    Friend WithEvents Label27 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton14 As System.Windows.Forms.RadioButton
-    Friend WithEvents UserAccountPanel As System.Windows.Forms.Panel
-    Friend WithEvents UserAccountHeader As System.Windows.Forms.Label
-    Friend WithEvents Label34 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox6 As System.Windows.Forms.CheckBox
-    Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
-    Friend WithEvents AutoLogonSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox5 As System.Windows.Forms.TextBox
-    Friend WithEvents RadioButton16 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton15 As System.Windows.Forms.RadioButton
-    Friend WithEvents CheckBox12 As System.Windows.Forms.CheckBox
-    Friend WithEvents PWExpirationPanel As System.Windows.Forms.Panel
-    Friend WithEvents FillerLabel2 As System.Windows.Forms.Label
-    Friend WithEvents AutoExpirationPanel As System.Windows.Forms.Panel
-    Friend WithEvents TimedExpirationPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label39 As System.Windows.Forms.Label
-    Friend WithEvents NumericUpDown5 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents RadioButton20 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton19 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton18 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton17 As System.Windows.Forms.RadioButton
-    Friend WithEvents PWExpirationHeader As System.Windows.Forms.Label
-    Friend WithEvents AccountLockoutPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label44 As System.Windows.Forms.Label
-    Friend WithEvents EnabledAccountLockoutPanel As System.Windows.Forms.Panel
-    Friend WithEvents AccountLockoutParametersPanel As System.Windows.Forms.Panel
-    Friend WithEvents NumericUpDown8 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents NumericUpDown7 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents NumericUpDown6 As System.Windows.Forms.NumericUpDown
-    Friend WithEvents Label43 As System.Windows.Forms.Label
-    Friend WithEvents Label42 As System.Windows.Forms.Label
-    Friend WithEvents Label41 As System.Windows.Forms.Label
-    Friend WithEvents Label40 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton22 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton21 As System.Windows.Forms.RadioButton
-    Friend WithEvents CheckBox13 As System.Windows.Forms.CheckBox
-    Friend WithEvents AccountLockdownHeader As System.Windows.Forms.Label
-    Friend WithEvents VirtualMachinePanel As System.Windows.Forms.Panel
-    Friend WithEvents VMProviderPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox8 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label45 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton24 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton23 As System.Windows.Forms.RadioButton
-    Friend WithEvents VirtualMachineHeader As System.Windows.Forms.Label
-    Friend WithEvents Label46 As System.Windows.Forms.Label
-    Friend WithEvents NetworkConnectionPanel As System.Windows.Forms.Panel
-    Friend WithEvents NetworkConnectionHeader As System.Windows.Forms.Label
-    Friend WithEvents CheckBox14 As System.Windows.Forms.CheckBox
-    Friend WithEvents ManualNetworkConfigPanel As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents RadioButton25 As System.Windows.Forms.RadioButton
-    Friend WithEvents WirelessNetworkSettingsPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox13 As System.Windows.Forms.ComboBox
-    Friend WithEvents TextBox10 As System.Windows.Forms.TextBox
-    Friend WithEvents TextBox7 As System.Windows.Forms.TextBox
-    Friend WithEvents CheckBox15 As System.Windows.Forms.CheckBox
-    Friend WithEvents Label49 As System.Windows.Forms.Label
-    Friend WithEvents Label48 As System.Windows.Forms.Label
-    Friend WithEvents Label50 As System.Windows.Forms.Label
-    Friend WithEvents Label47 As System.Windows.Forms.Label
-    Friend WithEvents RadioButton30 As System.Windows.Forms.RadioButton
-    Friend WithEvents Label53 As System.Windows.Forms.Label
-    Friend WithEvents SystemTelemetryPanel As System.Windows.Forms.Panel
-    Friend WithEvents SystemTelemetryHeader As System.Windows.Forms.Label
-    Friend WithEvents TelemetryOptionsPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox16 As System.Windows.Forms.CheckBox
-    Friend WithEvents RadioButton27 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton26 As System.Windows.Forms.RadioButton
-    Friend WithEvents FinalReviewPanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox13 As System.Windows.Forms.TextBox
-    Friend WithEvents FinalReviewHeader As System.Windows.Forms.Label
-    Friend WithEvents ComponentPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label52 As System.Windows.Forms.Label
-    Friend WithEvents ComponentHeader As System.Windows.Forms.Label
-    Friend WithEvents PostInstallPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label51 As System.Windows.Forms.Label
-    Friend WithEvents PostInstallHeader As System.Windows.Forms.Label
-    Friend WithEvents Label54 As System.Windows.Forms.Label
-    Friend WithEvents CheckBox17 As System.Windows.Forms.CheckBox
-    Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Label55 As System.Windows.Forms.Label
-    Friend WithEvents UnattendProgressPanel As System.Windows.Forms.Panel
-    Friend WithEvents ProgressBar1 As System.Windows.Forms.ProgressBar
-    Friend WithEvents Label56 As System.Windows.Forms.Label
-    Friend WithEvents UnattendProgressHeader As System.Windows.Forms.Label
+    Friend WithEvents DiskConfigurationPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label20 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox4 As DISMTools.ThemedCheckBox
+    Friend WithEvents DiskConfigurationHeader As DISMTools.ThemedLabel
+    Friend WithEvents AutoDiskConfigPanel As DISMTools.ThemedPanel
+    Friend WithEvents RESizePanel As DISMTools.ThemedPanel
+    Friend WithEvents NumericUpDown2 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label23 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox5 As DISMTools.ThemedCheckBox
+    Friend WithEvents PartTablePanel As DISMTools.ThemedPanel
+    Friend WithEvents ESPPanel As DISMTools.ThemedPanel
+    Friend WithEvents NumericUpDown1 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label22 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton8 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton7 As DISMTools.ThemedRadioButton
+    Friend WithEvents Label21 As DISMTools.ThemedLabel
+    Friend WithEvents ProductKeyPanel As DISMTools.ThemedPanel
+    Friend WithEvents RadioButton13 As DISMTools.ThemedRadioButton
+    Friend WithEvents ProductKeyHeader As DISMTools.ThemedLabel
+    Friend WithEvents ManualKeyPanel As DISMTools.ThemedPanel
+    Friend WithEvents KeyVerifyWarningPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label32 As DISMTools.ThemedLabel
+    Friend WithEvents Label31 As DISMTools.ThemedLabel
+    Friend WithEvents Label33 As DISMTools.ThemedLabel
+    Friend WithEvents Label30 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox3 As DISMTools.ThemedTextBox
+    Friend WithEvents GenericKeyPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label29 As DISMTools.ThemedLabel
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
+    Friend WithEvents ComboBox6 As DISMTools.ThemedComboBox
+    Friend WithEvents Label28 As DISMTools.ThemedLabel
+    Friend WithEvents Label27 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton14 As DISMTools.ThemedRadioButton
+    Friend WithEvents UserAccountPanel As DISMTools.ThemedPanel
+    Friend WithEvents UserAccountHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label34 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox6 As DISMTools.ThemedCheckBox
+    Friend WithEvents GroupBox1 As DISMTools.ThemedGroupBox
+    Friend WithEvents AutoLogonSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox5 As DISMTools.ThemedTextBox
+    Friend WithEvents RadioButton16 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton15 As DISMTools.ThemedRadioButton
+    Friend WithEvents CheckBox12 As DISMTools.ThemedCheckBox
+    Friend WithEvents PWExpirationPanel As DISMTools.ThemedPanel
+    Friend WithEvents FillerLabel2 As DISMTools.ThemedLabel
+    Friend WithEvents AutoExpirationPanel As DISMTools.ThemedPanel
+    Friend WithEvents TimedExpirationPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label39 As DISMTools.ThemedLabel
+    Friend WithEvents NumericUpDown5 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents RadioButton20 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton19 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton18 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton17 As DISMTools.ThemedRadioButton
+    Friend WithEvents PWExpirationHeader As DISMTools.ThemedLabel
+    Friend WithEvents AccountLockoutPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label44 As DISMTools.ThemedLabel
+    Friend WithEvents EnabledAccountLockoutPanel As DISMTools.ThemedPanel
+    Friend WithEvents AccountLockoutParametersPanel As DISMTools.ThemedPanel
+    Friend WithEvents NumericUpDown8 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents NumericUpDown7 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents NumericUpDown6 As DISMTools.ThemedNumericUpDown
+    Friend WithEvents Label43 As DISMTools.ThemedLabel
+    Friend WithEvents Label42 As DISMTools.ThemedLabel
+    Friend WithEvents Label41 As DISMTools.ThemedLabel
+    Friend WithEvents Label40 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton22 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton21 As DISMTools.ThemedRadioButton
+    Friend WithEvents CheckBox13 As DISMTools.ThemedCheckBox
+    Friend WithEvents AccountLockdownHeader As DISMTools.ThemedLabel
+    Friend WithEvents VirtualMachinePanel As DISMTools.ThemedPanel
+    Friend WithEvents VMProviderPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox8 As DISMTools.ThemedComboBox
+    Friend WithEvents Label45 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton24 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton23 As DISMTools.ThemedRadioButton
+    Friend WithEvents VirtualMachineHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label46 As DISMTools.ThemedLabel
+    Friend WithEvents NetworkConnectionPanel As DISMTools.ThemedPanel
+    Friend WithEvents NetworkConnectionHeader As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox14 As DISMTools.ThemedCheckBox
+    Friend WithEvents ManualNetworkConfigPanel As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents RadioButton25 As DISMTools.ThemedRadioButton
+    Friend WithEvents WirelessNetworkSettingsPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox13 As DISMTools.ThemedComboBox
+    Friend WithEvents TextBox10 As DISMTools.ThemedTextBox
+    Friend WithEvents TextBox7 As DISMTools.ThemedTextBox
+    Friend WithEvents CheckBox15 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label49 As DISMTools.ThemedLabel
+    Friend WithEvents Label48 As DISMTools.ThemedLabel
+    Friend WithEvents Label50 As DISMTools.ThemedLabel
+    Friend WithEvents Label47 As DISMTools.ThemedLabel
+    Friend WithEvents RadioButton30 As DISMTools.ThemedRadioButton
+    Friend WithEvents Label53 As DISMTools.ThemedLabel
+    Friend WithEvents SystemTelemetryPanel As DISMTools.ThemedPanel
+    Friend WithEvents SystemTelemetryHeader As DISMTools.ThemedLabel
+    Friend WithEvents TelemetryOptionsPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox16 As DISMTools.ThemedCheckBox
+    Friend WithEvents RadioButton27 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton26 As DISMTools.ThemedRadioButton
+    Friend WithEvents FinalReviewPanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox13 As DISMTools.ThemedTextBox
+    Friend WithEvents FinalReviewHeader As DISMTools.ThemedLabel
+    Friend WithEvents ComponentPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label52 As DISMTools.ThemedLabel
+    Friend WithEvents ComponentHeader As DISMTools.ThemedLabel
+    Friend WithEvents PostInstallPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label51 As DISMTools.ThemedLabel
+    Friend WithEvents PostInstallHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label54 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox17 As DISMTools.ThemedCheckBox
+    Friend WithEvents LinkLabel1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Label55 As DISMTools.ThemedLabel
+    Friend WithEvents UnattendProgressPanel As DISMTools.ThemedPanel
+    Friend WithEvents ProgressBar1 As DISMTools.ThemedProgressBar
+    Friend WithEvents Label56 As DISMTools.ThemedLabel
+    Friend WithEvents UnattendProgressHeader As DISMTools.ThemedLabel
     Friend WithEvents UnattendGeneratorBW As System.ComponentModel.BackgroundWorker
     Friend WithEvents SaveFileDialog1 As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents Label57 As System.Windows.Forms.Label
-    Friend WithEvents FinishPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label58 As System.Windows.Forms.Label
-    Friend WithEvents FinishHeader As System.Windows.Forms.Label
-    Friend WithEvents LinkLabel4 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel3 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel2 As System.Windows.Forms.LinkLabel
-    Friend WithEvents WelcomeHeader As System.Windows.Forms.Label
-    Friend WithEvents Label59 As System.Windows.Forms.Label
+    Friend WithEvents Label57 As DISMTools.ThemedLabel
+    Friend WithEvents FinishPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label58 As DISMTools.ThemedLabel
+    Friend WithEvents FinishHeader As DISMTools.ThemedLabel
+    Friend WithEvents LinkLabel4 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel3 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel2 As DISMTools.ThemedLinkLabel
+    Friend WithEvents WelcomeHeader As DISMTools.ThemedLabel
+    Friend WithEvents Label59 As DISMTools.ThemedLabel
     Friend WithEvents UnattendGenBW As System.ComponentModel.BackgroundWorker
     Friend WithEvents UGNotify As System.Windows.Forms.NotifyIcon
     Friend WithEvents EditorModeOFD As System.Windows.Forms.OpenFileDialog
     Friend WithEvents EditorModeSFD As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents LinkLabel5 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel6 As System.Windows.Forms.LinkLabel
-    Friend WithEvents LinkLabel7 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Button3 As System.Windows.Forms.Button
+    Friend WithEvents LinkLabel5 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel6 As DISMTools.ThemedLinkLabel
+    Friend WithEvents LinkLabel7 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Button3 As DISMTools.ThemedButton
     Friend WithEvents CNameTTip As System.Windows.Forms.ToolTip
-    Friend WithEvents CheckBox20 As System.Windows.Forms.CheckBox
-    Friend WithEvents ScriptEditorContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents ScriptEditorPanel As System.Windows.Forms.Panel
+    Friend WithEvents CheckBox20 As DISMTools.ThemedCheckBox
+    Friend WithEvents ScriptEditorContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents ScriptEditorPanel As DISMTools.ThemedPanel
     Friend WithEvents Scintilla3 As ScintillaNET.Scintilla
-    Friend WithEvents Button4 As System.Windows.Forms.Button
-    Friend WithEvents ScriptStagePanel As System.Windows.Forms.Panel
-    Friend WithEvents FlowLayoutPanel1 As System.Windows.Forms.FlowLayoutPanel
-    Friend WithEvents StageEditorDescriptionLabel As System.Windows.Forms.Label
-    Friend WithEvents StageLink1 As System.Windows.Forms.LinkLabel
-    Friend WithEvents StageLink2 As System.Windows.Forms.LinkLabel
-    Friend WithEvents StageLink3 As System.Windows.Forms.LinkLabel
+    Friend WithEvents Button4 As DISMTools.ThemedButton
+    Friend WithEvents ScriptStagePanel As DISMTools.ThemedPanel
+    Friend WithEvents FlowLayoutPanel1 As DISMTools.ThemedFlowLayoutPanel
+    Friend WithEvents StageEditorDescriptionLabel As DISMTools.ThemedLabel
+    Friend WithEvents StageLink1 As DISMTools.ThemedLinkLabel
+    Friend WithEvents StageLink2 As DISMTools.ThemedLinkLabel
+    Friend WithEvents StageLink3 As DISMTools.ThemedLinkLabel
     Friend WithEvents ScriptEditorOFD As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents Label63 As System.Windows.Forms.Label
-    Friend WithEvents CheckedListBox1 As System.Windows.Forms.CheckedListBox
+    Friend WithEvents Label63 As DISMTools.ThemedLabel
+    Friend WithEvents CheckedListBox1 As DISMTools.ThemedCheckedListBox
     Friend WithEvents ToolStripButton1 As System.Windows.Forms.ToolStripButton
-    Friend WithEvents CheckBox21 As System.Windows.Forms.CheckBox
-    Friend WithEvents ManualProductKeyOptionsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Button5 As System.Windows.Forms.Button
-    Friend WithEvents ScriptedComputerNamePanel As System.Windows.Forms.Panel
-    Friend WithEvents TextBox16 As System.Windows.Forms.TextBox
-    Friend WithEvents RadioButton29 As System.Windows.Forms.RadioButton
-    Friend WithEvents RadioButton28 As System.Windows.Forms.RadioButton
-    Friend WithEvents ManualComputerNamePanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox22 As System.Windows.Forms.CheckBox
-    Friend WithEvents LinkLabel8 As System.Windows.Forms.LinkLabel
-    Friend WithEvents SystemComponentPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComponentBodyPanel As System.Windows.Forms.Panel
-    Friend WithEvents NoSpecifiedComponentsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label15 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox4 As System.Windows.Forms.PictureBox
-    Friend WithEvents ComponentEditorPanel As System.Windows.Forms.Panel
-    Friend WithEvents ComponentSwitcherPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label60 As System.Windows.Forms.Label
-    Friend WithEvents Button6 As System.Windows.Forms.Button
-    Friend WithEvents Button7 As System.Windows.Forms.Button
-    Friend WithEvents Button8 As System.Windows.Forms.Button
-    Friend WithEvents Button9 As System.Windows.Forms.Button
+    Friend WithEvents CheckBox21 As DISMTools.ThemedCheckBox
+    Friend WithEvents ManualProductKeyOptionsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Button5 As DISMTools.ThemedButton
+    Friend WithEvents ScriptedComputerNamePanel As DISMTools.ThemedPanel
+    Friend WithEvents TextBox16 As DISMTools.ThemedTextBox
+    Friend WithEvents RadioButton29 As DISMTools.ThemedRadioButton
+    Friend WithEvents RadioButton28 As DISMTools.ThemedRadioButton
+    Friend WithEvents ManualComputerNamePanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox22 As DISMTools.ThemedCheckBox
+    Friend WithEvents LinkLabel8 As DISMTools.ThemedLinkLabel
+    Friend WithEvents SystemComponentPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComponentBodyPanel As DISMTools.ThemedPanel
+    Friend WithEvents NoSpecifiedComponentsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label15 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox4 As DISMTools.ThemedPictureBox
+    Friend WithEvents ComponentEditorPanel As DISMTools.ThemedPanel
+    Friend WithEvents ComponentSwitcherPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label60 As DISMTools.ThemedLabel
+    Friend WithEvents Button6 As DISMTools.ThemedButton
+    Friend WithEvents Button7 As DISMTools.ThemedButton
+    Friend WithEvents Button8 As DISMTools.ThemedButton
+    Friend WithEvents Button9 As DISMTools.ThemedButton
     Friend WithEvents Scintilla4 As ScintillaNET.Scintilla
-    Friend WithEvents CompConfigPanel As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Panel3 As System.Windows.Forms.Panel
-    Friend WithEvents ComboBox15 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label64 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox14 As System.Windows.Forms.ComboBox
-    Friend WithEvents Label61 As System.Windows.Forms.Label
-    Friend WithEvents Button10 As System.Windows.Forms.Button
-    Friend WithEvents Button11 As System.Windows.Forms.Button
-    Friend WithEvents LinkLabel9 As System.Windows.Forms.LinkLabel
-    Friend WithEvents Button12 As System.Windows.Forms.Button
-    Friend WithEvents LinkLabel10 As System.Windows.Forms.LinkLabel
+    Friend WithEvents CompConfigPanel As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Panel3 As DISMTools.ThemedPanel
+    Friend WithEvents ComboBox15 As DISMTools.ThemedComboBox
+    Friend WithEvents Label64 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox14 As DISMTools.ThemedComboBox
+    Friend WithEvents Label61 As DISMTools.ThemedLabel
+    Friend WithEvents Button10 As DISMTools.ThemedButton
+    Friend WithEvents Button11 As DISMTools.ThemedButton
+    Friend WithEvents LinkLabel9 As DISMTools.ThemedLinkLabel
+    Friend WithEvents Button12 As DISMTools.ThemedButton
+    Friend WithEvents LinkLabel10 As DISMTools.ThemedLinkLabel
     Friend WithEvents CPUnattendGenFBD As System.Windows.Forms.FolderBrowserDialog
-    Friend WithEvents Label65 As System.Windows.Forms.Label
-    Friend WithEvents ScriptEditContainer As System.Windows.Forms.Panel
-    Friend WithEvents NoSpecifiedScriptsPanel As System.Windows.Forms.Panel
-    Friend WithEvents Label68 As System.Windows.Forms.Label
-    Friend WithEvents PictureBox5 As System.Windows.Forms.PictureBox
-    Friend WithEvents Panel5 As System.Windows.Forms.Panel
-    Friend WithEvents Button13 As System.Windows.Forms.Button
-    Friend WithEvents Button14 As System.Windows.Forms.Button
-    Friend WithEvents Button15 As System.Windows.Forms.Button
-    Friend WithEvents Button16 As System.Windows.Forms.Button
-    Friend WithEvents Button17 As System.Windows.Forms.Button
-    Friend WithEvents Button18 As System.Windows.Forms.Button
-    Friend WithEvents Label66 As System.Windows.Forms.Label
-    Friend WithEvents Label67 As System.Windows.Forms.Label
-    Friend WithEvents ComboBox16 As System.Windows.Forms.ComboBox
-    Friend WithEvents Button19 As System.Windows.Forms.Button
+    Friend WithEvents Label65 As DISMTools.ThemedLabel
+    Friend WithEvents ScriptEditContainer As DISMTools.ThemedPanel
+    Friend WithEvents NoSpecifiedScriptsPanel As DISMTools.ThemedPanel
+    Friend WithEvents Label68 As DISMTools.ThemedLabel
+    Friend WithEvents PictureBox5 As DISMTools.ThemedPictureBox
+    Friend WithEvents Panel5 As DISMTools.ThemedPanel
+    Friend WithEvents Button13 As DISMTools.ThemedButton
+    Friend WithEvents Button14 As DISMTools.ThemedButton
+    Friend WithEvents Button15 As DISMTools.ThemedButton
+    Friend WithEvents Button16 As DISMTools.ThemedButton
+    Friend WithEvents Button17 As DISMTools.ThemedButton
+    Friend WithEvents Button18 As DISMTools.ThemedButton
+    Friend WithEvents Label66 As DISMTools.ThemedLabel
+    Friend WithEvents Label67 As DISMTools.ThemedLabel
+    Friend WithEvents ComboBox16 As DISMTools.ThemedComboBox
+    Friend WithEvents Button19 As DISMTools.ThemedButton
     Friend WithEvents OpenFileDialog2 As System.Windows.Forms.OpenFileDialog
-    Friend WithEvents Button20 As System.Windows.Forms.Button
-    Friend WithEvents Button21 As System.Windows.Forms.Button
-    Friend WithEvents TableLayoutPanel2 As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents Button22 As System.Windows.Forms.Button
-    Friend WithEvents Button23 As System.Windows.Forms.Button
+    Friend WithEvents Button20 As DISMTools.ThemedButton
+    Friend WithEvents Button21 As DISMTools.ThemedButton
+    Friend WithEvents TableLayoutPanel2 As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents Button22 As DISMTools.ThemedButton
+    Friend WithEvents Button23 As DISMTools.ThemedButton
     Friend WithEvents Panel2 As Panel
     Friend WithEvents Panel1 As Panel
-    Friend WithEvents flpWizardSteps As System.Windows.Forms.FlowLayoutPanel
+    Friend WithEvents flpWizardSteps As DISMTools.ThemedFlowLayoutPanel
     Friend WithEvents WizardStep1 As DISMTools.WizardStep
     Friend WithEvents WizardStep2 As DISMTools.WizardStep
     Friend WithEvents WizardStep3 As DISMTools.WizardStep
@@ -4333,17 +4344,17 @@ End Sub
     Friend WithEvents WizardStep11 As DISMTools.WizardStep
     Friend WithEvents WizardStep12 As DISMTools.WizardStep
     Friend WithEvents WizardStep13 As DISMTools.WizardStep
-    Friend WithEvents ManualAccountPanel As System.Windows.Forms.Panel
-    Friend WithEvents CheckBox7 As System.Windows.Forms.CheckBox
-    Friend WithEvents CheckBox18 As System.Windows.Forms.CheckBox
-    Friend WithEvents UserAccountContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents DiscoveryAccountList As System.Windows.Forms.Panel
-    Friend WithEvents Panel4 As System.Windows.Forms.Panel
-    Friend WithEvents AccountCardContainerPanel As System.Windows.Forms.Panel
-    Friend WithEvents pnlAccountListOptions As System.Windows.Forms.Panel
-    Friend WithEvents btnAddNewAccountCard As System.Windows.Forms.Button
-    Friend WithEvents btnExportAccountSlots As System.Windows.Forms.Button
+    Friend WithEvents ManualAccountPanel As DISMTools.ThemedPanel
+    Friend WithEvents CheckBox7 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox18 As DISMTools.ThemedCheckBox
+    Friend WithEvents UserAccountContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents DiscoveryAccountList As DISMTools.ThemedPanel
+    Friend WithEvents Panel4 As DISMTools.ThemedPanel
+    Friend WithEvents AccountCardContainerPanel As DISMTools.ThemedPanel
+    Friend WithEvents pnlAccountListOptions As DISMTools.ThemedPanel
+    Friend WithEvents btnAddNewAccountCard As DISMTools.ThemedButton
+    Friend WithEvents btnExportAccountSlots As DISMTools.ThemedButton
     Friend WithEvents sfdExportedAccountSlots As System.Windows.Forms.SaveFileDialog
-    Friend WithEvents btnImportAccountSlots As System.Windows.Forms.Button
+    Friend WithEvents btnImportAccountSlots As DISMTools.ThemedButton
     Friend WithEvents ofdExportedAccountSlots As System.Windows.Forms.OpenFileDialog
 End Class
