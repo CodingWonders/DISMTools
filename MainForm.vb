@@ -9796,10 +9796,18 @@ Public Class MainForm
 
     Private Sub AuditModeTSMI_Click(sender As Object, e As EventArgs) Handles AuditModeTSMI.Click
         ' Create a new answer file with default options for entering audit mode, then copy that file to the system
+        If CurrentImage Is Nothing OrElse CurrentImage Is New WindowsImage() Then Exit Sub
         Dim auditFile As String = Path.Combine(Path.GetTempPath(), "sysprep_audit_unatt.xml")
 
         Try
-            File.WriteAllText(auditFile, My.Resources.DefaultUnattended_AuditMode, UTF8)
+            Dim unattendContents As String = ""
+
+            Select Case CurrentImage.ImageArchitecture
+                Case DismProcessorArchitecture.Intel : unattendContents = My.Resources.DefaultUnattended_AuditMode_x86
+                Case DismProcessorArchitecture.AMD64 : unattendContents = My.Resources.DefaultUnattended_AuditMode_amd64
+                Case DismProcessorArchitecture.ARM64 : unattendContents = My.Resources.DefaultUnattended_AuditMode_arm64
+            End Select
+            File.WriteAllText(auditFile, unattendContents, UTF8)
             If File.Exists(auditFile) Then
                 If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
                 ProgressPanel.UnattendedFile = auditFile

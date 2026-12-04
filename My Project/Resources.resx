@@ -1082,7 +1082,7 @@ New features:
   <data name="copy_img_to_wds" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\copy_img_to_wds.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="DefaultUnattended_AuditMode" xml:space="preserve">
+  <data name="DefaultUnattended_AuditMode_amd64" xml:space="preserve">
     <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
 &lt;unattend xmlns="urn:schemas-microsoft-com:unattend"&gt;
     &lt;settings pass="oobeSystem"&gt;
@@ -1168,5 +1168,29 @@ New features:
   </data>
   <data name="report_target_excel_light" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\report_target_excel_light.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DefaultUnattended_AuditMode_arm64" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;unattend xmlns="urn:schemas-microsoft-com:unattend"&gt;
+    &lt;settings pass="oobeSystem"&gt;
+        &lt;component name="Microsoft-Windows-Deployment" processorArchitecture="arm64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+            &lt;Reseal&gt;
+                &lt;Mode&gt;Audit&lt;/Mode&gt;
+            &lt;/Reseal&gt;
+        &lt;/component&gt;
+    &lt;/settings&gt;
+&lt;/unattend&gt;</value>
+  </data>
+  <data name="DefaultUnattended_AuditMode_x86" xml:space="preserve">
+    <value>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;unattend xmlns="urn:schemas-microsoft-com:unattend"&gt;
+    &lt;settings pass="oobeSystem"&gt;
+        &lt;component name="Microsoft-Windows-Deployment" processorArchitecture="x86" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+            &lt;Reseal&gt;
+                &lt;Mode&gt;Audit&lt;/Mode&gt;
+            &lt;/Reseal&gt;
+        &lt;/component&gt;
+    &lt;/settings&gt;
+&lt;/unattend&gt;</value>
   </data>
 </root>
