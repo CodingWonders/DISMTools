@@ -988,20 +988,24 @@ A "contributor" is any person that distributes its contribution under this licen
   <data name="WhatsNew" xml:space="preserve">
     <value>Bugfixes:
 
-- Fixed an issue with installer colors in light mode
-- Fixed an issue where the PE Helper operating system installer would fail to load if no WIM files were added to the ISO file
-- Fixed an issue with ICACLS commands invoked by the PE Helper on domain controllers
+- Overall reliability has been improved
+- Fixed a UI issue where disabled controls would be unreadable in dark color themes
 
 New features:
 
-- DISM progress is now rendered with a custom progress bar in the WDS Helper Client
-- The PE Helper can now perform a full format of the main system partition of a disk, configurable via policies
-- Active Directory features now support multiple domains in a forest. You can now select which domain the target devices connect to
-- The ADDS wizard now adds the IP address of the domain controller to the DNS server addresses of the answer file if not defined with a NIC setting
-- Driver Packs can now be created thanks to the new Driver Pack Creator. These can be used in the driver addition wizard
-- Image information reports can now be exported to Excel spreadsheets
-- 7-Zip has been updated to version 26.06
-- Reliability and performance has been improved</value>
+- The DISMTools System Deployment Services have been introduced as the successor to WDS
+- Recovery partitions created during disk configuration are now 2 GB in size
+- Support for formatting and deploying to ReFS volumes has been added
+- DISMTools now lets you manage installations in ReFS drives
+- Driver exports can now be performed from installations in ReFS drives
+- Registry hives loaded with the image registry control panel now have an ID associated to them, allowing you to have multiple instances of the image registry control panel
+- Hard-coded application strings are now localizable (#417, thanks @abdullah-erturk)
+- The following languages have been added:
+  - Hungarian (#413, thanks @Kiss-Denes)
+  - Simplified Chinese (#416, thanks @JosephNew)
+  - Turkish (#417, thanks @abdullah-erturk)
+- Application user interface controls have been revamped to make them more consistent with your color themes
+- The Theme Designer now lets you create themes from images</value>
   </data>
   <data name="exit_full_screen_glyph" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\menus\exit_full_screen_glyph.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
