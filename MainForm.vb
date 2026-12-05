@@ -1821,6 +1821,15 @@ Public Class MainForm
     ''' <param name="OnlineMode">(Optional) Detects properties of an active Windows installation if this value is True. Otherwise, if it is False or is not set, it won't pass this option</param>
     ''' <remarks>Depending on the parameter of bgProcOptn, and on the power of the system, the background processes may take a longer time to finish</remarks>
     Sub RunBackgroundProcesses(bgProcOptn As Integer, GatherBasicInfo As Boolean, GatherAdvancedInfo As Boolean, Optional OnlineMode As Boolean = False, Optional OfflineMode As Boolean = False)
+        ' The DISM API scope opened in RunBackgroundProcessesCore stays open for every getter, and is closed here whichever way the processes end
+        Try
+            RunBackgroundProcessesCore(bgProcOptn, GatherBasicInfo, GatherAdvancedInfo, OnlineMode, OfflineMode)
+        Finally
+            EndBgDismScope()
+        End Try
+    End Sub
+
+    Private Sub RunBackgroundProcessesCore(bgProcOptn As Integer, GatherBasicInfo As Boolean, GatherAdvancedInfo As Boolean, OnlineMode As Boolean, OfflineMode As Boolean)
         ImgBW.CancellationToken.ThrowIfCancellationRequested()
         IsCompatible = True
         DynaLog.LogMessage("Preparing to run background processes...")
@@ -1875,12 +1884,11 @@ Public Class MainForm
                                  BackgroundProcessesButton.Image = GetGlyphResource("bg_ops")
                                  BackgroundProcessesButton.Visible = True
                              End Sub)
-        DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+        BeginBgDismScope()
         areBackgroundProcessesDone = False
         regJumps = False
         irregVal = 0
         pbOpNums = 0
-        Dim session As DismSession = Nothing
         If Not OnlineMode And Not OfflineMode Then
             ' Fix up paths, which, in some cases, may begin with <letter>:\\. The filters then fail and return nothing
             SourceImg = SourceImg.Replace("\\", "\")
@@ -1931,12 +1939,10 @@ Public Class MainForm
             ImgBW.ReportProgress(progressMin + progressDivs)
             GetBasicImageInfo(OnlineMode, OfflineMode)
             If isOrphaned Then
-                'If session IsNot Nothing Then DismApi.CloseSession(session)
                 DynaLog.LogMessage("The image we tried to get info about is orphaned. Exiting...")
                 Exit Sub
             End If
             If ImgBW.CancellationPending Then
-                'If session IsNot Nothing Then DismApi.CloseSession(session)
                 DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
                 Throw New OperationCanceledException(ImgBW.CancellationToken)
             End If
@@ -2018,7 +2024,6 @@ Public Class MainForm
                 GetImagePackages(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
                 progressLabel = LocalizationService.ForSection("Main.Run.BgProcesses")("Getting.Image.Features.Label")
@@ -2026,7 +2031,6 @@ Public Class MainForm
                 GetImageFeatures(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
                 If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
@@ -2038,7 +2042,6 @@ Public Class MainForm
                         GetImageAppxPackages(OnlineMode)
                         If ImgBW.CancellationPending Then
                             DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                            If session IsNot Nothing Then DismApi.CloseSession(session)
                             Throw New OperationCanceledException(ImgBW.CancellationToken)
                         End If
                     Else
@@ -2056,7 +2059,6 @@ Public Class MainForm
                         GetImageCapabilities(OnlineMode)
                         If ImgBW.CancellationPending Then
                             DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                            If session IsNot Nothing Then DismApi.CloseSession(session)
                             Throw New OperationCanceledException(ImgBW.CancellationToken)
                         End If
                     Else
@@ -2070,7 +2072,6 @@ Public Class MainForm
                 GetImageDrivers(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
             Case 1
@@ -2147,10 +2148,6 @@ Public Class MainForm
             ImgBW.CancellationToken.ThrowIfCancellationRequested()
             DynaLog.LogMessage("Deleting temporary files...")
             DeleteTempFiles()
-            If session IsNot Nothing Then
-                DynaLog.LogMessage("Closing sessions...")
-                DismApi.CloseSession(session)
-            End If
         End If
     End Sub
 
@@ -2970,16 +2967,121 @@ Public Class MainForm
         RaiseEvent APIExceptionThrown(errorEx, ProcessTitle)
     End Sub
 
+    ' Background processes share one DISM API initialization and one image session instead of each getter (packages,
+    ' features, AppX packages, capabilities, drivers) initializing the API and opening its own session. Opening a
+    ' session is the slowest part of a query, especially for offline images, so this saves one session per getter
+    Private bgDismScopeActive As Boolean = False
+    Private bgSharedSession As DismSession = Nothing
+    Private bgSharedSessionOnline As Boolean = False
+
+    Private NotInheritable Class BgDismSessionLease
+        Implements IDisposable
+
+        Public ReadOnly Session As DismSession
+        Private ReadOnly OwnsSession As Boolean
+        Private ReadOnly OwnsApi As Boolean
+
+        Public Sub New(session As DismSession, ownsSession As Boolean, ownsApi As Boolean)
+            Me.Session = session
+            Me.OwnsSession = ownsSession
+            Me.OwnsApi = ownsApi
+        End Sub
+
+        Public Sub Dispose() Implements IDisposable.Dispose
+            If OwnsSession AndAlso Session IsNot Nothing Then Session.Dispose()
+            If OwnsApi Then
+                Try
+                    DismApi.Shutdown()
+                Catch ex As Exception
+                    DynaLog.LogMessage("Could not shut down the DISM API: " & ex.Message)
+                End Try
+            End If
+        End Sub
+    End Class
+
+    Private Function OpenBgImageSession(OnlineMode As Boolean) As DismSession
+        Return If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+    End Function
+
+    ''' <summary>
+    ''' Gets an image session for a background process. Inside the shared DISM scope of RunBackgroundProcesses, this is the
+    ''' shared session (opened on first use), and disposing the lease leaves it open. Otherwise, the API is initialized and a
+    ''' new session is opened, and disposing the lease closes both
+    ''' </summary>
+    Private Function AcquireBgDismSession(OnlineMode As Boolean) As BgDismSessionLease
+        If Not bgDismScopeActive Then
+            DynaLog.LogMessage("Initializing API...")
+            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+            Try
+                DynaLog.LogMessage("Creating session...")
+                Return New BgDismSessionLease(OpenBgImageSession(OnlineMode), True, True)
+            Catch
+                Try
+                    DismApi.Shutdown()
+                Catch
+                End Try
+                Throw
+            End Try
+        End If
+        If bgSharedSession IsNot Nothing AndAlso bgSharedSessionOnline <> OnlineMode Then DiscardBgSharedSession()
+        If bgSharedSession Is Nothing Then
+            DynaLog.LogMessage("Creating shared session for background processes...")
+            bgSharedSession = OpenBgImageSession(OnlineMode)
+            bgSharedSessionOnline = OnlineMode
+        Else
+            DynaLog.LogMessage("Reusing shared session for background processes...")
+        End If
+        Return New BgDismSessionLease(bgSharedSession, False, False)
+    End Function
+
+    Private Sub BeginBgDismScope()
+        If bgDismScopeActive Then Exit Sub
+        Try
+            DynaLog.LogMessage("Initializing API for background processes...")
+            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+            bgDismScopeActive = True
+        Catch ex As Exception
+            ' Let every getter initialize the API on its own, as it did before, so each one reports its own error
+            DynaLog.LogMessage("Could not initialize the DISM API for background processes: " & ex.Message)
+            bgDismScopeActive = False
+        End Try
+    End Sub
+
+    Private Sub EndBgDismScope()
+        If Not bgDismScopeActive Then Exit Sub
+        DiscardBgSharedSession()
+        bgDismScopeActive = False
+        Try
+            DynaLog.LogMessage("Shutting down API for background processes...")
+            DismApi.Shutdown()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not shut down the DISM API: " & ex.Message)
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' Closes the shared session. The next getter opens a new one. Call this after a getter fails, so a session that may be in
+    ''' a bad state is not handed to the next getter
+    ''' </summary>
+    Private Sub DiscardBgSharedSession()
+        If bgSharedSession Is Nothing Then Exit Sub
+        Try
+            DynaLog.LogMessage("Closing shared session for background processes...")
+            bgSharedSession.Dispose()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not close the shared session: " & ex.Message)
+        End Try
+        bgSharedSession = Nothing
+    End Sub
+
     ''' <summary>
     ''' Gets installed packages in an image and puts them in separate arrays
     ''' </summary>
     Sub GetImagePackages(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting OS package information...")
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgPackageNameList As New List(Of String)
                 Dim imgPackageStateList As New List(Of String)
                 Dim imgPackageRelTypeList As New List(Of String)
@@ -2990,7 +3092,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImagePackages = PackageCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(0) = False
                     PendingTasks(0) = True
                     Exit Sub
@@ -2998,14 +3099,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get package information with DISM API. Error: " & ex.Message)
+            DiscardBgSharedSession()
             ThrowAPIException("Package Information", ex)
             DynaLog.LogMessage("Getting package information with DISM executable...")
             If Not GetImagePackagesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Package information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(0) = True
@@ -3083,10 +3182,8 @@ Public Class MainForm
     Sub GetImageFeatures(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting feature information...")
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgFeatureNameList As New List(Of String)
                 Dim imgFeatureStateList As New List(Of String)
                 Dim FeatureCollection As DismFeatureCollection = DismApi.GetFeatures(session)
@@ -3094,7 +3191,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImageFeatures = FeatureCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(1) = False
                     PendingTasks(1) = True
                     Exit Sub
@@ -3102,14 +3198,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get feature information. Error: " & ex.Message)
+            DiscardBgSharedSession()
             DynaLog.LogMessage("Getting feature information with DISM executable...")
             ThrowAPIException("Feature Information", ex)
             If Not GetImageFeaturesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Feature information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(1) = True
@@ -3179,17 +3273,14 @@ Public Class MainForm
         If Environment.OSVersion.Version.Major > 6 Then
             DynaLog.LogMessage("Host system is running Windows 10 or newer. We have the benefit of using the API")
             Try
-                DynaLog.LogMessage("Initializing API...")
-                DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-                DynaLog.LogMessage("Creating session...")
-                Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+                Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                    Dim session As DismSession = lease.Session
                     Dim imgAppxRegionList As New List(Of String)
                     Dim AppxPackageCollection As DismAppxPackageCollection = DismApi.GetProvisionedAppxPackages(session)
                     DynaLog.LogMessage("Total amount of AppX packages obtained: " & AppxPackageCollection.Count & ". Architectures will be parsed without logging.")
                     If CurrentImage IsNot Nothing Then CurrentImage.ImageAppxPackages = AppxPackageCollection
                     If ImgBW.CancellationPending Then
                         DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                        If session IsNot Nothing Then DismApi.CloseSession(session)
                         CompletedTasks(2) = False
                         PendingTasks(2) = True
                         Exit Sub
@@ -3220,10 +3311,8 @@ Public Class MainForm
                 End Using
             Catch ex As DismException
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
+                DiscardBgSharedSession()
                 ThrowAPIException("AppX Package Information", ex)
-            Finally
-                DynaLog.LogMessage("Shutting down API...")
-                DismApi.Shutdown()
             End Try
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(2) = True
@@ -3362,10 +3451,8 @@ Public Class MainForm
     Sub GetImageCapabilities(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting capability information...")
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgCapabilityNameList As New List(Of String)
                 Dim imgCapabilityStateList As New List(Of String)
                 Dim CapabilityCollection As DismCapabilityCollection = DismApi.GetCapabilities(session)
@@ -3373,7 +3460,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImageCapabilities = CapabilityCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(3) = False
                     PendingTasks(3) = True
                     Exit Sub
@@ -3381,14 +3467,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get capability information. Error: " & ex.Message)
+            DiscardBgSharedSession()
             DynaLog.LogMessage("Getting capability information with DISM executable...")
             ThrowAPIException("Capability Information", ex)
             If Not GetImageCapabilitiesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Capability information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(3) = True
@@ -3442,17 +3526,14 @@ Public Class MainForm
         If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("Image contains Windows 8 or later. Driver information can be obtained with the DISM API")
             Try
-                DynaLog.LogMessage("Initializing API...")
-                DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-                DynaLog.LogMessage("Creating session...")
-                Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+                Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                    Dim session As DismSession = lease.Session
                     If Not AllDrivers Then DynaLog.LogMessage("Not all drivers will be obtained because of a setting in background processes")
                     Dim DriverCollection As DismDriverPackageCollection = DismApi.GetDrivers(session, AllDrivers)
                     DynaLog.LogMessage("Total amount of drivers obtained: " & DriverCollection.Count)
                     If CurrentImage IsNot Nothing Then CurrentImage.ImageDrivers = DriverCollection
                     If ImgBW.CancellationPending Then
                         DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                        If session IsNot Nothing Then DismApi.CloseSession(session)
                         CompletedTasks(4) = False
                         PendingTasks(4) = True
                         Exit Sub
@@ -3460,10 +3541,8 @@ Public Class MainForm
                 End Using
             Catch ex As DismException
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
+                DiscardBgSharedSession()
                 ThrowAPIException("Driver Information", ex)
-            Finally
-                DynaLog.LogMessage("Shutting down API...")
-                DismApi.Shutdown()
             End Try
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(4) = True

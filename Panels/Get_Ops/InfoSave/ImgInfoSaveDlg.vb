@@ -41,8 +41,9 @@ Public Class ImgInfoSaveDlg
     ' The file to save the information to
     Public SaveTarget As String
 
-    ' The contents the target file will have
-    Public Contents As String
+    ' The contents the target file will have. A StringBuilder is used because full reports can reach several megabytes,
+    ' and appending to a plain String copies the entire report on every append
+    Private ReadOnly Contents As New System.Text.StringBuilder()
 
     ' List of package files
     Public PackageFiles As New List(Of String)
@@ -65,30 +66,136 @@ Public Class ImgInfoSaveDlg
 
     Private ReportedInformation As New ObtainedImageInformation()
 
+    ' Latest progress reported by the background thread, waiting to be shown on the UI thread
+    Private ReadOnly ProgressLock As New Object()
+    Private PendingProgressMessage As String = ""
+    Private PendingProgressPercentage As Double = 0
+    Private ProgressUpdateQueued As Integer = 0
+    Private LastTaskbarPercentage As Integer = -1
+
     Private Sub ReportChanges(Message As String, ProgressPercentage As Double)
-        ' This is called from background threads. Update the controls on the UI thread
-        UiThread.PostToUi(Me, Sub()
-                                  Label2.Text = Message
-                                  ProgressBar1.Value = ProgressPercentage
-                                  If MainForm.Current IsNot Nothing Then
-                                      TaskbarHelper.SetIndicatorState(ProgressPercentage, Windows.Shell.TaskbarItemProgressState.Normal, MainForm.Current.Handle)
-                                  End If
-                              End Sub)
+        SyncLock ProgressLock
+            PendingProgressMessage = Message
+            PendingProgressPercentage = ProgressPercentage
+        End SyncLock
+        If Not InvokeRequired Then
+            ApplyPendingProgress()
+            Exit Sub
+        End If
+        ' This is called from background threads, once per item. Keep at most one UI update queued: while it waits, later
+        ' reports only replace the pending values, so the UI shows the latest progress without one callback per item
+        If Interlocked.Exchange(ProgressUpdateQueued, 1) = 1 Then Exit Sub
+        UiThread.PostToUi(Me, AddressOf ApplyPendingProgress)
+    End Sub
+
+    Private Sub ApplyPendingProgress()
+        Interlocked.Exchange(ProgressUpdateQueued, 0)
+        Dim message As String
+        Dim percentage As Double
+        SyncLock ProgressLock
+            message = PendingProgressMessage
+            percentage = PendingProgressPercentage
+        End SyncLock
+        Label2.Text = message
+        ProgressBar1.Value = percentage
+        ' The taskbar indicator only shows whole percentages, so skip the call when that hasn't changed
+        Dim wholePercentage As Integer = CInt(Math.Floor(percentage))
+        If wholePercentage <> LastTaskbarPercentage AndAlso MainForm.Current IsNot Nothing Then
+            LastTaskbarPercentage = wholePercentage
+            TaskbarHelper.SetIndicatorState(percentage, Windows.Shell.TaskbarItemProgressState.Normal, MainForm.Current.Handle)
+        End If
+    End Sub
+
+    ' When a task runs several sections (task 0), they share one DISM API initialization and one image session instead of
+    ' each initializing the API and opening its own session, which is slow for offline images
+    Private SharedDismScopeActive As Boolean = False
+    Private SharedSession As DismSession = Nothing
+
+    Private NotInheritable Class DismSessionLease
+        Implements IDisposable
+
+        Public ReadOnly Session As DismSession
+        Private ReadOnly OwnsSession As Boolean
+
+        Public Sub New(session As DismSession, ownsSession As Boolean)
+            Me.Session = session
+            Me.OwnsSession = ownsSession
+        End Sub
+
+        Public Sub Dispose() Implements IDisposable.Dispose
+            If OwnsSession Then Session.Dispose()
+        End Sub
+    End Class
+
+    Private Function OpenImageSession() As DismSession
+        Return If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
+    End Function
+
+    ''' <summary>
+    ''' Gets an image session. Inside a shared DISM scope, this is the shared session (opened on first use), and disposing the
+    ''' lease leaves it open. Otherwise, a new session is opened and disposing the lease closes it
+    ''' </summary>
+    Private Function AcquireSession() As DismSessionLease
+        If Not SharedDismScopeActive Then Return New DismSessionLease(OpenImageSession(), True)
+        If SharedSession Is Nothing Then SharedSession = OpenImageSession()
+        Return New DismSessionLease(SharedSession, False)
+    End Function
+
+    Private Sub BeginDismApi()
+        If Not SharedDismScopeActive Then DismApi.Initialize(DismLogLevel.LogErrors)
+    End Sub
+
+    Private Sub EndDismApi()
+        If Not SharedDismScopeActive Then DismApi.Shutdown()
+    End Sub
+
+    Private Sub BeginSharedDismScope()
+        Try
+            DismApi.Initialize(DismLogLevel.LogErrors)
+            SharedDismScopeActive = True
+        Catch ex As Exception
+            ' Let every section initialize the API on its own, as it did before, so each one reports its own error
+            Debug.WriteLine("[BeginSharedDismScope] Could not initialize the DISM API: " & ex.Message)
+            SharedDismScopeActive = False
+        End Try
+    End Sub
+
+    Private Sub EndSharedDismScope()
+        If Not SharedDismScopeActive Then Exit Sub
+        DiscardSharedSession()
+        SharedDismScopeActive = False
+        Try
+            DismApi.Shutdown()
+        Catch ex As Exception
+            Debug.WriteLine("[EndSharedDismScope] Could not shut down the DISM API: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub DiscardSharedSession()
+        If SharedSession Is Nothing Then Exit Sub
+        Try
+            SharedSession.Dispose()
+        Catch ex As Exception
+            Debug.WriteLine("[DiscardSharedSession] Could not close the shared session: " & ex.Message)
+        End Try
+        SharedSession = Nothing
     End Sub
 
     Private Sub WriteExceptionInfo(ex As Exception)
-        Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Get.Message")) & CrLf &
+        ' A section failed. Don't hand a session that may be in a bad state to the next section; it will open a new one
+        DiscardSharedSession()
+        Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Get.Message")) & CrLf &
             GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Exception.Label") & ex.ToString(),
                                        LocalizationService.ForSection("ImageInfoSave.Report")("ExceptionMessage") & ex.Message,
                                        LocalizationService.ForSection("ImageInfoSave.Report")("ErrorCode.Label") & Hex(ex.HResult) & CrLf & CrLf}.
-                                   ToList())
+                                   ToList()))
     End Sub
 
     Private Sub GetImageInformation()
         Dim ImageInfoCollection As DismImageInfoCollection = Nothing
         Dim ImageInfoList As New List(Of DismImageInfo)
         If ImageInfoList.Count <> 0 Then ImageInfoList.Clear()
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("ImageInfo.Label"), HeaderSize.Header2) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("ImageInfo.Label"), HeaderSize.Header2) & CrLf)
         If OnlineMode Then
             ReportedInformation.Mode = ImageInformationMode.OnlineInstallation
 
@@ -101,33 +208,33 @@ Public Class ImgInfoSaveDlg
                 revisionNumber = FileVersionInfo.GetVersionInfo(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe").ProductPrivatePart
             End Try
 
-            Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label"), HeaderSize.Header3) & CrLf &
+            Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label"), HeaderSize.Header3) & CrLf &
                 GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Name.Label") & My.Computer.Info.OSFullName,
                                            LocalizationService.ForSection("ImageInfoSave.Report")("Boot.Point.Mount.Label") & Environment.GetEnvironmentVariable("SYSTEMDRIVE"),
                                            LocalizationService.ForSection("ImageInfoSave.Report")("Version.Label") & Environment.OSVersion.Version.Major & "." & Environment.OSVersion.Version.Minor & "." & Environment.OSVersion.Version.Build & "." & revisionNumber}.
-                                       ToList()) & CrLf
+                                       ToList()) & CrLf)
             Exit Sub
         ElseIf OfflineMode Then
             ReportedInformation.Mode = ImageInformationMode.OfflineInstallation
 
-            Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Offline.Install.Label"), HeaderSize.Header3) & CrLf &
+            Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Offline.Install.Label"), HeaderSize.Header3) & CrLf &
                 GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Boot.Point.Mount.Label") & ImgMountDir,
                                            LocalizationService.ForSection("ImageInfoSave.Report")("OfflineVersion.Label") & FileVersionInfo.GetVersionInfo(ImgMountDir & "\Windows\system32\ntoskrnl.exe").ProductVersion.ToString()}.
-                                       ToList()) & CrLf
+                                       ToList()) & CrLf)
             Exit Sub
         End If
 
         ReportedInformation.Mode = ImageInformationMode.WindowsImage
 
-        Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, "")}.ToList())
+        Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, "")}.ToList()))
         Debug.WriteLine("[GetImageInformation] Starting task...")
         Try
             Debug.WriteLine("[GetImageInformation] Starting API...")
-            DismApi.Initialize(DismLogLevel.LogErrors)
+            BeginDismApi()
             Debug.WriteLine("[GetImageInformation] Populating info collection...")
             ImageInfoCollection = DismApi.GetImageInfo(SourceImage)
             Debug.WriteLine("[GetImageInformation] Information processes completed for the image. Obtained images: " & ImageInfoCollection.Count)
-            Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & ImageInfoCollection.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("ImageS.Label"), ParagraphStyle.Bold) & CrLf &
+            Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & ImageInfoCollection.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("ImageS.Label"), ParagraphStyle.Bold) & CrLf &
                 GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Version.Column"),
                                              LocalizationService.ForSection("ImageInfoSave.Report")("ImageName.Label"),
                                              LocalizationService.ForSection("ImageInfoSave.Report")("ImageDescription"),
@@ -143,7 +250,7 @@ Public Class ImgInfoSaveDlg
                                              LocalizationService.ForSection("ImageInfoSave.Report")("System.Root.Dir.Label"),
                                              LocalizationService.ForSection("ImageInfoSave.Report")("Languages.Label"),
                                              LocalizationService.ForSection("ImageInfoSave.Report")("DateCreation.Label"),
-                                             LocalizationService.ForSection("ImageInfoSave.Report")("DateModification.Label")}.ToList())
+                                             LocalizationService.ForSection("ImageInfoSave.Report")("DateModification.Label")}.ToList()))
             Debug.WriteLine("[GetImageInformation] Exporting information to contents...")
             ReportedInformation.ImageList = ImageInfoCollection.ToList()
             For Each ImageInfo As DismImageInfo In ImageInfoCollection
@@ -155,7 +262,7 @@ Public Class ImgInfoSaveDlg
                 Next
                 languages &= "</ul>"
                 ReportChanges(msg, (ImageInfoCollection.IndexOf(ImageInfo) / ImageInfoCollection.Count) * 100)
-                Contents &= GetTableRow(New String() {ImageInfo.ProductVersion.ToString(),
+                Contents.Append(GetTableRow(New String() {ImageInfo.ProductVersion.ToString(),
                                                       ImageInfo.ImageName,
                                                       ImageInfo.ImageDescription,
                                                       ImageInfo.ImageSize.ToString("N0") & " " & LocalizationService.ForSection("ImageInfoSave.Report")("Bytes.Label") & Converters.BytesToReadableSize(ImageInfo.ImageSize) & ")",
@@ -171,13 +278,13 @@ Public Class ImgInfoSaveDlg
                                                       languages,
                                                       ImageInfo.CustomizedInfo.CreatedTime,
                                                       ImageInfo.CustomizedInfo.ModifiedTime}.
-                                                  ToList())
+                                                  ToList()))
             Next
         Catch ex As Exception
             Debug.WriteLine("[GetImageInformation] An error occurred while getting image information: " & ex.ToString() & " - " & ex.Message)
             WriteExceptionInfo(ex)
         Finally
-            DismApi.Shutdown()
+            EndDismApi()
         End Try
     End Sub
 
@@ -187,25 +294,26 @@ Public Class ImgInfoSaveDlg
         msg(0) = LocalizationService.ForSection("ImgInfo.Packages")("Preparing.Package.Message")
         msg(1) = LocalizationService.ForSection("ImageInfoSave.Packages")("Basic.Ready.Message") & LocalizationService.ForSection("ImageInfoSave.Packages")("May.Take.Long.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave.Packages")("Prompt.Label")
         msg(2) = LocalizationService.ForSection("ImageInfoSave.Packages")("PackageInfo.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("PackageInfo.Label"), HeaderSize.Header2) & CrLf &
-                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("PackageInfo.Label"), HeaderSize.Header2) & CrLf &
+                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
         Debug.WriteLine("[GetPackageInformation] Starting task...")
         Try
             Debug.WriteLine("[GetPackageInformation] Starting API...")
-            DismApi.Initialize(DismLogLevel.LogErrors)
+            BeginDismApi()
             Debug.WriteLine("[GetPackageInformation] Creating image session...")
             ReportChanges(msg(0), 0)
-            Using imgSession As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
+            Using sessionLease As DismSessionLease = AcquireSession()
+                Dim imgSession As DismSession = sessionLease.Session
                 Debug.WriteLine("[GetPackageInformation] Getting basic package information...")
                 ReportChanges(msg(0), 5)
                 InstalledPkgInfo = DismApi.GetPackages(imgSession)
-                Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledPkgInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("PackageS.Label"), ParagraphStyle.Bold) & CrLf
+                Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledPkgInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("PackageS.Label"), ParagraphStyle.Bold) & CrLf)
                 msg(0) = LocalizationService.ForSection("ImageInfoSave.Packages")("PackagesObtained.Message")
                 ReportChanges(msg(0), 10)
                 Dim pkgCustomPropsList As String = "<ul>"
                 Dim pkgFeaturesList As String = "<ul>"
                 If GetEverything Then
-                    Contents &= CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
+                    Contents.Append(CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Applicable.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Copyright.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Company.Label"),
@@ -226,7 +334,7 @@ Public Class ImgInfoSaveDlg
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Capability.Identity.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("CustomProps.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Features.Label")}.
-                                                                ToList())
+                                                                ToList()))
                     Debug.WriteLine("[GetPackageInformation] Getting complete package information...")
                     For Each installedPackage As DismPackage In InstalledPkgInfo
                         msg(0) = LocalizationService.ForSection("ImgInfo.Packages").Format("Loading.Package.Message", InstalledPkgInfo.IndexOf(installedPackage) + 1, InstalledPkgInfo.Count)
@@ -283,7 +391,7 @@ Public Class ImgInfoSaveDlg
                                 .PackageFeatures = pkgInfoEx.Features
                             }
                             ReportedInformation.PackageList.Add(reportedPackage)
-                            Contents &= GetTableRow(New String() {CodeBlockChar & pkgInfoEx.PackageName & CodeBlockChar,
+                            Contents.Append(GetTableRow(New String() {CodeBlockChar & pkgInfoEx.PackageName & CodeBlockChar,
                                                                   Casters.CastDismApplicabilityStatus(pkgInfoEx.Applicable),
                                                                   pkgInfoEx.Copyright,
                                                                   pkgInfoEx.Company,
@@ -304,7 +412,7 @@ Public Class ImgInfoSaveDlg
                                                                   CodeBlockChar & pkgInfoEx.CapabilityId & CodeBlockChar,
                                                                   pkgCustomPropsList,
                                                                   pkgFeaturesList}.
-                                                              ToList())
+                                                              ToList()))
                         ElseIf pkgInfo IsNot Nothing Then
                             pkgCustomPropsList = "<ul>"
                             pkgFeaturesList = "<ul>"
@@ -346,7 +454,7 @@ Public Class ImgInfoSaveDlg
                                 .PackageFeatures = pkgInfo.Features
                             }
                             ReportedInformation.PackageList.Add(reportedPackage)
-                            Contents &= GetTableRow(New String() {CodeBlockChar & pkgInfo.PackageName & CodeBlockChar,
+                            Contents.Append(GetTableRow(New String() {CodeBlockChar & pkgInfo.PackageName & CodeBlockChar,
                                                                   Casters.CastDismApplicabilityStatus(pkgInfo.Applicable),
                                                                   pkgInfo.Copyright,
                                                                   pkgInfo.Company,
@@ -367,50 +475,50 @@ Public Class ImgInfoSaveDlg
                                                                   LocalizationService.ForSection("ImageInfoSave.Report")("None.Label"),
                                                                   pkgCustomPropsList,
                                                                   pkgFeaturesList}.
-                                                              ToList())
+                                                              ToList()))
                         End If
                     Next
-                    Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("PackageInfo.Ready.Label")) & CrLf
+                    Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("PackageInfo.Ready.Label")) & CrLf)
                 Else
                     msg(0) = LocalizationService.ForSection("ImageInfoSave.Packages")("SavePackages.Message")
                     ReportChanges(msg(0), 50)
-                    Contents &= GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
+                    Contents.Append(GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("PackageState.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("Package.Release.Type.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("Package.Install.Time.Label")}.
-                                                         ToList())
+                                                         ToList()))
                     For Each installedPackage As DismPackage In InstalledPkgInfo
-                        Contents &= GetTableRow(New String() {CodeBlockChar & installedPackage.PackageName & CodeBlockChar,
+                        Contents.Append(GetTableRow(New String() {CodeBlockChar & installedPackage.PackageName & CodeBlockChar,
                                                                Casters.CastDismPackageState(installedPackage.PackageState),
                                                                Casters.CastDismReleaseType(installedPackage.ReleaseType),
                                                                installedPackage.InstallTime}.
-                                                           ToList())
+                                                           ToList()))
                         ReportedInformation.PackageList.Add(New ImagePackageEX(installedPackage.PackageName, installedPackage.PackageState, installedPackage.InstallTime, installedPackage.ReleaseType))
                     Next
-                    Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("PackageInfo.Missing.Label")) & CrLf
+                    Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("PackageInfo.Missing.Label")) & CrLf)
                 End If
             End Using
         Catch ex As Exception
             Debug.WriteLine("[GetPackageInformation] An error occurred while getting package information: " & ex.ToString() & " - " & ex.Message)
             WriteExceptionInfo(ex)
         Finally
-            DismApi.Shutdown()
+            EndDismApi()
         End Try
     End Sub
 
     Private Sub GetPackageFileInformation()
         Dim msg As String = ""
         msg = LocalizationService.ForSection("ImgInfo.PkgFiles")("Preparing.Package.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Package.File.Label"), HeaderSize.Header2) & CrLf &
-                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Package.File.Label"), HeaderSize.Header2) & CrLf &
+                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
         Debug.WriteLine("[GetPackageFileInformation] Starting task...")
         Try
             Debug.WriteLine("[GetPackageFileInformation] Starting API...")
-            DismApi.Initialize(DismLogLevel.LogErrors)
+            BeginDismApi()
             Debug.WriteLine("[GetPackageFileInformation] Creating image session...")
             ReportChanges(msg, 0)
-            Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Amount.Package.Files.Label") & " " & PackageFiles.Count, ParagraphStyle.Bold)
-            Contents &= CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
+            Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Amount.Package.Files.Label") & " " & PackageFiles.Count, ParagraphStyle.Bold))
+            Contents.Append(CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Applicable.Label"),
                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Copyright.Label"),
                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Company.Label"),
@@ -431,10 +539,11 @@ Public Class ImgInfoSaveDlg
                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Capability.Identity.Label"),
                                                             LocalizationService.ForSection("ImageInfoSave.Report")("CustomProps.Label"),
                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Features.Label")}.
-                                                        ToList())
+                                                        ToList()))
             Dim pkgCustomPropsList As String = "<ul>"
             Dim pkgFeaturesList As String = "<ul>"
-            Using imgSession As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
+            Using sessionLease As DismSessionLease = AcquireSession()
+                Dim imgSession As DismSession = sessionLease.Session
                 For Each pkgFile In PackageFiles
                     Try
                         msg = LocalizationService.ForSection("ImgInfo.PackageFiles").Format("Loading.Package.Message", PackageFiles.IndexOf(pkgFile) + 1, PackageFiles.Count)
@@ -496,7 +605,7 @@ Public Class ImgInfoSaveDlg
                                     .PackageFeatures = pkgInfoEx.Features
                                 }
                                 ReportedInformation.PackageFileList.Add(reportedPackageFile)
-                                Contents &= GetTableRow(New String() {CodeBlockChar & pkgInfoEx.PackageName & CodeBlockChar,
+                                Contents.Append(GetTableRow(New String() {CodeBlockChar & pkgInfoEx.PackageName & CodeBlockChar,
                                                                       Casters.CastDismApplicabilityStatus(pkgInfoEx.Applicable),
                                                                       pkgInfoEx.Copyright,
                                                                       pkgInfoEx.Company,
@@ -516,7 +625,7 @@ Public Class ImgInfoSaveDlg
                                                                       Casters.CastDismFullyOfflineInstallationType(pkgInfoEx.FullyOffline),
                                                                       If(pkgInfoEx.CapabilityId = "", LocalizationService.ForSection("ImageInfoSave.Report")("None.Label"), CodeBlockChar & pkgInfoEx.CapabilityId & CodeBlockChar),
                                                                       pkgCustomPropsList,
-                                                                      pkgFeaturesList}.ToList())
+                                                                      pkgFeaturesList}.ToList()))
                             ElseIf pkgInfo IsNot Nothing Then
                                 pkgCustomPropsList = "<ul>"
                                 pkgFeaturesList = "<ul>"
@@ -562,7 +671,7 @@ Public Class ImgInfoSaveDlg
                                     .PackageFeatures = pkgInfo.Features
                                 }
                                 ReportedInformation.PackageFileList.Add(reportedPackageFile)
-                                Contents &= GetTableRow(New String() {CodeBlockChar & pkgInfo.PackageName & CodeBlockChar,
+                                Contents.Append(GetTableRow(New String() {CodeBlockChar & pkgInfo.PackageName & CodeBlockChar,
                                                                       Casters.CastDismApplicabilityStatus(pkgInfo.Applicable),
                                                                       pkgInfo.Copyright,
                                                                       pkgInfo.Company,
@@ -582,7 +691,7 @@ Public Class ImgInfoSaveDlg
                                                                       Casters.CastDismFullyOfflineInstallationType(pkgInfo.FullyOffline),
                                                                       LocalizationService.ForSection("ImageInfoSave.Report")("None.Label"),
                                                                       pkgCustomPropsList,
-                                                                      pkgFeaturesList}.ToList())
+                                                                      pkgFeaturesList}.ToList()))
                             End If
                         End If
                     Catch PkgInfoEx As DismException
@@ -594,7 +703,7 @@ Public Class ImgInfoSaveDlg
             Debug.WriteLine("[GetPackageFileInformation] An error occurred while getting package information: " & ex.ToString() & " - " & ex.Message)
             WriteExceptionInfo(ex)
         Finally
-            DismApi.Shutdown()
+            EndDismApi()
         End Try
 
     End Sub
@@ -605,30 +714,31 @@ Public Class ImgInfoSaveDlg
         msg(0) = LocalizationService.ForSection("ImgInfo.Features")("Preparing.Feature.Message")
         msg(1) = LocalizationService.ForSection("ImageInfoSave.Features")("Basic.Ready.Message") & LocalizationService.ForSection("ImageInfoSave.Features")("May.Take.Long.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave.Features")("Prompt.Label")
         msg(2) = LocalizationService.ForSection("ImageInfoSave.Features")("FeatureInfo.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("FeatureInfo.Label"), HeaderSize.Header2) & CrLf &
-                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("FeatureInfo.Label"), HeaderSize.Header2) & CrLf &
+                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
         Debug.WriteLine("[GetFeatureInformation] Starting task...")
         Try
             Debug.WriteLine("[GetFeatureInformation] Starting API...")
-            DismApi.Initialize(DismLogLevel.LogErrors)
+            BeginDismApi()
             Debug.WriteLine("[GetFeatureInformation] Creating image session...")
             ReportChanges(msg(0), 0)
-            Using imgSession As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
+            Using sessionLease As DismSessionLease = AcquireSession()
+                Dim imgSession As DismSession = sessionLease.Session
                 Debug.WriteLine("[GetFeatureInformation] Getting basic feature information...")
                 ReportChanges(msg(0), 5)
                 InstalledFeatInfo = DismApi.GetFeatures(imgSession)
-                Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledFeatInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("FeatureCount.Suffix"), ParagraphStyle.Bold) & CrLf
+                Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledFeatInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("FeatureCount.Suffix"), ParagraphStyle.Bold) & CrLf)
                 msg(0) = LocalizationService.ForSection("ImageInfoSave.Features")("FeaturesObtained.Message")
                 ReportChanges(msg(0), 10)
                 Dim featCustomPropsList As String = "<ul>"
                 If GetEverything Then
-                    Contents &= CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("FeatureName.Label"),
+                    Contents.Append(CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("FeatureName.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("DisplayName.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Description"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("RestartRequired.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("FeatureState.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("CustomProps.Label"),
-                                                                    LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList())
+                                                                    LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList()))
                     Debug.WriteLine("[GetFeatureInformation] Getting complete feature information...")
                     For Each feature As DismFeature In InstalledFeatInfo
                         featCustomPropsList = "<ul>"
@@ -651,35 +761,35 @@ Public Class ImgInfoSaveDlg
                         Else
                             featCustomPropsList = LocalizationService.ForSection("ImageInfoSave.Report")("None.Label")
                         End If
-                        Contents &= GetTableRow(New String() {featInfo.FeatureName,
+                        Contents.Append(GetTableRow(New String() {featInfo.FeatureName,
                                                               featInfo.DisplayName,
                                                               featInfo.Description,
                                                               Casters.CastDismRestartType(featInfo.RestartRequired),
                                                               Casters.CastDismFeatureState(featInfo.FeatureState),
                                                               featCustomPropsList,
-                                                              MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, featInfo.FeatureName)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList())
+                                                              MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, featInfo.FeatureName)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList()))
                     Next
-                    Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("FeatureInfo.Ready.Label")) & CrLf
+                    Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("FeatureInfo.Ready.Label")) & CrLf)
                 Else
                     msg(0) = LocalizationService.ForSection("ImageInfoSave.Features")("SaveFeatures.Message")
                     ReportChanges(msg(0), 50)
-                    Contents &= GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("FeatureName.Label"),
+                    Contents.Append(GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("FeatureName.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("FeatureState.Label"),
-                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList())
+                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList()))
                     For Each installedFeature As DismFeature In InstalledFeatInfo
                         ReportedInformation.FeatureList.Add(New ImageFeatureEX(installedFeature.FeatureName, installedFeature.State))
-                        Contents &= GetTableRow(New String() {installedFeature.FeatureName,
+                        Contents.Append(GetTableRow(New String() {installedFeature.FeatureName,
                                                               Casters.CastDismFeatureState(installedFeature.State),
-                                                              MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, installedFeature.FeatureName)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList()) & CrLf
+                                                              MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, installedFeature.FeatureName)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList()) & CrLf)
                     Next
-                    Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("FeatureInfo.Missing.Label")) & CrLf
+                    Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("FeatureInfo.Missing.Label")) & CrLf)
                 End If
             End Using
         Catch ex As Exception
             Debug.WriteLine("[GetFeatureInformation] An error occurred while getting feature information: " & ex.ToString() & " - " & ex.Message)
             WriteExceptionInfo(ex)
         Finally
-            DismApi.Shutdown()
+            EndDismApi()
         End Try
     End Sub
 
@@ -689,14 +799,14 @@ Public Class ImgInfoSaveDlg
         msg(0) = LocalizationService.ForSection("ImageInfoSave.AppxInfo")("Preparing.Package.Message")
         msg(1) = LocalizationService.ForSection("ImageInfoSave.AppxInfo")("Basic.Ready.Message") & LocalizationService.ForSection("ImageInfoSave.AppxInfo")("May.Take.Long.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave.AppxInfo")("Prompt.Label")
         msg(2) = LocalizationService.ForSection("ImageInfoSave.AppxInfo")("Package.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("AppX.Package.Label"), HeaderSize.Header2) & CrLf &
-                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("AppX.Package.Label"), HeaderSize.Header2) & CrLf &
+                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
         If ImageToGetInfoFrom.ImageEditionId Is Nothing Then
             ImageToGetInfoFrom.ImageEditionId = " "
         End If
         ' Detect if the image is Windows 8 or later. If not, skip this task
         If (Not OnlineMode And (Not MainForm.Current.IsWindows8OrHigher(ImgMountDir & "\Windows\system32\ntoskrnl.exe") Or ImageToGetInfoFrom.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase))) Or (OnlineMode And Not MainForm.Current.IsWindows8OrHigher(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe")) Then
-            Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Task.Supported.Win.Message"), ParagraphStyle.Bold) & CrLf
+            Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Task.Supported.Win.Message"), ParagraphStyle.Bold) & CrLf)
             Exit Sub
         Else
             Debug.WriteLine("[GetAppxInformation] Starting task...")
@@ -704,7 +814,7 @@ Public Class ImgInfoSaveDlg
             Try
                 ' Windows 8 can't get this information with the API. Use the MainForm arrays
                 If Environment.OSVersion.Version.Major < 10 Then
-                    Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & ImageToGetInfoFrom.ImageAppxPackages_Backup.Count() & " " & LocalizationService.ForSection("ImageInfoSave.Report")("AppXPackages.Label"), ParagraphStyle.Bold) & CrLf &
+                    Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & ImageToGetInfoFrom.ImageAppxPackages_Backup.Count() & " " & LocalizationService.ForSection("ImageInfoSave.Report")("AppXPackages.Label"), ParagraphStyle.Bold) & CrLf &
                         GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
                                                      LocalizationService.ForSection("ImageInfoSave.Report")("App.Display.Name.Label"),
                                                      LocalizationService.ForSection("ImageInfoSave.Report")("Architecture.Label"),
@@ -715,7 +825,7 @@ Public Class ImgInfoSaveDlg
                                                      LocalizationService.ForSection("ImageInfoSave.Report")("Package.Manifest.Label"),
                                                      LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Dir.Label"),
                                                      LocalizationService.ForSection("ImageInfoSave.Report")("Main.StoreLogo.Asset.Label")}.
-                                                 ToList())
+                                                 ToList()))
                     Dim idx As Integer = 0
                     For Each AppxPackage In ImageToGetInfoFrom.ImageAppxPackages_Backup
                         msg(0) = LocalizationService.ForSection("ImageInfoSave.AppxInfo").Format("Getting.Message", idx + 1, ImageToGetInfoFrom.ImageAppxPackages_Backup.Count)
@@ -809,7 +919,7 @@ Public Class ImgInfoSaveDlg
                             .PackageMainStoreLogoAsset = mainLogo.TrimEnd(Quote)
                         }
                         ReportedInformation.AppxList.Add(reportedAppxPackage)
-                        Contents &= GetTableRow(New String() {AppxPackage.PackageFullName,
+                        Contents.Append(GetTableRow(New String() {AppxPackage.PackageFullName,
                                                               AppxPackage.PackageName,
                                                               Casters.CastDismArchitecture(AppxPackage.PackageArchitecture),
                                                               AppxPackage.PackageResourceId,
@@ -818,22 +928,23 @@ Public Class ImgInfoSaveDlg
                                                               installationLocation,
                                                               instDir,
                                                               logoAssetDir.TrimEnd("\"),
-                                                              mainLogo.TrimEnd(Quote)}.ToList())
+                                                              mainLogo.TrimEnd(Quote)}.ToList()))
                         idx += 1
                     Next
-                    Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Notemain.StoreLogo.Message") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Label") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("Template.Provide.Message"), ParagraphStyle.Italic) & CrLf
+                    Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Notemain.StoreLogo.Message") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Label") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("Template.Provide.Message"), ParagraphStyle.Italic) & CrLf)
                 Else
                     Debug.WriteLine("[GetAppxInformation] Starting API...")
-                    DismApi.Initialize(DismLogLevel.LogErrors)
+                    BeginDismApi()
                     Debug.WriteLine("[GetAppxInformation] Creating image session...")
-                    Using imgSession As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
+                    Using sessionLease As DismSessionLease = AcquireSession()
+                        Dim imgSession As DismSession = sessionLease.Session
                         Debug.WriteLine("[GetAppxInformation] Getting basic AppX package information...")
                         ReportChanges(msg(0), 5)
                         InstalledAppxPackageInfo = DismApi.GetProvisionedAppxPackages(imgSession)
                         ' Determine if MainForm arrays contain more stuff
                         Dim pkgNames As New List(Of String)
                         pkgNames.AddRange(InstalledAppxPackageInfo.Select(Function(appx) appx.PackageName))
-                        Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & If(ImageToGetInfoFrom.ImageAppxPackages_Backup.Count() > pkgNames.Count,
+                        Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & If(ImageToGetInfoFrom.ImageAppxPackages_Backup.Count() > pkgNames.Count,
                                                                                         ImageToGetInfoFrom.ImageAppxPackages_Backup.Count(), pkgNames.Count) & " " & LocalizationService.ForSection("ImageInfoSave.Report")("AppXPackages.Label"), ParagraphStyle.Bold) & CrLf &
                             GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
                                                          LocalizationService.ForSection("ImageInfoSave.Report")("App.Display.Name.Label"),
@@ -845,7 +956,7 @@ Public Class ImgInfoSaveDlg
                                                          LocalizationService.ForSection("ImageInfoSave.Report")("Package.Manifest.Label"),
                                                          LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Dir.Label"),
                                                          LocalizationService.ForSection("ImageInfoSave.Report")("Main.StoreLogo.Asset.Label")}.
-                                                     ToList())
+                                                     ToList()))
                         msg(0) = LocalizationService.ForSection("ImageInfoSave.AppxInfo")("Packages.Obtained.Message")
                         ReportChanges(msg(0), 10)
                         If GetEverything Then
@@ -944,7 +1055,7 @@ Public Class ImgInfoSaveDlg
                                         .PackageMainStoreLogoAsset = mainLogo.TrimEnd(Quote)
                                     }
                                     ReportedInformation.AppxList.Add(reportedAppxPackage)
-                                    Contents &= GetTableRow(New String() {AppxPackage.PackageFullName,
+                                    Contents.Append(GetTableRow(New String() {AppxPackage.PackageFullName,
                                                                           AppxPackage.PackageName,
                                                                           Casters.CastDismArchitecture(AppxPackage.PackageArchitecture),
                                                                           AppxPackage.PackageResourceId,
@@ -953,10 +1064,10 @@ Public Class ImgInfoSaveDlg
                                                                           installationLocation,
                                                                           instDir,
                                                                           logoAssetDir.TrimEnd("\"),
-                                                                          mainLogo.TrimEnd(Quote)}.ToList())
+                                                                          mainLogo.TrimEnd(Quote)}.ToList()))
                                     idx += 1
                                 Next
-                                Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Notemain.StoreLogo.Message") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Label") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("Template.Provide.Message"), ParagraphStyle.Italic) & CrLf
+                                Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Notemain.StoreLogo.Message") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Label") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("Template.Provide.Message"), ParagraphStyle.Italic) & CrLf)
                             Else
                                 For Each appxPkg As DismAppxPackage In InstalledAppxPackageInfo
                                     msg(0) = LocalizationService.ForSection("ImageInfoSave.AppxInfo").Format("Getting.Message", InstalledAppxPackageInfo.IndexOf(appxPkg) + 1, InstalledAppxPackageInfo.Count)
@@ -1045,7 +1156,7 @@ Public Class ImgInfoSaveDlg
                                         .PackageMainStoreLogoAsset = mainLogo
                                     }
                                     ReportedInformation.AppxList.Add(reportedAppxPackage)
-                                    Contents &= GetTableRow(New String() {appxPkg.PackageName,
+                                    Contents.Append(GetTableRow(New String() {appxPkg.PackageName,
                                                                           appxPkg.DisplayName,
                                                                           Casters.CastDismArchitecture(appxPkg.Architecture),
                                                                           appxPkg.ResourceId,
@@ -1054,31 +1165,31 @@ Public Class ImgInfoSaveDlg
                                                                           installationLocation,
                                                                           pkgManifestLocation,
                                                                           logoAssetDir.TrimEnd("\"),
-                                                                          mainLogo}.ToList())
+                                                                          mainLogo}.ToList()))
                                 Next
-                                Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Notemain.StoreLogo.Message") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Label") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("Template.Provide.Message"), ParagraphStyle.Italic) & CrLf
+                                Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Notemain.StoreLogo.Message") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("StoreLogo.Asset.Label") & Quote & LocalizationService.ForSection("ImageInfoSave.Report")("Template.Provide.Message"), ParagraphStyle.Italic) & CrLf)
                             End If
-                            Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Complete.AppX.Label")) & CrLf
+                            Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Complete.AppX.Label")) & CrLf)
                         Else
                             msg(0) = LocalizationService.ForSection("ImageInfoSave.AppxInfo")("Saving.Installed.Message")
                             ReportChanges(msg(0), 50)
-                            Contents &= GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
+                            Contents.Append(GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PackageName.Label"),
                                                                      LocalizationService.ForSection("ImageInfoSave.Report")("App.Display.Name.Label"),
                                                                      LocalizationService.ForSection("ImageInfoSave.Report")("Architecture.Label"),
                                                                      LocalizationService.ForSection("ImageInfoSave.Report")("ResourceID.Label"),
-                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Version.Column")}.ToList())
+                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Version.Column")}.ToList()))
                             For Each installedAppxPkg As DismAppxPackage In InstalledAppxPackageInfo
                                 ReportedInformation.AppxList.Add(New ImageAppxPackageEX(installedAppxPkg.PackageName, "", installedAppxPkg.Architecture, installedAppxPkg.ResourceId, installedAppxPkg.Version) With {
                                     .PackageDisplayName = installedAppxPkg.DisplayName,
                                     .PackageInstallLocation = installedAppxPkg.InstallLocation
                                 })
-                                Contents &= GetTableRow(New String() {installedAppxPkg.PackageName,
+                                Contents.Append(GetTableRow(New String() {installedAppxPkg.PackageName,
                                                                       installedAppxPkg.DisplayName,
                                                                       Casters.CastDismArchitecture(installedAppxPkg.Architecture),
                                                                       installedAppxPkg.ResourceId,
-                                                                      installedAppxPkg.Version.ToString()}.ToList())
+                                                                      installedAppxPkg.Version.ToString()}.ToList()))
                             Next
-                            Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("AppxInfo.Ready2.Label")) & CrLf
+                            Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("AppxInfo.Ready2.Label")) & CrLf)
                         End If
                     End Using
                 End If
@@ -1086,7 +1197,7 @@ Public Class ImgInfoSaveDlg
                 Debug.WriteLine("[GetAppxInformation] An error occurred while getting AppX package information: " & ex.ToString() & " - " & ex.Message)
                 WriteExceptionInfo(ex)
             Finally
-                DismApi.Shutdown()
+                EndDismApi()
             End Try
         End If
     End Sub
@@ -1097,35 +1208,36 @@ Public Class ImgInfoSaveDlg
         msg(0) = LocalizationService.ForSection("ImgInfo.Capabilities")("Preparing.Message")
         msg(1) = LocalizationService.ForSection("ImgInfo.Capabilities")("Basic.Ready.Message") & LocalizationService.ForSection("ImgInfo.Capabilities")("May.Take.Long.Message") & CrLf & CrLf & LocalizationService.ForSection("ImgInfo.Capabilities")("Save.Prompt.Label")
         msg(2) = LocalizationService.ForSection("ImgInfo.Capabilities")("CapabilityInfo.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityInfo.Label"), HeaderSize.Header2) & CrLf &
-                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityInfo.Label"), HeaderSize.Header2) & CrLf &
+                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
         If ImageToGetInfoFrom.ImageEditionId Is Nothing Then
             ImageToGetInfoFrom.ImageEditionId = " "
         End If
         If (Not OnlineMode And (Not MainForm.Current.IsWindows10OrHigher(ImgMountDir & "\Windows\system32\ntoskrnl.exe") Or ImageToGetInfoFrom.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase))) Or (OnlineMode And Not MainForm.Current.IsWindows10OrHigher(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe")) Then
-            Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Task.Supported.Message"), ParagraphStyle.Bold) & CrLf
+            Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Task.Supported.Message"), ParagraphStyle.Bold) & CrLf)
             Exit Sub
         Else
             Debug.WriteLine("[GetCapabilityInformation] Starting task...")
             Try
                 Debug.WriteLine("[GetCapabilityInformation] Starting API...")
-                DismApi.Initialize(DismLogLevel.LogErrors)
+                BeginDismApi()
                 Debug.WriteLine("[GetCapabilityInformation] Creating image session...")
-                Using imgSession As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
+                Using sessionLease As DismSessionLease = AcquireSession()
+                    Dim imgSession As DismSession = sessionLease.Session
                     Debug.WriteLine("[GetCapabilityInformation] Getting basic capability information...")
                     ReportChanges(msg(0), 5)
                     InstalledCapInfo = DismApi.GetCapabilities(imgSession)
-                    Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledCapInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityIes.Label"), ParagraphStyle.Bold) & CrLf
+                    Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledCapInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityIes.Label"), ParagraphStyle.Bold) & CrLf)
                     msg(0) = LocalizationService.ForSection("ImgInfo.Capabilities")("Loaded.Message")
                     ReportChanges(msg(0), 10)
                     If GetEverything Then
-                        Contents &= CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Capability.Identity.Label"),
+                        Contents.Append(CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Capability.Identity.Label"),
                                                                         LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityName.Label"),
                                                                         LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityState.Label"),
                                                                         LocalizationService.ForSection("ImageInfoSave.Report")("DisplayName.Label"),
                                                                         LocalizationService.ForSection("ImageInfoSave.Report")("DownloadSize.Label"),
                                                                         LocalizationService.ForSection("ImageInfoSave.Report")("InstallationSize.Label"),
-                                                                        LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList())
+                                                                        LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList()))
                         Debug.WriteLine("[GetCapabilityInformation] Getting complete capability information...")
                         For Each capability As DismCapability In InstalledCapInfo
                             msg(0) = LocalizationService.ForSection("ImgInfo.Capabilities").Format("Loading.Capability.Message", InstalledCapInfo.IndexOf(capability) + 1, InstalledCapInfo.Count)
@@ -1138,35 +1250,35 @@ Public Class ImgInfoSaveDlg
                                 .CapabilityInstallSize = capInfo.InstallSize
                             }
                             ReportedInformation.CapabilityList.Add(reportedCapability)
-                            Contents &= GetTableRow(New String() {CodeBlockChar & capInfo.Name & CodeBlockChar,
+                            Contents.Append(GetTableRow(New String() {CodeBlockChar & capInfo.Name & CodeBlockChar,
                                                                   CodeBlockChar & capInfo.Name.Remove(InStr(capInfo.Name, "~") - 1) & CodeBlockChar,
                                                                   Casters.CastDismPackageState(capInfo.State),
                                                                   capInfo.Description,
                                                                   capInfo.DownloadSize & " " & LocalizationService.ForSection("ImageInfoSave.Report")("BytesSuffix.Label") & If(capInfo.DownloadSize >= 1024, " (~" & Converters.BytesToReadableSize(capInfo.DownloadSize) & ")", ""),
                                                                   capInfo.InstallSize & " " & LocalizationService.ForSection("ImageInfoSave.Report")("BytesSuffix.Label") & If(capInfo.InstallSize >= 1024, " (~" & Converters.BytesToReadableSize(capInfo.InstallSize) & ")", ""),
-                                                                  MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, capInfo.Name)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList())
+                                                                  MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, capInfo.Name)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList()))
                         Next
-                        Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityInfo.Ready.Label")) & CrLf
+                        Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityInfo.Ready.Label")) & CrLf)
                     Else
                         msg(0) = LocalizationService.ForSection("ImgInfo.Capabilities")("Saving.Message")
                         ReportChanges(msg(0), 50)
-                        Contents &= GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Capability.Identity.Label"),
+                        Contents.Append(GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Capability.Identity.Label"),
                                                                  LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityState.Label"),
-                                                                 LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList())
+                                                                 LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList()))
                         For Each installedCapability As DismCapability In InstalledCapInfo
                             ReportedInformation.CapabilityList.Add(New ImageCapabilityEX(installedCapability.Name, installedCapability.State))
-                            Contents &= GetTableRow(New String() {CodeBlockChar & installedCapability.Name & CodeBlockChar,
+                            Contents.Append(GetTableRow(New String() {CodeBlockChar & installedCapability.Name & CodeBlockChar,
                                                                   Casters.CastDismPackageState(installedCapability.State),
-                                                                  MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, installedCapability.Name)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList())
+                                                                  MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, installedCapability.Name)), LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList()))
                         Next
-                        Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityInfo.Missing.Label")) & CrLf
+                        Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("CapabilityInfo.Missing.Label")) & CrLf)
                     End If
                 End Using
             Catch ex As Exception
                 Debug.WriteLine("[GetCapabilityInformation] An error occurred while getting capability information: " & ex.ToString() & " - " & ex.Message)
                 WriteExceptionInfo(ex)
             Finally
-                DismApi.Shutdown()
+                EndDismApi()
             End Try
         End If
     End Sub
@@ -1178,23 +1290,24 @@ Public Class ImgInfoSaveDlg
         msg(1) = LocalizationService.ForSection("ImageInfoSave.Drivers")("Basic.Ready.Message") & LocalizationService.ForSection("ImageInfoSave.Drivers")("May.Take.Long.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave.Drivers")("Prompt.Label")
         msg(2) = LocalizationService.ForSection("ImageInfoSave.Drivers")("DriverInfo.Message")
         msg(3) = LocalizationService.ForSection("ImageInfoSave.GetDriverInfo")("BgProcessDetect.Message") & LocalizationService.ForSection("ImageInfoSave.Drivers")("Setting.Applied.Task.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave.Drivers")("Get.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("DriverInfo.Label"), HeaderSize.Header2) & CrLf &
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("DriverInfo.Label"), HeaderSize.Header2) & CrLf &
                     GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label")),
-                                               LocalizationService.ForSection("ImageInfoSave.Report")("Box.Driver.Label") & " " & If(AllDrivers, LocalizationService.ForSection("ImageInfoSave.Report")("WasSaved.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("Saved.Label"))}.ToList()) & CrLf
+                                               LocalizationService.ForSection("ImageInfoSave.Report")("Box.Driver.Label") & " " & If(AllDrivers, LocalizationService.ForSection("ImageInfoSave.Report")("WasSaved.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("Saved.Label"))}.ToList()) & CrLf)
         Debug.WriteLine("[GetDriverInformation] Starting task...")
         Try
             Debug.WriteLine("[GetDriverInformation] Starting API...")
-            DismApi.Initialize(DismLogLevel.LogErrors)
+            BeginDismApi()
             Debug.WriteLine("[GetDriverInformation] Creating image session...")
-            Using imgSession As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
+            Using sessionLease As DismSessionLease = AcquireSession()
+                Dim imgSession As DismSession = sessionLease.Session
                 Debug.WriteLine("[GetDriverInformation] Getting basic driver information...")
                 ReportChanges(msg(0), 5)
                 InstalledDrvInfo = DismApi.GetDrivers(imgSession, GetInboxDrivers)
-                Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledDrvInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("DriverS.Label"), ParagraphStyle.Bold) & CrLf
+                Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & InstalledDrvInfo.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("DriverS.Label"), ParagraphStyle.Bold) & CrLf)
                 msg(0) = LocalizationService.ForSection("ImageInfoSave.Drivers")("DriversObtained.Message")
                 ReportChanges(msg(0), 10)
                 If GetEverything Then
-                    Contents &= CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PublishedName.Label"),
+                    Contents.Append(CrLf & GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PublishedName.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Original.File.Name.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("ProviderName.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("ClassName.Label"),
@@ -1205,7 +1318,7 @@ Public Class ImgInfoSaveDlg
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Critical.Boot.Process.Label"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Version.Column"),
                                                                     LocalizationService.ForSection("ImageInfoSave.Report")("Date.Label"),
-                                                                    LocalizationService.ForSection("ImageInfoSave.Report")("SignatureStatus.Label")}.ToList())
+                                                                    LocalizationService.ForSection("ImageInfoSave.Report")("SignatureStatus.Label")}.ToList()))
                     Debug.WriteLine("[GetDriverInformation] Getting complete driver information...")
                     For Each driver As DismDriverPackage In InstalledDrvInfo
                         msg(0) = LocalizationService.ForSection("ImageInfoSave.Drivers").Format("Get.Driver.Message", InstalledDrvInfo.IndexOf(driver) + 1, InstalledDrvInfo.Count)
@@ -1219,7 +1332,7 @@ Public Class ImgInfoSaveDlg
                             .DriverSignature = driver.DriverSignature
                         }
                         ReportedInformation.DriverList.Add(reportedDriver)
-                        Contents &= GetTableRow(New String() {CodeBlockChar & driver.PublishedName & CodeBlockChar,
+                        Contents.Append(GetTableRow(New String() {CodeBlockChar & driver.PublishedName & CodeBlockChar,
                                                               Path.GetFileName(driver.OriginalFileName) & " (" & Path.GetDirectoryName(driver.OriginalFileName) & ")",
                                                               driver.ProviderName,
                                                               driver.ClassName,
@@ -1230,88 +1343,96 @@ Public Class ImgInfoSaveDlg
                                                               If(driver.BootCritical, LocalizationService.ForSection("ImageInfoSave.Report")("Yes.Button"), LocalizationService.ForSection("ImageInfoSave.Report")("No.Button")),
                                                               driver.Version.ToString(),
                                                               driver.Date,
-                                                              Casters.CastSignatureStatus(driver.DriverSignature) & If(Not (signer Is Nothing OrElse signer = ""), " by " & signer, "")}.ToList())
+                                                              Casters.CastSignatureStatus(driver.DriverSignature) & If(Not (signer Is Nothing OrElse signer = ""), " by " & signer, "")}.ToList()))
                     Next
-                    Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("DriverInfo.Ready.Label")) & CrLf
+                    Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("DriverInfo.Ready.Label")) & CrLf)
                 Else
                     msg(0) = LocalizationService.ForSection("ImageInfoSave.Drivers")("SaveDrivers.Message")
                     ReportChanges(msg(0), 50)
-                    Contents &= GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PublishedName.Label"),
+                    Contents.Append(GetTableHeader(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("PublishedName.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("Original.File.Name.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("Part.Windows.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("ClassName.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("ProviderName.Label"),
                                                              LocalizationService.ForSection("ImageInfoSave.Report")("Date.Label"),
-                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Version.Column")}.ToList())
+                                                             LocalizationService.ForSection("ImageInfoSave.Report")("Version.Column")}.ToList()))
                     For Each installedDriver As DismDriverPackage In InstalledDrvInfo
                         ReportedInformation.DriverList.Add(New ImageDriverEX(installedDriver.PublishedName, installedDriver.OriginalFileName, installedDriver.InBox, installedDriver.ClassName, installedDriver.ProviderName, installedDriver.Date.ToString(), installedDriver.Version))
-                        Contents &= GetTableRow(New String() {CodeBlockChar & installedDriver.PublishedName & CodeBlockChar,
+                        Contents.Append(GetTableRow(New String() {CodeBlockChar & installedDriver.PublishedName & CodeBlockChar,
                                                               Path.GetFileName(installedDriver.OriginalFileName) & " (" & Path.GetDirectoryName(installedDriver.OriginalFileName) & ")",
                                                               If(installedDriver.InBox, LocalizationService.ForSection("ImageInfoSave.Report")("Yes.Button"), LocalizationService.ForSection("ImageInfoSave.Report")("No.Button")),
                                                               installedDriver.ClassName,
                                                               installedDriver.ProviderName,
                                                               installedDriver.Date,
-                                                              installedDriver.Version.ToString()}.ToList())
+                                                              installedDriver.Version.ToString()}.ToList()))
                     Next
-                    Contents &= CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("DriverInfo.Missing.Label")) & CrLf
+                    Contents.Append(CrLf & GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("DriverInfo.Missing.Label")) & CrLf)
                 End If
             End Using
         Catch ex As Exception
             Debug.WriteLine("[GetDriverInformation] An error occurred while getting driver information: " & ex.ToString() & " - " & ex.Message)
             WriteExceptionInfo(ex)
         Finally
-            DismApi.Shutdown()
+            EndDismApi()
         End Try
     End Sub
 
     Private Sub GetDriverFileInformation()
         Dim msg As String = ""
         msg = LocalizationService.ForSection("ImgInfo.DriverFiles")("Preparing.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("DriverPackage.Label"), HeaderSize.Header2) & CrLf & CrLf &
-                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("DriverPackage.Label"), HeaderSize.Header2) & CrLf & CrLf &
+                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
         Debug.WriteLine("[GetDriverFileInformation] Starting task...")
         Try
             Debug.WriteLine("[GetDriverFileInformation] Starting API...")
-            DismApi.Initialize(DismLogLevel.LogErrors)
+            BeginDismApi()
             Debug.WriteLine("[GetDriverFileInformation] Creating image session...")
             ReportChanges(msg, 0)
-            Using imgSession As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(ImgMountDir))
-                Contents &= GetHeader("Information summary for " & DriverPkgs.Count & " driver package(s):", HeaderSize.Header3) & CrLf
-                For Each drvPkg In DriverPkgs
-                    msg = LocalizationService.ForSection("ImgInfo.DriverFiles").Format("Loading.Driver.Message", DriverPkgs.IndexOf(drvPkg) + 1, DriverPkgs.Count)
-                    ReportChanges(msg, (DriverPkgs.IndexOf(drvPkg) / DriverPkgs.Count) * 100)
+            Using sessionLease As DismSessionLease = AcquireSession()
+                Dim imgSession As DismSession = sessionLease.Session
+                Contents.Append(GetHeader("Information summary for " & DriverPkgs.Count & " driver package(s):", HeaderSize.Header3) & CrLf)
+                Dim driverFileLocalizer As SectionLocalizer = LocalizationService.ForSection("ImgInfo.DriverFiles")
+                For drvPkgIndex As Integer = 0 To DriverPkgs.Count - 1
+                    Dim drvPkg As String = DriverPkgs(drvPkgIndex)
+                    msg = driverFileLocalizer.Format("Loading.Driver.Message", drvPkgIndex + 1, DriverPkgs.Count)
+                    ReportChanges(msg, (drvPkgIndex / DriverPkgs.Count) * 100)
                     If File.Exists(drvPkg) Then
                         Dim reportedDriverFile As New ImageDriverFile(drvPkg)
                         ReportedInformation.DriverFileList.Add(reportedDriverFile)
                         Try
-                            Contents &= GetHeader("Driver package " & DriverPkgs.IndexOf(drvPkg) + 1 & " of " & DriverPkgs.Count & " (" & Path.GetFileName(drvPkg) & ")", HeaderSize.Header4) & CrLf
+                            Contents.Append(GetHeader("Driver package " & drvPkgIndex + 1 & " of " & DriverPkgs.Count & " (" & Path.GetFileName(drvPkg) & ")", HeaderSize.Header4) & CrLf)
                             Dim drvInfoCollection As DismDriverCollection = DismApi.GetDriverInfo(imgSession, drvPkg)
                             reportedDriverFile.HardwareTargets = drvInfoCollection.Distinct().ToList()
                             Dim hwCount As Integer = reportedDriverFile.HardwareTargets.Count
                             If hwCount > 0 Then
-                                Contents &= GetParagraph("Information summary for " & hwCount & " hardware target(s):", ParagraphStyle.Bold) & CrLf &
+                                Contents.Append(GetParagraph("Information summary for " & hwCount & " hardware target(s):", ParagraphStyle.Bold) & CrLf &
                                     GetTableHeader(New String() {"Hardware description",
                                                                  "Hardware ID",
                                                                  "Compatible IDs",
                                                                  "Exclude IDs",
                                                                  "Hardware manufacturer",
                                                                  "Architecture",
-                                                                 "Service"}.ToList())
-                                For Each hwTarget As DismDriver In reportedDriverFile.HardwareTargets
-                                    Contents &= GetTableRow(New String() {hwTarget.HardwareDescription,
+                                                                 "Service"}.ToList()))
+                                For hwIndex As Integer = 0 To hwCount - 1
+                                    Dim hwTarget As DismDriver = reportedDriverFile.HardwareTargets(hwIndex)
+                                    ' Driver files can declare thousands of hardware targets. Move the progress bar within this
+                                    ' driver file's share of the total, so it doesn't look stuck on large files
+                                    ReportChanges(driverFileLocalizer.Format("Loading.HardwareTarget.Message", drvPkgIndex + 1, DriverPkgs.Count, hwIndex + 1, hwCount),
+                                                  ((drvPkgIndex + ((hwIndex + 1) / hwCount)) / DriverPkgs.Count) * 100)
+                                    Contents.Append(GetTableRow(New String() {hwTarget.HardwareDescription,
                                                                           String.Format("{0} ({1})", hwTarget.HardwareId, MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(hwTarget.HardwareId), "Look up")),
                                                                           If(hwTarget.CompatibleIds = "", "None declared by the manufacturer", hwTarget.CompatibleIds),
                                                                           If(hwTarget.ExcludeIds = "", "None declared by the manufacturer", hwTarget.ExcludeIds),
                                                                           hwTarget.ManufacturerName,
                                                                           Casters.CastDismArchitecture(hwTarget.Architecture),
-                                                                          hwTarget.ServerName}.ToList())
+                                                                          hwTarget.ServerName}.ToList()))
                                 Next
-                                Contents &= CrLf
+                                Contents.Append(CrLf)
                             Else
-                                Contents &= GetParagraph("This file contains no hardware targets. It could be invalid.", ParagraphStyle.Bold) & CrLf
+                                Contents.Append(GetParagraph("This file contains no hardware targets. It could be invalid.", ParagraphStyle.Bold) & CrLf)
                             End If
                         Catch ex As Exception
-                            Contents &= GetParagraph("This driver file could not be processed.")
+                            Contents.Append(GetParagraph("This driver file could not be processed."))
                         End Try
                     End If
                 Next
@@ -1320,29 +1441,29 @@ Public Class ImgInfoSaveDlg
             Debug.WriteLine("[GetDriverFileInformation] An error occurred while getting driver information: " & ex.ToString() & " - " & ex.Message)
             WriteExceptionInfo(ex)
         Finally
-            DismApi.Shutdown()
+            EndDismApi()
         End Try
     End Sub
 
     Private Sub GetWinPEConfiguration()
         Dim msg As String = ""
         msg = LocalizationService.ForSection("ImageInfoSave.WinPE")("Prepare.Message")
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Windows.Label"), HeaderSize.Header2) & CrLf & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("Windows.Label"), HeaderSize.Header2) & CrLf & CrLf)
         If Not ImageToGetInfoFrom.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) Then
-            Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("UnsupportedWin.Message"), ParagraphStyle.Bold) & CrLf
+            Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("UnsupportedWin.Message"), ParagraphStyle.Bold) & CrLf)
             Exit Sub
         Else
-            Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+            Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
             Debug.WriteLine("[GetWinPEConfiguration] Starting task...")
             Debug.WriteLine("[GetWinPEConfiguration] Detecting target path...")
             ReportChanges(msg, 0)
             Dim regExitCode As Integer = RegistryHelper.LoadRegistryHive(Path.Combine(ImgMountDir, "Windows", "system32", "config", "SOFTWARE"), "HKLM\PE_SOFT")
             If regExitCode <> 0 Then
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Target.Path.Get.Label")}.ToList()) & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Target.Path.Get.Label")}.ToList()) & CrLf)
             End If
             regExitCode = RegistryHelper.LoadRegistryHive(Path.Combine(ImgMountDir, "Windows", "system32", "config", "SYSTEM"), "HKLM\PE_SYS")
             If regExitCode <> 0 Then
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Get.Value.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Get.Value.Label")}.ToList()) & CrLf & CrLf)
                 Exit Sub
             End If
             Try
@@ -1350,13 +1471,13 @@ Public Class ImgInfoSaveDlg
                 ReportChanges(msg, 50)
                 ' Get target path first
                 Dim regKey As RegistryKey = Registry.LocalMachine.OpenSubKey("PE_SOFT\Microsoft\Windows NT\CurrentVersion\WinPE", False)
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("TargetPath.Label") & regKey.GetValue("InstRoot", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label")).ToString()}.ToList()) & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("TargetPath.Label") & regKey.GetValue("InstRoot", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label")).ToString()}.ToList()) & CrLf)
                 regKey.Close()
                 msg = LocalizationService.ForSection("ImageInfoSave.WinPE")("Get.Scratch.Message")
                 ReportChanges(msg, 75)
                 regKey = Registry.LocalMachine.OpenSubKey("PE_SYS\ControlSet001\Services\FBWF", False)
                 Dim scSize As String = regKey.GetValue("WinPECacheThreshold", "").ToString()
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Label") & If(Not scSize = "", scSize & " MB", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label"))}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Label") & If(Not scSize = "", scSize & " MB", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label"))}.ToList()) & CrLf & CrLf)
                 regKey.Close()
             Catch ex As Exception
 
@@ -1368,26 +1489,63 @@ Public Class ImgInfoSaveDlg
     End Sub
 
     Private Sub GetDefaultCSServiceInformation()
-        Contents &= GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("ServiceInfo.Label"), HeaderSize.Header2) & CrLf &
-                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("ServiceInfo.Label"), HeaderSize.Header2) & CrLf &
+                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ImageFile.Get.Label") & " " & If(SourceImage <> "" And Not OnlineMode, Quote & SourceImage & Quote, LocalizationService.ForSection("ImageInfoSave.Report")("Active.Install.Label.Label"))}.ToList()) & CrLf)
         ReportChanges(LocalizationService.ForSection("ImageInfoSave.Report")("Getting.Service.Label"), 0.0)
         Dim serviceList As List(Of WindowsService) = WindowsServiceHelper.GetServiceList(ImgMountDir, OnlineMode)
         ReportedInformation.ServiceList.AddRange(serviceList)
         If serviceList.Any() Then
-            Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & serviceList.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("Service.Default.Label"), ParagraphStyle.Bold) & CrLf &
-                GetTableHeader({LocalizationService.ForSection("ImageInfoSave.Report")("ServiceName.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("DisplayName.Column"), LocalizationService.ForSection("ImageInfoSave.Report")("Description"), LocalizationService.ForSection("ImageInfoSave.Report")("StartType.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("ServiceType.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList())
+            Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("InfoSummary.Label") & " " & serviceList.Count & " " & LocalizationService.ForSection("ImageInfoSave.Report")("Service.Default.Label"), ParagraphStyle.Bold) & CrLf &
+                GetTableHeader({LocalizationService.ForSection("ImageInfoSave.Report")("ServiceName.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("DisplayName.Column"), LocalizationService.ForSection("ImageInfoSave.Report")("Description"), LocalizationService.ForSection("ImageInfoSave.Report")("StartType.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("ServiceType.Label"), LocalizationService.ForSection("ImageInfoSave.Report")("Web.Label")}.ToList()))
             ' Do the service listing overview first; then do a loop again for each service.
+            Dim serviceIndex As Integer = 0
             For Each service In serviceList
-                ReportChanges(String.Format(LocalizationService.ForSection("ImageInfoSave.Report")("Overview.Svc.Label"), serviceList.IndexOf(service) + 1, serviceList.Count),
-                              (serviceList.IndexOf(service) / serviceList.Count) * 100)
-                Contents &= GetTableRow({service.Name, service.DisplayName, service.Description, service.StartTypeToString(), service.TypeToString(),
+                ReportChanges(String.Format(LocalizationService.ForSection("ImageInfoSave.Report")("Overview.Svc.Label"), serviceIndex + 1, serviceList.Count),
+                              (serviceIndex / serviceList.Count) * 100)
+                serviceIndex += 1
+                Contents.Append(GetTableRow({service.Name, service.DisplayName, service.Description, service.StartTypeToString(), service.TypeToString(),
                                          MarkdownHelper.GetLink(SearchEngineHelper.GetSearchQueryUri(String.Format("microsoft windows {0}{1}{0}", Quote, service.Name)),
-                                                                LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList())
+                                                                LocalizationService.ForSection("ImageInfoSave.Report")("Look.Item.Online.Label"))}.ToList()))
             Next
-            Contents &= CrLf
+            Contents.Append(CrLf)
+
+            ' Build the dependency lookups once. Looking dependencies and dependents up by scanning the whole service list
+            ' for every service is quadratic, and it lowercased every dependency name on every pass.
+            Dim servicesByName As New Dictionary(Of String, List(Of WindowsService))(StringComparer.OrdinalIgnoreCase)
+            Dim dependentsByName As New Dictionary(Of String, List(Of WindowsService))(StringComparer.OrdinalIgnoreCase)
+            For Each srv In serviceList
+                Dim sameName As List(Of WindowsService) = Nothing
+                If Not servicesByName.TryGetValue(srv.Name, sameName) Then
+                    sameName = New List(Of WindowsService)()
+                    servicesByName.Add(srv.Name, sameName)
+                End If
+                sameName.Add(srv)
+                If srv.Dependencies Is Nothing Then Continue For
+                For Each dependencyName In srv.Dependencies.Distinct(StringComparer.OrdinalIgnoreCase)
+                    Dim dependents As List(Of WindowsService) = Nothing
+                    If Not dependentsByName.TryGetValue(dependencyName, dependents) Then
+                        dependents = New List(Of WindowsService)()
+                        dependentsByName.Add(dependencyName, dependents)
+                    End If
+                    dependents.Add(srv)
+                Next
+            Next
+
+            serviceIndex = 0
             For Each service In serviceList
-                ReportChanges(String.Format(LocalizationService.ForSection("ImageInfoSave.Report")("Detailed.Svc.Label"), serviceList.IndexOf(service) + 1, serviceList.Count),
-                              (serviceList.IndexOf(service) / serviceList.Count) * 100)
+                ReportChanges(String.Format(LocalizationService.ForSection("ImageInfoSave.Report")("Detailed.Svc.Label"), serviceIndex + 1, serviceList.Count),
+                              (serviceIndex / serviceList.Count) * 100)
+                serviceIndex += 1
+
+                Dim serviceDependencies As New List(Of WindowsService)()
+                If service.Dependencies IsNot Nothing Then
+                    For Each dependencyName In service.Dependencies.Distinct(StringComparer.OrdinalIgnoreCase)
+                        Dim matches As List(Of WindowsService) = Nothing
+                        If servicesByName.TryGetValue(dependencyName, matches) Then serviceDependencies.AddRange(matches)
+                    Next
+                End If
+                Dim serviceDependents As List(Of WindowsService) = Nothing
+                If Not dependentsByName.TryGetValue(service.Name, serviceDependents) Then serviceDependents = New List(Of WindowsService)()
 
                 Dim peruserServiceStatus As String = ""
                 If {80, 96}.Contains(service.Type) Then
@@ -1396,7 +1554,7 @@ Public Class ImgInfoSaveDlg
                     peruserServiceStatus = LocalizationService.ForSection("ImageInfoSave.Report")("Per.User.Service.Label")
                 End If
 
-                Contents &= GetHeader(String.Format("Service: {0}", service.Name), HeaderSize.Header4) & CrLf &
+                Contents.Append(GetHeader(String.Format("Service: {0}", service.Name), HeaderSize.Header4) & CrLf &
                     GetListItems({String.Format("Service Display Name: {0}", service.DisplayName),
                                   String.Format("Service Description: {0}", service.Description),
                                   String.Format("Image Path: {0}", service.ImagePath),
@@ -1424,16 +1582,16 @@ Public Class ImgInfoSaveDlg
                                                       Math.Round((service.FailureActions.SubsequentDelaysInMillis / 1000), 2))}.ToList()) & CrLf &
                           GetParagraph("Dependencies:", ParagraphStyle.Italic) & CrLf &
                           GetTableHeader({"Name", "Display Name", "Type"}.ToList()) &
-                          String.Join("", serviceList.Where(Function(srv) service.Dependencies.Select(Function(svc) svc.ToLowerInvariant()).Contains(srv.Name.ToLowerInvariant())).OrderBy(Function(srv) srv.DisplayName).Select(Function(srv) GetTableRow({srv.Name, srv.DisplayName, srv.TypeToString()}.ToList()))) & CrLf &
+                          String.Join("", serviceDependencies.OrderBy(Function(srv) srv.DisplayName).Select(Function(srv) GetTableRow({srv.Name, srv.DisplayName, srv.TypeToString()}.ToList()))) & CrLf &
                           GetParagraph("Dependents:", ParagraphStyle.Italic) & CrLf &
                           GetTableHeader({"Name", "Display Name", "Type"}.ToList()) &
-                          String.Join("", serviceList.Where(Function(srv) srv.Dependencies.Select(Function(svc) svc.ToLowerInvariant()).Contains(service.Name.ToLowerInvariant())).OrderBy(Function(srv) srv.DisplayName).Select(Function(srv) GetTableRow({srv.Name, srv.DisplayName, srv.TypeToString()}.ToList()))) & CrLf &
+                          String.Join("", serviceDependents.OrderBy(Function(srv) srv.DisplayName).Select(Function(srv) GetTableRow({srv.Name, srv.DisplayName, srv.TypeToString()}.ToList()))) & CrLf &
                           GetParagraph("Safe Mode Parameters:", ParagraphStyle.Italic) & CrLf &
                           GetListItems({String.Format("On Safe Mode and Safe Mode with Command Prompt: {0}", If(service.SafeModeOptions.AvailableInMinimalSafeBoot, "This service is available", "This service is not available")),
-                                        String.Format("On Safe Mode and Safe Mode with Networking: {0}", If(service.SafeModeOptions.AvailableInNetworkSafeBoot, "This service is available", "This service is not available"))}.ToList()) & CrLf
+                                        String.Format("On Safe Mode and Safe Mode with Networking: {0}", If(service.SafeModeOptions.AvailableInNetworkSafeBoot, "This service is available", "This service is not available"))}.ToList()) & CrLf)
             Next
         Else
-            Contents &= GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("ServicesFound.Label"), ParagraphStyle.Bold) & CrLf
+            Contents.Append(GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("ServicesFound.Label"), ParagraphStyle.Bold) & CrLf)
         End If
     End Sub
 
@@ -1443,6 +1601,7 @@ Public Class ImgInfoSaveDlg
             InfoSaveResults.Dispose()
         End If
         OSVer = Environment.OSVersion.Version
+        LastTaskbarPercentage = -1
         BackColor = CurrentTheme.SectionBackgroundColor
         ForeColor = CurrentTheme.ForegroundColor
         Dim handle As IntPtr = WindowHelper.GetWindowHandle(Me)
@@ -1499,13 +1658,14 @@ Public Class ImgInfoSaveDlg
         }
 
         ' Set the beginning of the contents
-        Contents = GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("DISM.Tools.Image.Title"), HeaderSize.Header1) &
+        Contents.Clear()
+        Contents.Append(GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("DISM.Tools.Image.Title"), HeaderSize.Header1) &
                    GetParagraph(LocalizationService.ForSection("ImageInfoSave.Report")("Automatically.Message") & CrLf & CrLf &
                                 LocalizationService.ForSection("ImageInfoSave.Report")("Report.Contains.Message") & CrLf & CrLf &
                                 LocalizationService.ForSection("ImageInfoSave.Report")("Process.Primarily.Message") & " " & Quote & Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\logs\DISM\DISM.log" & Quote & CrLf, ParagraphStyle.Normal) & CrLf &
                    GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("TaskDetails.Label"), HeaderSize.Header2) & CrLf &
                    GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ProcessesStarted.Label") & " " & Date.Now,
-                                              LocalizationService.ForSection("ImageInfoSave.Report")("Report.File.Target.Label") & " " & Quote & SaveTarget & Quote}.ToList())
+                                              LocalizationService.ForSection("ImageInfoSave.Report")("Report.File.Target.Label") & " " & Quote & SaveTarget & Quote}.ToList()))
 
         If OfflineMode Then SourceImage = ImgMountDir
         ReportedInformation.InformationSourcePath = If(OnlineMode, Environment.GetFolderPath(Environment.SpecialFolder.Windows), SourceImage)
@@ -1617,50 +1777,57 @@ Public Class ImgInfoSaveDlg
         IsBusy = True
         Select Case SaveTask
             Case 0
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Complete.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Complete.Label")}.ToList()) & CrLf & CrLf)
 
                 Await Task.Run(Sub()
-                                   GetImageInformation()
-                                   GetPackageInformation((SkipQuestions And AutoCompleteInfo(0)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(0)) And GetEveryPackage))
-                                   GetFeatureInformation((SkipQuestions And AutoCompleteInfo(1)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(1)) And GetEveryFeature))
-                                   GetAppxInformation((SkipQuestions And AutoCompleteInfo(2)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(2)) And GetEveryAppxPackage))
-                                   GetCapabilityInformation((SkipQuestions And AutoCompleteInfo(3)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(3)) And GetEveryCapability))
-                                   GetDriverInformation((SkipQuestions And AutoCompleteInfo(4)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(4)) And GetEveryDriver), False)
+                                   BeginSharedDismScope()
+                                   Try
+                                       GetImageInformation()
+                                       GetPackageInformation((SkipQuestions And AutoCompleteInfo(0)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(0)) And GetEveryPackage))
+                                       GetFeatureInformation((SkipQuestions And AutoCompleteInfo(1)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(1)) And GetEveryFeature))
+                                       GetAppxInformation((SkipQuestions And AutoCompleteInfo(2)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(2)) And GetEveryAppxPackage))
+                                       GetCapabilityInformation((SkipQuestions And AutoCompleteInfo(3)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(3)) And GetEveryCapability))
+                                       GetDriverInformation((SkipQuestions And AutoCompleteInfo(4)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(4)) And GetEveryDriver), False)
+                                   Finally
+                                       ' Close the session before the next sections: they load the image's registry hives, which an open
+                                       ' DISM session keeps busy
+                                       EndSharedDismScope()
+                                   End Try
                                    GetWinPEConfiguration()
                                    GetDefaultCSServiceInformation()
                                End Sub)
             Case 1
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Image.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Image.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetImageInformation()
                                End Sub)
             Case 2
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Installed.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Installed.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetPackageInformation((SkipQuestions And AutoCompleteInfo(0)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(0)) And GetEveryPackage))
                                End Sub)
             Case 3
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Package.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Package.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetPackageFileInformation()
                                End Sub)
             Case 4
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Feature.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Feature.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetFeatureInformation((SkipQuestions And AutoCompleteInfo(1)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(1)) And GetEveryFeature))
                                End Sub)
             Case 5
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("TaskInstalled.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("TaskInstalled.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetAppxInformation((SkipQuestions And AutoCompleteInfo(2)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(2)) And GetEveryAppxPackage))
                                End Sub)
             Case 6
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Capability.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Capability.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetCapabilityInformation((SkipQuestions And AutoCompleteInfo(3)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(3)) And GetEveryCapability))
                                End Sub)
             Case 7
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Driver.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Driver.Label")}.ToList()) & CrLf & CrLf)
 
                 Dim InboxDriverMessage As String = ""
                 InboxDriverMessage = LocalizationService.ForSection("ImageInfoSave")("BgProcessDetect.Message") & LocalizationService.ForSection("ImageInfoSave")("Setting.Applied.Task.Message") & CrLf & CrLf & LocalizationService.ForSection("ImageInfoSave")("Get.Message")
@@ -1672,17 +1839,17 @@ Public Class ImgInfoSaveDlg
                                    GetDriverInformation((SkipQuestions And AutoCompleteInfo(4)) OrElse ((Not SkipQuestions Or Not AutoCompleteInfo(4)) And GetEveryDriver), GetInboxDrivers)
                                End Sub)
             Case 8
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Label.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Label.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetDriverFileInformation()
                                End Sub)
             Case 9
-                Contents &= GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Windows.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Windows.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetWinPEConfiguration()
                                End Sub)
             Case 10
-                Contents &= GetListItems({LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Services.Label")}.ToList()) & CrLf & CrLf
+                Contents.Append(GetListItems({LocalizationService.ForSection("ImageInfoSave.Report")("Tasks.Get.Services.Label")}.ToList()) & CrLf & CrLf)
                 Await Task.Run(Sub()
                                    GetDefaultCSServiceInformation()
                                End Sub)
@@ -1690,7 +1857,7 @@ Public Class ImgInfoSaveDlg
 
         ' Put an ending to the contents
         ReportedInformation.InformationEndTime = Now
-        Contents &= CrLf & CrLf & GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("WeEnded.Label") & " " & Date.Now & LocalizationService.ForSection("ImageInfoSave.Report")("NiceDay.Label"), HeaderSize.Header2)
+        Contents.Append(CrLf & CrLf & GetHeader(LocalizationService.ForSection("ImageInfoSave.Report")("WeEnded.Label") & " " & Date.Now & LocalizationService.ForSection("ImageInfoSave.Report")("NiceDay.Label"), HeaderSize.Header2))
 
         ' Inform user that we are saving the file
         Dim saveMsg As String = ""
@@ -1704,7 +1871,8 @@ Public Class ImgInfoSaveDlg
         DynaLog.EnableLogging()
 
         ' Save the file
-        If Contents <> "" Then File.WriteAllText(SaveTarget, Contents, UTF8)
+        If Contents.Length > 0 Then File.WriteAllText(SaveTarget, Contents.ToString(), UTF8)
+        Contents.Clear()
         If Debugger.IsAttached Then Process.Start(SaveTarget)
         InfoSaveResults.FilePath = SaveTarget
         InfoSaveResults.StoredInformation = ReportedInformation
