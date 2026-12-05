@@ -3,6 +3,7 @@ Imports System.Drawing.Printing
 Imports Markdig
 Imports Microsoft.VisualBasic.ControlChars
 Imports System.Threading.Tasks
+Imports System.Runtime
 
 Public Class InfoSaveResults
 
@@ -231,6 +232,24 @@ Public Class InfoSaveResults
                 ' Let something else delete it
             End Try
         End If
+    End Sub
+
+    Private Sub InfoSaveResults_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        DynaLog.LogMessage("Freeing up resources used by the report...")
+        ' The default instance of this form stays referenced after it is closed, so release what it holds explicitly
+        TextBox1.Clear()
+        Try
+            WebBrowser1.Stop()
+            WebBrowser1.DocumentText = ""
+        Catch ex As Exception
+            ' The browser may already be gone
+        End Try
+        FilePath = ""
+        ' Image reports can be large enough to land in the large object heap, so compact it on this collection
+        GCSettings.LargeObjectHeapCompactionMode = Global.System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce
+        GC.Collect()
+        GC.WaitForPendingFinalizers()
+        GC.Collect()
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
