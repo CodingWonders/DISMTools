@@ -12,6 +12,7 @@ Imports System.Drawing
 Imports Microsoft.Dism
 Imports System.Runtime.InteropServices
 Imports System.Globalization
+Imports System.Runtime
 
 Public Class InfoSaveResults
 
@@ -253,6 +254,29 @@ Public Class InfoSaveResults
                 ' Let something else delete it
             End Try
         End If
+    End Sub
+
+    Private Sub InfoSaveResults_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        DynaLog.LogMessage("Freeing up resources used by the report...")
+        ' The default instance of this form stays referenced after it is closed, so release what it holds explicitly
+        TextBox1.Clear()
+        Try
+            WebBrowser1.Stop()
+            WebBrowser1.DocumentText = ""
+        Catch ex As Exception
+            ' The browser may already be gone
+        End Try
+        ' This object is shared with the information saver, which creates a new one every time it runs
+        If StoredInformation IsNot Nothing Then
+            StoredInformation.Clear()
+            StoredInformation = Nothing
+        End If
+        FilePath = ""
+        ' Image reports can be large enough to land in the large object heap, so compact it on this collection
+        GCSettings.LargeObjectHeapCompactionMode = Global.System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce
+        GC.Collect()
+        GC.WaitForPendingFinalizers()
+        GC.Collect()
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click

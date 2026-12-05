@@ -41,6 +41,24 @@ Public Class ObtainedImageInformation
         ServiceList = New List(Of WindowsService)()
     End Sub
 
+    ''' <summary>
+    ''' Releases all gathered information so that it can be reclaimed by the garbage collector
+    ''' </summary>
+    ''' <remarks>The lists are replaced (not just cleared) so that their backing arrays are released as well</remarks>
+    Public Sub Clear()
+        Mode = ImageInformationMode.Unknown
+        InformationSourcePath = Nothing
+        ImageList = New List(Of DismImageInfo)()
+        PackageList = New List(Of ImagePackageEX)()
+        PackageFileList = New List(Of ImagePackageFile)()
+        FeatureList = New List(Of ImageFeatureEX)()
+        AppxList = New List(Of ImageAppxPackageEX)()
+        CapabilityList = New List(Of ImageCapabilityEX)()
+        DriverList = New List(Of ImageDriverEX)()
+        DriverFileList = New List(Of ImageDriverFile)()
+        ServiceList = New List(Of WindowsService)()
+    End Sub
+
 End Class
 
 Public Enum ImageInformationMode As Integer
