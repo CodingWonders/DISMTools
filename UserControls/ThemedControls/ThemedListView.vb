@@ -339,6 +339,18 @@ Public Class ThemedListView
         End If
     End Sub
 
+    Protected Overrides Sub OnKeyDown(e As KeyEventArgs)
+        ' Space acts on the focused item, which stays on the first item when items are selected in code. When the
+        ' focused item is not selected, it is moved to the selection first, so Space never picks another item
+        If e.KeyCode = Keys.Space AndAlso e.Modifiers = Keys.None AndAlso Not _designMode AndAlso SelectedIndices.Count > 0 Then
+            Dim focusedItem As ListViewItem = Me.FocusedItem
+            If focusedItem Is Nothing OrElse Not focusedItem.Selected Then
+                Me.FocusedItem = Items(SelectedIndices(0))
+            End If
+        End If
+        MyBase.OnKeyDown(e)
+    End Sub
+
     Protected Overrides Sub OnGotFocus(e As EventArgs)
         MyBase.OnGotFocus(e)
         Invalidate()
