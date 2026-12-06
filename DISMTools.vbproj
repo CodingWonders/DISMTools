@@ -305,8 +305,60 @@
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImageDriverEX.vb" />
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImageFeatureEX.vb" />
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImagePackageEX.vb" />
-    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageOperation.vb" />
-    <Compile Include="Elements\Contemporaneus\ImageOperations\MountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Appx\AddProvisionedAppxPackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Appx\RemoveProvisionedAppxPackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Capabilities\AddCapabilitiesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Capabilities\RemoveCapabilitiesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\CommonOptionKeys.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\IImageOperationCompletionHost.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperation.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationPipeline.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationRegistry.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationResult.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationStep.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\PipelineResult.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ProcessExecutorDelegate.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\AddDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\DriverOperationHelpers.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\ExportDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\ImportDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\RemoveDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Features\DisableFeaturesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Features\EnableFeaturesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\AppendImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ApplyFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ApplyImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CaptureFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CaptureImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CleanupMountpointsIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CommitImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ConvertImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ExportImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\MergeSwmIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\MountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\OptimizeFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\OptimizeImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\RemountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\RemoveVolumeImagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ReplaceFfuFileIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\SplitFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\SplitImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\SwitchIndexesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\UnmountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Packages\AddPackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Packages\AddProvisioningPackageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Packages\RemovePackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Projects\CreateProjectIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\ApplyUnattendIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\CleanupImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\InitiateOSUninstallIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\RemoveOSUninstallIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetImageEditionIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetKeyboardLayeredDriverIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetOSUninstallWindowIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetProductKeyIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetScratchSpaceIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetTargetPathIO.vb" />
     <Compile Include="Elements\Contemporaneus\ImagePackageFile.vb" />
     <Compile Include="Elements\Contemporaneus\PSInterop\PSObjects.vb" />
     <Compile Include="Elements\Contemporaneus\ImageFeature.vb" />
@@ -461,6 +513,10 @@
     </Compile>
     <Compile Include="Panels\DoWork\ProgressPanel.Designer.vb">
       <DependentUpon>ProgressPanel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\DoWork\ProgressPanel.ImageOperations.vb">
+      <DependentUpon>ProgressPanel.vb</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Panels\DoWork\ProgressPanel.vb">
       <SubType>Form</SubType>
@@ -1200,6 +1256,7 @@
     <Compile Include="Utilities\NativeInterop\Network\Enums\ShareType.vb" />
     <Compile Include="Utilities\NativeInterop\Network\NetApi.vb" />
     <Compile Include="Utilities\NativeInterop\Network\Structures\ShareInfo.vb" />
+    <Compile Include="Utilities\ConsoleCtrlHelper.vb" />
     <Compile Include="Utilities\UiThread.vb" />
     <Compile Include="Utilities\FileAssociations\FileAssociationHelper.vb" />
     <Compile Include="Utilities\GroupPolicy\ServicingGPOHelper.vb" />

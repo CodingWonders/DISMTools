@@ -70,7 +70,6 @@ Public Class ImgCapture
         End If
         If CheckBox8.Checked Then
             DynaLog.LogMessage("The target image will be mounted after capture is complete.")
-            ProgressPanel.CaptureMountDestImg = True
             ' Since ProgressPanel doesn't consider what other form variables contain, set them to ProgressPanel variables
             ProgressPanel.UMountLocalDir = True
             ProgressPanel.RandomMountDir = ""
@@ -82,8 +81,6 @@ Public Class ImgCapture
             ProgressPanel.isOptimized = False
             ProgressPanel.isIntegrityTested = False
             ProgressPanel.TaskList.AddRange({6, 21, 15})
-        Else
-            ProgressPanel.CaptureMountDestImg = False
         End If
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         ProgressPanel.OperationNum = 6

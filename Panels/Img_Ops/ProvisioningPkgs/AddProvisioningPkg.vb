@@ -38,6 +38,8 @@ Public Class AddProvisioningPkg
         End If
         ProgressPanel.ppkgAdditionCommit = If(CheckBox1.Checked, True, False)
         ProgressPanel.OperationNum = 33
+        ' With experiments, the steps to run (and saving changes afterwards) are queued here
+        ProgressPanel.QueueOperation(33, ProgressPanel.ppkgAdditionCommit)
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Visible = False
         ProgressPanel.ShowDialog(MainForm)

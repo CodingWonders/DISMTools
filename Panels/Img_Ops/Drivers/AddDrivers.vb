@@ -7,9 +7,7 @@ Public Class AddDrivers
     Implements IImageTaskDialog
 
     Dim drvPkgList As New List(Of String)
-    Dim drvPkgs(65535) As String
     Dim drvRecursiveList As New List(Of String)
-    Dim drvRecursivePkgs(65535) As String
 
     Dim drvPkgCount As Integer
 
@@ -51,10 +49,8 @@ Public Class AddDrivers
 
             drvPkgCount = lvDriverFiles.Items.Count
 
-            drvPkgs = drvPkgList.ToArray()
-            For x = 0 To drvPkgs.Length - 1
-                ProgressPanel.drvAdditionPkgs(x) = drvPkgs(x)
-            Next
+            ProgressPanel.drvAdditionPkgs.Clear()
+            ProgressPanel.drvAdditionPkgs.AddRange(drvPkgList)
             For x = 0 To drvPkgCount - 1
                 If lvDriverFiles.Items(x).SubItems(0).Text = "" Then Continue For
 
@@ -62,12 +58,8 @@ Public Class AddDrivers
                     drvRecursiveList.Add(lvDriverFiles.Items(x).SubItems(0).Text)
                 End If
             Next
-            If drvRecursiveList.Count > 0 Then
-                drvRecursivePkgs = drvRecursiveList.ToArray()
-                For x = 0 To drvRecursivePkgs.Length - 1
-                    ProgressPanel.drvAdditionFolderRecursiveScan(x) = drvRecursivePkgs(x)
-                Next
-            End If
+            ProgressPanel.drvAdditionFolderRecursiveScan.Clear()
+            ProgressPanel.drvAdditionFolderRecursiveScan.AddRange(drvRecursiveList)
             If CheckBox1.Checked Then
                 ProgressPanel.drvAdditionForceUnsigned = True
             Else
@@ -83,9 +75,9 @@ Public Class AddDrivers
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddDrivers.Validation")("DriverPackages.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
-        ProgressPanel.drvAdditionLastPkg = lvDriverFiles.Items(drvPkgCount - 1).SubItems(0).Text
-        ProgressPanel.drvAdditionCount = drvPkgCount
         ProgressPanel.OperationNum = 75
+        ' With experiments, the steps to run (and saving changes afterwards) are queued here
+        ProgressPanel.QueueOperation(75, ProgressPanel.drvAdditionCommit)
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Visible = False
         ProgressPanel.ShowDialog(MainForm)

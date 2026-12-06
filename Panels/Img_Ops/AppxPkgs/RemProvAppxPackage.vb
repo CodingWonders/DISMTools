@@ -7,15 +7,12 @@ Imports Microsoft.Dism
 Public Class RemProvAppxPackage
     Implements IImageTaskDialog
 
-    Public AppxRemovalPackages(65535) As String
-    Public AppxRemovalFriendlyNames(65535) As String
     Public AppxRemovalCount As Integer
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
         AppxRemovalCount = ListView1.CheckedItems.Count
-        ProgressPanel.appxRemovalCount = AppxRemovalCount
         DynaLog.LogMessage("Detecting AppX packages to remove...")
         If ListView1.CheckedItems.Count = 0 Then
             DynaLog.LogMessage("No items have been selected for removal.")
@@ -23,41 +20,29 @@ Public Class RemProvAppxPackage
             Exit Sub
         Else
             DynaLog.LogMessage("AppX packages to remove: " & AppxRemovalCount)
-            If AppxRemovalCount > 65535 Then
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxPackages.Remove.Messages")("Right.Only.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxPackages.Remove.Messages")("Prov.Label"))
-                Exit Sub
-            Else
-                DynaLog.LogMessage("Adding AppX packages to queue...")
-                For x = 0 To AppxRemovalCount - 1
-                    AppxRemovalPackages(x) = ListView1.CheckedItems(x).Text
-                Next
-                For x = 0 To AppxRemovalCount - 1
-                    AppxRemovalFriendlyNames(x) = ListView1.CheckedItems(x).SubItems(1).Text
-                Next
-                For x = 0 To AppxRemovalPackages.Length - 1
-                    ProgressPanel.appxRemovalPackages(x) = AppxRemovalPackages(x)
-                Next
-                For x = 0 To AppxRemovalFriendlyNames.Length - 1
-                    ProgressPanel.appxRemovalPkgNames(x) = AppxRemovalFriendlyNames(x)
-                Next
-                ProgressPanel.appxRemovalLastPackage = ListView1.CheckedItems(AppxRemovalCount - 1).ToString().Replace("ListViewItem: {", "").Trim().Replace("}", "").Trim()
+            DynaLog.LogMessage("Adding AppX packages to queue...")
+            ProgressPanel.appxRemovalPackages.Clear()
+            ProgressPanel.appxRemovalPkgNames.Clear()
+            For x = 0 To AppxRemovalCount - 1
+                ProgressPanel.appxRemovalPackages.Add(ListView1.CheckedItems(x).Text)
+                ProgressPanel.appxRemovalPkgNames.Add(ListView1.CheckedItems(x).SubItems(1).Text)
+            Next
 
-                ' If the image contains a Server Core/Nano Server installation, detect whether the Desktop Experience
-                ' feature is installed
-                DynaLog.LogMessage("Detecting conditions imposed by the Windows image...")
-                If MainForm.CurrentImage.ImageInstallationType <> "" And (MainForm.CurrentImage.ImageInstallationType.Contains("Nano") Or MainForm.CurrentImage.ImageInstallationType.Contains("Core")) Then
-                    DynaLog.LogMessage("Target Windows image contains Server Core SKU. Detecting state of Desktop Experience feature...")
-                    ' Go through every feature and find Desktop Experience
-                    If MainForm.CurrentImage.ImageFeatures.Count > 0 Then
-                        Dim DesktopExperienceEnabled As Boolean = MainForm.CurrentImage.ImageFeatures.Any(Function(feature) feature.FeatureName = "DesktopExperience" AndAlso feature.State = DismPackageFeatureState.Installed)
-                        If Not DesktopExperienceEnabled Then
-                            DynaLog.LogMessage("Desktop Experience has been detected as a disabled feature.")
-                            Dim msg As String = ""
-                            ' Display incompatibility
-                            msg = LocalizationService.ForSection("RemoveAppx.Validation")("DesktopExperience.Message")
-                            ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
-                            Exit Sub
-                        End If
+            ' If the image contains a Server Core/Nano Server installation, detect whether the Desktop Experience
+            ' feature is installed
+            DynaLog.LogMessage("Detecting conditions imposed by the Windows image...")
+            If MainForm.CurrentImage.ImageInstallationType <> "" And (MainForm.CurrentImage.ImageInstallationType.Contains("Nano") Or MainForm.CurrentImage.ImageInstallationType.Contains("Core")) Then
+                DynaLog.LogMessage("Target Windows image contains Server Core SKU. Detecting state of Desktop Experience feature...")
+                ' Go through every feature and find Desktop Experience
+                If MainForm.CurrentImage.ImageFeatures.Count > 0 Then
+                    Dim DesktopExperienceEnabled As Boolean = MainForm.CurrentImage.ImageFeatures.Any(Function(feature) feature.FeatureName = "DesktopExperience" AndAlso feature.State = DismPackageFeatureState.Installed)
+                    If Not DesktopExperienceEnabled Then
+                        DynaLog.LogMessage("Desktop Experience has been detected as a disabled feature.")
+                        Dim msg As String = ""
+                        ' Display incompatibility
+                        msg = LocalizationService.ForSection("RemoveAppx.Validation")("DesktopExperience.Message")
+                        ThemedMessageBox.MsgBox(msg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
+                        Exit Sub
                     End If
                 End If
             End If

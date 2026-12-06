@@ -6,7 +6,6 @@ Public Class AddPackageDlg
 
     Public CheckedCount As Integer
     Public pkgCount As Integer
-    Public pkgs(65535) As String        ' This is hard-coded. If you have more than 65535 selected packages, the program will throw an exception
     Dim Addition_MUMFile As String
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
@@ -53,25 +52,13 @@ Public Class AddPackageDlg
                 ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("AddPackage.Validation")("Packages.Message"), LocalizationService.ForSection("AddPackage.Validation")("PackagesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             Else
                 DynaLog.LogMessage("OS packages to add to the queue: " & pkgCount)
-                If pkgCount > 65535 Then
-                    ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Add")("CurrentLimit.Message"), LocalizationService.ForSection("Panels.Packages.Add")("CurrentLimit.Detail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
-                Else
-                    DynaLog.LogMessage("Adding AppX packages to queue...")
-                    Try
-                        For x As Integer = 0 To pkgCount - 1
-                            pkgs(x) = CheckedListBox1.CheckedItems(x).ToString()
-                        Next
-                        For x = 0 To pkgs.Length
-                            ProgressPanel.pkgs(x) = pkgs(x)
-                        Next
-                    Catch ex As Exception
-
-                    End Try
-                End If
-                If ProgressPanel.pkgAdditionOp = 1 Then
-                    ProgressPanel.pkgLastCheckedPackageName = CheckedListBox1.CheckedItems(pkgCount - 1).ToString()
-                End If
+                ProgressPanel.pkgs.Clear()
+                For x As Integer = 0 To pkgCount - 1
+                    ProgressPanel.pkgs.Add(CheckedListBox1.CheckedItems(x).ToString())
+                Next
                 ProgressPanel.OperationNum = 26
+                ' With experiments, the steps to run (and saving changes afterwards) are queued here
+                ProgressPanel.QueueOperation(26, ProgressPanel.pkgAdditionCommit)
                 Visible = False
                 ProgressPanel.ShowDialog(MainForm)
                 Me.DialogResult = System.Windows.Forms.DialogResult.OK
@@ -79,14 +66,18 @@ Public Class AddPackageDlg
             End If
         ElseIf ProgressPanel.pkgAdditionOp = 0 Then
             ProgressPanel.OperationNum = 26
+            ' With experiments, the steps to run (and saving changes afterwards) are queued here
+            ProgressPanel.QueueOperation(26, ProgressPanel.pkgAdditionCommit)
             Visible = False
             ProgressPanel.ShowDialog(MainForm)
             Me.DialogResult = System.Windows.Forms.DialogResult.OK
             Me.Close()
         ElseIf ProgressPanel.pkgAdditionOp = 2 Then
-            pkgs(0) = Addition_MUMFile
-            ProgressPanel.pkgs(0) = pkgs(0)
+            ProgressPanel.pkgs.Clear()
+            ProgressPanel.pkgs.Add(Addition_MUMFile)
             ProgressPanel.OperationNum = 26
+            ' With experiments, the steps to run (and saving changes afterwards) are queued here
+            ProgressPanel.QueueOperation(26, ProgressPanel.pkgAdditionCommit)
             Visible = False
             ProgressPanel.ShowDialog(MainForm)
             Me.DialogResult = System.Windows.Forms.DialogResult.OK

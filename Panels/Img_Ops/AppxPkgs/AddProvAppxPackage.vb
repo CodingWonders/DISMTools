@@ -15,13 +15,9 @@ Public Class AddProvAppxPackage
     Private AppxNameList As New List(Of String)
     Private AppxPublisherList As New List(Of String)
     Private AppxVersionList As New List(Of String)
-    Public AppxNames(65535) As String
-    Public AppxPublishers(65535) As String
-    Public AppxVersion(65535) As String
-
-    ' Variables passed to ProgressPanel
-    Public AppxPackages(65535) As String
-    Public AppxDependencies(65535) As String
+    Public AppxNames As New List(Of String)
+    Public AppxPublishers As New List(Of String)
+    Public AppxVersion As New List(Of String)
 
     ' Internal variables helpful to pass information
     Private AppxAdditionCount As Integer
@@ -46,7 +42,6 @@ Public Class AddProvAppxPackage
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
         AppxAdditionCount = ListView1.Items.Count
         AppxDependencyCount = ListBox1.Items.Count
-        ProgressPanel.appxAdditionCount = AppxAdditionCount
         DynaLog.LogMessage("Detecting AppX packages to add...")
         If ListView1.Items.Count = 0 Then
             DynaLog.LogMessage("No items have been added to the queue.")
@@ -54,93 +49,71 @@ Public Class AddProvAppxPackage
             Exit Sub
         Else
             DynaLog.LogMessage("AppX packages to add to the queue: " & AppxAdditionCount)
-            If AppxAdditionCount > 65535 Then
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxPackages.Add.Messages")("Right.Only.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxPackages.Add.Messages")("Prov.Label"))
-                Exit Sub
+            ' The packages themselves are passed to ProgressPanel with appxAdditionPackageList
+            DynaLog.LogMessage("Detecting license file status...")
+            If CheckBox3.Checked Then
+                DynaLog.LogMessage("A license file is expected to be used.")
+                If TextBox1.Text = "" Then
+                    DynaLog.LogMessage("No license file has been specified.")
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseFile.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                    Exit Sub
+                ElseIf Not File.Exists(TextBox1.Text) Then
+                    DynaLog.LogMessage("The license file does not exist in the file system.")
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseNotFound.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                    Exit Sub
+                Else
+                    DynaLog.LogMessage("The license file exists in the file system.")
+                    ProgressPanel.appxAdditionUseLicenseFile = True
+                    ProgressPanel.appxAdditionLicenseFile = TextBox1.Text
+                End If
             Else
-                DynaLog.LogMessage("Adding AppX packages to queue...")
-                For x = 0 To AppxAdditionCount - 1
-                    AppxPackages(x) = ListView1.Items(x).Text
-                Next
-                For x = 0 To AppxDependencyCount - 1
-                    AppxDependencies(x) = ListBox1.Items(x).ToString()
-                Next
-                ' Fill in remote arrays, even empty slots
-                For x = 0 To AppxPackages.Length - 1
-                    ProgressPanel.appxAdditionPackages(x) = AppxPackages(x)
-                Next
-                For x = 0 To AppxDependencies.Length - 1
-                    ProgressPanel.appxAdditionDependencies(x) = AppxDependencies(x)
-                Next
-                ProgressPanel.appxAdditionLastPackage = ListView1.Items(AppxAdditionCount - 1).ToString().Replace("ListViewItem: {", "").Trim().Replace("}", "").Trim()
-                If AppxDependencyCount > 0 Then
-                    ProgressPanel.appxAdditionLastDependency = ListBox1.Items(AppxDependencyCount - 1).ToString()
+                DynaLog.LogMessage("A license file is not expected to be used.")
+                ProgressPanel.appxAdditionUseLicenseFile = False
+                ProgressPanel.appxAdditionLicenseFile = ""
+            End If
+            DynaLog.LogMessage("Detecting custom data file status...")
+            If CheckBox1.Checked Then
+                DynaLog.LogMessage("A custom data file is expected to be used.")
+                If TextBox2.Text = "" Then
+                    DynaLog.LogMessage("No custom data file has been specified.")
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                    Exit Sub
+                ElseIf Not File.Exists(TextBox2.Text) Then
+                    DynaLog.LogMessage("The custom data file does not exist in the file system.")
+                    ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.File.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
+                    Exit Sub
                 Else
-                    ProgressPanel.appxAdditionLastDependency = ""
+                    DynaLog.LogMessage("The custom data file exists in the file system.")
+                    ProgressPanel.appxAdditionUseCustomDataFile = True
+                    ProgressPanel.appxAdditionCustomDataFile = TextBox2.Text
                 End If
-                DynaLog.LogMessage("Detecting license file status...")
-                If CheckBox3.Checked Then
-                    DynaLog.LogMessage("A license file is expected to be used.")
-                    If TextBox1.Text = "" Then
-                        DynaLog.LogMessage("No license file has been specified.")
-                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseFile.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
-                        Exit Sub
-                    ElseIf Not File.Exists(TextBox1.Text) Then
-                        DynaLog.LogMessage("The license file does not exist in the file system.")
-                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("LicenseNotFound.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
-                        Exit Sub
-                    Else
-                        DynaLog.LogMessage("The license file exists in the file system.")
-                        ProgressPanel.appxAdditionUseLicenseFile = True
-                        ProgressPanel.appxAdditionLicenseFile = TextBox1.Text
-                    End If
-                Else
-                    DynaLog.LogMessage("A license file is not expected to be used.")
-                    ProgressPanel.appxAdditionUseLicenseFile = False
-                    ProgressPanel.appxAdditionLicenseFile = ""
-                End If
-                DynaLog.LogMessage("Detecting custom data file status...")
-                If CheckBox1.Checked Then
-                    DynaLog.LogMessage("A custom data file is expected to be used.")
-                    If TextBox2.Text = "" Then
-                        DynaLog.LogMessage("No custom data file has been specified.")
-                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.Required.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
-                        Exit Sub
-                    ElseIf Not File.Exists(TextBox2.Text) Then
-                        DynaLog.LogMessage("The custom data file does not exist in the file system.")
-                        ThemedMessageBox.MsgBox(LocalizationService.ForSection("AppxProvision.Validation")("CustomData.File.Message"), vbOKOnly + vbCritical, LocalizationService.ForSection("AppxProvision.Validation")("Add.Prov.Title"))
-                        Exit Sub
-                    Else
-                        DynaLog.LogMessage("The custom data file exists in the file system.")
-                        ProgressPanel.appxAdditionUseCustomDataFile = True
-                        ProgressPanel.appxAdditionCustomDataFile = TextBox2.Text
-                    End If
-                Else
-                    DynaLog.LogMessage("A custom data file is not expected to be used.")
-                    ProgressPanel.appxAdditionUseCustomDataFile = False
-                    ProgressPanel.appxAdditionCustomDataFile = ""
-                End If
-                If CheckBox4.Checked Then
-                    DynaLog.LogMessage("A specific set of regions is expected to be used.")
-                    ProgressPanel.appxAdditionUseAllRegions = True
-                    ProgressPanel.appxAdditionRegions = "all"
-                Else
-                    DynaLog.LogMessage("A specific set of regions is not expected to be used.")
-                    ProgressPanel.appxAdditionUseAllRegions = False
-                    ProgressPanel.appxAdditionRegions = TextBox3.Text
-                End If
-                If CheckBox2.Checked And Not MainForm.OnlineManagement Then
-                    DynaLog.LogMessage("Changes will be committed to the Windows image after adding AppX packages.")
-                    ProgressPanel.appxAdditionCommit = True
-                Else
-                    DynaLog.LogMessage("Changes will not be committed to the Windows image after adding AppX packages (user decided not to commit them or the active installation is being managed.)")
-                    ProgressPanel.appxAdditionCommit = False
-                End If
+            Else
+                DynaLog.LogMessage("A custom data file is not expected to be used.")
+                ProgressPanel.appxAdditionUseCustomDataFile = False
+                ProgressPanel.appxAdditionCustomDataFile = ""
+            End If
+            If CheckBox4.Checked Then
+                DynaLog.LogMessage("A specific set of regions is expected to be used.")
+                ProgressPanel.appxAdditionUseAllRegions = True
+                ProgressPanel.appxAdditionRegions = "all"
+            Else
+                DynaLog.LogMessage("A specific set of regions is not expected to be used.")
+                ProgressPanel.appxAdditionUseAllRegions = False
+                ProgressPanel.appxAdditionRegions = TextBox3.Text
+            End If
+            If CheckBox2.Checked And Not MainForm.OnlineManagement Then
+                DynaLog.LogMessage("Changes will be committed to the Windows image after adding AppX packages.")
+                ProgressPanel.appxAdditionCommit = True
+            Else
+                DynaLog.LogMessage("Changes will not be committed to the Windows image after adding AppX packages (user decided not to commit them or the active installation is being managed.)")
+                ProgressPanel.appxAdditionCommit = False
             End If
             ProgressPanel.appxAdditionPackageList = Packages
         End If
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         ProgressPanel.OperationNum = 37
+        ' With experiments, the steps to run (and saving changes afterwards) are queued here
+        ProgressPanel.QueueOperation(37, ProgressPanel.appxAdditionCommit)
         Visible = False
         ProgressPanel.ShowDialog(MainForm)
         Me.Close()
@@ -433,9 +406,9 @@ Public Class AddProvAppxPackage
                             AppxNameList.Add(EcurrentAppxName)
                             AppxPublisherList.Add(EcurrentAppxPublisher)
                             AppxVersionList.Add(EcurrentAppxVersion)
-                            AppxNames = AppxNameList.ToArray()
-                            AppxPublishers = AppxPublisherList.ToArray()
-                            AppxVersion = AppxVersionList.ToArray()
+                            AppxNames = New List(Of String)(AppxNameList)
+                            AppxPublishers = New List(Of String)(AppxPublisherList)
+                            AppxVersion = New List(Of String)(AppxVersionList)
                             ' Add the package right away
                             If IsFolder Then
                                 UiThread.RunOnUi(Me, Sub() ListView1.Items.Add(New ListViewItem(New String() {Package, LocalizationService.ForSection("AppxProvision.Scan")("Unpacked.Encrypted.Label"), EcurrentAppxName, EcurrentAppxPublisher, EcurrentAppxVersion})))
@@ -570,9 +543,9 @@ Public Class AddProvAppxPackage
                         AppxNameList.Add(currentAppxName)
                         AppxPublisherList.Add(currentAppxPublisher)
                         AppxVersionList.Add(currentAppxVersion)
-                        AppxNames = AppxNameList.ToArray()
-                        AppxPublishers = AppxPublisherList.ToArray()
-                        AppxVersion = AppxVersionList.ToArray()
+                        AppxNames = New List(Of String)(AppxNameList)
+                        AppxPublishers = New List(Of String)(AppxPublisherList)
+                        AppxVersion = New List(Of String)(AppxVersionList)
                         Exit For
                     End If
                 Next
@@ -610,9 +583,9 @@ Public Class AddProvAppxPackage
                         AppxNameList.Add(currentAppxName)
                         AppxPublisherList.Add(currentAppxPublisher)
                         AppxVersionList.Add(currentAppxVersion)
-                        AppxNames = AppxNameList.ToArray()
-                        AppxPublishers = AppxPublisherList.ToArray()
-                        AppxVersion = AppxVersionList.ToArray()
+                        AppxNames = New List(Of String)(AppxNameList)
+                        AppxPublishers = New List(Of String)(AppxPublisherList)
+                        AppxVersion = New List(Of String)(AppxVersionList)
                         Exit For
                     End If
                 Next
@@ -714,9 +687,9 @@ Public Class AddProvAppxPackage
                             AppxNameList.Add(currentAppxName)
                             AppxPublisherList.Add(currentAppxPublisher)
                             AppxVersionList.Add(currentAppxVersion)
-                            AppxNames = AppxNameList.ToArray()
-                            AppxPublishers = AppxPublisherList.ToArray()
-                            AppxVersion = AppxVersionList.ToArray()
+                            AppxNames = New List(Of String)(AppxNameList)
+                            AppxPublishers = New List(Of String)(AppxPublisherList)
+                            AppxVersion = New List(Of String)(AppxVersionList)
                             Exit For
                         End If
                     Next
@@ -754,9 +727,9 @@ Public Class AddProvAppxPackage
                             AppxNameList.Add(currentAppxName)
                             AppxPublisherList.Add(currentAppxPublisher)
                             AppxVersionList.Add(currentAppxVersion)
-                            AppxNames = AppxNameList.ToArray()
-                            AppxPublishers = AppxPublisherList.ToArray()
-                            AppxVersion = AppxVersionList.ToArray()
+                            AppxNames = New List(Of String)(AppxNameList)
+                            AppxPublishers = New List(Of String)(AppxPublisherList)
+                            AppxVersion = New List(Of String)(AppxVersionList)
                             Exit For
                         End If
                     Next

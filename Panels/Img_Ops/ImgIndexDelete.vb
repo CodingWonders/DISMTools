@@ -8,15 +8,12 @@ Imports System.Threading
 Public Class ImgIndexDelete
     Implements IImageTaskDialog
 
-    Public IndexPositions(65535) As String
-    Public IndexNames(65535) As String
-
-    Public IndexRemovalNames(65535) As String
+    Public IndexRemovalNames As New List(Of String)
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
-        Array.Clear(IndexRemovalNames, 0, IndexRemovalNames.Last)
+        IndexRemovalNames.Clear()
         Dim imageCount As Integer = ListView1.CheckedItems.Count
         ' Detect whether volume indexes have been marked for removal
         DynaLog.LogMessage("Detecting indexes that are marked for removal...")
@@ -47,20 +44,18 @@ Public Class ImgIndexDelete
             End If
         End If
         For x = 0 To ListView1.CheckedItems.Count - 1
-            IndexRemovalNames(x) = ListView1.CheckedItems(x).SubItems(1).Text
+            IndexRemovalNames.Add(ListView1.CheckedItems(x).SubItems(1).Text)
         Next
-        For x = 0 To IndexRemovalNames.Length - 1
-            ProgressPanel.imgIndexDeletionNames(x) = IndexRemovalNames(x)
-        Next
-        ProgressPanel.imgIndexDeletionLastName = ListView1.CheckedItems(imageCount - 1).SubItems(1).Text.Replace("{ListViewSubItem: {", "").Trim().Replace("}}", "").Trim()
-        imageCount = ListView1.CheckedItems.Count
-        ProgressPanel.imgIndexDeletionCount = imageCount
+        ProgressPanel.imgIndexDeletionNames.Clear()
+        ProgressPanel.imgIndexDeletionNames.AddRange(IndexRemovalNames)
         If CheckBox1.Checked Then
             ProgressPanel.imgIndexDeletionIntCheck = True
         Else
             ProgressPanel.imgIndexDeletionIntCheck = False
         End If
         ProgressPanel.OperationNum = 9
+        ' With experiments, the steps to run (and unmounting the image file first) are queued here
+        ProgressPanel.QueueVolumeImageRemoval()
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Visible = False
         ProgressPanel.ShowDialog(MainForm)
@@ -139,9 +134,6 @@ Public Class ImgIndexDelete
         DynaLog.LogMessage("Mounted image detector might be busy. Stopping it if it is...")
         MainForm.StopMountedImageDetector()
         RemoveHandler ListView1.ItemChecked, AddressOf ListView1_ItemChecked
-        ' Clear arrays
-        Array.Clear(IndexNames, 0, IndexNames.Length)
-        Array.Clear(IndexPositions, 0, IndexPositions.Length)
         ListView1.Items.Clear()
         ListView2.Items.Clear()
         Label4.Visible = True
