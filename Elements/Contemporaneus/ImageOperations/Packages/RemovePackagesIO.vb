@@ -166,6 +166,11 @@ Namespace Elements.Contemporaneus.ImageOperations
                                                             If RemovalMode = RemovalModeNames Then Return DismApi.GetPackageInfoByName(session, Package)
                                                             Return DismApi.GetPackageInfoByPath(session, Package)
                                                         End Function)
+            AddItemDetail("PackageName", pkgInfo.PackageName)
+            AddItemDetail("Description", pkgInfo.Description)
+            AddItemDetail("ReleaseType", pkgInfo.ReleaseType)
+            AddItemDetail("PackageState", pkgInfo.PackageState)
+            AddItemDetail("RestartRequired", pkgInfo.RestartRequired)
             If RemovalMode = RemovalModeNames Then
                 ReportLogActivity(CrLf & CrLf &
                                   LogText("Package.Name") & pkgInfo.PackageName & CrLf &

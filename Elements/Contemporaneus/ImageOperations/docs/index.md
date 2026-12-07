@@ -74,6 +74,15 @@ End Namespace
 
 4. Map its options and register it (see [Options](#options) and [Registering your operation](#registering-your-operation)).
 
+5. Give it a name that people can read. Add an entry to the `[ImageOperations.Names]` section of **every** language file, with the class name as the key:
+
+```ini
+[ImageOperations.Names]
+WhateverIO=Do whatever
+```
+
+The name is what the change history shows (`ChangeHistoryEntry.OperationDisplayName`), and you can get it anywhere with `ImageOperationNames.GetDisplayName(classNameOrNumber)` or the `DisplayName` property of an operation. Change records store the class name, so names follow the language the program runs in. Operations without a name get one made from their class name (`WhateverIO` becomes "Whatever"), so a missing name never stops the program, but it is not translated.
+
 ### A complete example
 
 This is a trimmed-down version of `MountImageIO`:
@@ -248,7 +257,7 @@ Return FinishItemResult(result, lastFailureCode, "Gathering.Error.Level.For.Sele
 
 ### Change history
 
-When a project is loaded, the reporting services (`Utilities\ReportingUtilities\ReportingServices.vb`) record every change made to the image of the project in its `reports` folder, which the project tree shows as **Image Changes**:
+When a project is loaded, the reporting services (`Utilities\ReportingUtilities\ReportingServices.vb`) record every change made to the image of the project in its image change history, stored in the `reports` folder of the project. The project tree shows this folder as **Image changes**:
 
 ```
 <project>\reports\
@@ -264,6 +273,93 @@ Your operation decides whether it is recorded:
 - `ChangeTarget`: `None` (the default) is not recorded. `ServicedImage` is recorded when its mount directory (`GetChangeMountDirectory`, the `MountDir` common option by default) is the mount directory of the project image: return it from operations that change the mounted image (servicing, saving, unmounting...). `MountedImage` is for operations that mount an image (`GetChangeImage` returns its file and index); the image becomes the image of the project for the next steps of the run
 - `GetChangeOptions`: the options written to the change. By default, every option except the common ones. Override it to hide sensitive values, as `SetProductKeyIO` does with the product key
 - Items: give the name of every item you process to `RecordItemExitCode`, or call `RecordItemResult(result, itemName, exitCode, [status])` when you write the error level yourself. Use the property that runs the task for that item (the package file for package additions, the feature name for feature enablement...). Record skipped items too, with `ImageOperationStatus.Skipped`
+- Item details: while an item is processed (after `ReportItemStarted`, before it is recorded), call `AddItemDetail(key, value)` with whatever you learn about it: the description of a package, the state of a feature, the provider of a driver... The recorded item takes those details, and the time it started and ended. Keep values as they are (strings, Booleans, DISM enumerations, numbers, lists): they are recorded without translating them, and the change report translates them (DISM states, release types and architectures through `Casters`, sizes for keys ending in `Size`). Add a label for each new key to the `[ChangeReport.ItemDetails]` section of every language file
+
+#### Exporting reports
+
+The **Generate Report...** button of the change history viewer saves the selected changes (or every change of the image when none is selected) as:
+
+- an HTML file: the same page the viewer shows (`ChangeReportBuilder.BuildHtml`), self-contained
+- an Excel or OpenDocument spreadsheet (`ChangeReportExcelExporter`, through Excel automation like the image information report, so it needs Excel). `ChangeReportStatistics` works out the numbers without Excel; the exporter writes five sheets: **Summary** (the image, the totals, and charts of the changes and items by result), **Tasks** (per task, with a stacked chart of results and a chart of the average time), **Timeline** (per day from the first change to the last, with charts of the changes and the time spent), **Changes** and **Items** (filterable tables with highlighted results and data bars). All text comes from the `[ChangeExport]` section of the language files, and statuses and item details are translated like in the HTML report
+
+New tasks need nothing extra to appear in the exports: they use the display name, item column title and item detail labels the HTML report uses.
+
+#### Changes made outside image operations
+
+Changes that are not made by image operations are recorded too, with `ChangeRecordBuilder.CreateRecord`, which fills in the program, the image and the times. Such changes have no operation number (-1) and are recorded with a name of their own, which goes in the `[ImageOperations.Names]` section of the language files like the class names of operations.
+
+Service changes are the first of them (`ServiceChangeRecorder`, `Utilities\ReportingUtilities\ServiceChangeRecorder.vb`). The service management window takes a snapshot of the services when it loads them, and records a change named `ServiceManagement` after saving. It has an item per service whose settings changed, with the result of its registry changes (`SaveServiceInformation` reports one per service), and details for what changed: `Deleted`, and `StartType`, `DelayedStart`, `MinimalSafeBoot` and `NetworkSafeBoot`, each with the value before the change as `Previous<Key>`. Services whose settings did not change are left out, and nothing is recorded when no setting changed. Service changes are reverted with `SetServiceSettingsIO` (operation 980), which reads the services from the image, applies the settings it is given and saves them the same way, recording the same details.
+
+The service and environment variable helpers load registry hives under names with an ID of their own (`RegistryHiveName`, such as `HKLM\1234567_zSYSTEM`), like the registry control panel, so they never collide with each other or with hives left loaded. The backups they export before saving refer to those keys, so their file names carry the same ID (`CurrentServiceInformation_1234567_20261207-120000.reg`). To restore one, load the hive under the name with that ID before importing it.
+
+#### Reverting changes
+
+The change history viewer can revert changes, through `ChangeReverter` (`Utilities\ReportingUtilities\ChangeReverter.vb`). It runs the opposite task on the items that succeeded, as ordinary steps in the progress panel. Each step carries `RevertsChange` (the file name of the change it undoes), which is recorded as the `Reverts` attribute of the new change, so the report and later reverts know about it.
+
+| Change | Reverted with | Cannot be reverted when |
+|--------|---------------|-------------------------|
+| Enable features (30) | Disable features (31), keeping the payload | |
+| Disable features (31) | Enable features (30), without a source | The payload was removed |
+| Add packages (26) | Remove packages by name (27), using the recorded `PackageName` | No name was recorded (MSU files) |
+| Remove packages (27) | Add packages (26) from the same files | They were removed by name, or the files no longer exist |
+| Add AppX packages (37) | Remove AppX packages (38), by the full name of the provisioned package each one became (see below) | No package can be matched to an application in the image. AppX package removals (38) cannot be reverted |
+| Add capabilities (64) | Remove capabilities (68) | |
+| Set keyboard layered driver (60) | Set keyboard layered driver (60) back | The image had none before |
+| Service changes (`ServiceManagement`, and `SetServiceSettingsIO`, 980) | Set service settings (980) back to the recorded `Previous` values | The services were deleted (they cannot be created again), or their previous settings were not recorded |
+
+Anything else cannot be reverted. On top of that, a change cannot be reverted when something done afterwards made it permanent or threw it away: an edition change, a component store cleanup that resets the base (packages only), an unmount that discarded the changes (or saved them to a new index) before they were saved, or a later change that already reverted it. A later change that touched the same items (features, packages, capabilities or AppX packages, by name) depends on the change: the viewer refuses to revert the change alone and warns the user, who can revert the later change first or select both to revert them together, newest first. Items that cannot be undone (such as MSU files in a package addition) are listed in the confirmation and stay as they are.
+
+Removing a provisioned AppX package needs its full name (`Name_Version_Architecture_ResourceId_PublisherId`), which the change does not record. Before reverting AppX package additions, the viewer runs `AppxRevertMatcher.Prepare` in the background: for every package that was added, it reads the identity from the manifest of the package file when the file still exists (`AppxManifestScanner`, the same scanner the AppX addition dialog uses), or from the details the change recorded. It then looks for provisioned packages with the same name, narrowing them down by version and architecture (bundles are provisioned with the version and architecture of their main package). When one package is left, that is the match; otherwise `AppxRevertMappingDialog` asks the user which application to remove for each package, suggesting the closest one, or to keep it. The final full names go into the removal step.
+
+To make a new operation revertible, add its opposite in `ChangeReverter.BuildSteps`, its item keys in `GetDomain` and `GetSucceededKeys`, and any new reason to `ChangeRevertBlocker`, with a `Reason.<Name>` text in the `[ChangeRevert]` section of every language file.
+
+#### Exporting changes to presets
+
+The **Export to preset...** button of the change history viewer turns the selected changes (or every change of the image when none is selected) into a preset, in one of two formats. Both start from `PresetTaskCollector` (`Utilities\PresetUtilities`), which keeps the net effect of the changes:
+
+- Changes that only open, save or close the image (8, 15, 18, 21, 83 and 84) are left out, because presets apply to a mounted image.
+- Failed and cancelled changes are left out. Other changes keep only the items that succeeded, and their list options are narrowed to those items.
+- A change that was reverted later loses the items the revert undid. The revert is left out when the change it reverts is exported too.
+- Service changes from the service management window become tasks of `SetServiceSettingsIO` (980), with the new settings read from the item details (`ServiceChangeRecorder.ReadSettings`).
+
+Each writer first prepares the preset, collecting a `PresetExportIssue` for anything it cannot express as recorded, and then saves it. Before saving, the viewer lists the issues in a themed message box and asks whether to go on. The reasons have a `Reason.<Name>` text in the `[PresetExport]` section of the language files.
+
+**DISMTools presets (`.dtpreset`)** are ZIP files written by `DismToolsPresetWriter`:
+
+- `preset.xml` comes first. It holds the tasks, each with its operation number, its options as recorded (`ChangeValue`, as in change records) and the names of its items, plus the resources.
+- The files the tasks use go under `resources/`, and the options that pointed to them are changed to `{PresetRoot}\resources\...` paths. `DismToolsPreset.ResolvePath` turns those back into paths once the preset is extracted.
+- What gets packed:
+  - Packages (26), including the CAB and MSU files of a package folder or the folder of an update manifest.
+  - Package files of removals by file (27).
+  - AppX packages (37), each in its own folder with its dependencies, license file and custom data file. Dependencies are added to the package as `DependencyFile` properties.
+  - Drivers (75): the folder of each INF file, driver folders, and the driver packs drivers were chosen from. These drivers become `{PresetRoot}\resources\driverpacks\<pack>.dtdrvpak#<driver ID>`.
+  - Provisioning packages and their catalogs (33), and answer files (79).
+- What is not packed:
+  - Feature, capability and repair sources are not packed.
+  - Files that no longer exist keep their paths.
+  - Product keys are dropped, because changes only record them masked.
+  - Driver imports from another image (78) are left out.
+- `DismToolsPresetReader` reads the tasks back, or extracts the whole preset.
+- Archives are written with `ZipCompressor.CreateZip(entries, ...)`, which takes the name of each entry and the file to store under it, so nothing is copied first. Entry names that are not ASCII are written as UTF-8.
+
+**NTLite presets (`.xml`)** are written by `NTLitePresetExporter` through the `NTLite.Interop` library (`Tools\NTLite.Interop`, whose `docs\NTLitePresetFormat.md` describes the format). NTLite presets keep paths instead of files, and can only express some tasks:
+
+| Tasks | NTLite preset |
+|---|---|
+| Features (30, 31) and capabilities (64, 68) | `Features`, enabled or disabled. When one is changed more than once, the last change is kept |
+| Packages (26) | `Packages`. Package folders are listed file by file; update manifests are left out |
+| AppX packages (37) | `Packages`, dependencies first. Folders and encrypted packages are left out, and so are license files, custom data files, regions and stub options |
+| AppX package removals (38) | `RemoveComponents`, by the name part of the full name |
+| Drivers (75) | `Drivers`, as INF files. Driver folders are listed file by file. Drivers from driver packs are left out |
+| Service changes (980) | `Tweaks/Services` (or `ExtraServices` for the boot and system start types). Delayed start, Safe Mode settings and deleted services are left out |
+| Anything else | Left out |
+
+Two details make these exports possible, and new code that adds AppX packages or drivers must keep recording them:
+
+- `AddProvisionedAppxPackagesIO` records the `DependencyFiles` of each package, even when there are none. Changes recorded before that get a `DependenciesNotRecorded` issue.
+- `AddDriversIO` takes the `DriverPackSources` option from the driver dialog (`DriverPackSource`: the extracted folder, the pack and the driver ID). It records `DriverPackFile` and `DriverPackDriverId` for each driver from a pack, because the extracted folders are deleted after the run.
+
+To export a new operation, add what it packs to `DismToolsPresetWriter.AddTask`, its NTLite equivalent (or nothing) to `NTLitePresetExporter.AddTask`, and the list options to narrow in `PresetTaskCollector.NarrowOptions`.
 
 
 ## Cancellation

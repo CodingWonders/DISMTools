@@ -51,6 +51,7 @@
             {86, Function() New InitiateOSUninstallIO()},
             {87, Function() New RemoveOSUninstallIO()},
             {88, Function() New SetOSUninstallWindowIO()},
+            {980, Function() New SetServiceSettingsIO()},
             {991, Function() New ConvertImageIO()},
             {992, Function() New MergeSwmIO()},
             {996, Function() New SwitchIndexesIO()},

@@ -278,6 +278,12 @@ Namespace Elements.Contemporaneus.ImageOperations
             Try
                 Dim pkgInfo As DismPackageInfo = RunDismApi(Function(session As DismSession) DismApi.GetPackageInfoByPath(session, PackageFile))
                 Dim isInstalled As Boolean = (pkgInfo.PackageState = DismPackageFeatureState.Installed Or pkgInfo.PackageState = DismPackageFeatureState.InstallPending)
+                AddItemDetail("PackageName", pkgInfo.PackageName)
+                AddItemDetail("Description", pkgInfo.Description)
+                AddItemDetail("ReleaseType", pkgInfo.ReleaseType)
+                AddItemDetail("Applicable", pkgInfo.Applicable)
+                AddItemDetail("PackageState", pkgInfo.PackageState)
+                AddItemDetail("RestartRequired", pkgInfo.RestartRequired)
                 ReportLogActivity(CrLf & CrLf &
                                   LogText("Package.Name") & pkgInfo.PackageName & CrLf &
                                   LogText("Package.Description") & pkgInfo.Description & CrLf &

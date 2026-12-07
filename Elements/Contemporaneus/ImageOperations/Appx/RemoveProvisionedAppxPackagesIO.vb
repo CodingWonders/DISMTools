@@ -71,6 +71,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                 ReportLogActivity(CrLf &
                                   LogText("Package.Name") & packageName & CrLf &
                                   LogText("Display.Name") & If(idx < displayNames.Count, displayNames(idx), ""))
+                If idx < displayNames.Count Then AddItemDetail("DisplayName", displayNames(idx))
                 ShowRegistrationStatus(packageName)
                 ReportLogActivity(CrLf & CrLf & LogText("Processing.Package"))
                 CommandArgs = GetOption(Of String)(CommonOptionKeys.BaseArgs, "") &
@@ -122,6 +123,7 @@ Namespace Elements.Contemporaneus.ImageOperations
             Dim isRegistered As Boolean = False
             Try
                 isRegistered = Directory.Exists(repositoryPath) AndAlso Directory.GetFiles(repositoryPath, "*.pckgdep", SearchOption.TopDirectoryOnly).Length > 0
+                AddItemDetail("RegisteredToUser", isRegistered)
             Catch ex As Exception
                 DynaLog.LogMessage("Could not check the registration status. Error message: " & ex.Message)
             End Try

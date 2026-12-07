@@ -43,6 +43,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         ''' </summary>
         Public Const OptionProductKey As String = "ProductKey"
 
+        ''' <summary>
+        ''' Hides all but the last group of the product key in the change history
+        ''' </summary>
+        Public Overrides Function GetChangeOptions() As Dictionary(Of String, Object)
+            Dim changeOptions As Dictionary(Of String, Object) = MyBase.GetChangeOptions()
+            If changeOptions.ContainsKey(OptionProductKey) Then changeOptions(OptionProductKey) = SetProductKeyIO.MaskProductKey(GetOption(Of String)(OptionProductKey, ""))
+            Return changeOptions
+        End Function
+
         Public Overrides ReadOnly Property SupportsCancellation As Boolean
             Get
                 Return False

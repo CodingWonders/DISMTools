@@ -106,6 +106,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Private Sub ShowDriverInformation(ImageDrivers As DismDriverPackageCollection, PublishedName As String)
             For Each drv As DismDriverPackage In ImageDrivers
                 If drv.PublishedName <> PublishedName Then Continue For
+                AddItemDetail("OriginalFileName", drv.OriginalFileName)
+                AddItemDetail("ProviderName", drv.ProviderName)
+                AddItemDetail("ClassName", drv.ClassName)
+                AddItemDetail("ClassDescription", drv.ClassDescription)
+                AddItemDetail("ClassGuid", drv.ClassGuid)
+                AddItemDetail("DriverVersion", drv.Version)
+                AddItemDetail("DriverDate", drv.Date)
+                AddItemDetail("InBox", drv.InBox)
+                AddItemDetail("BootCritical", drv.BootCritical)
                 ReportLogActivity(CrLf & CrLf &
                                   LogText("Published.Name") & drv.PublishedName & CrLf &
                                   LogText("Provider.Name") & drv.ProviderName & CrLf &

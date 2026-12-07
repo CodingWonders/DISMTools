@@ -864,6 +864,16 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property dt_preset() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("dt_preset", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Busca un recurso adaptado de tipo System.Drawing.Icon similar a (Icono).
         '''</summary>
         Friend ReadOnly Property dtproj() As System.Drawing.Icon
@@ -1624,6 +1634,16 @@ Namespace My.Resources
         Friend ReadOnly Property next_element_downward() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("next_element_downward", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property ntlite_preset() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("ntlite_preset", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property

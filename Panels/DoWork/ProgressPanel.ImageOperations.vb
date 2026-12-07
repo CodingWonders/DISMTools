@@ -135,16 +135,23 @@ Partial Class ProgressPanel
     End Sub
 
     ''' <summary>
+    ''' How many units of the all-tasks progress bar each planned step owns. This is the scale the current task progress
+    ''' bar uses, so both bars show the same value when a single step runs, and the all-tasks bar moves as smoothly as the
+    ''' current task bar
+    ''' </summary>
+    Private Const StepProgressUnits As Integer = ImageOperation.ProgressScale
+
+    ''' <summary>
     ''' Moves the all-tasks progress bar forward to the progress of the step that is running. Called on the UI thread
     ''' </summary>
     ''' <param name="StepFraction">How much of the step that is running has been done, from 0 to 1</param>
     ''' <remarks>
-    ''' Each planned step owns an equal part of the bar (100 units of AllPB.Maximum, which is the number of planned steps
-    ''' times 100). The bar never goes backwards, so a process that starts a new progress bar within a step does not move it back
+    ''' Each planned step owns an equal part of the bar (StepProgressUnits units of AllPB.Maximum, which is the number of
+    ''' planned steps times StepProgressUnits). The bar never goes backwards, so a process that starts a new progress bar within a step does not move it back
     ''' </remarks>
     Private Sub UpdateOverallProgress(StepFraction As Double)
         Dim stepIndex As Integer = Math.Max(0, LastStartedStepIndex)
-        Dim overallValue As Integer = CInt(Math.Round((stepIndex + Math.Max(0, Math.Min(1, StepFraction))) * 100))
+        Dim overallValue As Integer = CInt(Math.Round((stepIndex + Math.Max(0, Math.Min(1, StepFraction))) * StepProgressUnits))
         overallValue = Math.Min(overallValue, AllPB.Maximum)
         If overallValue > AllPB.Value Then AllPB.Value = overallValue
     End Sub
@@ -490,6 +497,7 @@ Partial Class ProgressPanel
                 Return New Dictionary(Of String, Object) From {
                     {AddDriversIO.OptionDriverPackages, New List(Of String)(drvAdditionPkgs)},
                     {AddDriversIO.OptionRecursiveFolders, New List(Of String)(drvAdditionFolderRecursiveScan)},
+                    {AddDriversIO.OptionDriverPackSources, New List(Of Elements.DriverPacks.DriverPackSource)(drvAdditionPackSources)},
                     {AddDriversIO.OptionForceUnsigned, drvAdditionForceUnsigned},
                     {AddDriversIO.OptionCommit, drvAdditionCommit}
                 }
@@ -695,12 +703,12 @@ Partial Class ProgressPanel
 
         If PlannedSteps.Count >= 2 Then
             taskCount = PlannedSteps.Count
-            AllPB.Maximum = PlannedSteps.Count * 100
+            AllPB.Maximum = PlannedSteps.Count * StepProgressUnits
             taskCountLbl.Text = LocalizationService.ForSection("Progress").Format("TaskCount.Label", PlannedSteps.Count)
         Else
             ' A single step
             taskCount = 1
-            AllPB.Maximum = 100
+            AllPB.Maximum = StepProgressUnits
             taskCountLbl.Text = LocalizationService.ForSection("Progress.GetTasks").Format("Tasks.Label", 1)
             CenterToParent()
         End If
@@ -965,7 +973,7 @@ Partial Class ProgressPanel
         End If
         If Total < 2 Then Exit Sub
         If Result.Status = ImageOperationStatus.Cancelled Then Exit Sub
-        UiThread.RunOnUi(Me, Sub() AllPB.Value = Math.Min((Index + 1) * 100, AllPB.Maximum))
+        UiThread.RunOnUi(Me, Sub() AllPB.Value = Math.Min((Index + 1) * StepProgressUnits, AllPB.Maximum))
     End Sub
 
 #End Region

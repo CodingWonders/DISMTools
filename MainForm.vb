@@ -4481,7 +4481,7 @@ Public Class MainForm
         WebResourcesToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("WebResources.Label")
         LanguagesAndOptionalFeaturesISOToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Download.Languages.Button")
         LanguagesAndFODWin10ToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Download.FOD.Button")
-        ReportManagerToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ReportManager.Label")
+        ImageChangeViewerToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ImageChangeViewer.Label")
         MountedImageManagerTSMI.Text = LocalizationService.ForSection("Main.Interface")("Mounted.Image.Manager.Label")
         CreateDiscImageToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Disc.Image.Button")
         CreateTestingEnvironmentToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Testing.Button")
@@ -4543,7 +4543,7 @@ Public Class MainForm
         ManageToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Manage.Label")
         CreationWizardToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Label")
         ScratchDirectorySettingsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Configure.Scratch.Dir.Label")
-        ManageReportsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ManageReports.Label")
+        ViewImageChangesToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ViewImageChanges.Label")
         AddToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Add.Button")
         NewFileToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("NewFile.Button")
         ExistingFileToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ExistingFile.Button")
@@ -4748,6 +4748,7 @@ Public Class MainForm
                 DynaLog.LogMessage("Populating project tree view with detailed structure...")
                 PopulateProjectTree(prjName)
                 isProjectLoaded = True
+                ViewImageChangesToolStripMenuItem.Enabled = True
                 IsImageMounted = False
                 DynaLog.LogMessage("Updating project properties...")
                 UpdateProjProperties(False, False, SkipBGProcs)
@@ -4833,6 +4834,7 @@ Public Class MainForm
                         DynaLog.LogMessage("Populating project tree view with detailed structure...")
                         PopulateProjectTree(prjName)
                         isProjectLoaded = True
+                        ViewImageChangesToolStripMenuItem.Enabled = True
 
                         DynaLog.LogMessage("Loading project information...")
                         ' Load values (use same code as saving, but reversed)
@@ -4980,6 +4982,7 @@ Public Class MainForm
                     DynaLog.LogMessage("Populating project tree view with detailed structure...")
                     PopulateProjectTree(prjName)
                     isProjectLoaded = True
+                    ViewImageChangesToolStripMenuItem.Enabled = True
 
                     ' Load values (use same code as saving, but reversed)
                     SourceImg = ProjectValueLoadForm.RichTextBox5.Text
@@ -5352,6 +5355,7 @@ Public Class MainForm
         HomePanel.Visible = True
         PrjPanel.Visible = False
         isProjectLoaded = False
+        ViewImageChangesToolStripMenuItem.Enabled = False
         ReportingServices.Stop()
         SaveProjectToolStripMenuItem.Enabled = False
         SaveProjectasToolStripMenuItem.Enabled = False
@@ -5376,6 +5380,7 @@ Public Class MainForm
         End If
         IsImageMounted = True
         isProjectLoaded = True
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = LocalizationService.ForSection("Main.OnlineManagement.Start")("Install.DISM.Tools.Label")
         OnlineManagement = True
         ' Initialize background processes
@@ -5424,6 +5429,7 @@ Public Class MainForm
         DynaLog.LogMessage("Either the control panel was closed successfully or wasn't opened in the first place. Continuing project load...")
         IsImageMounted = True
         isProjectLoaded = True
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = LocalizationService.ForSection("Main.OfflineManagement")("OfflineInstall.Label")
         OfflineManagement = True
         ' Initialize background processes
@@ -5480,6 +5486,7 @@ Public Class MainForm
         bwGetAdvImgInfo = True
         IsImageMounted = False
         isProjectLoaded = False
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = "DISMTools"
         OfflineManagement = False
         Label50.Text = LocalizationService.ForSection("Main.EndOffline")("Yes.Button")
@@ -5536,6 +5543,7 @@ Public Class MainForm
         bwGetAdvImgInfo = True
         IsImageMounted = False
         isProjectLoaded = False
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = "DISMTools"
         OnlineManagement = False
         Label50.Text = LocalizationService.ForSection("Main.EndOnline")("Yes.Button")
@@ -5919,7 +5927,7 @@ Public Class MainForm
         ShowChildDescs(True, 1)
     End Sub
 
-    Private Sub HideChildDescsTrigger(sender As Object, e As EventArgs) Handles AppendImage.MouseLeave, ApplyFFU.MouseLeave, ApplyImage.MouseLeave, CaptureCustomImage.MouseLeave, CaptureFFU.MouseLeave, CaptureImage.MouseLeave, CleanupMountpoints.MouseLeave, CommitImage.MouseLeave, DeleteImage.MouseLeave, ExportImage.MouseLeave, GetImageInfo.MouseLeave, GetWIMBootEntry.MouseLeave, ListImage.MouseLeave, MountImage.MouseLeave, OptimizeFFU.MouseLeave, OptimizeImage.MouseLeave, RemountImage.MouseLeave, SplitFFU.MouseLeave, SplitImage.MouseLeave, UnmountImage.MouseLeave, UpdateWIMBootEntry.MouseLeave, ApplySiloedPackage.MouseLeave, GetPackages.MouseLeave, AddPackage.MouseLeave, RemovePackage.MouseLeave, GetFeatures.MouseLeave, EnableFeature.MouseLeave, DisableFeature.MouseLeave, CleanupImage.MouseLeave, AddProvisionedAppxPackage.MouseLeave, GetProvisioningPackageInfo.MouseLeave, ApplyCustomDataImage.MouseLeave, GetProvisionedAppxPackages.MouseLeave, AddProvisionedAppxPackage.MouseLeave, RemoveProvisionedAppxPackage.MouseLeave, OptimizeProvisionedAppxPackages.MouseLeave, SetProvisionedAppxDataFile.MouseLeave, CheckAppPatch.MouseLeave, GetAppPatchInfo.MouseLeave, GetAppPatches.MouseLeave, GetAppInfo.MouseLeave, GetApps.MouseLeave, ExportDefaultAppAssociations.MouseLeave, GetDefaultAppAssociations.MouseLeave, ImportDefaultAppAssociations.MouseLeave, RemoveDefaultAppAssociations.MouseLeave, GetIntl.MouseLeave, SetUILangFallback.MouseLeave, SetSysUILang.MouseLeave, SetSysLocale.MouseLeave, SetUserLocale.MouseLeave, SetInputLocale.MouseLeave, SetAllIntl.MouseLeave, SetTimeZone.MouseLeave, SetSKUIntlDefaults.MouseLeave, SetLayeredDriver.MouseLeave, GenLangINI.MouseLeave, SetSetupUILang.MouseLeave, AddCapability.MouseLeave, ExportSource.MouseLeave, GetCapabilities.MouseLeave, RemoveCapability.MouseLeave, GetCurrentEdition.MouseLeave, GetTargetEditions.MouseLeave, SetEdition.MouseLeave, SetProductKey.MouseLeave, GetDrivers.MouseLeave, AddDriver.MouseLeave, RemoveDriver.MouseLeave, ExportDriver.MouseLeave, ApplyUnattend.MouseLeave, GetPESettings.MouseLeave, SetScratchSpace.MouseLeave, SetTargetPath.MouseLeave, GetOSUninstallWindow.MouseLeave, InitiateOSUninstall.MouseLeave, RemoveOSUninstall.MouseLeave, SetOSUninstallWindow.MouseLeave, SetReservedStorageState.MouseLeave, GetReservedStorageState.MouseLeave, NewProjectToolStripMenuItem.MouseLeave, OpenExistingProjectToolStripMenuItem.MouseLeave, SaveProjectToolStripMenuItem.MouseLeave, SaveProjectasToolStripMenuItem.MouseLeave, ExitToolStripMenuItem.MouseLeave, ViewProjectFilesInFileExplorerToolStripMenuItem.MouseLeave, UnloadProjectToolStripMenuItem.MouseLeave, SwitchImageIndexesToolStripMenuItem.MouseLeave, ProjectPropertiesToolStripMenuItem.MouseLeave, ImagePropertiesToolStripMenuItem.MouseLeave, ImageManagementToolStripMenuItem.MouseLeave, OSPackagesToolStripMenuItem.MouseLeave, ProvisioningPackagesToolStripMenuItem.MouseLeave, AppPackagesToolStripMenuItem.MouseLeave, AppPatchesToolStripMenuItem.MouseLeave, DefaultAppAssociationsToolStripMenuItem.MouseLeave, LanguagesAndRegionSettingsToolStripMenuItem.MouseLeave, CapabilitiesToolStripMenuItem.MouseLeave, WindowsEditionsToolStripMenuItem.MouseLeave, DriversToolStripMenuItem.MouseLeave, UnattendedAnswerFilesToolStripMenuItem.MouseLeave, WindowsPEServicingToolStripMenuItem.MouseLeave, OSUninstallToolStripMenuItem.MouseLeave, ReservedStorageToolStripMenuItem.MouseLeave, ImageConversionToolStripMenuItem.MouseLeave, WIMESDToolStripMenuItem.MouseLeave, RemountImageWithWritePermissionsToolStripMenuItem.MouseLeave, CommandShellToolStripMenuItem.MouseLeave, OptionsToolStripMenuItem.MouseLeave, HelpTopicsToolStripMenuItem.MouseLeave, AboutDISMToolsToolStripMenuItem.MouseLeave, UnattendedAnswerFileManagerToolStripMenuItem.MouseLeave, AddEdge.MouseLeave, AddEdgeBrowser.MouseLeave, AddEdgeWebView.MouseLeave, ReportManagerToolStripMenuItem.MouseLeave, MergeSWM.MouseLeave, MountedImageManagerTSMI.MouseLeave, ReportFeedbackToolStripMenuItem.MouseLeave, ManageOnlineInstallationToolStripMenuItem.MouseLeave, AddProvisioningPackage.MouseLeave, SaveImageInformationToolStripMenuItem.MouseLeave, ContributeToTheHelpSystemToolStripMenuItem.MouseLeave, ImportDriver.MouseLeave
+    Private Sub HideChildDescsTrigger(sender As Object, e As EventArgs) Handles AppendImage.MouseLeave, ApplyFFU.MouseLeave, ApplyImage.MouseLeave, CaptureCustomImage.MouseLeave, CaptureFFU.MouseLeave, CaptureImage.MouseLeave, CleanupMountpoints.MouseLeave, CommitImage.MouseLeave, DeleteImage.MouseLeave, ExportImage.MouseLeave, GetImageInfo.MouseLeave, GetWIMBootEntry.MouseLeave, ListImage.MouseLeave, MountImage.MouseLeave, OptimizeFFU.MouseLeave, OptimizeImage.MouseLeave, RemountImage.MouseLeave, SplitFFU.MouseLeave, SplitImage.MouseLeave, UnmountImage.MouseLeave, UpdateWIMBootEntry.MouseLeave, ApplySiloedPackage.MouseLeave, GetPackages.MouseLeave, AddPackage.MouseLeave, RemovePackage.MouseLeave, GetFeatures.MouseLeave, EnableFeature.MouseLeave, DisableFeature.MouseLeave, CleanupImage.MouseLeave, AddProvisionedAppxPackage.MouseLeave, GetProvisioningPackageInfo.MouseLeave, ApplyCustomDataImage.MouseLeave, GetProvisionedAppxPackages.MouseLeave, AddProvisionedAppxPackage.MouseLeave, RemoveProvisionedAppxPackage.MouseLeave, OptimizeProvisionedAppxPackages.MouseLeave, SetProvisionedAppxDataFile.MouseLeave, CheckAppPatch.MouseLeave, GetAppPatchInfo.MouseLeave, GetAppPatches.MouseLeave, GetAppInfo.MouseLeave, GetApps.MouseLeave, ExportDefaultAppAssociations.MouseLeave, GetDefaultAppAssociations.MouseLeave, ImportDefaultAppAssociations.MouseLeave, RemoveDefaultAppAssociations.MouseLeave, GetIntl.MouseLeave, SetUILangFallback.MouseLeave, SetSysUILang.MouseLeave, SetSysLocale.MouseLeave, SetUserLocale.MouseLeave, SetInputLocale.MouseLeave, SetAllIntl.MouseLeave, SetTimeZone.MouseLeave, SetSKUIntlDefaults.MouseLeave, SetLayeredDriver.MouseLeave, GenLangINI.MouseLeave, SetSetupUILang.MouseLeave, AddCapability.MouseLeave, ExportSource.MouseLeave, GetCapabilities.MouseLeave, RemoveCapability.MouseLeave, GetCurrentEdition.MouseLeave, GetTargetEditions.MouseLeave, SetEdition.MouseLeave, SetProductKey.MouseLeave, GetDrivers.MouseLeave, AddDriver.MouseLeave, RemoveDriver.MouseLeave, ExportDriver.MouseLeave, ApplyUnattend.MouseLeave, GetPESettings.MouseLeave, SetScratchSpace.MouseLeave, SetTargetPath.MouseLeave, GetOSUninstallWindow.MouseLeave, InitiateOSUninstall.MouseLeave, RemoveOSUninstall.MouseLeave, SetOSUninstallWindow.MouseLeave, SetReservedStorageState.MouseLeave, GetReservedStorageState.MouseLeave, NewProjectToolStripMenuItem.MouseLeave, OpenExistingProjectToolStripMenuItem.MouseLeave, SaveProjectToolStripMenuItem.MouseLeave, SaveProjectasToolStripMenuItem.MouseLeave, ExitToolStripMenuItem.MouseLeave, ViewProjectFilesInFileExplorerToolStripMenuItem.MouseLeave, UnloadProjectToolStripMenuItem.MouseLeave, SwitchImageIndexesToolStripMenuItem.MouseLeave, ProjectPropertiesToolStripMenuItem.MouseLeave, ImagePropertiesToolStripMenuItem.MouseLeave, ImageManagementToolStripMenuItem.MouseLeave, OSPackagesToolStripMenuItem.MouseLeave, ProvisioningPackagesToolStripMenuItem.MouseLeave, AppPackagesToolStripMenuItem.MouseLeave, AppPatchesToolStripMenuItem.MouseLeave, DefaultAppAssociationsToolStripMenuItem.MouseLeave, LanguagesAndRegionSettingsToolStripMenuItem.MouseLeave, CapabilitiesToolStripMenuItem.MouseLeave, WindowsEditionsToolStripMenuItem.MouseLeave, DriversToolStripMenuItem.MouseLeave, UnattendedAnswerFilesToolStripMenuItem.MouseLeave, WindowsPEServicingToolStripMenuItem.MouseLeave, OSUninstallToolStripMenuItem.MouseLeave, ReservedStorageToolStripMenuItem.MouseLeave, ImageConversionToolStripMenuItem.MouseLeave, WIMESDToolStripMenuItem.MouseLeave, RemountImageWithWritePermissionsToolStripMenuItem.MouseLeave, CommandShellToolStripMenuItem.MouseLeave, OptionsToolStripMenuItem.MouseLeave, HelpTopicsToolStripMenuItem.MouseLeave, AboutDISMToolsToolStripMenuItem.MouseLeave, UnattendedAnswerFileManagerToolStripMenuItem.MouseLeave, AddEdge.MouseLeave, AddEdgeBrowser.MouseLeave, AddEdgeWebView.MouseLeave, ImageChangeViewerToolStripMenuItem.MouseLeave, MergeSWM.MouseLeave, MountedImageManagerTSMI.MouseLeave, ReportFeedbackToolStripMenuItem.MouseLeave, ManageOnlineInstallationToolStripMenuItem.MouseLeave, AddProvisioningPackage.MouseLeave, SaveImageInformationToolStripMenuItem.MouseLeave, ContributeToTheHelpSystemToolStripMenuItem.MouseLeave, ImportDriver.MouseLeave
         HideChildDescs()
     End Sub
 
@@ -6327,7 +6335,7 @@ Public Class MainForm
         ShowChildDescs(False, 16)
     End Sub
 
-    Private Sub ReportManagerToolStripMenuItem_MouseEnter(sender As Object, e As EventArgs) Handles ReportManagerToolStripMenuItem.MouseEnter
+    Private Sub ImageChangeViewerToolStripMenuItem_MouseEnter(sender As Object, e As EventArgs) Handles ImageChangeViewerToolStripMenuItem.MouseEnter
         ShowChildDescs(False, 17)
     End Sub
 
@@ -7414,37 +7422,37 @@ Public Class MainForm
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "mount" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = True
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "unattend_xml" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = True
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "scr_temp" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = True
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "reports" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = True
+                ViewImageChangesToolStripMenuItem.Enabled = True
             Else
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             End If
             Dim pnt As Point = e.Location
             TreeViewCMS.Show(sender, pnt)
@@ -10317,6 +10325,18 @@ Public Class MainForm
             }
             sdsPreparerProc.Start()
         End If
+    End Sub
+
+    Private Sub ImageChangeViewerToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ImageChangeViewerToolStripMenuItem.Click
+        ChangeHistoryViewer.Show()
+    End Sub
+
+    Private Sub ViewImageChangesToolStripMenuItem_EnabledChanged(sender As Object, e As EventArgs) Handles ViewImageChangesToolStripMenuItem.EnabledChanged
+        ImageChangeViewerToolStripMenuItem.Enabled = ViewImageChangesToolStripMenuItem.Enabled
+    End Sub
+
+    Private Sub DISMToolsTourToolStripMenuItem_Click(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel28.LinkClicked, DISMToolsTourToolStripMenuItem.Click
+
     End Sub
 End Class
 

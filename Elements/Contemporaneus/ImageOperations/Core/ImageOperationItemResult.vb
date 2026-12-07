@@ -22,6 +22,23 @@ Namespace Elements.Contemporaneus.ImageOperations
         Public Property Status As ImageOperationStatus
 
         ''' <summary>
+        ''' When the operation started processing the item (see ImageOperation.ReportItemStarted). DateTimeOffset.MinValue when it is not known
+        ''' </summary>
+        Public Property Started As DateTimeOffset = DateTimeOffset.MinValue
+
+        ''' <summary>
+        ''' When the item finished processing. DateTimeOffset.MinValue when it is not known
+        ''' </summary>
+        Public Property Ended As DateTimeOffset = DateTimeOffset.MinValue
+
+        ''' <summary>
+        ''' Information about the item, in the order it was gathered (for example, the name, description and state of a package).
+        ''' Keys are language-neutral; values are kept as they are (strings, Booleans, DISM enumerations...)
+        ''' </summary>
+        ''' <remarks>Operations add details with ImageOperation.AddItemDetail while they process the item</remarks>
+        Public Property Details As New List(Of KeyValuePair(Of String, Object))
+
+        ''' <summary>
         ''' Determines whether the item was processed successfully
         ''' </summary>
         Public ReadOnly Property IsSuccessful As Boolean

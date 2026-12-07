@@ -143,6 +143,12 @@ Namespace Utilities.ReportingUtilities
         <XmlAttribute("NoRestart")>
         Public Property NoRestart As Boolean
 
+        ''' <summary>
+        ''' The file name of the change this operation reverted, in the same image folder. Nothing when the operation did not revert a change
+        ''' </summary>
+        <XmlAttribute("Reverts")>
+        Public Property Reverts As String
+
     End Class
 
     ''' <summary>
@@ -331,6 +337,24 @@ Namespace Utilities.ReportingUtilities
         ''' </summary>
         <XmlAttribute("ErrorCode")>
         Public Property ErrorCode As String = ""
+
+        ''' <summary>
+        ''' When the operation started processing the item (ISO 8601). Nothing when it is not known
+        ''' </summary>
+        <XmlAttribute("Started")>
+        Public Property Started As String
+
+        ''' <summary>
+        ''' When the item finished processing (ISO 8601). Nothing when it is not known
+        ''' </summary>
+        <XmlAttribute("Ended")>
+        Public Property Ended As String
+
+        ''' <summary>
+        ''' Information about the item (for example, the description and state of a package), in the order it was gathered
+        ''' </summary>
+        <XmlElement("Detail")>
+        Public Property Details As New List(Of ChangeValue)
 
     End Class
 

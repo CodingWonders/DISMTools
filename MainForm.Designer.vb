@@ -200,7 +200,7 @@ Partial Class MainForm
         Me.ToolStripSeparator41 = New System.Windows.Forms.ToolStripSeparator()
         Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator47 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ReportManagerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ImageChangeViewerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MountedImageManagerTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator28 = New System.Windows.Forms.ToolStripSeparator()
         Me.CreateDiscImageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -238,6 +238,90 @@ Partial Class MainForm
         Me.RestartDTTourTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator22 = New System.Windows.Forms.ToolStripSeparator()
         Me.StopDTTourServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
+        Me.PkgInfoCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.PkgBasicInfo = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PkgDetailedInfo = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ImgProcesses = New System.Diagnostics.Process()
+        Me.LocalMountDirFBD = New System.Windows.Forms.FolderBrowserDialog()
+        Me.ImgUMountPopupCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.CommitAndUnmountTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.DiscardAndUnmountTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator20 = New System.Windows.Forms.ToolStripSeparator()
+        Me.UnmountSettingsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.AppxPackagePopupCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.ViewPackageDirectoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ResViewTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.TreeViewCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.ExpandToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.AccessDirectoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator23 = New System.Windows.Forms.ToolStripSeparator()
+        Me.UnloadProjectToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator24 = New System.Windows.Forms.ToolStripSeparator()
+        Me.CopyDeploymentToolsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.OfAllArchitecturesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.OfSelectedArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator25 = New System.Windows.Forms.ToolStripSeparator()
+        Me.ForX86ArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ForAmd64ArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ForARMArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ForARM64ArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator27 = New System.Windows.Forms.ToolStripSeparator()
+        Me.ImageOperationsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.MountImageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.UnmountImageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator29 = New System.Windows.Forms.ToolStripSeparator()
+        Me.RemoveVolumeImagesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SwitchImageIndexesToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator30 = New System.Windows.Forms.ToolStripSeparator()
+        Me.UnattendedAnswerFilesToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ManageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CreationWizardToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator31 = New System.Windows.Forms.ToolStripSeparator()
+        Me.ScratchDirectorySettingsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator32 = New System.Windows.Forms.ToolStripSeparator()
+        Me.ViewImageChangesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator33 = New System.Windows.Forms.ToolStripSeparator()
+        Me.AddToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.NewFileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ExistingFileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ADKCopierBW = New System.ComponentModel.BackgroundWorker()
+        Me.UpdCheckerBW = New System.ComponentModel.BackgroundWorker()
+        Me.AppxResCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.SaveResourceToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CopyToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.AppxResSFD = New System.Windows.Forms.SaveFileDialog()
+        Me.Notifications = New System.Windows.Forms.NotifyIcon(Me.components)
+        Me.AppxRelatedLinksCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.MicrosoftAppsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.MicrosoftStoreGenerationProjectToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator36 = New System.Windows.Forms.ToolStripSeparator()
+        Me.AppxDownloadHelpToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ImgInfoSFD = New System.Windows.Forms.SaveFileDialog()
+        Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
+        Me.FeedWorker = New System.ComponentModel.BackgroundWorker()
+        Me.Timer2 = New System.Windows.Forms.Timer(Me.components)
+        Me.WatcherBW = New System.ComponentModel.BackgroundWorker()
+        Me.WatcherTimer = New System.Windows.Forms.Timer(Me.components)
+        Me.ImgSpecialToolsCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.GetImageFileInformationToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator39 = New System.Windows.Forms.ToolStripSeparator()
+        Me.SaveCompleteImageInformationToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator40 = New System.Windows.Forms.ToolStripSeparator()
+        Me.CreateDiscImageWithThisFileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.UploadThisImageToMyWDSServerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.WIEDownloaderBW = New System.ComponentModel.BackgroundWorker()
+        Me.VideoGetterBW = New System.ComponentModel.BackgroundWorker()
+        Me.ImgApplyModeCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.ApplyWimTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ApplyFfuTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ImgCaptureModeCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
+        Me.CaptureWimTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CaptureFfuTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SSETimer = New System.Windows.Forms.Timer(Me.components)
+        Me.ThemeDesignerTimer = New System.Windows.Forms.Timer(Me.components)
+        Me.UnattendSFD = New System.Windows.Forms.SaveFileDialog()
+        Me.ofdSdsWimChooser = New System.Windows.Forms.OpenFileDialog()
         Me.HomePanel = New DISMTools.ThemedPanel()
         Me.WelcomePanel = New DISMTools.ThemedPanel()
         Me.InfinityStartPanel = New DISMTools.ThemedPanel()
@@ -437,92 +521,17 @@ Partial Class MainForm
         Me.StatusStrip = New System.Windows.Forms.StatusStrip()
         Me.BackgroundProcessesButton = New System.Windows.Forms.ToolStripSplitButton()
         Me.MenuDesc = New System.Windows.Forms.ToolStripStatusLabel()
-        Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
-        Me.PkgInfoCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.PkgBasicInfo = New System.Windows.Forms.ToolStripMenuItem()
-        Me.PkgDetailedInfo = New System.Windows.Forms.ToolStripMenuItem()
         Me.ImgBW = New DISMTools.AsyncBackgroundWorker(Me.components)
-        Me.ImgProcesses = New System.Diagnostics.Process()
-        Me.LocalMountDirFBD = New System.Windows.Forms.FolderBrowserDialog()
-        Me.ImgUMountPopupCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.CommitAndUnmountTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.DiscardAndUnmountTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator20 = New System.Windows.Forms.ToolStripSeparator()
-        Me.UnmountSettingsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AppxPackagePopupCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.ViewPackageDirectoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ResViewTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.TreeViewCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.ExpandToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AccessDirectoryToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator23 = New System.Windows.Forms.ToolStripSeparator()
-        Me.UnloadProjectToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator24 = New System.Windows.Forms.ToolStripSeparator()
-        Me.CopyDeploymentToolsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OfAllArchitecturesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.OfSelectedArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator25 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ForX86ArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ForAmd64ArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ForARMArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ForARM64ArchitectureToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator27 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ImageOperationsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.MountImageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.UnmountImageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator29 = New System.Windows.Forms.ToolStripSeparator()
-        Me.RemoveVolumeImagesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SwitchImageIndexesToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator30 = New System.Windows.Forms.ToolStripSeparator()
-        Me.UnattendedAnswerFilesToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ManageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CreationWizardToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator31 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ScratchDirectorySettingsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator32 = New System.Windows.Forms.ToolStripSeparator()
-        Me.ManageReportsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator33 = New System.Windows.Forms.ToolStripSeparator()
-        Me.AddToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.NewFileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ExistingFileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ADKCopierBW = New System.ComponentModel.BackgroundWorker()
-        Me.UpdCheckerBW = New System.ComponentModel.BackgroundWorker()
-        Me.AppxResCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.SaveResourceToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CopyToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.AppxResSFD = New System.Windows.Forms.SaveFileDialog()
-        Me.Notifications = New System.Windows.Forms.NotifyIcon(Me.components)
-        Me.AppxRelatedLinksCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.MicrosoftAppsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.MicrosoftStoreGenerationProjectToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator36 = New System.Windows.Forms.ToolStripSeparator()
-        Me.AppxDownloadHelpToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ImgInfoSFD = New System.Windows.Forms.SaveFileDialog()
-        Me.Timer1 = New System.Windows.Forms.Timer(Me.components)
-        Me.FeedWorker = New System.ComponentModel.BackgroundWorker()
-        Me.Timer2 = New System.Windows.Forms.Timer(Me.components)
-        Me.WatcherBW = New System.ComponentModel.BackgroundWorker()
-        Me.WatcherTimer = New System.Windows.Forms.Timer(Me.components)
-        Me.ImgSpecialToolsCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.GetImageFileInformationToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator39 = New System.Windows.Forms.ToolStripSeparator()
-        Me.SaveCompleteImageInformationToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripSeparator40 = New System.Windows.Forms.ToolStripSeparator()
-        Me.CreateDiscImageWithThisFileToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.UploadThisImageToMyWDSServerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.WIEDownloaderBW = New System.ComponentModel.BackgroundWorker()
-        Me.VideoGetterBW = New System.ComponentModel.BackgroundWorker()
-        Me.ImgApplyModeCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.ApplyWimTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ApplyFfuTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ImgCaptureModeCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
-        Me.CaptureWimTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CaptureFfuTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SSETimer = New System.Windows.Forms.Timer(Me.components)
-        Me.ThemeDesignerTimer = New System.Windows.Forms.Timer(Me.components)
-        Me.UnattendSFD = New System.Windows.Forms.SaveFileDialog()
-        Me.ofdSdsWimChooser = New System.Windows.Forms.OpenFileDialog()
         Me.MenuStrip1.SuspendLayout()
+        Me.PkgInfoCMS.SuspendLayout()
+        Me.ImgUMountPopupCMS.SuspendLayout()
+        Me.AppxPackagePopupCMS.SuspendLayout()
+        Me.TreeViewCMS.SuspendLayout()
+        Me.AppxResCMS.SuspendLayout()
+        Me.AppxRelatedLinksCMS.SuspendLayout()
+        Me.ImgSpecialToolsCMS.SuspendLayout()
+        Me.ImgApplyModeCMS.SuspendLayout()
+        Me.ImgCaptureModeCMS.SuspendLayout()
         Me.HomePanel.SuspendLayout()
         Me.WelcomePanel.SuspendLayout()
         Me.InfinityStartPanel.SuspendLayout()
@@ -586,15 +595,6 @@ Partial Class MainForm
         Me.ToolStrip2.SuspendLayout()
         Me.prjTreeStatus.SuspendLayout()
         Me.StatusStrip.SuspendLayout()
-        Me.PkgInfoCMS.SuspendLayout()
-        Me.ImgUMountPopupCMS.SuspendLayout()
-        Me.AppxPackagePopupCMS.SuspendLayout()
-        Me.TreeViewCMS.SuspendLayout()
-        Me.AppxResCMS.SuspendLayout()
-        Me.AppxRelatedLinksCMS.SuspendLayout()
-        Me.ImgSpecialToolsCMS.SuspendLayout()
-        Me.ImgApplyModeCMS.SuspendLayout()
-        Me.ImgCaptureModeCMS.SuspendLayout()
         Me.SuspendLayout()
         '
         'MenuStrip1
@@ -1524,7 +1524,7 @@ Partial Class MainForm
         '
         'ToolsToolStripMenuItem
         '
-        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImageConversionToolStripMenuItem, Me.ToolStripSeparator12, Me.MergeSWM, Me.ToolStripSeparator18, Me.RemountImageWithWritePermissionsToolStripMenuItem, Me.ToolStripSeparator13, Me.CommandShellToolStripMenuItem, Me.ToolStripSeparator16, Me.UnattendedAnswerFileManagerToolStripMenuItem, Me.UnattendedAnswerFileCreatorToolStripMenuItem, Me.ToolStripSeparator42, Me.RegCplToolStripMenuItem, Me.ManageSystemServicesToolStripMenuItem, Me.ManageSystemEnvironmentVariablesToolStripMenuItem, Me.ToolStripSeparator43, Me.WebResourcesToolStripMenuItem, Me.ToolStripSeparator45, Me.PxeHelperServersTSMI, Me.ToolStripSeparator41, Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem, Me.ToolStripSeparator47, Me.ReportManagerToolStripMenuItem, Me.MountedImageManagerTSMI, Me.ToolStripSeparator28, Me.CreateDiscImageToolStripMenuItem, Me.CreateTestingEnvironmentToolStripMenuItem, Me.ToolStripSeparator38, Me.WimScriptEditorCommand, Me.ToolStripSeparator49, Me.SSE_TSMI, Me.ThemeDesigner_TSMI, Me.DrvPakCreator_TSMI, Me.ToolStripSeparator9, Me.OptionsToolStripMenuItem})
+        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImageConversionToolStripMenuItem, Me.ToolStripSeparator12, Me.MergeSWM, Me.ToolStripSeparator18, Me.RemountImageWithWritePermissionsToolStripMenuItem, Me.ToolStripSeparator13, Me.CommandShellToolStripMenuItem, Me.ToolStripSeparator16, Me.UnattendedAnswerFileManagerToolStripMenuItem, Me.UnattendedAnswerFileCreatorToolStripMenuItem, Me.ToolStripSeparator42, Me.RegCplToolStripMenuItem, Me.ManageSystemServicesToolStripMenuItem, Me.ManageSystemEnvironmentVariablesToolStripMenuItem, Me.ToolStripSeparator43, Me.WebResourcesToolStripMenuItem, Me.ToolStripSeparator45, Me.PxeHelperServersTSMI, Me.ToolStripSeparator41, Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem, Me.ToolStripSeparator47, Me.ImageChangeViewerToolStripMenuItem, Me.MountedImageManagerTSMI, Me.ToolStripSeparator28, Me.CreateDiscImageToolStripMenuItem, Me.CreateTestingEnvironmentToolStripMenuItem, Me.ToolStripSeparator38, Me.WimScriptEditorCommand, Me.ToolStripSeparator49, Me.SSE_TSMI, Me.ThemeDesigner_TSMI, Me.DrvPakCreator_TSMI, Me.ToolStripSeparator9, Me.OptionsToolStripMenuItem})
         Me.ToolsToolStripMenuItem.Name = "ToolsToolStripMenuItem"
         Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(47, 20)
         Me.ToolsToolStripMenuItem.Text = "&Tools"
@@ -1703,11 +1703,12 @@ Partial Class MainForm
         Me.ToolStripSeparator47.Name = "ToolStripSeparator47"
         Me.ToolStripSeparator47.Size = New System.Drawing.Size(370, 6)
         '
-        'ReportManagerToolStripMenuItem
+        'ImageChangeViewerToolStripMenuItem
         '
-        Me.ReportManagerToolStripMenuItem.Name = "ReportManagerToolStripMenuItem"
-        Me.ReportManagerToolStripMenuItem.Size = New System.Drawing.Size(373, 22)
-        Me.ReportManagerToolStripMenuItem.Text = "Report manager"
+        Me.ImageChangeViewerToolStripMenuItem.Enabled = False
+        Me.ImageChangeViewerToolStripMenuItem.Name = "ImageChangeViewerToolStripMenuItem"
+        Me.ImageChangeViewerToolStripMenuItem.Size = New System.Drawing.Size(373, 22)
+        Me.ImageChangeViewerToolStripMenuItem.Text = "View image changes"
         '
         'MountedImageManagerTSMI
         '
@@ -1942,6 +1943,484 @@ Partial Class MainForm
         Me.StopDTTourServerTSMI.Name = "StopDTTourServerTSMI"
         Me.StopDTTourServerTSMI.Size = New System.Drawing.Size(247, 22)
         Me.StopDTTourServerTSMI.Text = "Stop Tour Server"
+        '
+        'OpenFileDialog1
+        '
+        Me.OpenFileDialog1.Filter = "DISMTools project files|*.dtproj"
+        Me.OpenFileDialog1.RestoreDirectory = True
+        Me.OpenFileDialog1.SupportMultiDottedExtensions = True
+        Me.OpenFileDialog1.Title = "Specify the project file to load"
+        '
+        'PkgInfoCMS
+        '
+        Me.PkgInfoCMS.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.PkgInfoCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PkgBasicInfo, Me.PkgDetailedInfo})
+        Me.PkgInfoCMS.Name = "PkgInfoCMS"
+        Me.PkgInfoCMS.ShowImageMargin = False
+        Me.PkgInfoCMS.Size = New System.Drawing.Size(277, 48)
+        '
+        'PkgBasicInfo
+        '
+        Me.PkgBasicInfo.Name = "PkgBasicInfo"
+        Me.PkgBasicInfo.Size = New System.Drawing.Size(276, 22)
+        Me.PkgBasicInfo.Text = "Get basic information (all packages)"
+        '
+        'PkgDetailedInfo
+        '
+        Me.PkgDetailedInfo.Name = "PkgDetailedInfo"
+        Me.PkgDetailedInfo.Size = New System.Drawing.Size(276, 22)
+        Me.PkgDetailedInfo.Text = "Get detailed information (specific package)"
+        '
+        'ImgProcesses
+        '
+        Me.ImgProcesses.StartInfo.Domain = ""
+        Me.ImgProcesses.StartInfo.LoadUserProfile = False
+        Me.ImgProcesses.StartInfo.Password = Nothing
+        Me.ImgProcesses.StartInfo.StandardErrorEncoding = Nothing
+        Me.ImgProcesses.StartInfo.StandardOutputEncoding = Nothing
+        Me.ImgProcesses.StartInfo.UserName = ""
+        Me.ImgProcesses.SynchronizingObject = Me
+        '
+        'LocalMountDirFBD
+        '
+        Me.LocalMountDirFBD.Description = "Please specify the mount directory you want to load into this project:"
+        Me.LocalMountDirFBD.RootFolder = System.Environment.SpecialFolder.MyComputer
+        Me.LocalMountDirFBD.ShowNewFolderButton = False
+        '
+        'ImgUMountPopupCMS
+        '
+        Me.ImgUMountPopupCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CommitAndUnmountTSMI, Me.DiscardAndUnmountTSMI, Me.ToolStripSeparator20, Me.UnmountSettingsToolStripMenuItem})
+        Me.ImgUMountPopupCMS.Name = "ImgUMountPopupCMS"
+        Me.ImgUMountPopupCMS.ShowImageMargin = False
+        Me.ImgUMountPopupCMS.Size = New System.Drawing.Size(253, 76)
+        '
+        'CommitAndUnmountTSMI
+        '
+        Me.CommitAndUnmountTSMI.Name = "CommitAndUnmountTSMI"
+        Me.CommitAndUnmountTSMI.Size = New System.Drawing.Size(252, 22)
+        Me.CommitAndUnmountTSMI.Text = "Commit changes and unmount image"
+        '
+        'DiscardAndUnmountTSMI
+        '
+        Me.DiscardAndUnmountTSMI.Name = "DiscardAndUnmountTSMI"
+        Me.DiscardAndUnmountTSMI.Size = New System.Drawing.Size(252, 22)
+        Me.DiscardAndUnmountTSMI.Text = "Discard changes and unmount image"
+        '
+        'ToolStripSeparator20
+        '
+        Me.ToolStripSeparator20.Name = "ToolStripSeparator20"
+        Me.ToolStripSeparator20.Size = New System.Drawing.Size(249, 6)
+        '
+        'UnmountSettingsToolStripMenuItem
+        '
+        Me.UnmountSettingsToolStripMenuItem.Name = "UnmountSettingsToolStripMenuItem"
+        Me.UnmountSettingsToolStripMenuItem.Size = New System.Drawing.Size(252, 22)
+        Me.UnmountSettingsToolStripMenuItem.Text = "Unmount settings..."
+        '
+        'AppxPackagePopupCMS
+        '
+        Me.AppxPackagePopupCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ViewPackageDirectoryToolStripMenuItem, Me.ResViewTSMI})
+        Me.AppxPackagePopupCMS.Name = "AppxPackagePopupCMS"
+        Me.AppxPackagePopupCMS.Size = New System.Drawing.Size(197, 48)
+        '
+        'ViewPackageDirectoryToolStripMenuItem
+        '
+        Me.ViewPackageDirectoryToolStripMenuItem.Image = Global.DISMTools.My.Resources.Resources.openfile
+        Me.ViewPackageDirectoryToolStripMenuItem.Name = "ViewPackageDirectoryToolStripMenuItem"
+        Me.ViewPackageDirectoryToolStripMenuItem.Size = New System.Drawing.Size(196, 22)
+        Me.ViewPackageDirectoryToolStripMenuItem.Text = "View package directory"
+        '
+        'ResViewTSMI
+        '
+        Me.ResViewTSMI.Name = "ResViewTSMI"
+        Me.ResViewTSMI.Size = New System.Drawing.Size(196, 22)
+        Me.ResViewTSMI.Text = "View resources for "
+        '
+        'TreeViewCMS
+        '
+        Me.TreeViewCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ExpandToolStripMenuItem, Me.AccessDirectoryToolStripMenuItem, Me.ToolStripSeparator23, Me.UnloadProjectToolStripMenuItem1, Me.ToolStripSeparator24, Me.CopyDeploymentToolsToolStripMenuItem, Me.ToolStripSeparator27, Me.ImageOperationsToolStripMenuItem, Me.ToolStripSeparator30, Me.UnattendedAnswerFilesToolStripMenuItem1, Me.ToolStripSeparator31, Me.ScratchDirectorySettingsToolStripMenuItem, Me.ToolStripSeparator32, Me.ViewImageChangesToolStripMenuItem, Me.ToolStripSeparator33, Me.AddToolStripMenuItem})
+        Me.TreeViewCMS.Name = "TreeViewCMS"
+        Me.TreeViewCMS.Size = New System.Drawing.Size(219, 244)
+        '
+        'ExpandToolStripMenuItem
+        '
+        Me.ExpandToolStripMenuItem.Name = "ExpandToolStripMenuItem"
+        Me.ExpandToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
+        Me.ExpandToolStripMenuItem.Text = "Expand item"
+        '
+        'AccessDirectoryToolStripMenuItem
+        '
+        Me.AccessDirectoryToolStripMenuItem.Name = "AccessDirectoryToolStripMenuItem"
+        Me.AccessDirectoryToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
+        Me.AccessDirectoryToolStripMenuItem.Text = "Access directory"
+        '
+        'ToolStripSeparator23
+        '
+        Me.ToolStripSeparator23.Name = "ToolStripSeparator23"
+        Me.ToolStripSeparator23.Size = New System.Drawing.Size(215, 6)
+        '
+        'UnloadProjectToolStripMenuItem1
+        '
+        Me.UnloadProjectToolStripMenuItem1.Name = "UnloadProjectToolStripMenuItem1"
+        Me.UnloadProjectToolStripMenuItem1.Size = New System.Drawing.Size(218, 22)
+        Me.UnloadProjectToolStripMenuItem1.Text = "Unload project"
+        '
+        'ToolStripSeparator24
+        '
+        Me.ToolStripSeparator24.Name = "ToolStripSeparator24"
+        Me.ToolStripSeparator24.Size = New System.Drawing.Size(215, 6)
+        '
+        'CopyDeploymentToolsToolStripMenuItem
+        '
+        Me.CopyDeploymentToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.OfAllArchitecturesToolStripMenuItem, Me.OfSelectedArchitectureToolStripMenuItem, Me.ToolStripSeparator25, Me.ForX86ArchitectureToolStripMenuItem, Me.ForAmd64ArchitectureToolStripMenuItem, Me.ForARMArchitectureToolStripMenuItem, Me.ForARM64ArchitectureToolStripMenuItem})
+        Me.CopyDeploymentToolsToolStripMenuItem.Name = "CopyDeploymentToolsToolStripMenuItem"
+        Me.CopyDeploymentToolsToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
+        Me.CopyDeploymentToolsToolStripMenuItem.Text = "Copy deployment tools"
+        '
+        'OfAllArchitecturesToolStripMenuItem
+        '
+        Me.OfAllArchitecturesToolStripMenuItem.Name = "OfAllArchitecturesToolStripMenuItem"
+        Me.OfAllArchitecturesToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
+        Me.OfAllArchitecturesToolStripMenuItem.Text = "Of all architectures"
+        '
+        'OfSelectedArchitectureToolStripMenuItem
+        '
+        Me.OfSelectedArchitectureToolStripMenuItem.Name = "OfSelectedArchitectureToolStripMenuItem"
+        Me.OfSelectedArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
+        Me.OfSelectedArchitectureToolStripMenuItem.Text = "Of selected architecture"
+        '
+        'ToolStripSeparator25
+        '
+        Me.ToolStripSeparator25.Name = "ToolStripSeparator25"
+        Me.ToolStripSeparator25.Size = New System.Drawing.Size(196, 6)
+        '
+        'ForX86ArchitectureToolStripMenuItem
+        '
+        Me.ForX86ArchitectureToolStripMenuItem.Name = "ForX86ArchitectureToolStripMenuItem"
+        Me.ForX86ArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
+        Me.ForX86ArchitectureToolStripMenuItem.Text = "For x86 architecture"
+        '
+        'ForAmd64ArchitectureToolStripMenuItem
+        '
+        Me.ForAmd64ArchitectureToolStripMenuItem.Name = "ForAmd64ArchitectureToolStripMenuItem"
+        Me.ForAmd64ArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
+        Me.ForAmd64ArchitectureToolStripMenuItem.Text = "For AMD64 architecture"
+        '
+        'ForARMArchitectureToolStripMenuItem
+        '
+        Me.ForARMArchitectureToolStripMenuItem.Name = "ForARMArchitectureToolStripMenuItem"
+        Me.ForARMArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
+        Me.ForARMArchitectureToolStripMenuItem.Text = "For ARM architecture"
+        '
+        'ForARM64ArchitectureToolStripMenuItem
+        '
+        Me.ForARM64ArchitectureToolStripMenuItem.Name = "ForARM64ArchitectureToolStripMenuItem"
+        Me.ForARM64ArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
+        Me.ForARM64ArchitectureToolStripMenuItem.Text = "For ARM64 architecture"
+        '
+        'ToolStripSeparator27
+        '
+        Me.ToolStripSeparator27.Name = "ToolStripSeparator27"
+        Me.ToolStripSeparator27.Size = New System.Drawing.Size(215, 6)
+        '
+        'ImageOperationsToolStripMenuItem
+        '
+        Me.ImageOperationsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MountImageToolStripMenuItem, Me.UnmountImageToolStripMenuItem, Me.ToolStripSeparator29, Me.RemoveVolumeImagesToolStripMenuItem, Me.SwitchImageIndexesToolStripMenuItem1})
+        Me.ImageOperationsToolStripMenuItem.Name = "ImageOperationsToolStripMenuItem"
+        Me.ImageOperationsToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
+        Me.ImageOperationsToolStripMenuItem.Text = "Image operations"
+        '
+        'MountImageToolStripMenuItem
+        '
+        Me.MountImageToolStripMenuItem.Name = "MountImageToolStripMenuItem"
+        Me.MountImageToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
+        Me.MountImageToolStripMenuItem.Text = "Mount image..."
+        '
+        'UnmountImageToolStripMenuItem
+        '
+        Me.UnmountImageToolStripMenuItem.Name = "UnmountImageToolStripMenuItem"
+        Me.UnmountImageToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
+        Me.UnmountImageToolStripMenuItem.Text = "Unmount image..."
+        '
+        'ToolStripSeparator29
+        '
+        Me.ToolStripSeparator29.Name = "ToolStripSeparator29"
+        Me.ToolStripSeparator29.Size = New System.Drawing.Size(207, 6)
+        '
+        'RemoveVolumeImagesToolStripMenuItem
+        '
+        Me.RemoveVolumeImagesToolStripMenuItem.Name = "RemoveVolumeImagesToolStripMenuItem"
+        Me.RemoveVolumeImagesToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
+        Me.RemoveVolumeImagesToolStripMenuItem.Text = "Remove volume images..."
+        '
+        'SwitchImageIndexesToolStripMenuItem1
+        '
+        Me.SwitchImageIndexesToolStripMenuItem1.Name = "SwitchImageIndexesToolStripMenuItem1"
+        Me.SwitchImageIndexesToolStripMenuItem1.Size = New System.Drawing.Size(210, 22)
+        Me.SwitchImageIndexesToolStripMenuItem1.Text = "Switch image indexes..."
+        '
+        'ToolStripSeparator30
+        '
+        Me.ToolStripSeparator30.Name = "ToolStripSeparator30"
+        Me.ToolStripSeparator30.Size = New System.Drawing.Size(215, 6)
+        '
+        'UnattendedAnswerFilesToolStripMenuItem1
+        '
+        Me.UnattendedAnswerFilesToolStripMenuItem1.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ManageToolStripMenuItem, Me.CreationWizardToolStripMenuItem})
+        Me.UnattendedAnswerFilesToolStripMenuItem1.Name = "UnattendedAnswerFilesToolStripMenuItem1"
+        Me.UnattendedAnswerFilesToolStripMenuItem1.Size = New System.Drawing.Size(218, 22)
+        Me.UnattendedAnswerFilesToolStripMenuItem1.Text = "Unattended answer files"
+        '
+        'ManageToolStripMenuItem
+        '
+        Me.ManageToolStripMenuItem.Name = "ManageToolStripMenuItem"
+        Me.ManageToolStripMenuItem.Size = New System.Drawing.Size(117, 22)
+        Me.ManageToolStripMenuItem.Text = "Manage"
+        '
+        'CreationWizardToolStripMenuItem
+        '
+        Me.CreationWizardToolStripMenuItem.Name = "CreationWizardToolStripMenuItem"
+        Me.CreationWizardToolStripMenuItem.Size = New System.Drawing.Size(117, 22)
+        Me.CreationWizardToolStripMenuItem.Text = "Create"
+        '
+        'ToolStripSeparator31
+        '
+        Me.ToolStripSeparator31.Name = "ToolStripSeparator31"
+        Me.ToolStripSeparator31.Size = New System.Drawing.Size(215, 6)
+        '
+        'ScratchDirectorySettingsToolStripMenuItem
+        '
+        Me.ScratchDirectorySettingsToolStripMenuItem.Name = "ScratchDirectorySettingsToolStripMenuItem"
+        Me.ScratchDirectorySettingsToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
+        Me.ScratchDirectorySettingsToolStripMenuItem.Text = "Configure scratch directory"
+        '
+        'ToolStripSeparator32
+        '
+        Me.ToolStripSeparator32.Name = "ToolStripSeparator32"
+        Me.ToolStripSeparator32.Size = New System.Drawing.Size(215, 6)
+        '
+        'ViewImageChangesToolStripMenuItem
+        '
+        Me.ViewImageChangesToolStripMenuItem.Enabled = False
+        Me.ViewImageChangesToolStripMenuItem.Name = "ViewImageChangesToolStripMenuItem"
+        Me.ViewImageChangesToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
+        Me.ViewImageChangesToolStripMenuItem.Text = "View image changes"
+        '
+        'ToolStripSeparator33
+        '
+        Me.ToolStripSeparator33.Name = "ToolStripSeparator33"
+        Me.ToolStripSeparator33.Size = New System.Drawing.Size(215, 6)
+        '
+        'AddToolStripMenuItem
+        '
+        Me.AddToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.NewFileToolStripMenuItem, Me.ExistingFileToolStripMenuItem})
+        Me.AddToolStripMenuItem.Name = "AddToolStripMenuItem"
+        Me.AddToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
+        Me.AddToolStripMenuItem.Text = "Add"
+        '
+        'NewFileToolStripMenuItem
+        '
+        Me.NewFileToolStripMenuItem.Name = "NewFileToolStripMenuItem"
+        Me.NewFileToolStripMenuItem.Size = New System.Drawing.Size(142, 22)
+        Me.NewFileToolStripMenuItem.Text = "New file..."
+        '
+        'ExistingFileToolStripMenuItem
+        '
+        Me.ExistingFileToolStripMenuItem.Name = "ExistingFileToolStripMenuItem"
+        Me.ExistingFileToolStripMenuItem.Size = New System.Drawing.Size(142, 22)
+        Me.ExistingFileToolStripMenuItem.Text = "Existing file..."
+        '
+        'ADKCopierBW
+        '
+        Me.ADKCopierBW.WorkerReportsProgress = True
+        Me.ADKCopierBW.WorkerSupportsCancellation = True
+        '
+        'UpdCheckerBW
+        '
+        Me.UpdCheckerBW.WorkerReportsProgress = True
+        Me.UpdCheckerBW.WorkerSupportsCancellation = True
+        '
+        'AppxResCMS
+        '
+        Me.AppxResCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SaveResourceToolStripMenuItem, Me.CopyToolStripMenuItem})
+        Me.AppxResCMS.Name = "ContextMenuStrip1"
+        Me.AppxResCMS.ShowImageMargin = False
+        Me.AppxResCMS.Size = New System.Drawing.Size(131, 48)
+        '
+        'SaveResourceToolStripMenuItem
+        '
+        Me.SaveResourceToolStripMenuItem.Name = "SaveResourceToolStripMenuItem"
+        Me.SaveResourceToolStripMenuItem.Size = New System.Drawing.Size(130, 22)
+        Me.SaveResourceToolStripMenuItem.Text = "Save resource..."
+        '
+        'CopyToolStripMenuItem
+        '
+        Me.CopyToolStripMenuItem.Name = "CopyToolStripMenuItem"
+        Me.CopyToolStripMenuItem.Size = New System.Drawing.Size(130, 22)
+        Me.CopyToolStripMenuItem.Text = "Copy resource"
+        '
+        'AppxResSFD
+        '
+        Me.AppxResSFD.Filter = "PNG files|*.png"
+        '
+        'Notifications
+        '
+        '
+        'AppxRelatedLinksCMS
+        '
+        Me.AppxRelatedLinksCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MicrosoftAppsToolStripMenuItem, Me.MicrosoftStoreGenerationProjectToolStripMenuItem, Me.ToolStripSeparator36, Me.AppxDownloadHelpToolStripMenuItem})
+        Me.AppxRelatedLinksCMS.Name = "AppxRelatedLinksCMS"
+        Me.AppxRelatedLinksCMS.ShowImageMargin = False
+        Me.AppxRelatedLinksCMS.Size = New System.Drawing.Size(320, 76)
+        '
+        'MicrosoftAppsToolStripMenuItem
+        '
+        Me.MicrosoftAppsToolStripMenuItem.Name = "MicrosoftAppsToolStripMenuItem"
+        Me.MicrosoftAppsToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
+        Me.MicrosoftAppsToolStripMenuItem.Text = "Visit the Microsoft Apps website"
+        '
+        'MicrosoftStoreGenerationProjectToolStripMenuItem
+        '
+        Me.MicrosoftStoreGenerationProjectToolStripMenuItem.Name = "MicrosoftStoreGenerationProjectToolStripMenuItem"
+        Me.MicrosoftStoreGenerationProjectToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
+        Me.MicrosoftStoreGenerationProjectToolStripMenuItem.Text = "Visit the Microsoft Store Generation Project website"
+        '
+        'ToolStripSeparator36
+        '
+        Me.ToolStripSeparator36.Name = "ToolStripSeparator36"
+        Me.ToolStripSeparator36.Size = New System.Drawing.Size(316, 6)
+        '
+        'AppxDownloadHelpToolStripMenuItem
+        '
+        Me.AppxDownloadHelpToolStripMenuItem.Name = "AppxDownloadHelpToolStripMenuItem"
+        Me.AppxDownloadHelpToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
+        Me.AppxDownloadHelpToolStripMenuItem.Text = "How do I get applications?"
+        '
+        'ImgInfoSFD
+        '
+        Me.ImgInfoSFD.Filter = "Markdown files|*.md"
+        '
+        'Timer1
+        '
+        Me.Timer1.Interval = 1
+        '
+        'FeedWorker
+        '
+        Me.FeedWorker.WorkerReportsProgress = True
+        Me.FeedWorker.WorkerSupportsCancellation = True
+        '
+        'Timer2
+        '
+        Me.Timer2.Interval = 900000
+        '
+        'WatcherBW
+        '
+        Me.WatcherBW.WorkerSupportsCancellation = True
+        '
+        'WatcherTimer
+        '
+        Me.WatcherTimer.Interval = 1000
+        '
+        'ImgSpecialToolsCMS
+        '
+        Me.ImgSpecialToolsCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.GetImageFileInformationToolStripMenuItem, Me.ToolStripSeparator39, Me.SaveCompleteImageInformationToolStripMenuItem, Me.ToolStripSeparator40, Me.CreateDiscImageWithThisFileToolStripMenuItem, Me.UploadThisImageToMyWDSServerToolStripMenuItem})
+        Me.ImgSpecialToolsCMS.Name = "ImgSpecialToolsCMS"
+        Me.ImgSpecialToolsCMS.ShowImageMargin = False
+        Me.ImgSpecialToolsCMS.Size = New System.Drawing.Size(251, 104)
+        '
+        'GetImageFileInformationToolStripMenuItem
+        '
+        Me.GetImageFileInformationToolStripMenuItem.Name = "GetImageFileInformationToolStripMenuItem"
+        Me.GetImageFileInformationToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
+        Me.GetImageFileInformationToolStripMenuItem.Text = "Get image file information..."
+        '
+        'ToolStripSeparator39
+        '
+        Me.ToolStripSeparator39.Name = "ToolStripSeparator39"
+        Me.ToolStripSeparator39.Size = New System.Drawing.Size(247, 6)
+        '
+        'SaveCompleteImageInformationToolStripMenuItem
+        '
+        Me.SaveCompleteImageInformationToolStripMenuItem.Name = "SaveCompleteImageInformationToolStripMenuItem"
+        Me.SaveCompleteImageInformationToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
+        Me.SaveCompleteImageInformationToolStripMenuItem.Text = "Save complete image information..."
+        '
+        'ToolStripSeparator40
+        '
+        Me.ToolStripSeparator40.Name = "ToolStripSeparator40"
+        Me.ToolStripSeparator40.Size = New System.Drawing.Size(247, 6)
+        '
+        'CreateDiscImageWithThisFileToolStripMenuItem
+        '
+        Me.CreateDiscImageWithThisFileToolStripMenuItem.Name = "CreateDiscImageWithThisFileToolStripMenuItem"
+        Me.CreateDiscImageWithThisFileToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
+        Me.CreateDiscImageWithThisFileToolStripMenuItem.Text = "Create disc image with this file..."
+        '
+        'UploadThisImageToMyWDSServerToolStripMenuItem
+        '
+        Me.UploadThisImageToMyWDSServerToolStripMenuItem.Name = "UploadThisImageToMyWDSServerToolStripMenuItem"
+        Me.UploadThisImageToMyWDSServerToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
+        Me.UploadThisImageToMyWDSServerToolStripMenuItem.Text = "Upload this image to my WDS server..."
+        '
+        'WIEDownloaderBW
+        '
+        '
+        'VideoGetterBW
+        '
+        Me.VideoGetterBW.WorkerReportsProgress = True
+        Me.VideoGetterBW.WorkerSupportsCancellation = True
+        '
+        'ImgApplyModeCMS
+        '
+        Me.ImgApplyModeCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ApplyWimTSMI, Me.ApplyFfuTSMI})
+        Me.ImgApplyModeCMS.Name = "ImgApplyModeCMS"
+        Me.ImgApplyModeCMS.ShowImageMargin = False
+        Me.ImgApplyModeCMS.Size = New System.Drawing.Size(195, 48)
+        '
+        'ApplyWimTSMI
+        '
+        Me.ApplyWimTSMI.Name = "ApplyWimTSMI"
+        Me.ApplyWimTSMI.Size = New System.Drawing.Size(194, 22)
+        Me.ApplyWimTSMI.Text = "Apply WIM/SWM/ESD file..."
+        '
+        'ApplyFfuTSMI
+        '
+        Me.ApplyFfuTSMI.Name = "ApplyFfuTSMI"
+        Me.ApplyFfuTSMI.Size = New System.Drawing.Size(194, 22)
+        Me.ApplyFfuTSMI.Text = "Apply FFU file..."
+        '
+        'ImgCaptureModeCMS
+        '
+        Me.ImgCaptureModeCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CaptureWimTSMI, Me.CaptureFfuTSMI})
+        Me.ImgCaptureModeCMS.Name = "ImgCaptureModeCMS"
+        Me.ImgCaptureModeCMS.ShowImageMargin = False
+        Me.ImgCaptureModeCMS.Size = New System.Drawing.Size(273, 48)
+        '
+        'CaptureWimTSMI
+        '
+        Me.CaptureWimTSMI.Name = "CaptureWimTSMI"
+        Me.CaptureWimTSMI.Size = New System.Drawing.Size(272, 22)
+        Me.CaptureWimTSMI.Text = "Capture installation directory to WIM file..."
+        '
+        'CaptureFfuTSMI
+        '
+        Me.CaptureFfuTSMI.Name = "CaptureFfuTSMI"
+        Me.CaptureFfuTSMI.Size = New System.Drawing.Size(272, 22)
+        Me.CaptureFfuTSMI.Text = "Capture installation drive to FFU file..."
+        '
+        'SSETimer
+        '
+        '
+        'ThemeDesignerTimer
+        '
+        '
+        'UnattendSFD
+        '
+        Me.UnattendSFD.Filter = "Unattended answer files|*.xml"
+        '
+        'ofdSdsWimChooser
+        '
+        Me.ofdSdsWimChooser.Filter = "Boot images|boot*.wim"
         '
         'HomePanel
         '
@@ -4348,486 +4827,9 @@ Partial Class MainForm
         Me.MenuDesc.Size = New System.Drawing.Size(39, 21)
         Me.MenuDesc.Text = "Ready"
         '
-        'OpenFileDialog1
-        '
-        Me.OpenFileDialog1.Filter = "DISMTools project files|*.dtproj"
-        Me.OpenFileDialog1.RestoreDirectory = True
-        Me.OpenFileDialog1.SupportMultiDottedExtensions = True
-        Me.OpenFileDialog1.Title = "Specify the project file to load"
-        '
-        'PkgInfoCMS
-        '
-        Me.PkgInfoCMS.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.PkgInfoCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PkgBasicInfo, Me.PkgDetailedInfo})
-        Me.PkgInfoCMS.Name = "PkgInfoCMS"
-        Me.PkgInfoCMS.ShowImageMargin = False
-        Me.PkgInfoCMS.Size = New System.Drawing.Size(277, 48)
-        '
-        'PkgBasicInfo
-        '
-        Me.PkgBasicInfo.Name = "PkgBasicInfo"
-        Me.PkgBasicInfo.Size = New System.Drawing.Size(276, 22)
-        Me.PkgBasicInfo.Text = "Get basic information (all packages)"
-        '
-        'PkgDetailedInfo
-        '
-        Me.PkgDetailedInfo.Name = "PkgDetailedInfo"
-        Me.PkgDetailedInfo.Size = New System.Drawing.Size(276, 22)
-        Me.PkgDetailedInfo.Text = "Get detailed information (specific package)"
-        '
         'ImgBW
         '
         Me.ImgBW.Work = Nothing
-        '
-        'ImgProcesses
-        '
-        Me.ImgProcesses.StartInfo.Domain = ""
-        Me.ImgProcesses.StartInfo.LoadUserProfile = False
-        Me.ImgProcesses.StartInfo.Password = Nothing
-        Me.ImgProcesses.StartInfo.StandardErrorEncoding = Nothing
-        Me.ImgProcesses.StartInfo.StandardOutputEncoding = Nothing
-        Me.ImgProcesses.StartInfo.UserName = ""
-        Me.ImgProcesses.SynchronizingObject = Me
-        '
-        'LocalMountDirFBD
-        '
-        Me.LocalMountDirFBD.Description = "Please specify the mount directory you want to load into this project:"
-        Me.LocalMountDirFBD.RootFolder = System.Environment.SpecialFolder.MyComputer
-        Me.LocalMountDirFBD.ShowNewFolderButton = False
-        '
-        'ImgUMountPopupCMS
-        '
-        Me.ImgUMountPopupCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CommitAndUnmountTSMI, Me.DiscardAndUnmountTSMI, Me.ToolStripSeparator20, Me.UnmountSettingsToolStripMenuItem})
-        Me.ImgUMountPopupCMS.Name = "ImgUMountPopupCMS"
-        Me.ImgUMountPopupCMS.ShowImageMargin = False
-        Me.ImgUMountPopupCMS.Size = New System.Drawing.Size(253, 76)
-        '
-        'CommitAndUnmountTSMI
-        '
-        Me.CommitAndUnmountTSMI.Name = "CommitAndUnmountTSMI"
-        Me.CommitAndUnmountTSMI.Size = New System.Drawing.Size(252, 22)
-        Me.CommitAndUnmountTSMI.Text = "Commit changes and unmount image"
-        '
-        'DiscardAndUnmountTSMI
-        '
-        Me.DiscardAndUnmountTSMI.Name = "DiscardAndUnmountTSMI"
-        Me.DiscardAndUnmountTSMI.Size = New System.Drawing.Size(252, 22)
-        Me.DiscardAndUnmountTSMI.Text = "Discard changes and unmount image"
-        '
-        'ToolStripSeparator20
-        '
-        Me.ToolStripSeparator20.Name = "ToolStripSeparator20"
-        Me.ToolStripSeparator20.Size = New System.Drawing.Size(249, 6)
-        '
-        'UnmountSettingsToolStripMenuItem
-        '
-        Me.UnmountSettingsToolStripMenuItem.Name = "UnmountSettingsToolStripMenuItem"
-        Me.UnmountSettingsToolStripMenuItem.Size = New System.Drawing.Size(252, 22)
-        Me.UnmountSettingsToolStripMenuItem.Text = "Unmount settings..."
-        '
-        'AppxPackagePopupCMS
-        '
-        Me.AppxPackagePopupCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ViewPackageDirectoryToolStripMenuItem, Me.ResViewTSMI})
-        Me.AppxPackagePopupCMS.Name = "AppxPackagePopupCMS"
-        Me.AppxPackagePopupCMS.Size = New System.Drawing.Size(197, 48)
-        '
-        'ViewPackageDirectoryToolStripMenuItem
-        '
-        Me.ViewPackageDirectoryToolStripMenuItem.Image = Global.DISMTools.My.Resources.Resources.openfile
-        Me.ViewPackageDirectoryToolStripMenuItem.Name = "ViewPackageDirectoryToolStripMenuItem"
-        Me.ViewPackageDirectoryToolStripMenuItem.Size = New System.Drawing.Size(196, 22)
-        Me.ViewPackageDirectoryToolStripMenuItem.Text = "View package directory"
-        '
-        'ResViewTSMI
-        '
-        Me.ResViewTSMI.Name = "ResViewTSMI"
-        Me.ResViewTSMI.Size = New System.Drawing.Size(196, 22)
-        Me.ResViewTSMI.Text = "View resources for "
-        '
-        'TreeViewCMS
-        '
-        Me.TreeViewCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ExpandToolStripMenuItem, Me.AccessDirectoryToolStripMenuItem, Me.ToolStripSeparator23, Me.UnloadProjectToolStripMenuItem1, Me.ToolStripSeparator24, Me.CopyDeploymentToolsToolStripMenuItem, Me.ToolStripSeparator27, Me.ImageOperationsToolStripMenuItem, Me.ToolStripSeparator30, Me.UnattendedAnswerFilesToolStripMenuItem1, Me.ToolStripSeparator31, Me.ScratchDirectorySettingsToolStripMenuItem, Me.ToolStripSeparator32, Me.ManageReportsToolStripMenuItem, Me.ToolStripSeparator33, Me.AddToolStripMenuItem})
-        Me.TreeViewCMS.Name = "TreeViewCMS"
-        Me.TreeViewCMS.Size = New System.Drawing.Size(219, 244)
-        '
-        'ExpandToolStripMenuItem
-        '
-        Me.ExpandToolStripMenuItem.Name = "ExpandToolStripMenuItem"
-        Me.ExpandToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
-        Me.ExpandToolStripMenuItem.Text = "Expand item"
-        '
-        'AccessDirectoryToolStripMenuItem
-        '
-        Me.AccessDirectoryToolStripMenuItem.Name = "AccessDirectoryToolStripMenuItem"
-        Me.AccessDirectoryToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
-        Me.AccessDirectoryToolStripMenuItem.Text = "Access directory"
-        '
-        'ToolStripSeparator23
-        '
-        Me.ToolStripSeparator23.Name = "ToolStripSeparator23"
-        Me.ToolStripSeparator23.Size = New System.Drawing.Size(215, 6)
-        '
-        'UnloadProjectToolStripMenuItem1
-        '
-        Me.UnloadProjectToolStripMenuItem1.Name = "UnloadProjectToolStripMenuItem1"
-        Me.UnloadProjectToolStripMenuItem1.Size = New System.Drawing.Size(218, 22)
-        Me.UnloadProjectToolStripMenuItem1.Text = "Unload project"
-        '
-        'ToolStripSeparator24
-        '
-        Me.ToolStripSeparator24.Name = "ToolStripSeparator24"
-        Me.ToolStripSeparator24.Size = New System.Drawing.Size(215, 6)
-        '
-        'CopyDeploymentToolsToolStripMenuItem
-        '
-        Me.CopyDeploymentToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.OfAllArchitecturesToolStripMenuItem, Me.OfSelectedArchitectureToolStripMenuItem, Me.ToolStripSeparator25, Me.ForX86ArchitectureToolStripMenuItem, Me.ForAmd64ArchitectureToolStripMenuItem, Me.ForARMArchitectureToolStripMenuItem, Me.ForARM64ArchitectureToolStripMenuItem})
-        Me.CopyDeploymentToolsToolStripMenuItem.Name = "CopyDeploymentToolsToolStripMenuItem"
-        Me.CopyDeploymentToolsToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
-        Me.CopyDeploymentToolsToolStripMenuItem.Text = "Copy deployment tools"
-        '
-        'OfAllArchitecturesToolStripMenuItem
-        '
-        Me.OfAllArchitecturesToolStripMenuItem.Name = "OfAllArchitecturesToolStripMenuItem"
-        Me.OfAllArchitecturesToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
-        Me.OfAllArchitecturesToolStripMenuItem.Text = "Of all architectures"
-        '
-        'OfSelectedArchitectureToolStripMenuItem
-        '
-        Me.OfSelectedArchitectureToolStripMenuItem.Name = "OfSelectedArchitectureToolStripMenuItem"
-        Me.OfSelectedArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
-        Me.OfSelectedArchitectureToolStripMenuItem.Text = "Of selected architecture"
-        '
-        'ToolStripSeparator25
-        '
-        Me.ToolStripSeparator25.Name = "ToolStripSeparator25"
-        Me.ToolStripSeparator25.Size = New System.Drawing.Size(196, 6)
-        '
-        'ForX86ArchitectureToolStripMenuItem
-        '
-        Me.ForX86ArchitectureToolStripMenuItem.Name = "ForX86ArchitectureToolStripMenuItem"
-        Me.ForX86ArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
-        Me.ForX86ArchitectureToolStripMenuItem.Text = "For x86 architecture"
-        '
-        'ForAmd64ArchitectureToolStripMenuItem
-        '
-        Me.ForAmd64ArchitectureToolStripMenuItem.Name = "ForAmd64ArchitectureToolStripMenuItem"
-        Me.ForAmd64ArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
-        Me.ForAmd64ArchitectureToolStripMenuItem.Text = "For AMD64 architecture"
-        '
-        'ForARMArchitectureToolStripMenuItem
-        '
-        Me.ForARMArchitectureToolStripMenuItem.Name = "ForARMArchitectureToolStripMenuItem"
-        Me.ForARMArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
-        Me.ForARMArchitectureToolStripMenuItem.Text = "For ARM architecture"
-        '
-        'ForARM64ArchitectureToolStripMenuItem
-        '
-        Me.ForARM64ArchitectureToolStripMenuItem.Name = "ForARM64ArchitectureToolStripMenuItem"
-        Me.ForARM64ArchitectureToolStripMenuItem.Size = New System.Drawing.Size(199, 22)
-        Me.ForARM64ArchitectureToolStripMenuItem.Text = "For ARM64 architecture"
-        '
-        'ToolStripSeparator27
-        '
-        Me.ToolStripSeparator27.Name = "ToolStripSeparator27"
-        Me.ToolStripSeparator27.Size = New System.Drawing.Size(215, 6)
-        '
-        'ImageOperationsToolStripMenuItem
-        '
-        Me.ImageOperationsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MountImageToolStripMenuItem, Me.UnmountImageToolStripMenuItem, Me.ToolStripSeparator29, Me.RemoveVolumeImagesToolStripMenuItem, Me.SwitchImageIndexesToolStripMenuItem1})
-        Me.ImageOperationsToolStripMenuItem.Name = "ImageOperationsToolStripMenuItem"
-        Me.ImageOperationsToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
-        Me.ImageOperationsToolStripMenuItem.Text = "Image operations"
-        '
-        'MountImageToolStripMenuItem
-        '
-        Me.MountImageToolStripMenuItem.Name = "MountImageToolStripMenuItem"
-        Me.MountImageToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.MountImageToolStripMenuItem.Text = "Mount image..."
-        '
-        'UnmountImageToolStripMenuItem
-        '
-        Me.UnmountImageToolStripMenuItem.Name = "UnmountImageToolStripMenuItem"
-        Me.UnmountImageToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.UnmountImageToolStripMenuItem.Text = "Unmount image..."
-        '
-        'ToolStripSeparator29
-        '
-        Me.ToolStripSeparator29.Name = "ToolStripSeparator29"
-        Me.ToolStripSeparator29.Size = New System.Drawing.Size(207, 6)
-        '
-        'RemoveVolumeImagesToolStripMenuItem
-        '
-        Me.RemoveVolumeImagesToolStripMenuItem.Name = "RemoveVolumeImagesToolStripMenuItem"
-        Me.RemoveVolumeImagesToolStripMenuItem.Size = New System.Drawing.Size(210, 22)
-        Me.RemoveVolumeImagesToolStripMenuItem.Text = "Remove volume images..."
-        '
-        'SwitchImageIndexesToolStripMenuItem1
-        '
-        Me.SwitchImageIndexesToolStripMenuItem1.Name = "SwitchImageIndexesToolStripMenuItem1"
-        Me.SwitchImageIndexesToolStripMenuItem1.Size = New System.Drawing.Size(210, 22)
-        Me.SwitchImageIndexesToolStripMenuItem1.Text = "Switch image indexes..."
-        '
-        'ToolStripSeparator30
-        '
-        Me.ToolStripSeparator30.Name = "ToolStripSeparator30"
-        Me.ToolStripSeparator30.Size = New System.Drawing.Size(215, 6)
-        '
-        'UnattendedAnswerFilesToolStripMenuItem1
-        '
-        Me.UnattendedAnswerFilesToolStripMenuItem1.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ManageToolStripMenuItem, Me.CreationWizardToolStripMenuItem})
-        Me.UnattendedAnswerFilesToolStripMenuItem1.Name = "UnattendedAnswerFilesToolStripMenuItem1"
-        Me.UnattendedAnswerFilesToolStripMenuItem1.Size = New System.Drawing.Size(218, 22)
-        Me.UnattendedAnswerFilesToolStripMenuItem1.Text = "Unattended answer files"
-        '
-        'ManageToolStripMenuItem
-        '
-        Me.ManageToolStripMenuItem.Name = "ManageToolStripMenuItem"
-        Me.ManageToolStripMenuItem.Size = New System.Drawing.Size(117, 22)
-        Me.ManageToolStripMenuItem.Text = "Manage"
-        '
-        'CreationWizardToolStripMenuItem
-        '
-        Me.CreationWizardToolStripMenuItem.Name = "CreationWizardToolStripMenuItem"
-        Me.CreationWizardToolStripMenuItem.Size = New System.Drawing.Size(117, 22)
-        Me.CreationWizardToolStripMenuItem.Text = "Create"
-        '
-        'ToolStripSeparator31
-        '
-        Me.ToolStripSeparator31.Name = "ToolStripSeparator31"
-        Me.ToolStripSeparator31.Size = New System.Drawing.Size(215, 6)
-        '
-        'ScratchDirectorySettingsToolStripMenuItem
-        '
-        Me.ScratchDirectorySettingsToolStripMenuItem.Name = "ScratchDirectorySettingsToolStripMenuItem"
-        Me.ScratchDirectorySettingsToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
-        Me.ScratchDirectorySettingsToolStripMenuItem.Text = "Configure scratch directory"
-        '
-        'ToolStripSeparator32
-        '
-        Me.ToolStripSeparator32.Name = "ToolStripSeparator32"
-        Me.ToolStripSeparator32.Size = New System.Drawing.Size(215, 6)
-        '
-        'ManageReportsToolStripMenuItem
-        '
-        Me.ManageReportsToolStripMenuItem.Name = "ManageReportsToolStripMenuItem"
-        Me.ManageReportsToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
-        Me.ManageReportsToolStripMenuItem.Text = "Manage reports"
-        '
-        'ToolStripSeparator33
-        '
-        Me.ToolStripSeparator33.Name = "ToolStripSeparator33"
-        Me.ToolStripSeparator33.Size = New System.Drawing.Size(215, 6)
-        '
-        'AddToolStripMenuItem
-        '
-        Me.AddToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.NewFileToolStripMenuItem, Me.ExistingFileToolStripMenuItem})
-        Me.AddToolStripMenuItem.Name = "AddToolStripMenuItem"
-        Me.AddToolStripMenuItem.Size = New System.Drawing.Size(218, 22)
-        Me.AddToolStripMenuItem.Text = "Add"
-        '
-        'NewFileToolStripMenuItem
-        '
-        Me.NewFileToolStripMenuItem.Name = "NewFileToolStripMenuItem"
-        Me.NewFileToolStripMenuItem.Size = New System.Drawing.Size(142, 22)
-        Me.NewFileToolStripMenuItem.Text = "New file..."
-        '
-        'ExistingFileToolStripMenuItem
-        '
-        Me.ExistingFileToolStripMenuItem.Name = "ExistingFileToolStripMenuItem"
-        Me.ExistingFileToolStripMenuItem.Size = New System.Drawing.Size(142, 22)
-        Me.ExistingFileToolStripMenuItem.Text = "Existing file..."
-        '
-        'ADKCopierBW
-        '
-        Me.ADKCopierBW.WorkerReportsProgress = True
-        Me.ADKCopierBW.WorkerSupportsCancellation = True
-        '
-        'UpdCheckerBW
-        '
-        Me.UpdCheckerBW.WorkerReportsProgress = True
-        Me.UpdCheckerBW.WorkerSupportsCancellation = True
-        '
-        'AppxResCMS
-        '
-        Me.AppxResCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SaveResourceToolStripMenuItem, Me.CopyToolStripMenuItem})
-        Me.AppxResCMS.Name = "ContextMenuStrip1"
-        Me.AppxResCMS.ShowImageMargin = False
-        Me.AppxResCMS.Size = New System.Drawing.Size(131, 48)
-        '
-        'SaveResourceToolStripMenuItem
-        '
-        Me.SaveResourceToolStripMenuItem.Name = "SaveResourceToolStripMenuItem"
-        Me.SaveResourceToolStripMenuItem.Size = New System.Drawing.Size(130, 22)
-        Me.SaveResourceToolStripMenuItem.Text = "Save resource..."
-        '
-        'CopyToolStripMenuItem
-        '
-        Me.CopyToolStripMenuItem.Name = "CopyToolStripMenuItem"
-        Me.CopyToolStripMenuItem.Size = New System.Drawing.Size(130, 22)
-        Me.CopyToolStripMenuItem.Text = "Copy resource"
-        '
-        'AppxResSFD
-        '
-        Me.AppxResSFD.Filter = "PNG files|*.png"
-        '
-        'Notifications
-        '
-        '
-        'AppxRelatedLinksCMS
-        '
-        Me.AppxRelatedLinksCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MicrosoftAppsToolStripMenuItem, Me.MicrosoftStoreGenerationProjectToolStripMenuItem, Me.ToolStripSeparator36, Me.AppxDownloadHelpToolStripMenuItem})
-        Me.AppxRelatedLinksCMS.Name = "AppxRelatedLinksCMS"
-        Me.AppxRelatedLinksCMS.ShowImageMargin = False
-        Me.AppxRelatedLinksCMS.Size = New System.Drawing.Size(320, 76)
-        '
-        'MicrosoftAppsToolStripMenuItem
-        '
-        Me.MicrosoftAppsToolStripMenuItem.Name = "MicrosoftAppsToolStripMenuItem"
-        Me.MicrosoftAppsToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.MicrosoftAppsToolStripMenuItem.Text = "Visit the Microsoft Apps website"
-        '
-        'MicrosoftStoreGenerationProjectToolStripMenuItem
-        '
-        Me.MicrosoftStoreGenerationProjectToolStripMenuItem.Name = "MicrosoftStoreGenerationProjectToolStripMenuItem"
-        Me.MicrosoftStoreGenerationProjectToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.MicrosoftStoreGenerationProjectToolStripMenuItem.Text = "Visit the Microsoft Store Generation Project website"
-        '
-        'ToolStripSeparator36
-        '
-        Me.ToolStripSeparator36.Name = "ToolStripSeparator36"
-        Me.ToolStripSeparator36.Size = New System.Drawing.Size(316, 6)
-        '
-        'AppxDownloadHelpToolStripMenuItem
-        '
-        Me.AppxDownloadHelpToolStripMenuItem.Name = "AppxDownloadHelpToolStripMenuItem"
-        Me.AppxDownloadHelpToolStripMenuItem.Size = New System.Drawing.Size(319, 22)
-        Me.AppxDownloadHelpToolStripMenuItem.Text = "How do I get applications?"
-        '
-        'ImgInfoSFD
-        '
-        Me.ImgInfoSFD.Filter = "Markdown files|*.md"
-        '
-        'Timer1
-        '
-        Me.Timer1.Interval = 1
-        '
-        'FeedWorker
-        '
-        Me.FeedWorker.WorkerReportsProgress = True
-        Me.FeedWorker.WorkerSupportsCancellation = True
-        '
-        'Timer2
-        '
-        Me.Timer2.Interval = 900000
-        '
-        'WatcherBW
-        '
-        Me.WatcherBW.WorkerSupportsCancellation = True
-        '
-        'WatcherTimer
-        '
-        Me.WatcherTimer.Interval = 1000
-        '
-        'ImgSpecialToolsCMS
-        '
-        Me.ImgSpecialToolsCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.GetImageFileInformationToolStripMenuItem, Me.ToolStripSeparator39, Me.SaveCompleteImageInformationToolStripMenuItem, Me.ToolStripSeparator40, Me.CreateDiscImageWithThisFileToolStripMenuItem, Me.UploadThisImageToMyWDSServerToolStripMenuItem})
-        Me.ImgSpecialToolsCMS.Name = "ImgSpecialToolsCMS"
-        Me.ImgSpecialToolsCMS.ShowImageMargin = False
-        Me.ImgSpecialToolsCMS.Size = New System.Drawing.Size(251, 104)
-        '
-        'GetImageFileInformationToolStripMenuItem
-        '
-        Me.GetImageFileInformationToolStripMenuItem.Name = "GetImageFileInformationToolStripMenuItem"
-        Me.GetImageFileInformationToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
-        Me.GetImageFileInformationToolStripMenuItem.Text = "Get image file information..."
-        '
-        'ToolStripSeparator39
-        '
-        Me.ToolStripSeparator39.Name = "ToolStripSeparator39"
-        Me.ToolStripSeparator39.Size = New System.Drawing.Size(247, 6)
-        '
-        'SaveCompleteImageInformationToolStripMenuItem
-        '
-        Me.SaveCompleteImageInformationToolStripMenuItem.Name = "SaveCompleteImageInformationToolStripMenuItem"
-        Me.SaveCompleteImageInformationToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
-        Me.SaveCompleteImageInformationToolStripMenuItem.Text = "Save complete image information..."
-        '
-        'ToolStripSeparator40
-        '
-        Me.ToolStripSeparator40.Name = "ToolStripSeparator40"
-        Me.ToolStripSeparator40.Size = New System.Drawing.Size(247, 6)
-        '
-        'CreateDiscImageWithThisFileToolStripMenuItem
-        '
-        Me.CreateDiscImageWithThisFileToolStripMenuItem.Name = "CreateDiscImageWithThisFileToolStripMenuItem"
-        Me.CreateDiscImageWithThisFileToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
-        Me.CreateDiscImageWithThisFileToolStripMenuItem.Text = "Create disc image with this file..."
-        '
-        'UploadThisImageToMyWDSServerToolStripMenuItem
-        '
-        Me.UploadThisImageToMyWDSServerToolStripMenuItem.Name = "UploadThisImageToMyWDSServerToolStripMenuItem"
-        Me.UploadThisImageToMyWDSServerToolStripMenuItem.Size = New System.Drawing.Size(250, 22)
-        Me.UploadThisImageToMyWDSServerToolStripMenuItem.Text = "Upload this image to my WDS server..."
-        '
-        'WIEDownloaderBW
-        '
-        '
-        'VideoGetterBW
-        '
-        Me.VideoGetterBW.WorkerReportsProgress = True
-        Me.VideoGetterBW.WorkerSupportsCancellation = True
-        '
-        'ImgApplyModeCMS
-        '
-        Me.ImgApplyModeCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ApplyWimTSMI, Me.ApplyFfuTSMI})
-        Me.ImgApplyModeCMS.Name = "ImgApplyModeCMS"
-        Me.ImgApplyModeCMS.ShowImageMargin = False
-        Me.ImgApplyModeCMS.Size = New System.Drawing.Size(195, 48)
-        '
-        'ApplyWimTSMI
-        '
-        Me.ApplyWimTSMI.Name = "ApplyWimTSMI"
-        Me.ApplyWimTSMI.Size = New System.Drawing.Size(194, 22)
-        Me.ApplyWimTSMI.Text = "Apply WIM/SWM/ESD file..."
-        '
-        'ApplyFfuTSMI
-        '
-        Me.ApplyFfuTSMI.Name = "ApplyFfuTSMI"
-        Me.ApplyFfuTSMI.Size = New System.Drawing.Size(194, 22)
-        Me.ApplyFfuTSMI.Text = "Apply FFU file..."
-        '
-        'ImgCaptureModeCMS
-        '
-        Me.ImgCaptureModeCMS.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CaptureWimTSMI, Me.CaptureFfuTSMI})
-        Me.ImgCaptureModeCMS.Name = "ImgCaptureModeCMS"
-        Me.ImgCaptureModeCMS.ShowImageMargin = False
-        Me.ImgCaptureModeCMS.Size = New System.Drawing.Size(273, 48)
-        '
-        'CaptureWimTSMI
-        '
-        Me.CaptureWimTSMI.Name = "CaptureWimTSMI"
-        Me.CaptureWimTSMI.Size = New System.Drawing.Size(272, 22)
-        Me.CaptureWimTSMI.Text = "Capture installation directory to WIM file..."
-        '
-        'CaptureFfuTSMI
-        '
-        Me.CaptureFfuTSMI.Name = "CaptureFfuTSMI"
-        Me.CaptureFfuTSMI.Size = New System.Drawing.Size(272, 22)
-        Me.CaptureFfuTSMI.Text = "Capture installation drive to FFU file..."
-        '
-        'SSETimer
-        '
-        '
-        'ThemeDesignerTimer
-        '
-        '
-        'UnattendSFD
-        '
-        Me.UnattendSFD.Filter = "Unattended answer files|*.xml"
-        '
-        'ofdSdsWimChooser
-        '
-        Me.ofdSdsWimChooser.Filter = "Boot images|boot*.wim"
         '
         'MainForm
         '
@@ -4847,6 +4849,15 @@ Partial Class MainForm
         Me.Text = "DISMTools"
         Me.MenuStrip1.ResumeLayout(False)
         Me.MenuStrip1.PerformLayout()
+        Me.PkgInfoCMS.ResumeLayout(False)
+        Me.ImgUMountPopupCMS.ResumeLayout(False)
+        Me.AppxPackagePopupCMS.ResumeLayout(False)
+        Me.TreeViewCMS.ResumeLayout(False)
+        Me.AppxResCMS.ResumeLayout(False)
+        Me.AppxRelatedLinksCMS.ResumeLayout(False)
+        Me.ImgSpecialToolsCMS.ResumeLayout(False)
+        Me.ImgApplyModeCMS.ResumeLayout(False)
+        Me.ImgCaptureModeCMS.ResumeLayout(False)
         Me.HomePanel.ResumeLayout(False)
         Me.WelcomePanel.ResumeLayout(False)
         Me.InfinityStartPanel.ResumeLayout(False)
@@ -4925,15 +4936,6 @@ Partial Class MainForm
         Me.prjTreeStatus.PerformLayout()
         Me.StatusStrip.ResumeLayout(False)
         Me.StatusStrip.PerformLayout()
-        Me.PkgInfoCMS.ResumeLayout(False)
-        Me.ImgUMountPopupCMS.ResumeLayout(False)
-        Me.AppxPackagePopupCMS.ResumeLayout(False)
-        Me.TreeViewCMS.ResumeLayout(False)
-        Me.AppxResCMS.ResumeLayout(False)
-        Me.AppxRelatedLinksCMS.ResumeLayout(False)
-        Me.ImgSpecialToolsCMS.ResumeLayout(False)
-        Me.ImgApplyModeCMS.ResumeLayout(False)
-        Me.ImgCaptureModeCMS.ResumeLayout(False)
         Me.ResumeLayout(False)
         Me.PerformLayout()
 
@@ -5099,7 +5101,7 @@ Partial Class MainForm
     Friend WithEvents AddEdge As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents AddEdgeBrowser As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents AddEdgeWebView As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents ReportManagerToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ImageChangeViewerToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents prjTreeView As DISMTools.ThemedTreeView
     Friend WithEvents ToolStrip2 As System.Windows.Forms.ToolStrip
     Friend WithEvents RefreshViewTSB As System.Windows.Forms.ToolStripButton
@@ -5162,7 +5164,7 @@ Partial Class MainForm
     Friend WithEvents ToolStripSeparator31 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents ScratchDirectorySettingsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator32 As System.Windows.Forms.ToolStripSeparator
-    Friend WithEvents ManageReportsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ViewImageChangesToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator33 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents AddToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents NewFileToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem

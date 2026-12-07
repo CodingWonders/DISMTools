@@ -46,6 +46,12 @@
         Public Property JoinsPreviousGroup As Boolean
 
         ''' <summary>
+        ''' The file name of the change this step reverts, when it was queued to revert a change of the change history. Nothing otherwise
+        ''' </summary>
+        ''' <remarks>Written to the change the step records, so the change history knows which change was reverted</remarks>
+        Public Property RevertsChange As String
+
+        ''' <summary>
         ''' Creates a step for the specified operation
         ''' </summary>
         ''' <param name="OperationNumber">The operation number of the step</param>

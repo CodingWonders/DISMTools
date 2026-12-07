@@ -465,6 +465,8 @@ Module WindowsServiceHelper
     ''' <returns>The service list</returns>
     ''' <remarks></remarks>
     Function GetServiceList(MountPath As String, Optional OnlineManagement As Boolean = False) As List(Of WindowsService)
+        ' The hive is loaded under a name with an ID of its own (see RegistryHiveName)
+        Dim systemHive As RegistryHiveName = RegistryHiveName.Create("SYSTEM")
         ' For the required privileges a service may have, we have to fill in the constants first so that we don't have things like
         ' "SeUndockPrivilege", "SeShutdownPrivilege"; but rather "Remove computer from docking station", and so on... we want the
         ' friendly things.
@@ -478,12 +480,12 @@ Module WindowsServiceHelper
 
         ' Time to load up a registry hive
         DynaLog.LogMessage("Loading mount path SYSTEM hive...")
-        If RegistryHelper.LoadRegistryHive(Path.Combine(MountPath, "Windows", "system32", "config", "SYSTEM"), "HKLM\zSYSTEM") = 0 Then
+        If RegistryHelper.LoadRegistryHive(Path.Combine(MountPath, "Windows", "system32", "config", "SYSTEM"), systemHive.RegistryPath) = 0 Then
             DynaLog.LogMessage("Load operation succeeded. Continuing...")
             Try
                 ' First we need to grab the default control set of the target image
                 DynaLog.LogMessage("Determining default control set...")
-                Dim DefaultControlSet As Integer = RegistryHelper.GetDefaultControlSet("zSYSTEM")
+                Dim DefaultControlSet As Integer = RegistryHelper.GetDefaultControlSet(systemHive.KeyName)
                 DynaLog.LogMessage("Determined control set: " & DefaultControlSet)
                 If DefaultControlSet = -1 Then
                     DynaLog.LogMessage("Control set is wrong.")
@@ -492,14 +494,14 @@ Module WindowsServiceHelper
                 ' We only document a maximum of 999 control sets. CurrentControlSet is not a thing in an offline system, as the registry
                 ' subsystems guess the control set to use based on values in HKLM\SYSTEM\Select.
                 DynaLog.LogMessage("Opening mount path services key for read access...")
-                Dim ServiceRk As RegistryKey = Registry.LocalMachine.OpenSubKey(String.Format("zSYSTEM\ControlSet{0}\Services", DefaultControlSet.ToString().PadLeft(3, "0")), False)
+                Dim ServiceRk As RegistryKey = Registry.LocalMachine.OpenSubKey(String.Format(systemHive.KeyName & "\ControlSet{0}\Services", DefaultControlSet.ToString().PadLeft(3, "0")), False)
                 ' For some stupid reason, .NET keys are stored in HKLM\SYSTEM\ControlSet<nnn>\Services. GUID keys are also not allowed
                 DynaLog.LogMessage("Getting service names...")
                 Dim ServiceNames() As String = ServiceRk.GetSubKeyNames().Where(Function(serviceName) Not serviceName.StartsWith(".NET", StringComparison.OrdinalIgnoreCase) AndAlso Not serviceName.StartsWith("{")).ToArray()
                 ServiceRk.Close()
 
-                Dim MinimalSafebootPath As String = String.Format("zSYSTEM\ControlSet{0}\Control\SafeBoot\Minimal", DefaultControlSet.ToString().PadLeft(3, "0")),
-                    NetworkSafebootPath As String = String.Format("zSYSTEM\ControlSet{0}\Control\SafeBoot\Network", DefaultControlSet.ToString().PadLeft(3, "0"))
+                Dim MinimalSafebootPath As String = String.Format(systemHive.KeyName & "\ControlSet{0}\Control\SafeBoot\Minimal", DefaultControlSet.ToString().PadLeft(3, "0")),
+                    NetworkSafebootPath As String = String.Format(systemHive.KeyName & "\ControlSet{0}\Control\SafeBoot\Network", DefaultControlSet.ToString().PadLeft(3, "0"))
 
                 Dim MinimalServices() As String = New String() {},
                     NetworkServices() As String = New String() {}
@@ -533,7 +535,7 @@ Module WindowsServiceHelper
                         serviceDependencies() As String = New String() {},
                         serviceFailActionByteArr() As Byte = New Byte() {},
                         serviceUserServFlags As Integer = Integer.MinValue
-                    Using ServiceInfoRk As RegistryKey = Registry.LocalMachine.OpenSubKey(String.Format("zSYSTEM\ControlSet{0}\Services\{1}", DefaultControlSet.ToString().PadLeft(3, "0"), ServiceName), False)
+                    Using ServiceInfoRk As RegistryKey = Registry.LocalMachine.OpenSubKey(String.Format(systemHive.KeyName & "\ControlSet{0}\Services\{1}", DefaultControlSet.ToString().PadLeft(3, "0"), ServiceName), False)
                         ' We explicitly tell that we want to grab the raw data without env var expansion because REG_EXPAND_SZ values
                         ' are still string values, but with unexpanded environment variables. If the variable exists in the target system,
                         ' it will show that value.
@@ -667,7 +669,7 @@ Module WindowsServiceHelper
             End Try
 
             ' Now we unload that hive
-            RegistryHelper.UnloadRegistryHive("HKLM\zSYSTEM")
+            RegistryHelper.UnloadRegistryHive(systemHive.RegistryPath)
         End If
 
         Return serviceList
@@ -723,42 +725,59 @@ Module WindowsServiceHelper
         Return scFailure
     End Function
 
-    Private Function ExportCurrentServiceInformation() As Boolean
-        Dim defaultControlSet As Integer = GetDefaultControlSet("zSYSTEM")
+    ''' <summary>
+    ''' Backs up the services and Safe Mode settings of the image to the desktop, from the SYSTEM hive loaded under the specified name
+    ''' </summary>
+    ''' <remarks>The file names carry the ID of the hive, as the backups refer to its key</remarks>
+    Private Function ExportCurrentServiceInformation(SystemHive As RegistryHiveName) As Boolean
+        Dim defaultControlSet As Integer = GetDefaultControlSet(SystemHive.KeyName)
         If defaultControlSet = -1 Then Return False
 
-        If Not RegistryHelper.ExportRegistryToFile(String.Format("HKLM\zSYSTEM\ControlSet{0}\Services", defaultControlSet.ToString().PadLeft(3, "0"c)),
+        If Not RegistryHelper.ExportRegistryToFile(String.Format(SystemHive.RegistryPath & "\ControlSet{0}\Services", defaultControlSet.ToString().PadLeft(3, "0"c)),
                                                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                                                                String.Format("CurrentServiceInformation_{0}.reg", Date.UtcNow.ToString("yyyyMMdd-HHmmss")))) = 0 Then Return False
+                                                                SystemHive.GetBackupFileName("CurrentServiceInformation"))) = 0 Then Return False
 
         ' Export safeboot information
-        If Not RegistryHelper.ExportRegistryToFile(String.Format("HKLM\zSYSTEM\ControlSet{0}\Control\SafeBoot\Minimal", defaultControlSet.ToString().PadLeft(3, "0"c)),
+        If Not RegistryHelper.ExportRegistryToFile(String.Format(SystemHive.RegistryPath & "\ControlSet{0}\Control\SafeBoot\Minimal", defaultControlSet.ToString().PadLeft(3, "0"c)),
                                                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                                                                String.Format("MinimalSafebootInformation_{0}.reg", Date.UtcNow.ToString("yyyyMMdd-HHmmss")))) = 0 Then Return False
-        If Not RegistryHelper.ExportRegistryToFile(String.Format("HKLM\zSYSTEM\ControlSet{0}\Control\SafeBoot\Network", defaultControlSet.ToString().PadLeft(3, "0"c)),
+                                                                SystemHive.GetBackupFileName("MinimalSafebootInformation"))) = 0 Then Return False
+        If Not RegistryHelper.ExportRegistryToFile(String.Format(SystemHive.RegistryPath & "\ControlSet{0}\Control\SafeBoot\Network", defaultControlSet.ToString().PadLeft(3, "0"c)),
                                                    Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                                                                String.Format("NetworkSafebootInformation_{0}.reg", Date.UtcNow.ToString("yyyyMMdd-HHmmss")))) = 0 Then Return False
+                                                                SystemHive.GetBackupFileName("NetworkSafebootInformation"))) = 0 Then Return False
 
         Return True
     End Function
 
-    Public Function SaveServiceInformation(MountPath As String, ServiceList As List(Of WindowsService), Optional reportProgress As Action(Of Integer, Integer) = Nothing) As Boolean
-        If RegistryHelper.LoadRegistryHive(Path.Combine(MountPath, "Windows", "system32", "config", "SYSTEM"), "HKLM\zSYSTEM") = 0 Then
+    ''' <summary>
+    ''' Saves the start type, delayed start and Safe Mode settings of services to the image mounted at a path, or deletes the services marked for deletion
+    ''' </summary>
+    ''' <param name="MountPath">The mount directory of the image</param>
+    ''' <param name="ServiceList">The services to save</param>
+    ''' <param name="reportProgress">Called after each service with the number of services processed and the number of services</param>
+    ''' <param name="reportServiceResult">Called after each service with the service and the exit code of saving it (0 when every registry change was made), for the change history</param>
+    ''' <returns>Whether the registry of the image could be loaded and the services were processed</returns>
+    Public Function SaveServiceInformation(MountPath As String, ServiceList As List(Of WindowsService), Optional reportProgress As Action(Of Integer, Integer) = Nothing,
+                                           Optional reportServiceResult As Action(Of WindowsService, Integer) = Nothing) As Boolean
+        ' The hive is loaded under a name with an ID of its own (see RegistryHiveName)
+        Dim systemHive As RegistryHiveName = RegistryHiveName.Create("SYSTEM")
+        If RegistryHelper.LoadRegistryHive(Path.Combine(MountPath, "Windows", "system32", "config", "SYSTEM"), systemHive.RegistryPath) = 0 Then
 
             ' Export current key to at least have a backup, in case either we or the user
             ' screws up with service information.
-            If Not ExportCurrentServiceInformation() Then
+            If Not ExportCurrentServiceInformation(systemHive) Then
                 ' Current service information could not be backed up. We'll ask the user
                 ' if we can continue or not given the backup.
                 If UiThread.MsgBoxOnUi(MainForm.Current, LocalizationService.ForSection("WindowsServices.Helper")("Service.Backed.Message"), vbYesNo + vbExclamation, LocalizationService.ForSection("WindowsServices.Helper")("Service.Backed.Up.Title")) = MsgBoxResult.No Then
+                    RegistryHelper.UnloadRegistryHive(systemHive.RegistryPath)
                     Return False
                 End If
             End If
 
-            ' zSYSTEM to denote differences. DO NOT CHANGE FROM zSYSTEM TO SYSTEM. YOU WILL BREAK THE SYSTEM!!!!!
-            Dim defaultControlSet As Integer = GetDefaultControlSet("zSYSTEM")
+            ' The z (and the ID) denote differences. NEVER LOAD THE HIVE AS SYSTEM. YOU WILL BREAK THE SYSTEM!!!!!
+            Dim defaultControlSet As Integer = GetDefaultControlSet(systemHive.KeyName)
 
             If defaultControlSet = -1 Then
+                RegistryHelper.UnloadRegistryHive(systemHive.RegistryPath)
                 Return False
             End If
 
@@ -770,9 +789,9 @@ Module WindowsServiceHelper
             If Not Debugger.IsAttached Then DynaLog.DisableLogging()
             For Each Service As WindowsService In ServiceList
                 currentService += 1
-                Dim registryPath As String = String.Format("HKLM\zSYSTEM\ControlSet{0}\Services\{1}", defaultControlSet.ToString().PadLeft(3, "0"c), Service.Name),
-                    minimalSafebootPath As String = String.Format("HKLM\zSYSTEM\ControlSet{0}\Control\SafeBoot\Minimal\{1}", defaultControlSet.ToString().PadLeft(3, "0"c), Service.Name),
-                    networkSafebootPath As String = String.Format("HKLM\zSYSTEM\ControlSet{0}\Control\SafeBoot\Network\{1}", defaultControlSet.ToString().PadLeft(3, "0"c), Service.Name)
+                Dim registryPath As String = String.Format(systemHive.RegistryPath & "\ControlSet{0}\Services\{1}", defaultControlSet.ToString().PadLeft(3, "0"c), Service.Name),
+                    minimalSafebootPath As String = String.Format(systemHive.RegistryPath & "\ControlSet{0}\Control\SafeBoot\Minimal\{1}", defaultControlSet.ToString().PadLeft(3, "0"c), Service.Name),
+                    networkSafebootPath As String = String.Format(systemHive.RegistryPath & "\ControlSet{0}\Control\SafeBoot\Network\{1}", defaultControlSet.ToString().PadLeft(3, "0"c), Service.Name)
 
                 ' For default values in safeboot, we have to convert the type to a valid value
                 Dim SafeBootServiceTypeValue As String = ""
@@ -786,34 +805,46 @@ Module WindowsServiceHelper
                 ' However, if we use the APIs provided by the Registry Helper (which runs the reg program under the hood), we bring the failed
                 ' set operations down to 9, and we **do** set this information using this method. We'll roll with it, though we'll disable
                 ' DynaLog logging so it doesn't take about a minute.
+                ' The first registry change that failed gives the result of the service, for the change history
+                Dim serviceExitCode As Integer = 0
                 If Service.MarkedForDeletion Then
-                    If RegistryHelper.RemoveRegistryItem(registryPath, "/f") <> 0 Then
+                    serviceExitCode = RegistryHelper.RemoveRegistryItem(registryPath, "/f")
+                    If serviceExitCode <> 0 Then
                         failedSets += 1
+                        If reportServiceResult IsNot Nothing Then reportServiceResult.Invoke(Service, serviceExitCode)
                         Continue For
                     End If
                 Else
-                    If RegistryHelper.AddRegistryItem(New RegistryItem(registryPath, "Start", RegistryItem.ValueType.RegDword, Service.StartType)) <> 0 Then
+                    serviceExitCode = RegistryHelper.AddRegistryItem(New RegistryItem(registryPath, "Start", RegistryItem.ValueType.RegDword, Service.StartType))
+                    If serviceExitCode <> 0 Then
                         failedSets += 1
+                        If reportServiceResult IsNot Nothing Then reportServiceResult.Invoke(Service, serviceExitCode)
                         Continue For
                     End If
+                    Dim settingExitCode As Integer
                     If Service.StartType = WindowsService.ServiceStartType.Automatic Then
                         ' Currently, we assume that setting DelayedAutoStart to 0 does the same thing as removing this value altogether: turning off
                         ' delayed start. If this is not the case, we'll just get rid of it.
-                        RegistryHelper.AddRegistryItem(New RegistryItem(registryPath, "DelayedAutoStart", RegistryItem.ValueType.RegDword, If(Service.DelayedStart, 1, 0)))
+                        settingExitCode = RegistryHelper.AddRegistryItem(New RegistryItem(registryPath, "DelayedAutoStart", RegistryItem.ValueType.RegDword, If(Service.DelayedStart, 1, 0)))
+                        If serviceExitCode = 0 Then serviceExitCode = settingExitCode
                     End If
 
                     ' If the service has changed in the safeboot department, we act accordingly.
+                    ' Removing a key that does not exist fails, but leaves the service as intended, so only additions count as failures
                     If Service.SafeModeOptions.AvailableInMinimalSafeBoot Then
-                        RegistryHelper.AddRegistryItem(New RegistryItem(minimalSafebootPath, "", RegistryItem.ValueType.RegSz, SafeBootServiceTypeValue))
+                        settingExitCode = RegistryHelper.AddRegistryItem(New RegistryItem(minimalSafebootPath, "", RegistryItem.ValueType.RegSz, SafeBootServiceTypeValue))
+                        If serviceExitCode = 0 Then serviceExitCode = settingExitCode
                     Else
                         RegistryHelper.RemoveRegistryItem(minimalSafebootPath, "/f")
                     End If
                     If Service.SafeModeOptions.AvailableInNetworkSafeBoot Then
-                        RegistryHelper.AddRegistryItem(New RegistryItem(networkSafebootPath, "", RegistryItem.ValueType.RegSz, SafeBootServiceTypeValue))
+                        settingExitCode = RegistryHelper.AddRegistryItem(New RegistryItem(networkSafebootPath, "", RegistryItem.ValueType.RegSz, SafeBootServiceTypeValue))
+                        If serviceExitCode = 0 Then serviceExitCode = settingExitCode
                     Else
                         RegistryHelper.RemoveRegistryItem(networkSafebootPath, "/f")
                     End If
                 End If
+                If reportServiceResult IsNot Nothing Then reportServiceResult.Invoke(Service, serviceExitCode)
                 If reportProgress IsNot Nothing Then reportProgress.Invoke(currentService, serviceCount)
             Next
             If Not Debugger.IsAttached Then DynaLog.EnableLogging()
@@ -821,7 +852,7 @@ Module WindowsServiceHelper
             Debug.WriteLine("Service Count: " & ServiceList.Count)
             Debug.WriteLine("Failed Sets: " & failedSets)
 
-            RegistryHelper.UnloadRegistryHive("HKLM\zSYSTEM")
+            RegistryHelper.UnloadRegistryHive(systemHive.RegistryPath)
         Else
             Return False
         End If
@@ -847,14 +878,16 @@ Module WindowsServiceHelper
     End Function
 
     Public Function GetSvchostGroups(MountDir As String, ServiceList As List(Of WindowsService)) As List(Of WindowsServiceHostGroup)
+        ' The hive is loaded under a name with an ID of its own (see RegistryHiveName)
+        Dim softwareHive As RegistryHiveName = RegistryHiveName.Create("SOFTWARE")
         Dim svchostGroups As New List(Of WindowsServiceHostGroup)
 
         Dim svchostGroupValues As String() = New String() {}
         Dim svchostGroupMappingDictionary As New Dictionary(Of String, String())
 
         ' First we get the registered service groups in svchost (HKLM\Software\Microsoft\Windows NT\CurrentVersion\Svchost)
-        If RegistryHelper.LoadRegistryHive(Path.Combine(MountDir, "Windows", "system32", "config", "SOFTWARE"), "HKLM\zSOFTWARE") = 0 Then
-            Dim svchostGroupsRk As RegistryKey = Registry.LocalMachine.OpenSubKey("zSOFTWARE\Microsoft\Windows NT\CurrentVersion\Svchost", False)
+        If RegistryHelper.LoadRegistryHive(Path.Combine(MountDir, "Windows", "system32", "config", "SOFTWARE"), softwareHive.RegistryPath) = 0 Then
+            Dim svchostGroupsRk As RegistryKey = Registry.LocalMachine.OpenSubKey(softwareHive.KeyName & "\Microsoft\Windows NT\CurrentVersion\Svchost", False)
             svchostGroupValues = svchostGroupsRk.GetValueNames()
 
             For Each svchostGroupValue In svchostGroupValues
@@ -863,7 +896,7 @@ Module WindowsServiceHelper
             Next
 
             svchostGroupsRk.Close()
-            RegistryHelper.UnloadRegistryHive("HKLM\zSOFTWARE")
+            RegistryHelper.UnloadRegistryHive(softwareHive.RegistryPath)
         End If
 
         ' We iterate through all the keys and filter the service list accordingly

@@ -344,402 +344,88 @@ Public Class AddProvAppxPackage
     End Sub
 
     ''' <summary>
-    ''' DISMTools AppX header scanner component: version 0.6.1
+    ''' Adds the identity of a scanned package to the lists of names, publishers and versions
+    ''' </summary>
+    Private Sub AddScannedIdentity(ManifestInfo As AppxManifestInfo)
+        AppxNameList.Add(ManifestInfo.Name)
+        AppxPublisherList.Add(ManifestInfo.Publisher)
+        AppxVersionList.Add(ManifestInfo.Version)
+        AppxNames = New List(Of String)(AppxNameList)
+        AppxPublishers = New List(Of String)(AppxPublisherList)
+        AppxVersion = New List(Of String)(AppxVersionList)
+    End Sub
+
+    ''' <summary>
+    ''' Scans an AppX package with AppxManifestScanner and adds it to the list
     ''' </summary>
     ''' <param name="IsFolder">Determines whether the given value for "Package" is a folder</param>
     ''' <param name="Package">The name of the packed or unpacked AppX file. It may be a file containing the full structure, or a folder containing all AppX files</param>
-    ''' <remarks>Scans the header of AppX packages to gather application name, publisher, and version information</remarks>
+    ''' <remarks>Gets the name, publisher, version and architecture of the package from its manifest, then its Store logo assets</remarks>
     Sub ScanAppxPackage(IsFolder As Boolean, Package As String)
         DynaLog.LogMessage("Preparing to scan AppX packages...")
         DynaLog.LogMessage("- Is the specified package unpacked? " & If(IsFolder, "Yes", "No"))
         DynaLog.LogMessage("- Specified package: " & Quote & Path.GetFileName(Package) & Quote)
-        ' Detect if the package specified is encrypted
         DynaLog.LogMessage("- Extension of specified package: " & Path.GetExtension(Package))
-        If Path.GetExtension(Package).Replace(".", "").Trim().StartsWith("e", StringComparison.OrdinalIgnoreCase) AndAlso onlineInstallation Then
-            DynaLog.LogMessage("Specified package is encrypted and the active installation is being managed.")
-            If Not Path.GetExtension(Package).EndsWith("bundle", StringComparison.OrdinalIgnoreCase) Then
-                DynaLog.LogMessage("Specified package is a standard encrypted application. Running UnpEax to extract manifest and Store logo assets...")
-                Dim uEAppProc As New Process()
-                uEAppProc.StartInfo.FileName = Application.StartupPath & "\Tools\UnpEax\UnpEax.exe"
-                uEAppProc.StartInfo.Arguments = Quote & Package & Quote
-                If Not Debugger.IsAttached Then
-                    uEAppProc.StartInfo.CreateNoWindow = True
-                    uEAppProc.StartInfo.WindowStyle = ProcessWindowStyle.Hidden
-                End If
-                uEAppProc.Start()
-                uEAppProc.WaitForExit()
-                DynaLog.LogMessage("UnpEax process finished with exit code " & Hex(uEAppProc.ExitCode))
-                If uEAppProc.ExitCode = 0 Then
-                    DynaLog.LogMessage("Getting information from manifest...")
-                    If Directory.Exists(Application.StartupPath & "\appxscan") Then Directory.Delete(Application.StartupPath & "\appxscan", True)
-                    Directory.CreateDirectory(Application.StartupPath & "\appxscan")
-                    Directory.CreateDirectory(Application.StartupPath & "\appxscan\Assets")
-                    For Each asset In Directory.GetFiles(Path.Combine(Application.StartupPath, Package.Replace(Path.GetExtension(Package), "").Trim(), "Assets"))
-                        File.Copy(asset, Path.Combine(Application.StartupPath, "appxscan\Assets", Path.GetFileName(asset)))
-                    Next
-                    File.Copy(Path.Combine(Application.StartupPath, Package.Replace(Path.GetExtension(Package), "").Trim(), "AppxManifest.xml"), Application.StartupPath & "\appxscan\AppxManifest.xml")
-                    If Directory.Exists(Path.Combine(Application.StartupPath, Package.Replace(Path.GetExtension(Package), "").Trim())) Then
-                        Directory.Delete(Path.Combine(Application.StartupPath, Package.Replace(Path.GetExtension(Package), "").Trim()), True)
-                    End If
-                    Dim EScanner As String()
-                    EScanner = File.ReadAllLines(Application.StartupPath & "\appxscan\AppxManifest.xml")
-                    Dim EIdScanner As String
-                    Dim EcurrentAppxName As String = ""
-                    Dim EcurrentAppxPublisher As String = ""
-                    Dim EcurrentAppxVersion As String = ""
-                    Dim EcurrentAppxArchitecture As String = ""
-                    For x = 0 To EScanner.Count - 1
-                        If EScanner(x).Contains("<Identity") Then
-                            EIdScanner = EScanner(x)
-                            Dim serializer As New XmlSerializer(GetType(AppxPackage))
-                            Using tReader As TextReader = New StringReader(EIdScanner)
-                                Using reader As XmlReader = XmlReader.Create(tReader)
-                                    Dim id = CType(serializer.Deserialize(reader), AppxPackage)
-                                    DynaLog.LogMessage(id.ToString())
-                                    EcurrentAppxName = id.PackageName
-                                    EcurrentAppxPublisher = id.PackagePublisher
-                                    EcurrentAppxVersion = id.PackageVersion
-                                    EcurrentAppxArchitecture = id.PackageArchitecture
-                                End Using
-                            End Using
-                            DynaLog.LogMessage("Adding AppX package to queue...")
-                            AppxNameList.Add(EcurrentAppxName)
-                            AppxPublisherList.Add(EcurrentAppxPublisher)
-                            AppxVersionList.Add(EcurrentAppxVersion)
-                            AppxNames = New List(Of String)(AppxNameList)
-                            AppxPublishers = New List(Of String)(AppxPublisherList)
-                            AppxVersion = New List(Of String)(AppxVersionList)
-                            ' Add the package right away
-                            If IsFolder Then
-                                UiThread.RunOnUi(Me, Sub() ListView1.Items.Add(New ListViewItem(New String() {Package, LocalizationService.ForSection("AppxProvision.Scan")("Unpacked.Encrypted.Label"), EcurrentAppxName, EcurrentAppxPublisher, EcurrentAppxVersion})))
-                            Else
-                                UiThread.RunOnUi(Me, Sub() ListView1.Items.Add(New ListViewItem(New String() {Package, LocalizationService.ForSection("AppxProvision.Scan")("PackedEncrypted.Label"), EcurrentAppxName, EcurrentAppxPublisher, EcurrentAppxVersion})))
-                            End If
-                            Exit For
-                        End If
-                    Next
-                    Dim extPackage As New AppxPackage()
-                    extPackage.PackageFile = Package
-                    extPackage.PackageName = EcurrentAppxName
-                    extPackage.PackagePublisher = EcurrentAppxPublisher
-                    extPackage.PackageVersion = EcurrentAppxVersion
-                    extPackage.PackageArchitecture = EcurrentAppxArchitecture
-                    extPackage.StubPackageOption = StubPreference.NoPreference
-                    If Not Packages.Contains(extPackage) Then Packages.Add(extPackage)
-                    UiThread.RunOnUi(Me, Sub() Button3.Enabled = True)
-                    DynaLog.LogMessage("Getting Store logo asset...")
-                    GetApplicationStoreLogoAssets("", False, False, Package, EcurrentAppxName)
-                    Exit Sub
-                End If
-            End If
-            DynaLog.LogMessage("Specified package is an encrypted bundle application.")
-            ' Add the package right away
-            If IsFolder Then
-                UiThread.RunOnUi(Me, Sub() ListView1.Items.Add(New ListViewItem(New String() {Package, LocalizationService.ForSection("AppxProvision.Scan")("Unpacked.Encrypted.Item"), LocalizationService.ForSection("AppxProvision.Scan")("Encrypted.App.Label"), LocalizationService.ForSection("AppxProvision.Scan")("ListItem.Label"), LocalizationService.ForSection("AppxProvision.Scan")("Encrypted.App.Label")})))
-            Else
-                UiThread.RunOnUi(Me, Sub() ListView1.Items.Add(New ListViewItem(New String() {Package, LocalizationService.ForSection("AppxProvision.Scan")("PackedEncrypted.Item"), LocalizationService.ForSection("AppxProvision.Scan")("Encrypted.App.Label"), LocalizationService.ForSection("AppxProvision.Scan")("Encrypted.App.Label"), LocalizationService.ForSection("AppxProvision.Scan")("Encrypted.App.Label")})))
-            End If
-            Dim encPackage As New AppxPackage()
-            encPackage.PackageFile = Package
-            encPackage.PackageName = "<Encrypted>"
-            encPackage.PackagePublisher = "<Encrypted>"
-            encPackage.PackageVersion = "<Encrypted>"
-            encPackage.PackageArchitecture = "<Encrypted>"
-            encPackage.StubPackageOption = StubPreference.NoPreference
-            If Not Packages.Contains(encPackage) Then Packages.Add(encPackage)
-            UiThread.RunOnUi(Me, Sub() Button3.Enabled = True)
-            Exit Sub
-        ElseIf Path.GetExtension(Package).Replace(".", "").Trim().StartsWith("e", StringComparison.OrdinalIgnoreCase) AndAlso Not onlineInstallation Then
+        Dim scanDirectory As String = Path.Combine(Application.StartupPath, "appxscan")
+        ' The Store logo assets are extracted with the same tool
+        AppxScanner.StartInfo.FileName = AppxManifestScanner.SevenZipPath
+        AppxScanner.StartInfo.CreateNoWindow = True
+        AppxScanner.StartInfo.WindowStyle = ProcessWindowStyle.Hidden
+
+        ' Encrypted packages can only be added to the active installation
+        If Not IsFolder AndAlso AppxManifestScanner.IsEncryptedPackage(Package) AndAlso Not onlineInstallation Then
             DynaLog.LogMessage("Specified package is encrypted and the active installation is not being managed.")
-            Dim msg As String = ""
-            msg = LocalizationService.ForSection("AppxProvision.Scan").Format("Package.Encrypted.Message", Package)
-            UiThread.MsgBoxOnUi(Me, msg, vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
+            UiThread.MsgBoxOnUi(Me, LocalizationService.ForSection("AppxProvision.Scan").Format("Package.Encrypted.Message", Package), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
-        Dim Stepper As Integer = 2
-        Dim QuoteCount As Integer = 0
-        Dim Scanner As String()
-        Dim currentAppxName As String = ""
-        Dim currentAppxPublisher As String = ""
-        Dim currentAppxVersion As String = ""
-        Dim currentAppxArchitecture As String = ""
-        Dim pkgName As String = ""
-        Dim IdScanner As String
-        Dim StubSupported As Boolean = False
-        If IsFolder Then
-            DynaLog.LogMessage("Specified package is a folder. Detecting contents in folder...")
-            If File.Exists(Package & "\AppxMetadata\AppxBundleManifest.xml") Then
-                DynaLog.LogMessage("A bundle manifest has been detected. Treating as a bundle package...")
-                ' AppXBundle file
-                Scanner = File.ReadAllLines(Package & "\AppxMetadata\AppxBundleManifest.xml")
-                StubSupported = Scanner.Contains("IsStub=" & Quote & "true" & Quote)
-                IdScanner = Scanner(If(Scanner(2).EndsWith("<!--"), 10, 4))
-                Dim CharIndex As Integer = 0
-                Dim CharNext As Integer
-                For Each Character As Char In Scanner(If(Scanner(2).EndsWith("<!--"), 10, 4))
-                    CharNext = CharIndex + 1
-                    If Not IdScanner(CharIndex) = Quote Then
-                        CharIndex += 1
-                        Continue For
-                    ElseIf IdScanner(CharIndex) = Quote And IdScanner(CharNext) = " " Then
-                        CharIndex += 1
-                        Continue For
-                    Else
-                        Character = IdScanner(CharIndex + 1)
-                        If Not IdScanner(CharIndex + Stepper) = " " Then
-                            If QuoteCount = 3 Then
-                                QuoteCount += 1
-                                Do
-                                    If Character = Quote Then
-                                        CharIndex += Stepper - 1
-                                        Character = IdScanner(CharIndex - 1)
-                                        QuoteCount += 1
-                                        Stepper = 2
-                                        Exit For
-                                    Else
-                                        pkgName &= Character.ToString()
-                                        Character = IdScanner(CharIndex + Stepper)
-                                        Stepper += 1
-                                    End If
-                                Loop
-                            Else
-                                QuoteCount += 1
-                                CharIndex += Stepper - 1
-                                Character = IdScanner(CharIndex + Stepper)
-                            End If
-                        End If
-                    End If
-                Next
-                pkgName = pkgName.Replace(" ", "%20").Trim()
-                QuoteCount = 0
-                Stepper = 2
-                For x = 0 To Scanner.Count - 1
-                    If Scanner(x).Contains("<Identity") Then
-                        IdScanner = Scanner(x)
 
-                        ' Certain AppX packages, like .NET runtimes, decide not to end their identity declarations
-                        ' on their expected lines. If we detect such a case, we keep appending text to the ID scanner
-                        ' to get the full XML string.
-                        If Not IdScanner.EndsWith("/>") Then
-                            Dim offset As Integer = 1
-                            Do Until IdScanner.EndsWith("/>")
-                                IdScanner &= String.Format(" {0}", Scanner(x + offset))
-                                offset += 1
-                            Loop
-                        End If
-
-                        Dim serializer As New XmlSerializer(GetType(AppxPackage))
-                        Using tReader As TextReader = New StringReader(IdScanner)
-                            Using reader As XmlReader = XmlReader.Create(tReader)
-                                Dim id = CType(serializer.Deserialize(reader), AppxPackage)
-                                DynaLog.LogMessage(id.ToString())
-                                currentAppxName = id.PackageName
-                                currentAppxPublisher = id.PackagePublisher
-                                currentAppxVersion = id.PackageVersion
-                                currentAppxArchitecture = id.PackageArchitecture
-                            End Using
-                        End Using
-                        DynaLog.LogMessage("Adding AppX package to queue...")
-                        AppxNameList.Add(currentAppxName)
-                        AppxPublisherList.Add(currentAppxPublisher)
-                        AppxVersionList.Add(currentAppxVersion)
-                        AppxNames = New List(Of String)(AppxNameList)
-                        AppxPublishers = New List(Of String)(AppxPublisherList)
-                        AppxVersion = New List(Of String)(AppxVersionList)
-                        Exit For
-                    End If
-                Next
-            ElseIf File.Exists(Package & "\AppxManifest.xml") Then
-                DynaLog.LogMessage("A standard manifest has been detected. Treating as a standard package...")
-                ' AppX file
-                Scanner = File.ReadAllLines(Package & "\AppxManifest.xml")
-                For x = 0 To Scanner.Count - 1
-                    If Scanner(x).Contains("<Identity") Then
-                        IdScanner = Scanner(x)
-
-                        ' Certain AppX packages, like .NET runtimes, decide not to end their identity declarations
-                        ' on their expected lines. If we detect such a case, we keep appending text to the ID scanner
-                        ' to get the full XML string.
-                        If Not IdScanner.EndsWith("/>") Then
-                            Dim offset As Integer = 1
-                            Do Until IdScanner.EndsWith("/>")
-                                IdScanner &= String.Format(" {0}", Scanner(x + offset))
-                                offset += 1
-                            Loop
-                        End If
-
-                        Dim serializer As New XmlSerializer(GetType(AppxPackage))
-                        Using tReader As TextReader = New StringReader(IdScanner)
-                            Using reader As XmlReader = XmlReader.Create(tReader)
-                                Dim id = CType(serializer.Deserialize(reader), AppxPackage)
-                                DynaLog.LogMessage(id.ToString())
-                                currentAppxName = id.PackageName
-                                currentAppxPublisher = id.PackagePublisher
-                                currentAppxVersion = id.PackageVersion
-                                currentAppxArchitecture = id.PackageArchitecture
-                            End Using
-                        End Using
-                        DynaLog.LogMessage("Adding AppX package to queue...")
-                        AppxNameList.Add(currentAppxName)
-                        AppxPublisherList.Add(currentAppxPublisher)
-                        AppxVersionList.Add(currentAppxVersion)
-                        AppxNames = New List(Of String)(AppxNameList)
-                        AppxPublishers = New List(Of String)(AppxPublisherList)
-                        AppxVersion = New List(Of String)(AppxVersionList)
-                        Exit For
-                    End If
-                Next
-            Else
-                DynaLog.LogMessage("Either no manifest or an unknown manifest has been detected. This is unknown.")
-                ' Unrecognized type
-                UiThread.MsgBoxOnUi(Me, LocalizationService.ForSection("AppxProvision.Scan")("Folder.Message"), vbOKOnly + vbExclamation, LocalizationService.ForSection("AppxProvision.Scan")("Add.Title"))
-                Exit Sub
-            End If
-            DynaLog.LogMessage("Getting Store logo asset...")
-            GetApplicationStoreLogoAssets(pkgName, True, False, Package, currentAppxName)
-        Else
-            DynaLog.LogMessage("Specified package is not a folder. Beginning to scan package...")
-            If Directory.Exists(Application.StartupPath & "\appxscan") Then Directory.Delete(Application.StartupPath & "\appxscan", True)
-            Directory.CreateDirectory(Application.StartupPath & "\appxscan")
-            DynaLog.LogMessage("Extracting application manifest...")
-            AppxScanner.StartInfo.FileName = Application.StartupPath & "\bin\utils\" & If(Environment.Is64BitOperatingSystem, "x64", "x86") & "\7z.exe"
-            AppxScanner.StartInfo.Arguments = "e " & Quote & Package & Quote & " " & Quote & If(Path.GetExtension(Package).EndsWith("bundle", StringComparison.OrdinalIgnoreCase), "appxmetadata\appxbundlemanifest.xml", "appxmanifest.xml") & Quote & String.Format(" -mmt{0}", Environment.GetEnvironmentVariable("NUMBER_OF_PROCESSORS")) & " -o" & Quote & Application.StartupPath & "\appxscan" & Quote
-            AppxScanner.StartInfo.CreateNoWindow = True
-            AppxScanner.StartInfo.WindowStyle = ProcessWindowStyle.Hidden
-            AppxScanner.Start()
-            AppxScanner.WaitForExit()
-            DynaLog.LogMessage("7-Zip process finished with exit code " & Hex(AppxScanner.ExitCode))
-            If AppxScanner.ExitCode = 0 Then
-                DynaLog.LogMessage("Detecting application extension...")
-                If Path.GetExtension(Package).EndsWith("bundle", StringComparison.OrdinalIgnoreCase) Then
-                    DynaLog.LogMessage("This is a bundle package.")
-                    DynaLog.LogMessage("Reading manifest...")
-                    Scanner = File.ReadAllLines(Application.StartupPath & "\appxscan\AppxBundleManifest.xml")
-                    DynaLog.LogMessage("Getting stub package status...")
-                    StubSupported = Scanner.Contains("IsStub=" & Quote & "true" & Quote)
-                    IdScanner = Scanner(If(Scanner(2).EndsWith("<!--"), 10, 4))
-                    Dim CharIndex As Integer = 0
-                    Dim CharNext As Integer
-                    For Each Character As Char In Scanner(If(Scanner(2).EndsWith("<!--"), 10, 4))
-                        CharNext = CharIndex + 1
-                        If Not IdScanner(CharIndex) = Quote Then
-                            CharIndex += 1
-                            Continue For
-                        ElseIf IdScanner(CharIndex) = Quote And IdScanner(CharNext) = " " Then
-                            CharIndex += 1
-                            Continue For
-                        Else
-                            Character = IdScanner(CharIndex + 1)
-                            If Not IdScanner(CharIndex + Stepper) = " " Then
-                                If QuoteCount = 3 Then
-                                    QuoteCount += 1
-                                    Do
-                                        If Character = Quote Then
-                                            CharIndex += Stepper - 1
-                                            Character = IdScanner(CharIndex - 1)
-                                            QuoteCount += 1
-                                            Stepper = 2
-                                            Exit For
-                                        Else
-                                            pkgName &= Character.ToString()
-                                            Character = IdScanner(CharIndex + Stepper)
-                                            Stepper += 1
-                                        End If
-                                    Loop
-                                Else
-                                    QuoteCount += 1
-                                    CharIndex += Stepper - 1
-                                    Character = IdScanner(CharIndex + Stepper)
-                                End If
-                            End If
-                        End If
-                    Next
-                    pkgName = pkgName.Replace(" ", "%20").Trim()
-                    QuoteCount = 0
-                    Stepper = 2
-                    For x = 0 To Scanner.Count - 1
-                        If Scanner(x).Contains("<Identity") Then
-                            IdScanner = Scanner(x)
-
-                            ' Certain AppX packages, like .NET runtimes, decide not to end their identity declarations
-                            ' on their expected lines. If we detect such a case, we keep appending text to the ID scanner
-                            ' to get the full XML string.
-                            If Not IdScanner.EndsWith("/>") Then
-                                Dim offset As Integer = 1
-                                Do Until IdScanner.EndsWith("/>")
-                                    IdScanner &= String.Format(" {0}", Scanner(x + offset))
-                                    offset += 1
-                                Loop
-                            End If
-
-                            Dim serializer As New XmlSerializer(GetType(AppxPackage))
-                            Using tReader As TextReader = New StringReader(IdScanner)
-                                Using reader As XmlReader = XmlReader.Create(tReader)
-                                    Dim id = CType(serializer.Deserialize(reader), AppxPackage)
-                                    DynaLog.LogMessage(id.ToString())
-                                    currentAppxName = id.PackageName
-                                    currentAppxPublisher = id.PackagePublisher
-                                    currentAppxVersion = id.PackageVersion
-                                    currentAppxArchitecture = id.PackageArchitecture
-                                End Using
-                            End Using
-                            DynaLog.LogMessage("Adding AppX package to queue...")
-                            AppxNameList.Add(currentAppxName)
-                            AppxPublisherList.Add(currentAppxPublisher)
-                            AppxVersionList.Add(currentAppxVersion)
-                            AppxNames = New List(Of String)(AppxNameList)
-                            AppxPublishers = New List(Of String)(AppxPublisherList)
-                            AppxVersion = New List(Of String)(AppxVersionList)
-                            Exit For
-                        End If
-                    Next
-                Else
-                    DynaLog.LogMessage("This is a standard package.")
-                    DynaLog.LogMessage("Reading manifest...")
-                    Scanner = File.ReadAllLines(Application.StartupPath & "\appxscan\AppxManifest.xml")
-                    For x = 0 To Scanner.Count - 1
-                        If Scanner(x).Contains("<Identity") Then
-                            IdScanner = Scanner(x)
-
-                            ' Certain AppX packages, like .NET runtimes, decide not to end their identity declarations
-                            ' on their expected lines. If we detect such a case, we keep appending text to the ID scanner
-                            ' to get the full XML string.
-                            If Not IdScanner.EndsWith("/>") Then
-                                Dim offset As Integer = 1
-                                Do Until IdScanner.EndsWith("/>")
-                                    IdScanner &= String.Format(" {0}", Scanner(x + offset))
-                                    offset += 1
-                                Loop
-                            End If
-
-                            Dim serializer As New XmlSerializer(GetType(AppxPackage))
-                            Using tReader As TextReader = New StringReader(IdScanner)
-                                Using reader As XmlReader = XmlReader.Create(tReader)
-                                    Dim id = CType(serializer.Deserialize(reader), AppxPackage)
-                                    DynaLog.LogMessage(id.ToString())
-                                    currentAppxName = id.PackageName
-                                    currentAppxPublisher = id.PackagePublisher
-                                    currentAppxVersion = id.PackageVersion
-                                    currentAppxArchitecture = id.PackageArchitecture
-                                End Using
-                            End Using
-                            DynaLog.LogMessage("Adding AppX package to queue...")
-                            AppxNameList.Add(currentAppxName)
-                            AppxPublisherList.Add(currentAppxPublisher)
-                            AppxVersionList.Add(currentAppxVersion)
-                            AppxNames = New List(Of String)(AppxNameList)
-                            AppxPublishers = New List(Of String)(AppxPublisherList)
-                            AppxVersion = New List(Of String)(AppxVersionList)
-                            Exit For
-                        End If
-                    Next
-                End If
-                DynaLog.LogMessage("Getting Store logo asset...")
-                GetApplicationStoreLogoAssets(pkgName, False, Path.GetExtension(Package).EndsWith("bundle", StringComparison.OrdinalIgnoreCase), Package, currentAppxName)
-            Else
-
-            End If
+        Dim manifestInfo As AppxManifestInfo = AppxManifestScanner.Scan(Package, scanDirectory)
+        If manifestInfo Is Nothing Then
+            DynaLog.LogMessage("Either no manifest or an unknown manifest has been detected. This is unknown.")
+            If IsFolder Then UiThread.MsgBoxOnUi(Me, LocalizationService.ForSection("AppxProvision.Scan")("Folder.Message"), vbOKOnly + vbExclamation, LocalizationService.ForSection("AppxProvision.Scan")("Add.Title"))
+            If Directory.Exists(scanDirectory) Then Directory.Delete(scanDirectory, True)
+            Exit Sub
         End If
+
+        If manifestInfo.IsEncrypted Then
+            Dim scanText As SectionLocalizer = LocalizationService.ForSection("AppxProvision.Scan")
+            Dim encryptedPackage As AppxPackage
+            If manifestInfo.HasIdentity Then
+                ' An encrypted package unpacked with UnpEax. Add it right away
+                DynaLog.LogMessage("Adding AppX package to queue...")
+                AddScannedIdentity(manifestInfo)
+                Dim packageType As String = If(IsFolder, scanText("Unpacked.Encrypted.Label"), scanText("PackedEncrypted.Label"))
+                UiThread.RunOnUi(Me, Sub() ListView1.Items.Add(New ListViewItem(New String() {Package, packageType, manifestInfo.Name, manifestInfo.Publisher, manifestInfo.Version})))
+                encryptedPackage = manifestInfo.ToAppxPackage()
+                encryptedPackage.SupportsStub = False
+            Else
+                ' An encrypted bundle (or a package UnpEax could not unpack): its identity is unknown
+                DynaLog.LogMessage("Specified package is an encrypted bundle application.")
+                Dim encryptedText As String = scanText("Encrypted.App.Label")
+                Dim packageType As String = If(IsFolder, scanText("Unpacked.Encrypted.Item"), scanText("PackedEncrypted.Item"))
+                Dim publisherText As String = If(IsFolder, scanText("ListItem.Label"), encryptedText)
+                UiThread.RunOnUi(Me, Sub() ListView1.Items.Add(New ListViewItem(New String() {Package, packageType, encryptedText, publisherText, encryptedText})))
+                encryptedPackage = New AppxPackage() With {.PackageFile = Package, .PackageName = "<Encrypted>", .PackagePublisher = "<Encrypted>",
+                                                           .PackageVersion = "<Encrypted>", .PackageArchitecture = "<Encrypted>", .StubPackageOption = StubPreference.NoPreference}
+            End If
+            If Not Packages.Contains(encryptedPackage) Then Packages.Add(encryptedPackage)
+            UiThread.RunOnUi(Me, Sub() Button3.Enabled = True)
+            If manifestInfo.HasIdentity Then
+                DynaLog.LogMessage("Getting Store logo asset...")
+                GetApplicationStoreLogoAssets("", False, False, Package, manifestInfo.Name)
+            End If
+            Exit Sub
+        End If
+
+        Dim currentAppxName As String = manifestInfo.Name
+        Dim currentAppxPublisher As String = manifestInfo.Publisher
+        Dim currentAppxVersion As String = manifestInfo.Version
+        Dim currentAppxArchitecture As String = manifestInfo.Architecture
+        Dim StubSupported As Boolean = manifestInfo.SupportsStub
+        DynaLog.LogMessage("Adding AppX package to queue...")
+        AddScannedIdentity(manifestInfo)
+        DynaLog.LogMessage("Getting Store logo asset...")
+        GetApplicationStoreLogoAssets(manifestInfo.MainPackageFileName, IsFolder, manifestInfo.IsBundle AndAlso Not IsFolder, Package, currentAppxName)
         ' Everything below works with the package list. Run it on the UI thread, as this method runs in the background
         Dim exitScan As Boolean = False
         UiThread.RunOnUi(Me, Sub()

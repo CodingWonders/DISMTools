@@ -177,6 +177,10 @@ Namespace Elements.Contemporaneus.ImageOperations
             DynaLog.LogMessage("Getting information about feature " & Quote & FeatureName & Quote & "...")
             Try
                 Dim featInfo As DismFeatureInfo = RunDismApi(Function(session As DismSession) DismApi.GetFeatureInfo(session, FeatureName))
+                AddItemDetail("DisplayName", featInfo.DisplayName)
+                AddItemDetail("Description", featInfo.Description)
+                AddItemDetail("FeatureState", featInfo.FeatureState)
+                AddItemDetail("RestartRequired", featInfo.RestartRequired)
                 ReportLogActivity(CrLf & CrLf &
                                   LogText("Feature.Name") & featInfo.FeatureName & CrLf &
                                   LogText("Feature.Description") & featInfo.Description & CrLf)

@@ -143,6 +143,7 @@
 
 ' DISMTools reserved OperationNums
 '---------------------------------
+' 980                   Set-ServiceSettings     (reverts service changes from the change history)
 ' 990                   LoadDTProj
 ' 991                   ConvertESD-WIM
 ' 992                   Merge-SWM
@@ -435,6 +436,7 @@ Public Class ProgressPanel
     ' OperationNum: 75
     Public drvAdditionPkgs As New List(Of String)           ' All drivers to add, whether they are in specified folders or not
     Public drvAdditionFolderRecursiveScan As New List(Of String) ' Folders the program needs to scan recursively on
+    Public drvAdditionPackSources As New List(Of Elements.DriverPacks.DriverPackSource) ' Driver folders extracted from driver packs, and where they came from
     Public drvAdditionForceUnsigned As Boolean              ' Determine whether to add unsigned drivers on 64-bit images
     Public drvAdditionCommit As Boolean                     ' Determine whether to save image changes after adding driver packages
 
@@ -723,6 +725,7 @@ Public Class ProgressPanel
         appxRemovalPkgNames.Clear()
         drvAdditionPkgs.Clear()
         drvAdditionFolderRecursiveScan.Clear()
+        drvAdditionPackSources.Clear()
         drvRemovalPkgs.Clear()
     End Sub
 

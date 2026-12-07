@@ -110,6 +110,15 @@ Namespace Elements.Contemporaneus.ImageOperations
                 ReportItemStarted(idx + 1, packages.Count)
                 DynaLog.LogMessage("Information about the AppX package:")
                 DynaLog.LogMessage(package.ToString())
+                AddItemDetail("PackageName", package.PackageName)
+                AddItemDetail("Publisher", package.PackagePublisher)
+                AddItemDetail("Version", package.PackageVersion)
+                AddItemDetail("Architecture", package.PackageArchitecture)
+                AddItemDetail("LicenseFile", package.PackageLicenseFile)
+                AddItemDetail("CustomDataFile", package.PackageCustomDataFile)
+                AddItemDetail("Regions", package.PackageRegions)
+                ' Recorded even when empty, so presets can tell a package without dependencies from a change recorded before dependencies were
+                AddItemDetail("DependencyFiles", If(package.PackageSpecifiedDependencies, New List(Of AppxDependency)).Select(Function(dependency) dependency.DependencyFile).ToList())
                 ReportLogActivity(CrLf &
                                   LogText("APPX.Package.File") & package.PackageFile & CrLf &
                                   LogText("Application.Name") & package.PackageName & CrLf &

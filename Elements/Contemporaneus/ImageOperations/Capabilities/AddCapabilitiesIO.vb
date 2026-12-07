@@ -118,6 +118,11 @@ Namespace Elements.Contemporaneus.ImageOperations
             DynaLog.LogMessage("Getting information about capability " & Quote & CapabilityId & Quote & "...")
             Try
                 Dim capInfo As DismCapabilityInfo = RunDismApi(Function(session As DismSession) DismApi.GetCapabilityInfo(session, CapabilityId))
+                AddItemDetail("DisplayName", capInfo.DisplayName)
+                AddItemDetail("Description", capInfo.Description)
+                AddItemDetail("CapabilityState", capInfo.State)
+                AddItemDetail("DownloadSize", capInfo.DownloadSize)
+                AddItemDetail("InstallSize", capInfo.InstallSize)
                 ReportLogActivity(CrLf & CrLf &
                                   LogText("Capability.Identity") & capInfo.Name & CrLf &
                                   LogText("Capability.Name") & capInfo.DisplayName & CrLf &

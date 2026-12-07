@@ -1,6 +1,7 @@
 ﻿Imports System.Threading.Tasks
 Imports System.IO
 Imports Microsoft.Dism
+Imports DISMTools.Elements.DriverPacks
 Imports Microsoft.VisualBasic.ControlChars
 
 Namespace Elements.Contemporaneus.ImageOperations
@@ -33,6 +34,11 @@ Namespace Elements.Contemporaneus.ImageOperations
         ''' </summary>
         Public Const OptionRecursiveFolders As String = "RecursiveFolders"
         ''' <summary>
+        ''' The driver folders that were extracted from driver packs, and the pack and driver each came from (List(Of DriverPackSource)).
+        ''' Extracted folders are deleted afterwards, so this is recorded for presets to pack the drivers again
+        ''' </summary>
+        Public Const OptionDriverPackSources As String = "DriverPackSources"
+        ''' <summary>
         ''' Whether to force the installation of unsigned drivers (Boolean)
         ''' </summary>
         Public Const OptionForceUnsigned As String = "ForceUnsigned"
@@ -51,6 +57,7 @@ Namespace Elements.Contemporaneus.ImageOperations
         Public Overrides Function RunOperation() As ImageOperationResult
             Dim driverPackages As List(Of String) = GetOption(Of List(Of String))(OptionDriverPackages, New List(Of String))
             Dim recursiveFolders As List(Of String) = GetOption(Of List(Of String))(OptionRecursiveFolders, New List(Of String))
+            Dim packSources As List(Of DriverPackSource) = GetOption(Of List(Of DriverPackSource))(OptionDriverPackSources, New List(Of DriverPackSource))
             Dim forceUnsigned As Boolean = GetOption(Of Boolean)(OptionForceUnsigned)
             Dim commit As Boolean = GetOption(Of Boolean)(OptionCommit)
             Dim onlineMgmt As Boolean = GetOption(Of Boolean)(CommonOptionKeys.OnlineMgmt)
@@ -88,6 +95,13 @@ Namespace Elements.Contemporaneus.ImageOperations
                         ShowDriverInformation(driverPackage)
                     End If
                     Dim isRecursive As Boolean = isFolder AndAlso recursiveFolders.Contains(driverPackage)
+                    AddItemDetail("IsFolder", isFolder)
+                    If isFolder Then AddItemDetail("ScannedRecursively", isRecursive)
+                    Dim packSource As DriverPackSource = packSources.FirstOrDefault(Function(source) String.Equals(source.Folder, driverPackage, StringComparison.OrdinalIgnoreCase))
+                    If packSource IsNot Nothing Then
+                        AddItemDetail("DriverPackFile", packSource.PackFile)
+                        AddItemDetail("DriverPackDriverId", packSource.DriverId)
+                    End If
                     If onlineMgmt Then
                         exitCode = AddDriverWithPnpUtil(driverPackage, isRecursive)
                     Else
@@ -144,6 +158,18 @@ Namespace Elements.Contemporaneus.ImageOperations
             Try
                 Dim drvInfoCollection As DismDriverCollection = RunDismApi(Function(session As DismSession) DismApi.GetDriverInfo(session, DriverPackage))
                 DynaLog.LogMessage("Information collection count: " & drvInfoCollection.Count)
+                AddItemDetail("HardwareTargetCount", drvInfoCollection.Count)
+                If drvInfoCollection.Count > 0 Then
+                    AddItemDetail("Manufacturer", drvInfoCollection(0).ManufacturerName)
+                    AddItemDetail("Architecture", drvInfoCollection(0).Architecture)
+                End If
+                If drvInfoCollection.Count > 0 And drvInfoCollection.Count <= 10 Then
+                    Dim hardwareTargets As New List(Of String)
+                    For Each target As DismDriver In drvInfoCollection
+                        hardwareTargets.Add(target.HardwareDescription & " (" & target.HardwareId & ")")
+                    Next
+                    AddItemDetail("HardwareTargets", hardwareTargets)
+                End If
                 If drvInfoCollection.Count > 0 And drvInfoCollection.Count <= 10 Then
                     For Each drvInfo As DismDriver In drvInfoCollection
                         ReportLogActivity(CrLf & CrLf &

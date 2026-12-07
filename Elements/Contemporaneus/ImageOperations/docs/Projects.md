@@ -8,7 +8,7 @@ Folder: [Projects](../Projects)
 
 Source: [Projects\CreateProjectIO.vb](../Projects/CreateProjectIO.vb)
 
-Summary: Creates the folders (`settings`, `mount`, `scr_temp`, `unattend_xml`, `reports`, `DandI\<architecture>`) and files (`settings\project.ini`, `<name>.dtproj`) of a DISMTools project.
+Summary: Creates the folders (`settings`, `mount`, `scr_temp`, `unattend_xml`, `reports`, `DandI\<architecture>`) and files (`settings\project.ini`, `<name>.dtproj`) of a DISMTools project. The `reports` folder holds the image change history of the project (see [Change history](./index.md#change-history)).
 
 Supports cancellation: **No**. Does not run DISM, so it writes no error level. Prerequisite and follow-up steps: none.
 

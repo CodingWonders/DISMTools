@@ -14,6 +14,10 @@ Public Class AddDrivers
     Private IsDriverPack As Boolean
     Private SourceDriverPackLocations As New List(Of String)
     Private DriverPackExtractedFolders As New List(Of String)
+    ''' <summary>
+    ''' The driver folders that were extracted from driver packs, with the pack and driver they came from
+    ''' </summary>
+    Private DriverPackSources As New List(Of DriverPackSource)
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
@@ -60,6 +64,8 @@ Public Class AddDrivers
             Next
             ProgressPanel.drvAdditionFolderRecursiveScan.Clear()
             ProgressPanel.drvAdditionFolderRecursiveScan.AddRange(drvRecursiveList)
+            ProgressPanel.drvAdditionPackSources.Clear()
+            ProgressPanel.drvAdditionPackSources.AddRange(DriverPackSources.Where(Function(source) drvPkgList.Contains(source.Folder)))
             If CheckBox1.Checked Then
                 ProgressPanel.drvAdditionForceUnsigned = True
             Else
@@ -317,12 +323,13 @@ Public Class AddDrivers
 
             Dim driverFilesPath As String = Path.Combine(DriverPackExtractedFolders.Last(), "DRIVERS")
             For Each SelectedDriverId In SelectDriversFromDriverPack.SelectedDriverIDs
-                Dim folderName As String = String.Format("DRV_{0}", SelectedDriverId.ToString().PadLeft(10, "0")),
+                Dim folderName As String = DriverPackSource.GetDriverFolderName(SelectedDriverId),
                     finalFolderPath As String = Path.Combine(driverFilesPath, folderName)
 
                 lvDriverFiles.Items.Add(New ListViewItem(New String() {finalFolderPath, LocalizationService.ForSection("AddDrivers")("Folder.Label")}))
                 CheckedListBox1.Items.Add(finalFolderPath)
                 CheckedListBox1.SetItemChecked(CheckedListBox1.Items.IndexOf(finalFolderPath), True)
+                DriverPackSources.Add(New DriverPackSource(finalFolderPath, SourceDriverPackLocations.Last(), SelectedDriverId))
             Next
         End If
     End Sub

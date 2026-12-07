@@ -276,6 +276,17 @@ Module LocalizationService
         Return FormatValue(CurrentCultureCodeValue, CombineKey(sectionName, itemName), value, args)
     End Function
 
+    ''' <summary>
+    ''' Determines whether the current language has an item, without registering it as missing when it does not
+    ''' </summary>
+    ''' <param name="sectionName">The section of the item</param>
+    ''' <param name="itemName">The name of the item</param>
+    ''' <remarks>Use this for keys that are built from data (for example, from the class name of an image operation) and may not exist</remarks>
+    Public Function HasItem(sectionName As String, itemName As String) As Boolean
+        EnsureLoaded()
+        Return FindExactValue(CurrentCultureCodeValue, sectionName, itemName) IsNot Nothing
+    End Function
+
     Public Function GetMissingItems() As List(Of MissingLocalizationItem)
         SyncLock MissingItemsLock
             Return New List(Of MissingLocalizationItem)(MissingItems)

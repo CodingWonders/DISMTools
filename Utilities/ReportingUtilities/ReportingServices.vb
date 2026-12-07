@@ -7,7 +7,7 @@ Imports DISMTools.Elements.Contemporaneus
 Namespace Utilities.ReportingUtilities
 
     ''' <summary>
-    ''' Records the changes made to the images of a project (the "Image Changes" of a project)
+    ''' Records the image change history of a project: the changes made to its images (shown as "Image changes" in the project tree)
     ''' </summary>
     ''' <remarks>
     ''' The services start when a project is loaded and stop when it is unloaded. Data is stored in the reports folder of the
@@ -32,9 +32,25 @@ Namespace Utilities.ReportingUtilities
         Private Shared ReadOnly SyncRoot As New Object()
         Private Shared _reportsPath As String = ""
         Private Shared _imageMap As ImageMap = Nothing
+        Private Shared _changeHistory As ChangeHistoryReader = Nothing
 
         Private Sub New()
         End Sub
+
+        ''' <summary>
+        ''' Gets a reader that queries the image change history of the loaded project
+        ''' </summary>
+        ''' <returns>The reader, or Nothing when the services are not running</returns>
+        ''' <remarks>The same reader is returned until the project is unloaded, so the changes it has read are not read again</remarks>
+        Public Shared Function GetChangeHistory() As ChangeHistoryReader
+            SyncLock SyncRoot
+                If _imageMap Is Nothing OrElse _reportsPath = "" Then Return Nothing
+                If _changeHistory Is Nothing OrElse Not String.Equals(_changeHistory.ReportsPath, _reportsPath, StringComparison.OrdinalIgnoreCase) Then
+                    _changeHistory = New ChangeHistoryReader(_reportsPath)
+                End If
+                Return _changeHistory
+            End SyncLock
+        End Function
 
         ''' <summary>
         ''' Determines whether the reporting services are running (a project is loaded)
@@ -89,6 +105,7 @@ Namespace Utilities.ReportingUtilities
                 If _imageMap IsNot Nothing Then DynaLog.LogMessage("Stopping reporting services...")
                 _reportsPath = ""
                 _imageMap = Nothing
+                _changeHistory = Nothing
             End SyncLock
         End Sub
 
@@ -255,6 +272,16 @@ Namespace Utilities.ReportingUtilities
                 Dim entry As ImageMapEntry = FindEntry(ImageFile, Index)
                 If entry Is Nothing Then Return Nothing
                 Return entry.Clone()
+            End SyncLock
+        End Function
+
+        ''' <summary>
+        ''' Gets all image map entries in an image map
+        ''' </summary>
+        ''' <returns>A list of all entries in the image map</returns>
+        Public Shared Function GetImageEntries() As List(Of ImageMapEntry)
+            SyncLock SyncRoot
+                Return GetChangeHistory().GetImages()
             End SyncLock
         End Function
 

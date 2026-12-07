@@ -1,4 +1,5 @@
 Imports System.Threading.Tasks
+Imports DISMTools.Utilities.ReportingUtilities
 
 Public Class ServiceManagementForm
 
@@ -12,6 +13,11 @@ Public Class ServiceManagementForm
     Private isBusy As Boolean = False
 
     Private isModified As Boolean = False
+
+    ''' <summary>
+    ''' The settings of the services as they were loaded, so the changes saved to them can be recorded in the change history of the project
+    ''' </summary>
+    Private ServiceSnapshots As New Dictionary(Of String, ServiceSnapshot)(StringComparer.OrdinalIgnoreCase)
 
     Private CriticalServiceNames As New List(Of String) From {"BFE", "CoreMessagingRegistrar", "CryptSvc", "DcomLaunch", "DeviceInstall", "Dhcp", "Dnscache", "EventLog",
                                                               "gpsvc", "IKEEXT", "lmhosts", "LSM", "mpssvc", "nsi", "PlugPlay", "Power", "RpcSs", "RpcEptMapper", "SamSs", "SystemEventsBroker",
@@ -51,7 +57,8 @@ Public Class ServiceManagementForm
         TextBox12.Text = LocalizationService.ForSection("ServiceManagement.Display").Format("MinuteS.Label", (selectedService.FailureActions.ResetDelayInSeconds / 60))
         TextBox13.Text = LocalizationService.ForSection("Services.Display").Format("MinutesSeconds.Message", Math.Round((selectedService.FailureActions.FirstDelayInMillis / 60000), 2), Math.Round((selectedService.FailureActions.FirstDelayInMillis / 1000), 2), Math.Round((selectedService.FailureActions.SecondDelayInMillis / 60000), 2), Math.Round((selectedService.FailureActions.SecondDelayInMillis / 1000), 2), Math.Round((selectedService.FailureActions.SubsequentDelaysInMillis / 60000), 2), Math.Round((selectedService.FailureActions.SubsequentDelaysInMillis / 1000), 2))
 
-        CheckBox1.Checked = If(selectedService.StartType = WindowsService.ServiceStartType.Automatic, selectedService.DelayedStart, False)
+        ' Showing the service is not a change
+        SetDelayedStartCheckBox(If(selectedService.StartType = WindowsService.ServiceStartType.Automatic, selectedService.DelayedStart, False))
         CheckBox1.Enabled = selectedService.StartType = WindowsService.ServiceStartType.Automatic
 
         RemoveHandler CheckBox2.CheckedChanged, AddressOf CheckBox2_CheckedChanged
@@ -234,6 +241,7 @@ Public Class ServiceManagementForm
         Await Task.Run(Sub()
                            ServiceList = WindowsServiceHelper.GetServiceList(mountDir)
                        End Sub)
+        ServiceSnapshots = ServiceChangeRecorder.TakeSnapshot(ServiceList)
         If Not Debugger.IsAttached Then DynaLog.EnableLogging()
 
         ListView1.Items.AddRange(ServiceList.Select(Function(Service) New ListViewItem(New String() {Service.Name, Service.DisplayName, Service.Description, Service.StartTypeToString(), Service.TypeToString()})).ToArray())
@@ -267,12 +275,44 @@ Public Class ServiceManagementForm
         NoServiceSelectedPanel.Visible = (ListView1.SelectedItems.Count <> 1)
     End Sub
 
+    ''' <summary>
+    ''' Adds a service to the services to save, or updates it if it is already there
+    ''' </summary>
+    Private Sub QueueServiceModification(ModifiedService As WindowsService)
+        Dim svcIndex As Integer = ModifiedServiceList.FindIndex(Function(svc) svc.Name.Equals(ModifiedService.Name, StringComparison.OrdinalIgnoreCase))
+        If svcIndex >= 0 Then
+            ModifiedServiceList(svcIndex) = ModifiedService
+        Else
+            ModifiedServiceList.Add(ModifiedService)
+        End If
+    End Sub
+
     Private Sub CheckBox1_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox1.CheckedChanged
         If ListView1.SelectedItems.Count = 1 Then
-            ServiceList(ListView1.FocusedItem.Index).DelayedStart = CheckBox1.Checked
+            Dim selectedService As WindowsService = ServiceList(ListView1.FocusedItem.Index)
+            If selectedService.DelayedStart = CheckBox1.Checked Then Exit Sub
+
+            If CriticalServiceNames.Contains(selectedService.Name) Then
+                DisplayCriticalServiceWarning()
+                SetDelayedStartCheckBox(selectedService.DelayedStart)
+                Exit Sub
+            End If
+
+            selectedService.DelayedStart = CheckBox1.Checked
+            ' Queue the service, or the change would not be saved
+            QueueServiceModification(selectedService)
 
             isModified = True
         End If
+    End Sub
+
+    ''' <summary>
+    ''' Sets the delayed start check box without treating it as a change made by the user
+    ''' </summary>
+    Private Sub SetDelayedStartCheckBox(Checked As Boolean)
+        RemoveHandler CheckBox1.CheckedChanged, AddressOf CheckBox1_CheckedChanged
+        CheckBox1.Checked = Checked
+        AddHandler CheckBox1.CheckedChanged, AddressOf CheckBox1_CheckedChanged
     End Sub
 
     Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox1.SelectedIndexChanged
@@ -300,12 +340,7 @@ Public Class ServiceManagementForm
             newService.StartType = ComboBox1.SelectedIndex
 
             ' Store it in the modification queue, or update it
-            If ModifiedServiceList.Any(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase)) Then
-                Dim svcIndex As Integer = ModifiedServiceList.FindIndex(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase))
-                ModifiedServiceList(svcIndex) = newService
-            Else
-                ModifiedServiceList.Add(newService)
-            End If
+            QueueServiceModification(newService)
 
             ' We don't have to uncheck the box, we simply disable it, if it's not automatic
             CheckBox1.Enabled = (ComboBox1.SelectedIndex = WindowsService.ServiceStartType.Automatic)
@@ -323,11 +358,20 @@ Public Class ServiceManagementForm
         Dim mntPath As String = MainForm.MountDir
         isBusy = True
         WindowHelper.DisableCloseCapability(Handle)
-        If Await Task.Run(Function()
-                              Return WindowsServiceHelper.SaveServiceInformation(mntPath, ModifiedServiceList, Sub(current, count)
-                                                                                                                   ReportServiceSave(current, count)
-                                                                                                               End Sub)
-                          End Function) Then
+        ' The result of every service is kept for the change history
+        Dim serviceResults As New Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase)
+        Dim savedServices As New List(Of WindowsService)(ModifiedServiceList)
+        Dim started As DateTimeOffset = DateTimeOffset.Now
+        Dim saved As Boolean = Await Task.Run(Function()
+                                                  Return WindowsServiceHelper.SaveServiceInformation(mntPath, savedServices, Sub(current, count)
+                                                                                                                                 ReportServiceSave(current, count)
+                                                                                                                             End Sub,
+                                                                                                     Sub(service, exitCode)
+                                                                                                         serviceResults(service.Name) = exitCode
+                                                                                                     End Sub)
+                                              End Function)
+        If serviceResults.Count > 0 Then ServiceChangeRecorder.Record(ServiceSnapshots, savedServices, serviceResults, started, DateTimeOffset.Now, mntPath)
+        If saved Then
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("System.Done.Message"), vbOKOnly + vbInformation)
         Else
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("InfoSaved.Message"), vbOKOnly + vbExclamation)
@@ -377,6 +421,7 @@ Public Class ServiceManagementForm
         Await Task.Run(Sub()
                            ServiceList = WindowsServiceHelper.GetServiceList(mountDir)
                        End Sub)
+        ServiceSnapshots = ServiceChangeRecorder.TakeSnapshot(ServiceList)
         If Not Debugger.IsAttached Then DynaLog.EnableLogging()
 
         ListView1.Items.AddRange(ServiceList.Select(Function(Service) New ListViewItem(New String() {Service.Name, Service.DisplayName, Service.Description, Service.StartTypeToString(), Service.TypeToString()})).ToArray())
@@ -445,12 +490,7 @@ Public Class ServiceManagementForm
             newService.MarkedForDeletion = True
 
             ' Store it in the modification queue, or update it
-            If ModifiedServiceList.Any(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase)) Then
-                Dim svcIndex As Integer = ModifiedServiceList.FindIndex(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase))
-                ModifiedServiceList(svcIndex) = newService
-            Else
-                ModifiedServiceList.Add(newService)
-            End If
+            QueueServiceModification(newService)
 
             ThemedMessageBox.Show(LocalizationService.ForSection("Services.Messages")("Scheduled.Deletion.Message"),
                             LocalizationService.ForSection("Services.Messages")("RemoveService.Title"), MessageBoxButtons.OK, MessageBoxIcon.Information)
@@ -638,12 +678,7 @@ Public Class ServiceManagementForm
             newService.SafeModeOptions.AvailableInMinimalSafeBoot = CheckBox2.Checked
 
             ' Store it in the modification queue, or update it
-            If ModifiedServiceList.Any(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase)) Then
-                Dim svcIndex As Integer = ModifiedServiceList.FindIndex(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase))
-                ModifiedServiceList(svcIndex) = newService
-            Else
-                ModifiedServiceList.Add(newService)
-            End If
+            QueueServiceModification(newService)
         End If
     End Sub
 
@@ -797,12 +832,7 @@ Public Class ServiceManagementForm
             newService.SafeModeOptions.AvailableInNetworkSafeBoot = CheckBox3.Checked
 
             ' Store it in the modification queue, or update it
-            If ModifiedServiceList.Any(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase)) Then
-                Dim svcIndex As Integer = ModifiedServiceList.FindIndex(Function(svc) svc.Name.Equals(newService.Name, StringComparison.OrdinalIgnoreCase))
-                ModifiedServiceList(svcIndex) = newService
-            Else
-                ModifiedServiceList.Add(newService)
-            End If
+            QueueServiceModification(newService)
         End If
     End Sub
 

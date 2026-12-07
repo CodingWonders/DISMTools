@@ -86,6 +86,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         End Property
 
         ''' <summary>
+        ''' The name of this operation, in the language of the program (see ImageOperationNames)
+        ''' </summary>
+        Public ReadOnly Property DisplayName As String
+            Get
+                Return ImageOperationNames.GetDisplayName(Me.GetType().Name)
+            End Get
+        End Property
+
+        ''' <summary>
         ''' What this operation changes, for the change history of a project
         ''' </summary>
         ''' <remarks>
@@ -333,6 +342,9 @@ Namespace Elements.Contemporaneus.ImageOperations
         ''' bar moves forward smoothly from one item to the next
         ''' </remarks>
         Public Sub ReportItemStarted(ItemNumber As Integer, ItemCount As Integer)
+            ' A new item starts: the details gathered from now on belong to it
+            PendingItemStarted = DateTimeOffset.Now
+            PendingItemDetails = New List(Of KeyValuePair(Of String, Object))
             If ItemCount < 1 Then Exit Sub
             Me.ItemNumber = Math.Max(1, Math.Min(ItemNumber, ItemCount))
             Me.ItemCount = ItemCount
@@ -556,7 +568,45 @@ Namespace Elements.Contemporaneus.ImageOperations
             Else
                 itemStatus = ImageOperationStatus.Failed
             End If
-            Result.ItemResults.Add(New ImageOperationItemResult(ItemName, ExitCode, itemStatus))
+            Dim itemResult As New ImageOperationItemResult(ItemName, ExitCode, itemStatus)
+            ' The item takes the details gathered since it started (see ReportItemStarted and AddItemDetail)
+            itemResult.Started = PendingItemStarted
+            itemResult.Ended = DateTimeOffset.Now
+            itemResult.Details = PendingItemDetails
+            PendingItemStarted = DateTimeOffset.MinValue
+            PendingItemDetails = New List(Of KeyValuePair(Of String, Object))
+            Result.ItemResults.Add(itemResult)
+        End Sub
+
+        ''' <summary>
+        ''' When the item being processed started, as reported by ReportItemStarted
+        ''' </summary>
+        Private PendingItemStarted As DateTimeOffset = DateTimeOffset.MinValue
+
+        ''' <summary>
+        ''' The details of the item being processed, given to the item when it is recorded
+        ''' </summary>
+        Private PendingItemDetails As New List(Of KeyValuePair(Of String, Object))
+
+        ''' <summary>
+        ''' Adds information about the item being processed, for the change history (for example, the description of a package)
+        ''' </summary>
+        ''' <param name="Key">A language-neutral key, such as PackageName. Its label is in the [ChangeReport.ItemDetails] section of the language files</param>
+        ''' <param name="Value">The value. Keep it as it is (a string, a Boolean, a DISM enumeration, a list...); it is converted when it is recorded and translated when it is shown</param>
+        ''' <remarks>
+        ''' Call this between ReportItemStarted and the call that records the item (RecordItemExitCode with an item name, or
+        ''' RecordItemResult). Values that are Nothing or empty strings are not added. Adding a key again replaces its value
+        ''' </remarks>
+        Protected Sub AddItemDetail(Key As String, Value As Object)
+            If String.IsNullOrEmpty(Key) OrElse Value Is Nothing Then Exit Sub
+            If TypeOf Value Is String AndAlso String.IsNullOrWhiteSpace(DirectCast(Value, String)) Then Exit Sub
+            For idx As Integer = 0 To PendingItemDetails.Count - 1
+                If String.Equals(PendingItemDetails(idx).Key, Key, StringComparison.OrdinalIgnoreCase) Then
+                    PendingItemDetails(idx) = New KeyValuePair(Of String, Object)(Key, Value)
+                    Exit Sub
+                End If
+            Next
+            PendingItemDetails.Add(New KeyValuePair(Of String, Object)(Key, Value))
         End Sub
 
         ''' <summary>

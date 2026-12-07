@@ -64,21 +64,17 @@ Public Class RegistryControlPanel
             OpenFileDialog1.InitialDirectory = RegHiveLocation
         End If
 
-        LoadedRegistryHiveRandomId = New Random().Next()
+        LoadedRegistryHiveRandomId = RegistryHiveName.NewId()
     End Sub
 
     Private Function GetDestinationHiveName(HiveName As String) As String
-        Dim invalidChars As New List(Of Char) From {" "}
-        invalidChars.AddRange(Path.GetInvalidFileNameChars())
-        Return LoadedRegistryHiveRandomId & "_z" & HiveName.Trim(invalidChars.ToArray())
+        Return RegistryHiveName.GetKeyName(LoadedRegistryHiveRandomId, HiveName)
     End Function
 
     Function ModifyRegistryHives(Load As Boolean, HiveLocation As String) As Boolean
         DynaLog.LogMessage("Modifying the state of the registry hives...")
         DynaLog.LogMessage("- Type of operation: " & If(Load, "load hive", "unload hive"))
         DynaLog.LogMessage("- Hive that will be affected by this operation: " & Path.GetFileName(HiveLocation))
-        Dim invalidChars As New List(Of Char) From {" "}
-        invalidChars.AddRange(Path.GetInvalidFileNameChars())
         Dim regName As String = GetDestinationHiveName(Path.GetFileNameWithoutExtension(HiveLocation))
         Dim regExitCode As Integer
         If Load Then
@@ -215,7 +211,8 @@ Public Class RegistryControlPanel
     Private Sub OpenFileDialog1_FileOk(sender As Object, e As System.ComponentModel.CancelEventArgs) Handles OpenFileDialog1.FileOk
         DynaLog.LogMessage("Hive to load: " & Quote & OpenFileDialog1.FileName & Quote)
         TextBox1.Text = OpenFileDialog1.FileName
-        TextBox2.Text = "HKEY_LOCAL_MACHINE\z" & Path.GetFileNameWithoutExtension(OpenFileDialog1.FileName)
+        ' The hive is loaded under a name with the ID of this panel
+        TextBox2.Text = "HKEY_LOCAL_MACHINE\" & GetDestinationHiveName(Path.GetFileNameWithoutExtension(OpenFileDialog1.FileName))
     End Sub
 
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
@@ -232,7 +229,7 @@ Public Class RegistryControlPanel
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
-        OpenRegistryHive(TextBox2.Text)
+        OpenRegistryHive(Path.GetFileNameWithoutExtension(TextBox1.Text))
     End Sub
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
