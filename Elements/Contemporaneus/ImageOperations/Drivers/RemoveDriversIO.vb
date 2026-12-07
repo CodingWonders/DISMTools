@@ -16,6 +16,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The published names (oemX.inf) of the driver packages to remove (List(Of String))
         ''' </summary>
         Public Const OptionDriverPackages As String = "DriverPackages"
@@ -85,7 +94,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                     DynaLog.LogMessage("Could not remove the driver. Error message: " & ex.Message & " (exit code " & Hex(ex.HResult) & ")")
                     exitCode = ex.HResult
                 End Try
-                If Not RecordItemExitCode(exitCode, result, lastFailureCode) Then Return result
+                If Not RecordItemExitCode(exitCode, result, lastFailureCode, driverPackage) Then Return result
             Next
 
             Return FinishItemResult(result, lastFailureCode, "Gathering.Error.Level.For.Selected.Drivers", "Driver.No", "")

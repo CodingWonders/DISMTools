@@ -10,6 +10,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The scratch space to set, in MB (Integer)
         ''' </summary>
         Public Const OptionScratchSpace As String = "ScratchSpace"

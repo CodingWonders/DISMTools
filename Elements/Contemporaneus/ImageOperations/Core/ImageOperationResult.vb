@@ -50,6 +50,12 @@
         Public Property ItemErrorCodes As New List(Of String)
 
         ''' <summary>
+        ''' The name, status and exit code of every item processed by operations that work with many items, including the items that were skipped
+        ''' </summary>
+        ''' <remarks>Unlike ItemErrorCodes, every entry names its item. The change history uses this list</remarks>
+        Public Property ItemResults As New List(Of ImageOperationItemResult)
+
+        ''' <summary>
         ''' The number of items that were processed successfully
         ''' </summary>
         Public Property SuccessfulItems As Integer

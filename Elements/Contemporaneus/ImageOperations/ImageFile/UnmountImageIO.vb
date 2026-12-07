@@ -13,6 +13,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The mount directory of the image to unmount (String). The host sets it to the project mount directory or to another mount directory
         ''' </summary>
         Public Const OptionUnmountDir As String = "UnmountDir"
@@ -52,6 +61,10 @@ Namespace Elements.Contemporaneus.ImageOperations
                 Return False
             End Get
         End Property
+
+        Public Overrides Function GetChangeMountDirectory() As String
+            Return GetOption(Of String)(OptionUnmountDir, GetOption(Of String)(CommonOptionKeys.MountDir, ""))
+        End Function
 
         Public Overrides Function RunOperation() As ImageOperationResult
             Dim unmountDir As String = GetOption(Of String)(OptionUnmountDir, GetOption(Of String)(CommonOptionKeys.MountDir, ""))

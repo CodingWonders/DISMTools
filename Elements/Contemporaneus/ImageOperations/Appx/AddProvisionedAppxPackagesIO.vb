@@ -16,6 +16,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The packages to add (List(Of AppxPackage))
         ''' </summary>
         Public Const OptionPackages As String = "Packages"
@@ -113,6 +122,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                 If isEncrypted AndAlso Not onlineMgmt Then
                     DynaLog.LogMessage("The application is encrypted but the active installation is not being managed.")
                     ReportLogActivity(CrLf & LogText("The.Application.About.To.Be.Added.Is.An.2") & CrLf)
+                    RecordItemResult(result, package.PackageFile, 0, ImageOperationStatus.Skipped)
                     Continue For
                 ElseIf isEncrypted Then
                     DynaLog.LogMessage("The application is encrypted and the active installation is being managed. Adding package using PowerShell...")
@@ -127,6 +137,7 @@ Namespace Elements.Contemporaneus.ImageOperations
 
                 ReportInlineErrorLevel(exitCode)
                 result.ItemErrorCodes.Add(FormatItemErrorCode(exitCode))
+                RecordItemResult(result, package.PackageFile, exitCode)
                 If exitCode = 0 Then
                     result.SuccessfulItems += 1
                 Else

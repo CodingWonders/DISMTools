@@ -86,6 +86,58 @@ Namespace Elements.Contemporaneus.ImageOperations
         End Property
 
         ''' <summary>
+        ''' What this operation changes, for the change history of a project
+        ''' </summary>
+        ''' <remarks>
+        ''' None by default: the operation is not recorded. Return ServicedImage when the operation changes the image mounted at
+        ''' GetChangeMountDirectory (servicing, saving, unmounting...), and MountedImage when it mounts the image described by
+        ''' GetChangeImage.
+        ''' </remarks>
+        Public Overridable ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.None
+            End Get
+        End Property
+
+        ''' <summary>
+        ''' Gets the mount directory of the image that this operation changes, for the change history
+        ''' </summary>
+        ''' <returns>The MountDir common option by default</returns>
+        Public Overridable Function GetChangeMountDirectory() As String
+            Return GetOption(Of String)(CommonOptionKeys.MountDir, "")
+        End Function
+
+        ''' <summary>
+        ''' Gets the image file and index that this operation mounts, for the change history. Only used when ChangeTarget is MountedImage
+        ''' </summary>
+        ''' <returns>The image file (key) and index (value). An empty image file by default</returns>
+        Public Overridable Function GetChangeImage() As KeyValuePair(Of String, Integer)
+            Return New KeyValuePair(Of String, Integer)("", 0)
+        End Function
+
+        ''' <summary>
+        ''' Gets the options of this operation to write to the change history
+        ''' </summary>
+        ''' <returns>A copy of the options, without the common options (see CommonOptionKeys)</returns>
+        ''' <remarks>Override this to hide or transform sensitive values, such as product keys. Call the base implementation and change its copy</remarks>
+        Public Overridable Function GetChangeOptions() As Dictionary(Of String, Object)
+            Dim changeOptions As New Dictionary(Of String, Object)
+            If OperationOptions Is Nothing Then Return changeOptions
+            For Each operationOption As KeyValuePair(Of String, Object) In OperationOptions
+                If Not CommonOptionKeys.IsCommonOption(operationOption.Key) Then changeOptions.Add(operationOption.Key, operationOption.Value)
+            Next
+            Return changeOptions
+        End Function
+
+        ''' <summary>
+        ''' Gets the value of a common option, for the change history
+        ''' </summary>
+        ''' <param name="Key">The option key (see CommonOptionKeys)</param>
+        Public Function GetCommonOption(Key As String) As Object
+            Return GetProperty(Key)
+        End Function
+
+        ''' <summary>
         ''' Updates the program after this operation has succeeded: the project, the mounted images, and so on
         ''' </summary>
         ''' <param name="Result">The result of this operation</param>
@@ -459,8 +511,9 @@ Namespace Elements.Contemporaneus.ImageOperations
         ''' <param name="Result">The result of the operation. Its ItemErrorCodes, SuccessfulItems and FailedItems are updated</param>
         ''' <param name="LastFailureCode">Updated with the exit code when the item failed</param>
         ''' <returns>False when the item failed because the user cancelled the operation; the result is then marked as cancelled and the operation must stop</returns>
+        ''' <param name="ItemName">The name or path of the item, for the change history (see ImageOperationResult.ItemResults). Nothing to not record it</param>
         ''' <remarks>This is the per-item format of the feature and capability operations</remarks>
-        Protected Function RecordItemExitCode(ExitCode As Integer, Result As ImageOperationResult, ByRef LastFailureCode As Integer) As Boolean
+        Protected Function RecordItemExitCode(ExitCode As Integer, Result As ImageOperationResult, ByRef LastFailureCode As Integer, Optional ItemName As String = Nothing) As Boolean
             Dim errorText As String = Hex(ExitCode)
             ReportLogActivity(CrLf & LogText("Getting.Error.Level"))
             If errorText.Length >= 8 Then
@@ -469,6 +522,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                 ReportLogActivity(LogText("Error.Level.2") & errorText)
             End If
             Result.ItemErrorCodes.Add(FormatItemErrorCode(ExitCode))
+            If ItemName IsNot Nothing Then RecordItemResult(Result, ItemName, ExitCode)
             If ExitCode = 0 Then
                 Result.SuccessfulItems += 1
                 Return True
@@ -482,6 +536,28 @@ Namespace Elements.Contemporaneus.ImageOperations
             End If
             Return True
         End Function
+
+        ''' <summary>
+        ''' Records the name, status and exit code of an item in ImageOperationResult.ItemResults, for the change history. Writes nothing to the log and does not update the counters
+        ''' </summary>
+        ''' <param name="Result">The result of the operation</param>
+        ''' <param name="ItemName">The name or path of the item: the property used to run the task for it</param>
+        ''' <param name="ExitCode">The exit code of the item</param>
+        ''' <param name="Status">The status of the item. When not given, it is worked out from the exit code: succeeded when it is 0, cancelled when it is not and the user requested cancellation, failed otherwise</param>
+        Protected Sub RecordItemResult(Result As ImageOperationResult, ItemName As String, ExitCode As Integer, Optional Status As Nullable(Of ImageOperationStatus) = Nothing)
+            If Result Is Nothing Then Exit Sub
+            Dim itemStatus As ImageOperationStatus
+            If Status.HasValue Then
+                itemStatus = Status.Value
+            ElseIf ExitCode = 0 Then
+                itemStatus = ImageOperationStatus.Succeeded
+            ElseIf IsCancellationRequested Then
+                itemStatus = ImageOperationStatus.Cancelled
+            Else
+                itemStatus = ImageOperationStatus.Failed
+            End If
+            Result.ItemResults.Add(New ImageOperationItemResult(ItemName, ExitCode, itemStatus))
+        End Sub
 
         ''' <summary>
         ''' Finishes the result of an operation that processes items: writes the error code of every item to the log, and sets the final status

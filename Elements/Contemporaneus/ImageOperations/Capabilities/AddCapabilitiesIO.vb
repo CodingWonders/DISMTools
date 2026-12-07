@@ -16,6 +16,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The identities of the capabilities to add (List(Of String))
         ''' </summary>
         Public Const OptionCapabilityIds As String = "CapabilityIds"
@@ -96,7 +105,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                 If limitWindowsUpdateAccess And onlineMgmt Then CommandArgs &= " /limitaccess"
 
                 Dim exitCode As Integer = RunProcess(dismProgram, CommandArgs)
-                If Not RecordItemExitCode(exitCode, result, lastFailureCode) Then Return result
+                If Not RecordItemExitCode(exitCode, result, lastFailureCode, capabilityId) Then Return result
             Next
 
             Return FinishItemResult(result, lastFailureCode, "Gathering.Error.Level.For.Selected.Capabilities", "Capability.No", "Some.Capabilities.Require.A.System.Restart.To.Be")

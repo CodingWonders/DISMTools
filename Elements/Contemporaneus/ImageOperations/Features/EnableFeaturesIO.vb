@@ -16,6 +16,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The features to enable (List(Of String))
         ''' </summary>
         Public Const OptionFeatureNames As String = "FeatureNames"
@@ -148,7 +157,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                 If Not contactWindowsUpdate And onlineMgmt Then CommandArgs &= " /limitaccess"
 
                 Dim exitCode As Integer = RunProcess(dismProgram, CommandArgs)
-                If Not RecordItemExitCode(exitCode, result, lastFailureCode) Then Return result
+                If Not RecordItemExitCode(exitCode, result, lastFailureCode, featureName) Then Return result
             Next
 
             Return FinishItemResult(result, lastFailureCode, "Gathering.Error.Level.For.Selected.Features", "Feature.No", "Some.Features.Require.A.System.Restart.To.Be")

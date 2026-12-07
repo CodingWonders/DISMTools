@@ -3,6 +3,7 @@ Imports System.Threading
 Imports System.Threading.Tasks
 Imports DISMTools.Elements
 Imports DISMTools.Elements.Contemporaneus.ImageOperations
+Imports DISMTools.Utilities.ReportingUtilities
 
 ' Contemporaneus WAVE 2: hosting of image operations.
 '
@@ -71,6 +72,23 @@ Partial Class ProgressPanel
     ''' The last modular operation that failed in the last run. It is asked to explain the failure
     ''' </summary>
     Private LastFailedOperation As ImageOperation
+
+    ''' <summary>
+    ''' Whether the changes made in this run are recorded in the change history of the project. Worked out when the steps are planned
+    ''' </summary>
+    Private RecordsImageChanges As Boolean
+
+    ''' <summary>
+    ''' The GUID of this run. Changes made in the same run share it
+    ''' </summary>
+    Private ChangeRunId As Guid = Guid.Empty
+
+    ''' <summary>
+    ''' The image of the project, as it is while the steps run: the image file, its index and its mount directory. Updated when a step mounts or unmounts the image
+    ''' </summary>
+    Private ChangeImageFile As String = ""
+    Private ChangeImageIndex As Integer
+    Private ChangeMountDir As String = ""
 
 #Region "Reporters"
 
@@ -649,6 +667,7 @@ Partial Class ProgressPanel
         QuietOperations = MainForm.QuietOperations
         SystemNoRestart = MainForm.SysNoRestart
         DynaLog.LogMessage("- Run image operations quietly? " & If(QuietOperations, "Yes", "No") & ". Never restart automatically? " & If(SystemNoRestart, "Yes", "No"))
+        PlanImageChangeRecording()
         If OperationCancellation IsNot Nothing Then OperationCancellation.Dispose()
         OperationCancellation = New CancellationTokenSource()
 
@@ -743,6 +762,7 @@ Partial Class ProgressPanel
                              End Sub)
 
         Dim result As ImageOperationResult = Nothing
+        Dim started As DateTimeOffset = DateTimeOffset.Now
         Dim operation As ImageOperation = CreateConfiguredOperation(StepToRun, GetTargetImageForOperations())
         If operation Is Nothing Then
             result = ImageOperationResult.Failed(New InvalidOperationException("Operation " & StepToRun.OperationNumber & " is not registered."))
@@ -769,6 +789,7 @@ Partial Class ProgressPanel
         End If
 
         ApplyOperationResult(StepToRun, result, operation IsNot Nothing AndAlso operation.WritesOwnErrorLevel)
+        If operation IsNot Nothing Then RecordImageChange(StepToRun, operation, result, started, DateTimeOffset.Now)
         If operation IsNot Nothing Then
             ' Remember the operation, so it can update the program or explain its failure when the run finishes
             If result.IsSuccessful Then
@@ -823,6 +844,111 @@ Partial Class ProgressPanel
                 If Not usesOverride AndAlso Not UMountLocalDir Then MountDir = RandomMountDir
         End Select
     End Sub
+
+#Region "Change history"
+
+    ''' <summary>
+    ''' Works out whether the changes of this run are recorded, and takes a snapshot of the image of the project. Called when the steps are planned, on the UI thread
+    ''' </summary>
+    ''' <remarks>Changes are only recorded when a project is loaded, the reporting services are running, and neither the active installation nor an offline installation is being serviced</remarks>
+    Private Sub PlanImageChangeRecording()
+        RecordsImageChanges = ReportingServices.IsRunning AndAlso MainForm.isProjectLoaded AndAlso
+                              Not MainForm.OnlineManagement AndAlso Not MainForm.OfflineManagement
+        ChangeRunId = Guid.NewGuid()
+        ChangeImageFile = ""
+        ChangeImageIndex = 0
+        ChangeMountDir = ""
+        If Not RecordsImageChanges Then Exit Sub
+        If MainForm.IsImageMounted AndAlso ReportingServices.IsValidImageFile(MainForm.SourceImg) Then
+            ChangeImageFile = MainForm.SourceImg
+            ChangeImageIndex = MainForm.ImgIndex
+            ChangeMountDir = MainForm.MountDir
+        End If
+        DynaLog.LogMessage("Changes to the image of the project will be recorded. Run ID: " & ChangeRunId.ToString())
+    End Sub
+
+    ''' <summary>
+    ''' Records the change made by a step in the change history of the project, when the operation changes the image of the project. Never throws
+    ''' </summary>
+    ''' <param name="StepToRun">The step that ran</param>
+    ''' <param name="Operation">The operation that ran</param>
+    ''' <param name="Result">The result of the operation</param>
+    ''' <param name="Started">When the operation started</param>
+    ''' <param name="Ended">When the operation finished</param>
+    Private Sub RecordImageChange(StepToRun As ImageOperationStep, Operation As ImageOperation, Result As ImageOperationResult, Started As DateTimeOffset, Ended As DateTimeOffset)
+        If Not RecordsImageChanges Then Exit Sub
+        Try
+            ' Skipped steps did not change anything
+            If Result.Status = ImageOperationStatus.Skipped Then Exit Sub
+            If CBool(Operation.GetCommonOption(CommonOptionKeys.OnlineMgmt)) OrElse CBool(Operation.GetCommonOption(CommonOptionKeys.OfflineMgmt)) Then Exit Sub
+
+            Dim imageFile As String = ""
+            Dim imageIndex As Integer = 0
+            Dim operationMountDir As String = Operation.GetChangeMountDirectory()
+            Select Case Operation.ChangeTarget
+                Case ImageChangeTarget.ServicedImage
+                    ' Only the image of the project is recorded
+                    If ChangeImageFile = "" OrElse Not IsSameDirectory(operationMountDir, ChangeMountDir) Then Exit Sub
+                    imageFile = ChangeImageFile
+                    imageIndex = ChangeImageIndex
+                Case ImageChangeTarget.MountedImage
+                    Dim mountedImage As KeyValuePair(Of String, Integer) = Operation.GetChangeImage()
+                    imageFile = mountedImage.Key
+                    imageIndex = mountedImage.Value
+                    If Not ReportingServices.IsValidImageFile(imageFile) Then Exit Sub
+                Case Else
+                    Exit Sub
+            End Select
+
+            Dim imageId As Guid
+            If Operation.ChangeTarget = ImageChangeTarget.MountedImage AndAlso Result.IsSuccessful Then
+                ' The image is now mounted: register it with its mount point GUID
+                imageId = ReportingServices.RegisterImage(imageFile, imageIndex, operationMountDir)
+            Else
+                imageId = ReportingServices.GetOrCreateImageId(imageFile, imageIndex)
+            End If
+            If imageId = Guid.Empty Then Exit Sub
+
+            Dim imageEntry As ImageMapEntry = ReportingServices.GetImageEntry(imageFile, imageIndex)
+            Dim change As ImageChangeRecord =
+                ChangeRecordBuilder.Build(Operation, StepToRun, LastStartedStepIndex, ChangeRunId, Result, Started, Ended, imageEntry, operationMountDir)
+            ReportingServices.RecordChange(change)
+
+            ' Keep the image of the project up to date for the next steps of this run
+            If Result.IsSuccessful Then
+                If Operation.ChangeTarget = ImageChangeTarget.MountedImage Then
+                    ChangeImageFile = imageFile
+                    ChangeImageIndex = imageIndex
+                    ChangeMountDir = operationMountDir
+                ElseIf TypeOf Operation Is UnmountImageIO Then
+                    ChangeImageFile = ""
+                    ChangeImageIndex = 0
+                    ChangeMountDir = ""
+                End If
+            End If
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not record the change made by operation " & StepToRun.OperationNumber & ". Error message: " & ex.Message)
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' Determines whether two paths point to the same directory, ignoring case, quotes and trailing separators
+    ''' </summary>
+    Private Shared Function IsSameDirectory(FirstPath As String, SecondPath As String) As Boolean
+        If String.IsNullOrWhiteSpace(FirstPath) OrElse String.IsNullOrWhiteSpace(SecondPath) Then Return False
+        Return String.Equals(NormalizeDirectory(FirstPath), NormalizeDirectory(SecondPath), StringComparison.OrdinalIgnoreCase)
+    End Function
+
+    Private Shared Function NormalizeDirectory(DirectoryPath As String) As String
+        Dim normalized As String = DirectoryPath.Trim().Trim(""""c)
+        Try
+            normalized = IO.Path.GetFullPath(normalized)
+        Catch ex As Exception
+        End Try
+        Return normalized.TrimEnd(IO.Path.DirectorySeparatorChar, IO.Path.AltDirectorySeparatorChar)
+    End Function
+
+#End Region
 
     Private Sub OnPipelineStepStarted(Index As Integer, Total As Integer, StartedStep As ImageOperationStep)
         LastStartedStepIndex = Index

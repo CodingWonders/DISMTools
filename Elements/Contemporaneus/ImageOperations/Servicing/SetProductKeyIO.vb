@@ -11,9 +11,40 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The product key to set (String)
         ''' </summary>
         Public Const OptionProductKey As String = "ProductKey"
+
+        ''' <summary>
+        ''' Hides all but the last group of the product key in the change history
+        ''' </summary>
+        Public Overrides Function GetChangeOptions() As Dictionary(Of String, Object)
+            Dim changeOptions As Dictionary(Of String, Object) = MyBase.GetChangeOptions()
+            If changeOptions.ContainsKey(OptionProductKey) Then changeOptions(OptionProductKey) = MaskProductKey(GetOption(Of String)(OptionProductKey, ""))
+            Return changeOptions
+        End Function
+
+        ''' <summary>
+        ''' Masks a product key, keeping its last group only (XXXXX-XXXXX-XXXXX-XXXXX-ABCDE)
+        ''' </summary>
+        ''' <param name="ProductKey">The product key</param>
+        Public Shared Function MaskProductKey(ProductKey As String) As String
+            If String.IsNullOrEmpty(ProductKey) Then Return ""
+            Dim groups As String() = ProductKey.Trim().Split("-"c)
+            For idx As Integer = 0 To groups.Length - 2
+                groups(idx) = New String("X"c, groups(idx).Length)
+            Next
+            Return String.Join("-", groups)
+        End Function
 
         Public Overrides ReadOnly Property WritesOwnErrorLevel As Boolean
             Get

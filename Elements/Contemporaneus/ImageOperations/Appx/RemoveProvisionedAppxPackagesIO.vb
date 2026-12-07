@@ -16,6 +16,15 @@ Namespace Elements.Contemporaneus.ImageOperations
         Inherits ImageOperation
 
         ''' <summary>
+        ''' This operation changes the image mounted at its mount directory, so it is recorded in the change history of the project
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.ServicedImage
+            End Get
+        End Property
+
+        ''' <summary>
         ''' The full names of the packages to remove (List(Of String))
         ''' </summary>
         Public Const OptionPackageNames As String = "PackageNames"
@@ -70,6 +79,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                 Dim exitCode As Integer = RunProcess(dismProgram, CommandArgs)
                 ReportInlineErrorLevel(exitCode)
                 result.ItemErrorCodes.Add(FormatItemErrorCode(exitCode))
+                RecordItemResult(result, packageName, exitCode)
                 If exitCode = 0 Then
                     result.SuccessfulItems += 1
                 Else

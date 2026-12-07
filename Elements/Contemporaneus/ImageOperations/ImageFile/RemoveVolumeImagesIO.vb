@@ -65,6 +65,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                 Dim exitCode As Integer = RunProcess(dismProgram, CommandArgs)
                 ReportInlineErrorLevel(exitCode, False)
                 result.ItemErrorCodes.Add(FormatErrorCode(exitCode))
+                RecordItemResult(result, imageName, exitCode)
                 If exitCode = 0 Then
                     result.SuccessfulItems += 1
                 Else

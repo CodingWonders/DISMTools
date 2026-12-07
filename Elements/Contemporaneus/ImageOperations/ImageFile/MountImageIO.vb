@@ -40,6 +40,19 @@ Namespace Elements.Contemporaneus.ImageOperations
             MyBase.New()
         End Sub
 
+        ''' <summary>
+        ''' The mounted image becomes the image of the project, so this operation is recorded in its change history
+        ''' </summary>
+        Public Overrides ReadOnly Property ChangeTarget As ImageChangeTarget
+            Get
+                Return ImageChangeTarget.MountedImage
+            End Get
+        End Property
+
+        Public Overrides Function GetChangeImage() As KeyValuePair(Of String, Integer)
+            Return New KeyValuePair(Of String, Integer)(GetOption(Of String)(OptionSourceImg, ""), GetOption(Of Integer)(OptionImgIndex, 1))
+        End Function
+
         Public Overrides Function RunOperation() As ImageOperationResult
             Dim sourceImg As String = GetOption(Of String)(OptionSourceImg, "")
             Dim imgIndex As Integer = GetOption(Of Integer)(OptionImgIndex, 1)

@@ -12,6 +12,7 @@ Imports System.ServiceModel.Syndication
 Imports DISMTools.Utilities
 Imports DISMTools.Utilities.DotNet
 Imports DISMTools.Utilities.NetworkUtilities
+Imports DISMTools.Utilities.ReportingUtilities
 Imports DISMTools.Elements
 Imports DISMTools.Elements.Contemporaneus
 Imports DISMTools.Elements.IniParserConfigurators
@@ -2250,6 +2251,7 @@ Public Class MainForm
                         CurrentImage.ImageVersion = ImageInformation.ProductVersion
                         CurrentImage.ImageName = ImageInformation.ImageName
                         CurrentImage.ImageDescription = ImageInformation.ImageDescription
+                        UpdateReportedImageDetails()
 
                         UiThread.RunOnUi(Me, Sub()
                                                  Label48.Text = ImageInformation.ProductVersion.ToString()
@@ -2482,6 +2484,7 @@ Public Class MainForm
                             CurrentImage.ImageModificationDate = Date.MinValue
                         End If
                         CurrentImage.ImageSize = ImageInformation.ImageSize
+                        UpdateReportedImageDetails()
                         DynaLog.LogMessage("Getting WIMBoot information")
                         Dim args As String = "/English",
                             out As String = ""
@@ -4748,6 +4751,7 @@ Public Class MainForm
                 IsImageMounted = False
                 DynaLog.LogMessage("Updating project properties...")
                 UpdateProjProperties(False, False, SkipBGProcs)
+                StartReportingServices()
                 ' Update the buttons in the new design accordingly
                 Button26.Enabled = True
                 Button27.Enabled = False
@@ -4873,6 +4877,7 @@ Public Class MainForm
                             IsImageMounted = False
                             UpdateProjProperties(False, False, SkipBGProcs)
                         End If
+                        StartReportingServices()
                         If IsImageMounted Then
                             ' Update the buttons in the new design accordingly
                             Button26.Enabled = False
@@ -5018,6 +5023,7 @@ Public Class MainForm
                         IsImageMounted = False
                         UpdateProjProperties(False, False)
                     End If
+                    StartReportingServices()
                     If IsImageMounted Then
                         ' Update the buttons in the new design accordingly
                         Button26.Enabled = False
@@ -5215,6 +5221,28 @@ Public Class MainForm
     End Sub
 
     ''' <summary>
+    ''' Copies the details of the mounted image of the project (name, version, edition...) to the image map of the reporting services. Called by the background processes
+    ''' </summary>
+    Private Sub UpdateReportedImageDetails()
+        If OnlineManagement Or OfflineManagement Then Exit Sub
+        If Not ReportingServices.IsRunning Then Exit Sub
+        ReportingServices.UpdateImageDetails(CurrentImage)
+    End Sub
+
+    ''' <summary>
+    ''' Starts the reporting services (the change history of the images) for the loaded project. When an image is already mounted, it is added to the image map
+    ''' </summary>
+    ''' <remarks>Called by LoadDTProj, after the project has been loaded and its mounted image detected. The services stop when the project is unloaded</remarks>
+    Private Sub StartReportingServices()
+        If OnlineManagement Or OfflineManagement Then Exit Sub
+        ReportingServices.Start(projPath)
+        If IsImageMounted AndAlso ReportingServices.IsValidImageFile(SourceImg) Then
+            DynaLog.LogMessage("An image is mounted in the project. Adding it to the image map...")
+            ReportingServices.RegisterImage(SourceImg, ImgIndex, MountDir)
+        End If
+    End Sub
+
+    ''' <summary>
     ''' Unloads the DISMTools project
     ''' </summary>
     ''' <param name="IsBeingClosed">Determines whether the program is being closed</param>
@@ -5324,6 +5352,7 @@ Public Class MainForm
         HomePanel.Visible = True
         PrjPanel.Visible = False
         isProjectLoaded = False
+        ReportingServices.Stop()
         SaveProjectToolStripMenuItem.Enabled = False
         SaveProjectasToolStripMenuItem.Enabled = False
         DynaLog.LogMessage("Clearing completion state of background processes...")

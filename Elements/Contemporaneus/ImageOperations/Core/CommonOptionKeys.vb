@@ -84,6 +84,19 @@
         ''' </summary>
         Public Const NoRestart As String = "NoRestart"
 
+        ''' <summary>
+        ''' Determines whether an option key is one of the common options
+        ''' </summary>
+        ''' <param name="Key">The option key</param>
+        Public Shared Function IsCommonOption(Key As String) As Boolean
+            Select Case Key
+                Case DismProgram, DismVersionChecker, BaseArgs, TargetImage, MountDir, MountString, OnlineMgmt, OfflineMgmt,
+                     ImageVersion, IsDebugged, LogLevel, AutoLogs, LogPath, QuietOperations, NoRestart
+                    Return True
+            End Select
+            Return False
+        End Function
+
     End Class
 
 End Namespace
