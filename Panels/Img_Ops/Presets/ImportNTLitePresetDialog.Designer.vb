@@ -31,17 +31,17 @@ Partial Class ImportNTLitePresetDialog
         Me.btnBrowsePreset = New DISMTools.ThemedButton()
         Me.ThemedLabel2 = New DISMTools.ThemedLabel()
         Me.ThemedListView1 = New DISMTools.ThemedListView()
-        Me.ThemedGroupBox1 = New DISMTools.ThemedGroupBox()
-        Me.ThemedLabel3 = New DISMTools.ThemedLabel()
         Me.chItem = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.chDetails = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.chStatus = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
-        Me.lblTargetImage = New DISMTools.ThemedLabel()
-        Me.lblImageFile = New DISMTools.ThemedLabel()
-        Me.txtImageFile = New DISMTools.ThemedTextBox()
-        Me.btnBrowseImage = New DISMTools.ThemedButton()
-        Me.lblImageIndex = New DISMTools.ThemedLabel()
+        Me.ThemedGroupBox1 = New DISMTools.ThemedGroupBox()
         Me.cbImageIndex = New DISMTools.ThemedComboBox()
+        Me.lblImageIndex = New DISMTools.ThemedLabel()
+        Me.btnBrowseImage = New DISMTools.ThemedButton()
+        Me.txtImageFile = New DISMTools.ThemedTextBox()
+        Me.lblImageFile = New DISMTools.ThemedLabel()
+        Me.lblTargetImage = New DISMTools.ThemedLabel()
+        Me.ThemedLabel3 = New DISMTools.ThemedLabel()
         Me.ThemedGroupBox2 = New DISMTools.ThemedGroupBox()
         Me.lblPresetInfo = New DISMTools.ThemedLabel()
         Me.ofdPreset = New System.Windows.Forms.OpenFileDialog()
@@ -179,48 +179,15 @@ Partial Class ImportNTLitePresetDialog
         Me.ThemedGroupBox1.TabStop = False
         Me.ThemedGroupBox1.Text = "Target Image"
         '
-        'ThemedLabel3
+        'cbImageIndex
         '
-        Me.ThemedLabel3.AutoSize = True
-        Me.ThemedLabel3.Location = New System.Drawing.Point(14, 22)
-        Me.ThemedLabel3.Name = "ThemedLabel3"
-        Me.ThemedLabel3.Size = New System.Drawing.Size(149, 13)
-        Me.ThemedLabel3.TabIndex = 2
-        Me.ThemedLabel3.Text = "Image to apply the preset to:"
-        '
-        'lblTargetImage
-        '
-        Me.lblTargetImage.AutoEllipsis = True
-        Me.lblTargetImage.Location = New System.Drawing.Point(169, 22)
-        Me.lblTargetImage.Name = "lblTargetImage"
-        Me.lblTargetImage.Size = New System.Drawing.Size(800, 13)
-        Me.lblTargetImage.TabIndex = 3
-        Me.lblTargetImage.Text = "No image is mounted in this project."
-        '
-        'lblImageFile
-        '
-        Me.lblImageFile.AutoSize = True
-        Me.lblImageFile.Location = New System.Drawing.Point(14, 50)
-        Me.lblImageFile.Name = "lblImageFile"
-        Me.lblImageFile.Size = New System.Drawing.Size(58, 13)
-        Me.lblImageFile.TabIndex = 4
-        Me.lblImageFile.Text = "Image file:"
-        '
-        'txtImageFile
-        '
-        Me.txtImageFile.Location = New System.Drawing.Point(96, 47)
-        Me.txtImageFile.Name = "txtImageFile"
-        Me.txtImageFile.Size = New System.Drawing.Size(771, 21)
-        Me.txtImageFile.TabIndex = 5
-        '
-        'btnBrowseImage
-        '
-        Me.btnBrowseImage.Location = New System.Drawing.Point(873, 46)
-        Me.btnBrowseImage.Name = "btnBrowseImage"
-        Me.btnBrowseImage.Size = New System.Drawing.Size(95, 23)
-        Me.btnBrowseImage.TabIndex = 6
-        Me.btnBrowseImage.Text = "Browse..."
-        Me.btnBrowseImage.UseVisualStyleBackColor = True
+        Me.cbImageIndex.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cbImageIndex.Enabled = False
+        Me.cbImageIndex.FormattingEnabled = True
+        Me.cbImageIndex.Location = New System.Drawing.Point(96, 76)
+        Me.cbImageIndex.Name = "cbImageIndex"
+        Me.cbImageIndex.Size = New System.Drawing.Size(450, 21)
+        Me.cbImageIndex.TabIndex = 8
         '
         'lblImageIndex
         '
@@ -231,15 +198,50 @@ Partial Class ImportNTLitePresetDialog
         Me.lblImageIndex.TabIndex = 7
         Me.lblImageIndex.Text = "Index:"
         '
-        'cbImageIndex
+        'btnBrowseImage
         '
-        Me.cbImageIndex.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cbImageIndex.Enabled = False
-        Me.cbImageIndex.FormattingEnabled = True
-        Me.cbImageIndex.Location = New System.Drawing.Point(96, 76)
-        Me.cbImageIndex.Name = "cbImageIndex"
-        Me.cbImageIndex.Size = New System.Drawing.Size(450, 21)
-        Me.cbImageIndex.TabIndex = 8
+        Me.btnBrowseImage.Location = New System.Drawing.Point(873, 46)
+        Me.btnBrowseImage.Name = "btnBrowseImage"
+        Me.btnBrowseImage.Size = New System.Drawing.Size(95, 23)
+        Me.btnBrowseImage.TabIndex = 6
+        Me.btnBrowseImage.Text = "Browse..."
+        Me.btnBrowseImage.UseVisualStyleBackColor = True
+        '
+        'txtImageFile
+        '
+        Me.txtImageFile.Location = New System.Drawing.Point(96, 47)
+        Me.txtImageFile.Name = "txtImageFile"
+        Me.txtImageFile.Size = New System.Drawing.Size(771, 21)
+        Me.txtImageFile.TabIndex = 5
+        '
+        'lblImageFile
+        '
+        Me.lblImageFile.AutoSize = True
+        Me.lblImageFile.Location = New System.Drawing.Point(14, 50)
+        Me.lblImageFile.Name = "lblImageFile"
+        Me.lblImageFile.Size = New System.Drawing.Size(58, 13)
+        Me.lblImageFile.TabIndex = 4
+        Me.lblImageFile.Text = "Image file:"
+        '
+        'lblTargetImage
+        '
+        Me.lblTargetImage.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblTargetImage.AutoEllipsis = True
+        Me.lblTargetImage.Location = New System.Drawing.Point(169, 22)
+        Me.lblTargetImage.Name = "lblTargetImage"
+        Me.lblTargetImage.Size = New System.Drawing.Size(800, 13)
+        Me.lblTargetImage.TabIndex = 3
+        Me.lblTargetImage.Text = "No image is mounted in this project."
+        '
+        'ThemedLabel3
+        '
+        Me.ThemedLabel3.AutoSize = True
+        Me.ThemedLabel3.Location = New System.Drawing.Point(14, 22)
+        Me.ThemedLabel3.Name = "ThemedLabel3"
+        Me.ThemedLabel3.Size = New System.Drawing.Size(149, 13)
+        Me.ThemedLabel3.TabIndex = 2
+        Me.ThemedLabel3.Text = "Image to apply the preset to:"
         '
         'ThemedGroupBox2
         '
@@ -253,6 +255,9 @@ Partial Class ImportNTLitePresetDialog
         '
         'lblPresetInfo
         '
+        Me.lblPresetInfo.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblPresetInfo.Location = New System.Drawing.Point(14, 20)
         Me.lblPresetInfo.Name = "lblPresetInfo"
         Me.lblPresetInfo.Size = New System.Drawing.Size(956, 66)
@@ -272,8 +277,8 @@ Partial Class ImportNTLitePresetDialog
         'ImportNTLitePresetDialog
         '
         Me.AcceptButton = Me.OK_Button
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(96.0!, 96.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi
         Me.CancelButton = Me.Cancel_Button
         Me.ClientSize = New System.Drawing.Size(1008, 601)
         Me.Controls.Add(Me.ThemedGroupBox2)

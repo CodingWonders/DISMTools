@@ -215,7 +215,7 @@ Partial Class ImportDTPresetDialog
         Me.lblMountDir.AutoSize = True
         Me.lblMountDir.Location = New System.Drawing.Point(35, 177)
         Me.lblMountDir.Name = "lblMountDir"
-        Me.lblMountDir.Size = New System.Drawing.Size(88, 13)
+        Me.lblMountDir.Size = New System.Drawing.Size(87, 13)
         Me.lblMountDir.TabIndex = 9
         Me.lblMountDir.Text = "Mount directory:"
         '
@@ -233,7 +233,7 @@ Partial Class ImportDTPresetDialog
         Me.lblImageIndex.AutoSize = True
         Me.lblImageIndex.Location = New System.Drawing.Point(35, 147)
         Me.lblImageIndex.Name = "lblImageIndex"
-        Me.lblImageIndex.Size = New System.Drawing.Size(37, 13)
+        Me.lblImageIndex.Size = New System.Drawing.Size(39, 13)
         Me.lblImageIndex.TabIndex = 7
         Me.lblImageIndex.Text = "Index:"
         '
@@ -258,7 +258,7 @@ Partial Class ImportDTPresetDialog
         Me.lblImageFile.AutoSize = True
         Me.lblImageFile.Location = New System.Drawing.Point(35, 117)
         Me.lblImageFile.Name = "lblImageFile"
-        Me.lblImageFile.Size = New System.Drawing.Size(60, 13)
+        Me.lblImageFile.Size = New System.Drawing.Size(58, 13)
         Me.lblImageFile.TabIndex = 4
         Me.lblImageFile.Text = "Image file:"
         '
@@ -267,13 +267,15 @@ Partial Class ImportDTPresetDialog
         Me.rbMountImageFile.AutoSize = True
         Me.rbMountImageFile.Location = New System.Drawing.Point(17, 90)
         Me.rbMountImageFile.Name = "rbMountImageFile"
-        Me.rbMountImageFile.Size = New System.Drawing.Size(278, 17)
+        Me.rbMountImageFile.Size = New System.Drawing.Size(243, 17)
         Me.rbMountImageFile.TabIndex = 3
         Me.rbMountImageFile.Text = "Mount an image file and apply the preset to it"
         Me.rbMountImageFile.UseVisualStyleBackColor = True
         '
         'lblMountedImage
         '
+        Me.lblMountedImage.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblMountedImage.AutoEllipsis = True
         Me.lblMountedImage.Location = New System.Drawing.Point(35, 66)
         Me.lblMountedImage.Name = "lblMountedImage"
@@ -287,7 +289,7 @@ Partial Class ImportDTPresetDialog
         Me.rbMountedImage.Checked = True
         Me.rbMountedImage.Location = New System.Drawing.Point(17, 44)
         Me.rbMountedImage.Name = "rbMountedImage"
-        Me.rbMountedImage.Size = New System.Drawing.Size(217, 17)
+        Me.rbMountedImage.Size = New System.Drawing.Size(187, 17)
         Me.rbMountedImage.TabIndex = 1
         Me.rbMountedImage.TabStop = True
         Me.rbMountedImage.Text = "The image mounted in this project"
@@ -314,6 +316,9 @@ Partial Class ImportDTPresetDialog
         '
         'lblPresetInfo
         '
+        Me.lblPresetInfo.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblPresetInfo.AutoEllipsis = True
         Me.lblPresetInfo.Location = New System.Drawing.Point(14, 20)
         Me.lblPresetInfo.Name = "lblPresetInfo"
@@ -332,8 +337,8 @@ Partial Class ImportDTPresetDialog
         'ImportDTPresetDialog
         '
         Me.AcceptButton = Me.OK_Button
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
-        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(96.0!, 96.0!)
+        Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi
         Me.CancelButton = Me.Cancel_Button
         Me.ClientSize = New System.Drawing.Size(1008, 712)
         Me.Controls.Add(Me.grpPresetInfo)
