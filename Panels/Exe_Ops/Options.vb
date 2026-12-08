@@ -488,6 +488,7 @@ Public Class Options
         MainForm.PEHelper_MaxConcurrentISO = NumericUpDown2.Value
 
         MainForm.ShowQuickStart = CheckBox28.Checked
+        MainForm.groupQuickStart.Visible = CheckBox28.Checked
     End Sub
 
     Private Sub GiveErrorExplanation(ErrorCode As Integer)
