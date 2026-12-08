@@ -289,6 +289,7 @@ Partial Class ChangeHistoryViewer
         Me.Controls.Add(Me.ThemedPanel2)
         Me.Controls.Add(Me.ThemedPanel1)
         Me.Font = New System.Drawing.Font("Tahoma", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.MinimumSize = New System.Drawing.Size(1024, 600)
         Me.Name = "ChangeHistoryViewer"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen

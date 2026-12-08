@@ -1071,13 +1071,28 @@ Partial Class ProgressPanel
             End Set
         End Property
 
+        ''' <summary>
+        ''' Whether an operation of this run asked for all the background processes, with all the image information (as mounting an
+        ''' image does)
+        ''' </summary>
+        Private allBackgroundProcessesRequested As Boolean
+
+        ''' <remarks>
+        ''' The completion hooks run in order, so a later operation would replace what an earlier one asked for. When an image is
+        ''' mounted and changed in the same run (as when a preset is applied to an image that is mounted for it), the last change would
+        ''' leave only its own background processes to run, and the new image would never get the rest. Once an operation asks for all
+        ''' of them, the narrower requests of later operations are ignored, since all the background processes cover them
+        ''' </remarks>
         Public Sub SetBackgroundProcesses(Action As Integer, GetImageInfo As Boolean, GetAdvancedImageInfo As Boolean) Implements IImageOperationCompletionHost.SetBackgroundProcesses
+            If allBackgroundProcessesRequested Then Exit Sub
             Main.bwBackgroundProcessAction = Action
             Main.bwGetImageInfo = GetImageInfo
             Main.bwGetAdvImgInfo = GetAdvancedImageInfo
+            allBackgroundProcessesRequested = (Action = 0 AndAlso GetImageInfo AndAlso GetAdvancedImageInfo)
         End Sub
 
         Public Sub SetBackgroundProcessAction(Action As Integer) Implements IImageOperationCompletionHost.SetBackgroundProcessAction
+            If allBackgroundProcessesRequested Then Exit Sub
             Main.bwBackgroundProcessAction = Action
         End Sub
 

@@ -325,6 +325,9 @@ Public Class MainForm
     Public LockUnlockedVolumes As Boolean = True            ' Whether to lock unlocked bitlocker volumes after ending offline management
     Public WarnOnMetered As Boolean                         ' Whether to warn when performing network transfers on metered connections
 
+    ' DISCOVERY settings
+    Public ShowQuickStart As Boolean = True
+
     Public ReinitializeCurImage As Boolean = True
 
     Private NewsFeedWebContent As WebBrowser
@@ -1404,6 +1407,7 @@ Public Class MainForm
                 PreventSystemFromSleeping = CInt(ImgOpKey.GetValue("PreventSystemFromSleeping", 1)) = 1
                 HumanizeDates = CInt(ImgOpKey.GetValue("HumanizeDates", 1)) = 1
                 LockUnlockedVolumes = CInt(ImgOpKey.GetValue("LockUnlockedVolumes", 1)) = 1
+                ShowQuickStart = CInt(ImgOpKey.GetValue("ShowQuickStart", 1)) = 1
                 ImgOpKey.Close()
                 Dim ScrDirKey As RegistryKey = Key.OpenSubKey("ScratchDir")
                 UseScratch = (CInt(ScrDirKey.GetValue("UseScratch")) = 1)
@@ -1542,6 +1546,7 @@ Public Class MainForm
                     PreventSystemFromSleeping = CInt(GetIniSettingValue(settingData, "ImgOps", "PreventSystemFromSleeping", "1")) = 1
                     HumanizeDates = CInt(GetIniSettingValue(settingData, "ImgOps", "HumanizeDates", "1")) = 1
                     LockUnlockedVolumes = CInt(GetIniSettingValue(settingData, "ImgOps", "LockUnlockedVolumes", "1")) = 1
+                    ShowQuickStart = CInt(GetIniSettingValue(settingData, "ImgOps", "ShowQuickStart", "1")) = 1
                     If AppxDisplayNameFormatOnRemoval < 0 Then AppxDisplayNameFormatOnRemoval = 0
                     If AppxDisplayNameFormatOnRemoval > 2 Then AppxDisplayNameFormatOnRemoval = 2
                     UseScratch = CInt(GetIniSettingValue(settingData, "ScratchDir", "UseScratch", "0")) = 1
@@ -1609,6 +1614,7 @@ Public Class MainForm
             End If
         End If
         StatusStrip.BackColor = CurrentTheme.AccentColors(1)
+        groupQuickStart.Visible = ShowQuickStart
         ShowDTSettings()
         If Not EnableDynaLog Then
             DynaLog.LogMessage("DynaLog Logger will be ultimately disabled")
@@ -1767,6 +1773,7 @@ Public Class MainForm
                            "PreventSystemFromSleeping           =    " & PreventSystemFromSleeping & CrLf &
                            "HumanizeDates                       =    " & HumanizeDates & CrLf &
                            "LockUnlockedVolumes                 =    " & LockUnlockedVolumes & CrLf &
+                           "ShowQuickStart                      =    " & ShowQuickStart & CrLf &
                            "UseScratch                          =    " & UseScratch & CrLf &
                            "AutoScratch                         =    " & AutoScrDir & CrLf &
                            "ScratchDirLocation                  =    " & Quote & ScratchDir & Quote & CrLf &
@@ -3703,6 +3710,7 @@ Public Class MainForm
         settingsData("ImgOps").AddKey("PreventSystemFromSleeping", 1)
         settingsData("ImgOps").AddKey("HumanizeDates", 1)
         settingsData("ImgOps").AddKey("LockUnlockedVolumes", 1)
+        settingsData("ImgOps").AddKey("ShowQuickStart", 1)
         settingsData.Sections.AddSection("ScratchDir")
         settingsData("ScratchDir").AddKey("UseScratch", 0)
         settingsData("ScratchDir").AddKey("AutoScratch", 1)
@@ -3808,6 +3816,7 @@ Public Class MainForm
         ImgOpKey.SetValue("PreventSystemFromSleeping", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("HumanizeDates", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("LockUnlockedVolumes", 1, RegistryValueKind.DWord)
+        ImgOpKey.SetValue("ShowQuickStart", 1, RegistryValueKind.DWord)
         ImgOpKey.Close()
         Dim ScrDirKey As RegistryKey = Key.CreateSubKey("ScratchDir")
         ScrDirKey.SetValue("UseScratch", 0, RegistryValueKind.DWord)
@@ -3921,6 +3930,7 @@ Public Class MainForm
             settingsData("ImgOps").AddKey("PreventSystemFromSleeping", If(PreventSystemFromSleeping, 1, 0))
             settingsData("ImgOps").AddKey("HumanizeDates", If(HumanizeDates, 1, 0))
             settingsData("ImgOps").AddKey("LockUnlockedVolumes", If(LockUnlockedVolumes, 1, 0))
+            settingsData("ImgOps").AddKey("ShowQuickStart", If(ShowQuickStart, 1, 0))
             settingsData.Sections.AddSection("ScratchDir")
             settingsData("ScratchDir").AddKey("UseScratch", If(UseScratch, 1, 0))
             settingsData("ScratchDir").AddKey("AutoScratch", If(AutoScrDir, 1, 0))
@@ -4031,6 +4041,7 @@ Public Class MainForm
                 ImgOpKey.SetValue("PreventSystemFromSleeping", PreventSystemFromSleeping, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("HumanizeDates", HumanizeDates, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("LockUnlockedVolumes", LockUnlockedVolumes, RegistryValueKind.DWord)
+                ImgOpKey.SetValue("ShowQuickStart", ShowQuickStart, RegistryValueKind.DWord)
                 ImgOpKey.Close()
                 DynaLog.LogMessage("Configuring scratch directory settings...")
                 Dim ScrDirKey As RegistryKey = Key.CreateSubKey("ScratchDir")
@@ -4577,6 +4588,14 @@ Public Class MainForm
         LinkLabel20.Text = LocalizationService.ForSection("Main.Interface")("View.Image.Props.Link")
         LinkLabel19.Text = LocalizationService.ForSection("Main.Interface")("UnmountImage.Link")
         GroupBox4.Text = LocalizationService.ForSection("Main.Interface")("ImageOperations.Group")
+        Dim quickStartSection As SectionLocalizer = LocalizationService.ForSection("QuickStart")
+        groupQuickStart.Text = quickStartSection("Group.Label")
+        btnImportDTPreset.Text = quickStartSection("ImportDTPreset.Button")
+        btnImportNTLitePreset.Text = quickStartSection("ImportNTLitePreset.Button")
+        btnHideQuickStart.Text = quickStartSection("Hide.Button")
+        QuickStartToolStripMenuItem.Text = quickStartSection("Menu.Label")
+        ImportDTPresetTSMI.Text = quickStartSection("ImportDTPreset.Button")
+        ImportNTLitePresetTSMI.Text = quickStartSection("ImportNTLitePreset.Button")
         Button26.Text = LocalizationService.ForSection("Main.Interface")("MountImage.Button")
         Button27.Text = LocalizationService.ForSection("Main.Interface")("Commit.Changes.Button")
         Button28.Text = LocalizationService.ForSection("Main.Interface")("CommitImage.Button")
@@ -10333,6 +10352,33 @@ Public Class MainForm
 
     Private Sub ViewImageChangesToolStripMenuItem_EnabledChanged(sender As Object, e As EventArgs) Handles ViewImageChangesToolStripMenuItem.EnabledChanged
         ImageChangeViewerToolStripMenuItem.Enabled = ViewImageChangesToolStripMenuItem.Enabled
+    End Sub
+
+    Private Sub btnHideQuickStart_Click(sender As Object, e As EventArgs) Handles btnHideQuickStart.Click
+        SetQuickStartVisible(False)
+        ThemedMessageBox.Show(Me, LocalizationService.ForSection("QuickStart")("Hidden.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+    End Sub
+
+    ''' <summary>
+    ''' Shows or hides the Quick Start group of the home screen. The choice is saved with the other settings
+    ''' </summary>
+    Private Sub SetQuickStartVisible(Visible As Boolean)
+        ShowQuickStart = Visible
+        groupQuickStart.Visible = Visible
+    End Sub
+
+    Private Sub btnImportDTPreset_Click(sender As Object, e As EventArgs) Handles btnImportDTPreset.Click, ImportDTPresetTSMI.Click
+        DynaLog.LogMessage("Opening the dialog to import DISMTools presets...")
+        Using importDialog As New ImportDTPresetDialog()
+            importDialog.ShowDialog(Me)
+        End Using
+    End Sub
+
+    Private Sub btnImportNTLitePreset_Click(sender As Object, e As EventArgs) Handles btnImportNTLitePreset.Click, ImportNTLitePresetTSMI.Click
+        DynaLog.LogMessage("Opening the NTLite preset import dialog...")
+        Using importDialog As New ImportNTLitePresetDialog()
+            importDialog.ShowDialog(Me)
+        End Using
     End Sub
 
     Private Sub DISMToolsTourToolStripMenuItem_Click(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel28.LinkClicked, DISMToolsTourToolStripMenuItem.Click

@@ -57,6 +57,10 @@ Partial Class MainForm
         Me.ProjectPropertiesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ImagePropertiesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CommandsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.QuickStartToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ImportDTPresetTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ImportNTLitePresetTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CommandsMenuSeparator = New System.Windows.Forms.ToolStripSeparator()
         Me.ImageManagementToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.AppendImage = New System.Windows.Forms.ToolStripMenuItem()
         Me.ApplyFFU = New System.Windows.Forms.ToolStripMenuItem()
@@ -396,6 +400,10 @@ Partial Class MainForm
         Me.ProjectView = New DISMTools.ThemedPanel()
         Me.Panel11 = New DISMTools.ThemedPanel()
         Me.FlowLayoutPanel1 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.groupQuickStart = New DISMTools.ThemedGroupBox()
+        Me.btnHideQuickStart = New DISMTools.ThemedButton()
+        Me.btnImportNTLitePreset = New DISMTools.ThemedButton()
+        Me.btnImportDTPreset = New DISMTools.ThemedButton()
         Me.GroupBox4 = New DISMTools.ThemedGroupBox()
         Me.Button24 = New DISMTools.ThemedButton()
         Me.Button31 = New DISMTools.ThemedButton()
@@ -559,6 +567,7 @@ Partial Class MainForm
         Me.ProjectView.SuspendLayout()
         Me.Panel11.SuspendLayout()
         Me.FlowLayoutPanel1.SuspendLayout()
+        Me.groupQuickStart.SuspendLayout()
         Me.GroupBox4.SuspendLayout()
         Me.GroupBox5.SuspendLayout()
         Me.GroupBox6.SuspendLayout()
@@ -808,11 +817,35 @@ Partial Class MainForm
         '
         'CommandsToolStripMenuItem
         '
-        Me.CommandsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImageManagementToolStripMenuItem, Me.OSPackagesToolStripMenuItem, Me.ProvisioningPackagesToolStripMenuItem, Me.AppPackagesToolStripMenuItem, Me.AppPatchesToolStripMenuItem, Me.DefaultAppAssociationsToolStripMenuItem, Me.LanguagesAndRegionSettingsToolStripMenuItem, Me.CapabilitiesToolStripMenuItem, Me.WindowsEditionsToolStripMenuItem, Me.DriversToolStripMenuItem, Me.UnattendedAnswerFilesToolStripMenuItem, Me.WindowsPEServicingToolStripMenuItem, Me.OSUninstallToolStripMenuItem, Me.ReservedStorageToolStripMenuItem, Me.MicrosoftEdgeToolStripMenuItem})
+        Me.CommandsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.QuickStartToolStripMenuItem, Me.CommandsMenuSeparator, Me.ImageManagementToolStripMenuItem, Me.OSPackagesToolStripMenuItem, Me.ProvisioningPackagesToolStripMenuItem, Me.AppPackagesToolStripMenuItem, Me.AppPatchesToolStripMenuItem, Me.DefaultAppAssociationsToolStripMenuItem, Me.LanguagesAndRegionSettingsToolStripMenuItem, Me.CapabilitiesToolStripMenuItem, Me.WindowsEditionsToolStripMenuItem, Me.DriversToolStripMenuItem, Me.UnattendedAnswerFilesToolStripMenuItem, Me.WindowsPEServicingToolStripMenuItem, Me.OSUninstallToolStripMenuItem, Me.ReservedStorageToolStripMenuItem, Me.MicrosoftEdgeToolStripMenuItem})
         Me.CommandsToolStripMenuItem.Name = "CommandsToolStripMenuItem"
         Me.CommandsToolStripMenuItem.Size = New System.Drawing.Size(81, 20)
         Me.CommandsToolStripMenuItem.Text = "Com&mands"
         Me.CommandsToolStripMenuItem.Visible = False
+        '
+        'QuickStartToolStripMenuItem
+        '
+        Me.QuickStartToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImportDTPresetTSMI, Me.ImportNTLitePresetTSMI})
+        Me.QuickStartToolStripMenuItem.Name = "QuickStartToolStripMenuItem"
+        Me.QuickStartToolStripMenuItem.Size = New System.Drawing.Size(244, 22)
+        Me.QuickStartToolStripMenuItem.Text = "Quick Start"
+        '
+        'ImportDTPresetTSMI
+        '
+        Me.ImportDTPresetTSMI.Name = "ImportDTPresetTSMI"
+        Me.ImportDTPresetTSMI.Size = New System.Drawing.Size(213, 22)
+        Me.ImportDTPresetTSMI.Text = "Import DISMTools Preset..."
+        '
+        'ImportNTLitePresetTSMI
+        '
+        Me.ImportNTLitePresetTSMI.Name = "ImportNTLitePresetTSMI"
+        Me.ImportNTLitePresetTSMI.Size = New System.Drawing.Size(213, 22)
+        Me.ImportNTLitePresetTSMI.Text = "Import NTLite Preset..."
+        '
+        'CommandsMenuSeparator
+        '
+        Me.CommandsMenuSeparator.Name = "CommandsMenuSeparator"
+        Me.CommandsMenuSeparator.Size = New System.Drawing.Size(241, 6)
         '
         'ImageManagementToolStripMenuItem
         '
@@ -3300,6 +3333,7 @@ Partial Class MainForm
         '
         Me.FlowLayoutPanel1.AutoScroll = True
         Me.FlowLayoutPanel1.BackColor = System.Drawing.SystemColors.Control
+        Me.FlowLayoutPanel1.Controls.Add(Me.groupQuickStart)
         Me.FlowLayoutPanel1.Controls.Add(Me.GroupBox4)
         Me.FlowLayoutPanel1.Controls.Add(Me.GroupBox5)
         Me.FlowLayoutPanel1.Controls.Add(Me.GroupBox6)
@@ -3316,6 +3350,54 @@ Partial Class MainForm
         Me.FlowLayoutPanel1.Size = New System.Drawing.Size(708, 510)
         Me.FlowLayoutPanel1.TabIndex = 1
         '
+        'groupQuickStart
+        '
+        Me.groupQuickStart.Controls.Add(Me.btnHideQuickStart)
+        Me.groupQuickStart.Controls.Add(Me.btnImportNTLitePreset)
+        Me.groupQuickStart.Controls.Add(Me.btnImportDTPreset)
+        Me.groupQuickStart.Location = New System.Drawing.Point(11, 11)
+        Me.groupQuickStart.Name = "groupQuickStart"
+        Me.groupQuickStart.Size = New System.Drawing.Size(666, 92)
+        Me.groupQuickStart.TabIndex = 2
+        Me.groupQuickStart.TabStop = False
+        Me.groupQuickStart.Text = "Quick Start"
+        '
+        'btnHideQuickStart
+        '
+        Me.btnHideQuickStart.ForeColor = System.Drawing.Color.Black
+        Me.btnHideQuickStart.Image = Global.DISMTools.My.Resources.Resources.rocket_32px
+        Me.btnHideQuickStart.Location = New System.Drawing.Point(446, 20)
+        Me.btnHideQuickStart.Name = "btnHideQuickStart"
+        Me.btnHideQuickStart.Size = New System.Drawing.Size(214, 63)
+        Me.btnHideQuickStart.TabIndex = 1
+        Me.btnHideQuickStart.Text = "Hide Quick Start"
+        Me.btnHideQuickStart.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.btnHideQuickStart.UseVisualStyleBackColor = True
+        '
+        'btnImportNTLitePreset
+        '
+        Me.btnImportNTLitePreset.ForeColor = System.Drawing.Color.Black
+        Me.btnImportNTLitePreset.Image = Global.DISMTools.My.Resources.Resources.ntlite_preset_32px
+        Me.btnImportNTLitePreset.Location = New System.Drawing.Point(226, 20)
+        Me.btnImportNTLitePreset.Name = "btnImportNTLitePreset"
+        Me.btnImportNTLitePreset.Size = New System.Drawing.Size(214, 63)
+        Me.btnImportNTLitePreset.TabIndex = 1
+        Me.btnImportNTLitePreset.Text = "Import NTLite Preset..."
+        Me.btnImportNTLitePreset.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.btnImportNTLitePreset.UseVisualStyleBackColor = True
+        '
+        'btnImportDTPreset
+        '
+        Me.btnImportDTPreset.ForeColor = System.Drawing.Color.Black
+        Me.btnImportDTPreset.Image = Global.DISMTools.My.Resources.Resources.dt_preset_32px
+        Me.btnImportDTPreset.Location = New System.Drawing.Point(7, 20)
+        Me.btnImportDTPreset.Name = "btnImportDTPreset"
+        Me.btnImportDTPreset.Size = New System.Drawing.Size(213, 63)
+        Me.btnImportDTPreset.TabIndex = 1
+        Me.btnImportDTPreset.Text = "Import DISMTools Preset..."
+        Me.btnImportDTPreset.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText
+        Me.btnImportDTPreset.UseVisualStyleBackColor = True
+        '
         'GroupBox4
         '
         Me.GroupBox4.Controls.Add(Me.Button24)
@@ -3328,7 +3410,7 @@ Partial Class MainForm
         Me.GroupBox4.Controls.Add(Me.Button29)
         Me.GroupBox4.Controls.Add(Me.Button28)
         Me.GroupBox4.Controls.Add(Me.Button27)
-        Me.GroupBox4.Location = New System.Drawing.Point(11, 11)
+        Me.GroupBox4.Location = New System.Drawing.Point(11, 109)
         Me.GroupBox4.Name = "GroupBox4"
         Me.GroupBox4.Size = New System.Drawing.Size(666, 230)
         Me.GroupBox4.TabIndex = 0
@@ -3461,7 +3543,7 @@ Partial Class MainForm
         Me.GroupBox5.Controls.Add(Me.Button37)
         Me.GroupBox5.Controls.Add(Me.Button34)
         Me.GroupBox5.Controls.Add(Me.Button36)
-        Me.GroupBox5.Location = New System.Drawing.Point(11, 247)
+        Me.GroupBox5.Location = New System.Drawing.Point(11, 345)
         Me.GroupBox5.Name = "GroupBox5"
         Me.GroupBox5.Size = New System.Drawing.Size(666, 162)
         Me.GroupBox5.TabIndex = 0
@@ -3533,7 +3615,7 @@ Partial Class MainForm
         Me.GroupBox6.Controls.Add(Me.Button39)
         Me.GroupBox6.Controls.Add(Me.Button41)
         Me.GroupBox6.Controls.Add(Me.Button40)
-        Me.GroupBox6.Location = New System.Drawing.Point(11, 415)
+        Me.GroupBox6.Location = New System.Drawing.Point(11, 513)
         Me.GroupBox6.Name = "GroupBox6"
         Me.GroupBox6.Size = New System.Drawing.Size(666, 93)
         Me.GroupBox6.TabIndex = 0
@@ -3593,7 +3675,7 @@ Partial Class MainForm
         Me.GroupBox7.Controls.Add(Me.Button44)
         Me.GroupBox7.Controls.Add(Me.Button45)
         Me.GroupBox7.Controls.Add(Me.Button43)
-        Me.GroupBox7.Location = New System.Drawing.Point(11, 514)
+        Me.GroupBox7.Location = New System.Drawing.Point(11, 612)
         Me.GroupBox7.Name = "GroupBox7"
         Me.GroupBox7.Size = New System.Drawing.Size(666, 93)
         Me.GroupBox7.TabIndex = 0
@@ -3653,7 +3735,7 @@ Partial Class MainForm
         Me.GroupBox8.Controls.Add(Me.Button48)
         Me.GroupBox8.Controls.Add(Me.Button49)
         Me.GroupBox8.Controls.Add(Me.Button47)
-        Me.GroupBox8.Location = New System.Drawing.Point(11, 613)
+        Me.GroupBox8.Location = New System.Drawing.Point(11, 711)
         Me.GroupBox8.Name = "GroupBox8"
         Me.GroupBox8.Size = New System.Drawing.Size(666, 93)
         Me.GroupBox8.TabIndex = 0
@@ -3713,7 +3795,7 @@ Partial Class MainForm
         Me.GroupBox9.Controls.Add(Me.Button53)
         Me.GroupBox9.Controls.Add(Me.Button51)
         Me.GroupBox9.Controls.Add(Me.Button52)
-        Me.GroupBox9.Location = New System.Drawing.Point(11, 712)
+        Me.GroupBox9.Location = New System.Drawing.Point(11, 810)
         Me.GroupBox9.Name = "GroupBox9"
         Me.GroupBox9.Size = New System.Drawing.Size(666, 93)
         Me.GroupBox9.TabIndex = 0
@@ -3773,7 +3855,7 @@ Partial Class MainForm
         Me.GroupBox10.Controls.Add(Me.Button57)
         Me.GroupBox10.Controls.Add(Me.Button56)
         Me.GroupBox10.Controls.Add(Me.Button55)
-        Me.GroupBox10.Location = New System.Drawing.Point(11, 811)
+        Me.GroupBox10.Location = New System.Drawing.Point(11, 909)
         Me.GroupBox10.Name = "GroupBox10"
         Me.GroupBox10.Size = New System.Drawing.Size(666, 53)
         Me.GroupBox10.TabIndex = 0
@@ -3834,10 +3916,8 @@ Partial Class MainForm
         '
         'SpaceLabel
         '
-        Me.SpaceLabel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
-            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.SpaceLabel.AutoEllipsis = True
-        Me.SpaceLabel.Location = New System.Drawing.Point(11, 867)
+        Me.SpaceLabel.Location = New System.Drawing.Point(11, 965)
         Me.SpaceLabel.Name = "SpaceLabel"
         Me.SpaceLabel.Size = New System.Drawing.Size(675, 17)
         Me.SpaceLabel.TabIndex = 1
@@ -4889,6 +4969,7 @@ Partial Class MainForm
         Me.ProjectView.ResumeLayout(False)
         Me.Panel11.ResumeLayout(False)
         Me.FlowLayoutPanel1.ResumeLayout(False)
+        Me.groupQuickStart.ResumeLayout(False)
         Me.GroupBox4.ResumeLayout(False)
         Me.GroupBox5.ResumeLayout(False)
         Me.GroupBox6.ResumeLayout(False)
@@ -5099,6 +5180,10 @@ Partial Class MainForm
     Friend WithEvents ToolStripSeparator9 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents MicrosoftEdgeToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents AddEdge As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents QuickStartToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ImportDTPresetTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ImportNTLitePresetTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents CommandsMenuSeparator As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents AddEdgeBrowser As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents AddEdgeWebView As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ImageChangeViewerToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
@@ -5438,4 +5523,8 @@ Partial Class MainForm
     Friend WithEvents DrvPakCreator_TSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents StartSdsHelperTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ofdSdsWimChooser As System.Windows.Forms.OpenFileDialog
+    Friend WithEvents groupQuickStart As DISMTools.ThemedGroupBox
+    Friend WithEvents btnImportNTLitePreset As DISMTools.ThemedButton
+    Friend WithEvents btnImportDTPreset As DISMTools.ThemedButton
+    Friend WithEvents btnHideQuickStart As DISMTools.ThemedButton
 End Class

@@ -403,6 +403,18 @@
     <Compile Include="Panels\ChangeHistory\PresetExports\ChangePresetExportDestinationDialog.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportNTLitePresetDialog.Designer.vb">
+      <DependentUpon>ImportNTLitePresetDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportNTLitePresetDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportDTPresetDialog.Designer.vb">
+      <DependentUpon>ImportDTPresetDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportDTPresetDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="UserControls\ThemedControls\ThemedCheckedListBox.vb">
       <SubType>Component</SubType>
     </Compile>
@@ -484,6 +496,10 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MainForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.HomeLayout.vb">
+      <DependentUpon>MainForm.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MainForm.Designer.vb">
@@ -1288,9 +1304,11 @@
     <Compile Include="Utilities\ReportingUtilities\ChangeReportStatistics.vb" />
     <Compile Include="Utilities\ReportingUtilities\ChangeReverter.vb" />
     <Compile Include="Utilities\PresetUtilities\DismToolsPreset.vb" />
+    <Compile Include="Utilities\PresetUtilities\DismToolsPresetImporter.vb" />
     <Compile Include="Utilities\PresetUtilities\DismToolsPresetReader.vb" />
     <Compile Include="Utilities\PresetUtilities\DismToolsPresetWriter.vb" />
     <Compile Include="Utilities\PresetUtilities\NTLitePresetExporter.vb" />
+    <Compile Include="Utilities\PresetUtilities\NTLitePresetImporter.vb" />
     <Compile Include="Utilities\PresetUtilities\PresetTask.vb" />
     <Compile Include="Utilities\PresetUtilities\PresetTaskCollector.vb" />
     <Compile Include="Utilities\ReportingUtilities\ServiceChangeRecorder.vb" />
@@ -1589,6 +1607,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Panels\Img_Ops\Pkgs\RemPackage.resx">
       <DependentUpon>RemPackage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Panels\Img_Ops\Presets\ImportNTLitePresetDialog.resx">
+      <DependentUpon>ImportNTLitePresetDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Panels\Img_Ops\Presets\ImportDTPresetDialog.resx">
+      <DependentUpon>ImportDTPresetDialog.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Panels\Img_Ops\ProvisioningPkgs\AddProvisioningPkg.resx">
       <DependentUpon>AddProvisioningPkg.vb</DependentUpon>
@@ -2223,6 +2247,7 @@
     <None Include="Resources\append_img.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\rocket_32px.png" />
     <None Include="Resources\settings.png" />
   </ItemGroup>
   <ItemGroup>
@@ -2404,6 +2429,7 @@
     <None Include="Resources\diagrams\diagram_navigate_to_svc_dark.png" />
     <None Include="Resources\computers_on_network.png" />
     <None Include="Resources\dt_preset.png" />
+    <None Include="Resources\dt_preset_32px.png" />
     <Content Include="Resources\glyphs\scripts_addfirstscript_dark.png" />
     <Content Include="Resources\glyphs\scripts_addfirstscript_light.png" />
     <None Include="Resources\service_pic_32px.png" />
@@ -2422,6 +2448,7 @@
     <None Include="Resources\report_target_excel_dark.png" />
     <None Include="Resources\report_target_excel_light.png" />
     <None Include="Resources\ntlite_preset.png" />
+    <None Include="Resources\ntlite_preset_32px.png" />
     <Content Include="Tools\sdstools\ipxetool\vistruct\src\config\local\console.h" />
     <Content Include="Tools\sdstools\ipxetool\vistruct\src\config\local\general.h" />
     <Content Include="Tools\sdstools\ipxe\contrib\coverity\model.c" />

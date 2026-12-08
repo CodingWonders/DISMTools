@@ -361,6 +361,15 @@ Two details make these exports possible, and new code that adds AppX packages or
 
 To export a new operation, add what it packs to `DismToolsPresetWriter.AddTask`, its NTLite equivalent (or nothing) to `NTLitePresetExporter.AddTask`, and the list options to narrow in `PresetTaskCollector.NarrowOptions`.
 
+#### Importing presets
+
+The Quick Start group of the main window opens the import dialogs in `Panels\Img_Ops\Presets`. Both list what the preset holds, with a checkbox and a status for each task or entry, and apply the checked ones to the mounted image of the project as ordinary steps in the progress panel. When no image is mounted, they can mount an image file first. The logic lives apart from the dialogs, in `Utilities\PresetUtilities`:
+
+- `DismToolsPresetImporter` plans each task of a `.dtpreset` (`Plan`), extracts the preset and the driver packs the checked tasks use (`Extract`), and rebuilds the recorded options as typed step options. Files that are missing skip the item, or run the task without them, and the dialog lists them before anything runs.
+- `NTLitePresetImporter` turns an NTLite preset into entries (`Load`), matches the apps to remove with the AppX packages provisioned in the image (`MatchAppxRemovals`), and builds the steps (`BuildSteps`). It reads the manifests of AppX packages to add framework packages as dependencies of the apps that need them.
+
+Like the change reverter, both supply every option key of each operation, because the progress panel fills the keys a step leaves out from its own fields. To import a new operation, add how its options are rebuilt to `DismToolsPresetImporter`, and, when NTLite presets have an equivalent, to `NTLitePresetImporter`.
+
 
 ## Cancellation
 

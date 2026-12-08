@@ -486,23 +486,19 @@ Public Class Options
         MainForm.DoNotAskOnNonComplete = CheckBox27.Checked
 
         MainForm.PEHelper_MaxConcurrentISO = NumericUpDown2.Value
+
+        MainForm.ShowQuickStart = CheckBox28.Checked
     End Sub
 
     Private Sub GiveErrorExplanation(ErrorCode As Integer)
         DynaLog.LogMessage("Error Code: " & ErrorCode)
         Select Case ErrorCode
-            Case 1
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Dismexecutable.Path.Message"), MsgBoxStyle.Critical, "DISMTools")
-            Case 2
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("DISM.Executable.Message"), MsgBoxStyle.Critical, "DISMTools")
-            Case 3
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Log.File.Label"), MsgBoxStyle.Critical, "DISMTools")
-            Case 4
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Create.Message"), MsgBoxStyle.Critical, "DISMTools")
-            Case 5
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("ScratchDir.Message"), MsgBoxStyle.Critical, "DISMTools")
-            Case 6
-                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Scratch.Message"), MsgBoxStyle.Critical, "DISMTools")
+            Case 1 : ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Dismexecutable.Path.Message"), MsgBoxStyle.Critical, "DISMTools")
+            Case 2 : ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("DISM.Executable.Message"), MsgBoxStyle.Critical, "DISMTools")
+            Case 3 : ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Log.File.Label"), MsgBoxStyle.Critical, "DISMTools")
+            Case 4 : ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Create.Message"), MsgBoxStyle.Critical, "DISMTools")
+            Case 5 : ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("ScratchDir.Message"), MsgBoxStyle.Critical, "DISMTools")
+            Case 6 : ThemedMessageBox.MsgBox(LocalizationService.ForSection("Options.Messages")("Tried.Scratch.Message"), MsgBoxStyle.Critical, "DISMTools")
         End Select
     End Sub
 
@@ -826,24 +822,26 @@ Public Class Options
         Button8.Text = DesignerOptions("Determine.Button")
         CheckBox25.Text = DesignerOptions("Lock.BitLocker.Volumes.CheckBox")
         CheckBox27.Text = LocalizationService.ForSection("Options")("Dont.Ask.Save.CheckBox")
+            CheckBox26.Text = DesignerOptions("Warn.Metered.CheckBox")
+            CheckBox28.Text = DesignerOptions("Show.QuickStart.CheckBox")
 
-        SaveLocations(0) = LocalizationService.ForSection("Options")("SettingsFile.Item")
-        SaveLocations(1) = LocalizationService.ForSection("Options")("Registry.Item")
-        ColorModes(0) = LocalizationService.ForSection("Options")("System.Setting.Item")
-        ColorModes(1) = LocalizationService.ForSection("Options")("LightMode.Item")
-        ColorModes(2) = LocalizationService.ForSection("Options")("DarkMode.Item")
-        LogViews(0) = LocalizationService.ForSection("Options")("List.Item")
-        LogViews(1) = LocalizationService.ForSection("Options")("Table.Item")
-        NotFreqs(0) = LocalizationService.ForSection("Options")("Every.Time.Project.Item")
-        NotFreqs(1) = LocalizationService.ForSection("Options")("Freqs1.Item")
-        ComboBox1.Items.AddRange(SaveLocations)
-        ComboBox2.Items.AddRange(ColorModes)
-        PopulateLanguageComboBox(ComboBox3, selectedLanguageCode)
-        ComboBox5.Items.AddRange(LogViews)
-        ComboBox6.Items.AddRange(NotFreqs)
-        ComboBox7.Items.AddRange(SearchEngineHelper.GetAllSearchEngines().Select(Function(engine) engine.Name).ToArray())
-        DynaLog.LogMessage("Checking if portable marker exists...")
-        If File.Exists(Application.StartupPath & "\portable") Then ComboBox1.Items.RemoveAt(1)
+            SaveLocations(0) = LocalizationService.ForSection("Options")("SettingsFile.Item")
+            SaveLocations(1) = LocalizationService.ForSection("Options")("Registry.Item")
+            ColorModes(0) = LocalizationService.ForSection("Options")("System.Setting.Item")
+            ColorModes(1) = LocalizationService.ForSection("Options")("LightMode.Item")
+            ColorModes(2) = LocalizationService.ForSection("Options")("DarkMode.Item")
+            LogViews(0) = LocalizationService.ForSection("Options")("List.Item")
+            LogViews(1) = LocalizationService.ForSection("Options")("Table.Item")
+            NotFreqs(0) = LocalizationService.ForSection("Options")("Every.Time.Project.Item")
+            NotFreqs(1) = LocalizationService.ForSection("Options")("Freqs1.Item")
+            ComboBox1.Items.AddRange(SaveLocations)
+            ComboBox2.Items.AddRange(ColorModes)
+            PopulateLanguageComboBox(ComboBox3, selectedLanguageCode)
+            ComboBox5.Items.AddRange(LogViews)
+            ComboBox6.Items.AddRange(NotFreqs)
+            ComboBox7.Items.AddRange(SearchEngineHelper.GetAllSearchEngines().Select(Function(engine) engine.Name).ToArray())
+            DynaLog.LogMessage("Checking if portable marker exists...")
+            If File.Exists(Application.StartupPath & "\portable") Then ComboBox1.Items.RemoveAt(1)
             RestoreComboBoxIndex(ComboBox1, selectedSaveLocation)
             RestoreComboBoxIndex(ComboBox2, selectedColorMode)
             PopulateLanguageComboBox(ComboBox3, selectedLanguageCode)
@@ -958,9 +956,9 @@ Public Class Options
         ImageTaskHeader1.HideWindowTitle(handle)
 
         If NetworkCostHelper.IsNetworkConnectionMetered() Then
-            Label36.Text = "Currently, your network is metered."
+            Label36.Text = LocalizationService.ForSection("Options")("Network.Metered.Label")
         Else
-            Label36.Text = "Currently, your network is not metered."
+            Label36.Text = LocalizationService.ForSection("Options")("Network.NotMetered.Label")
         End If
     End Sub
 
@@ -1030,6 +1028,8 @@ Public Class Options
         CheckBox27.Checked = MainForm.DoNotAskOnNonComplete
 
         NumericUpDown2.Value = MainForm.PEHelper_MaxConcurrentISO
+
+        CheckBox28.Checked = MainForm.ShowQuickStart
     End Sub
 
     Private Sub ComboBox3_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox3.SelectedIndexChanged

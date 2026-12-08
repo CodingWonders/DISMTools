@@ -155,13 +155,6 @@ Partial Class Options
         Me.PictureBox20 = New DISMTools.ThemedPictureBox()
         Me.Label34 = New DISMTools.ThemedLabel()
         Me.ValueContainer = New DISMTools.ThemedPanel()
-        Me.Options_Program = New DISMTools.ThemedPanel()
-        Me.FlowLayoutPanel2 = New DISMTools.ThemedFlowLayoutPanel()
-        Me.Panel14 = New DISMTools.ThemedPanel()
-        Me.Panel15 = New DISMTools.ThemedPanel()
-        Me.Panel13 = New DISMTools.ThemedPanel()
-        Me.Label36 = New DISMTools.ThemedLabel()
-        Me.CheckBox26 = New DISMTools.ThemedCheckBox()
         Me.Options_ImgOps = New DISMTools.ThemedPanel()
         Me.FlowLayoutPanel5 = New DISMTools.ThemedFlowLayoutPanel()
         Me.Panel6 = New DISMTools.ThemedPanel()
@@ -185,6 +178,7 @@ Partial Class Options
         Me.CheckBox1 = New DISMTools.ThemedCheckBox()
         Me.CheckBox8 = New DISMTools.ThemedCheckBox()
         Me.Panel7 = New DISMTools.ThemedPanel()
+        Me.CheckBox27 = New DISMTools.ThemedCheckBox()
         Me.Label9 = New DISMTools.ThemedLabel()
         Me.Panel21 = New DISMTools.ThemedPanel()
         Me.LinkLabel5 = New DISMTools.ThemedLinkLabel()
@@ -194,6 +188,13 @@ Partial Class Options
         Me.Label69 = New DISMTools.ThemedLabel()
         Me.Label67 = New DISMTools.ThemedLabel()
         Me.Label68 = New DISMTools.ThemedLabel()
+        Me.Options_Program = New DISMTools.ThemedPanel()
+        Me.FlowLayoutPanel2 = New DISMTools.ThemedFlowLayoutPanel()
+        Me.Panel14 = New DISMTools.ThemedPanel()
+        Me.Panel15 = New DISMTools.ThemedPanel()
+        Me.Panel13 = New DISMTools.ThemedPanel()
+        Me.Label36 = New DISMTools.ThemedLabel()
+        Me.CheckBox26 = New DISMTools.ThemedCheckBox()
         Me.Options_FileAssocs = New DISMTools.ThemedPanel()
         Me.FlowLayoutPanel10 = New DISMTools.ThemedFlowLayoutPanel()
         Me.Options_Shutdown = New DISMTools.ThemedPanel()
@@ -267,7 +268,7 @@ Partial Class Options
         Me.Panel12 = New DISMTools.ThemedPanel()
         Me.EditorOFD = New System.Windows.Forms.OpenFileDialog()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
-        Me.CheckBox27 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox28 = New DISMTools.ThemedCheckBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel3.SuspendLayout()
         CType(Me.PictureBox8, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -312,11 +313,6 @@ Partial Class Options
         Me.ShutdownSectionBtn.SuspendLayout()
         CType(Me.PictureBox20, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.ValueContainer.SuspendLayout()
-        Me.Options_Program.SuspendLayout()
-        Me.FlowLayoutPanel2.SuspendLayout()
-        Me.Panel14.SuspendLayout()
-        Me.Panel15.SuspendLayout()
-        Me.Panel13.SuspendLayout()
         Me.Options_ImgOps.SuspendLayout()
         Me.FlowLayoutPanel5.SuspendLayout()
         Me.Panel6.SuspendLayout()
@@ -324,6 +320,11 @@ Partial Class Options
         Me.TableLayoutPanel3.SuspendLayout()
         Me.Panel7.SuspendLayout()
         Me.Panel21.SuspendLayout()
+        Me.Options_Program.SuspendLayout()
+        Me.FlowLayoutPanel2.SuspendLayout()
+        Me.Panel14.SuspendLayout()
+        Me.Panel15.SuspendLayout()
+        Me.Panel13.SuspendLayout()
         Me.Options_FileAssocs.SuspendLayout()
         Me.FlowLayoutPanel10.SuspendLayout()
         Me.Options_Shutdown.SuspendLayout()
@@ -587,7 +588,6 @@ Partial Class Options
         Me.ComboBox6.Name = "ComboBox6"
         Me.ComboBox6.Size = New System.Drawing.Size(640, 23)
         Me.ComboBox6.TabIndex = 4
-        Me.ComboBox6.Text = "Every time a project has been loaded successfully"
         '
         'Label28
         '
@@ -652,7 +652,6 @@ Partial Class Options
         Me.ComboBox5.Name = "ComboBox5"
         Me.ComboBox5.Size = New System.Drawing.Size(133, 23)
         Me.ComboBox5.TabIndex = 3
-        Me.ComboBox5.Text = "list"
         '
         'Label26
         '
@@ -1217,7 +1216,6 @@ Partial Class Options
         Me.ComboBox4.Name = "ComboBox4"
         Me.ComboBox4.Size = New System.Drawing.Size(430, 23)
         Me.ComboBox4.TabIndex = 3
-        Me.ComboBox4.Text = "Consolas"
         '
         'CheckBox9
         '
@@ -1240,7 +1238,6 @@ Partial Class Options
         Me.ComboBox3.Name = "ComboBox3"
         Me.ComboBox3.Size = New System.Drawing.Size(592, 23)
         Me.ComboBox3.TabIndex = 3
-        Me.ComboBox3.Text = "English"
         '
         'ComboBox2
         '
@@ -1253,7 +1250,6 @@ Partial Class Options
         Me.ComboBox2.Name = "ComboBox2"
         Me.ComboBox2.Size = New System.Drawing.Size(592, 23)
         Me.ComboBox2.TabIndex = 3
-        Me.ComboBox2.Text = "Use system setting"
         '
         'Label8
         '
@@ -1284,7 +1280,6 @@ Partial Class Options
         Me.ComboBox1.Name = "ComboBox1"
         Me.ComboBox1.Size = New System.Drawing.Size(556, 23)
         Me.ComboBox1.TabIndex = 5
-        Me.ComboBox1.Text = "Settings file"
         '
         'LinkLabel1
         '
@@ -1757,86 +1752,6 @@ Partial Class Options
         Me.ValueContainer.Size = New System.Drawing.Size(748, 465)
         Me.ValueContainer.TabIndex = 4
         '
-        'Options_Program
-        '
-        Me.Options_Program.Controls.Add(Me.FlowLayoutPanel2)
-        Me.Options_Program.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Options_Program.Location = New System.Drawing.Point(0, 0)
-        Me.Options_Program.Name = "Options_Program"
-        Me.Options_Program.Size = New System.Drawing.Size(748, 465)
-        Me.Options_Program.TabIndex = 0
-        Me.Options_Program.Visible = False
-        '
-        'FlowLayoutPanel2
-        '
-        Me.FlowLayoutPanel2.AutoScroll = True
-        Me.FlowLayoutPanel2.Controls.Add(Me.Panel14)
-        Me.FlowLayoutPanel2.Controls.Add(Me.Panel15)
-        Me.FlowLayoutPanel2.Controls.Add(Me.Panel13)
-        Me.FlowLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.FlowLayoutPanel2.Location = New System.Drawing.Point(0, 0)
-        Me.FlowLayoutPanel2.Name = "FlowLayoutPanel2"
-        Me.FlowLayoutPanel2.Size = New System.Drawing.Size(748, 465)
-        Me.FlowLayoutPanel2.TabIndex = 0
-        '
-        'Panel14
-        '
-        Me.Panel14.Controls.Add(Me.Label2)
-        Me.Panel14.Controls.Add(Me.Label3)
-        Me.Panel14.Controls.Add(Me.Label4)
-        Me.Panel14.Controls.Add(Me.LinkLabel1)
-        Me.Panel14.Controls.Add(Me.TextBox1)
-        Me.Panel14.Controls.Add(Me.PictureBox2)
-        Me.Panel14.Controls.Add(Me.Button1)
-        Me.Panel14.Controls.Add(Me.Button2)
-        Me.Panel14.Location = New System.Drawing.Point(0, 0)
-        Me.Panel14.Margin = New System.Windows.Forms.Padding(0)
-        Me.Panel14.Name = "Panel14"
-        Me.Panel14.Size = New System.Drawing.Size(748, 138)
-        Me.Panel14.TabIndex = 0
-        '
-        'Panel15
-        '
-        Me.Panel15.Controls.Add(Me.Label5)
-        Me.Panel15.Controls.Add(Me.ComboBox1)
-        Me.Panel15.Location = New System.Drawing.Point(0, 138)
-        Me.Panel15.Margin = New System.Windows.Forms.Padding(0)
-        Me.Panel15.Name = "Panel15"
-        Me.Panel15.Size = New System.Drawing.Size(748, 54)
-        Me.Panel15.TabIndex = 1
-        '
-        'Panel13
-        '
-        Me.Panel13.Controls.Add(Me.Label36)
-        Me.Panel13.Controls.Add(Me.CheckBox26)
-        Me.Panel13.Location = New System.Drawing.Point(0, 192)
-        Me.Panel13.Margin = New System.Windows.Forms.Padding(0)
-        Me.Panel13.Name = "Panel13"
-        Me.Panel13.Size = New System.Drawing.Size(748, 96)
-        Me.Panel13.TabIndex = 2
-        '
-        'Label36
-        '
-        Me.Label36.AutoSize = True
-        Me.Label36.Location = New System.Drawing.Point(16, 52)
-        Me.Label36.Name = "Label36"
-        Me.Label36.Size = New System.Drawing.Size(111, 15)
-        Me.Label36.TabIndex = 1
-        Me.Label36.Text = "Network cost status"
-        '
-        'CheckBox26
-        '
-        Me.CheckBox26.AutoSize = True
-        Me.CheckBox26.Checked = True
-        Me.CheckBox26.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.CheckBox26.Location = New System.Drawing.Point(20, 20)
-        Me.CheckBox26.Name = "CheckBox26"
-        Me.CheckBox26.Size = New System.Drawing.Size(573, 19)
-        Me.CheckBox26.TabIndex = 0
-        Me.CheckBox26.Text = "When initiating a network transfer on a metered network connection, warn me about" & _
-    " additional charges"
-        Me.CheckBox26.UseVisualStyleBackColor = True
-        '
         'Options_ImgOps
         '
         Me.Options_ImgOps.Controls.Add(Me.FlowLayoutPanel5)
@@ -1877,13 +1792,14 @@ Partial Class Options
         Me.Panel6.Controls.Add(Me.CheckBox23)
         Me.Panel6.Controls.Add(Me.CheckBox3)
         Me.Panel6.Controls.Add(Me.Label18)
+        Me.Panel6.Controls.Add(Me.CheckBox28)
         Me.Panel6.Controls.Add(Me.CheckBox25)
         Me.Panel6.Controls.Add(Me.CheckBox1)
         Me.Panel6.Controls.Add(Me.CheckBox8)
         Me.Panel6.Location = New System.Drawing.Point(0, 0)
         Me.Panel6.Margin = New System.Windows.Forms.Padding(0)
         Me.Panel6.Name = "Panel6"
-        Me.Panel6.Size = New System.Drawing.Size(728, 640)
+        Me.Panel6.Size = New System.Drawing.Size(728, 680)
         Me.Panel6.TabIndex = 0
         '
         'Button8
@@ -2090,11 +2006,21 @@ Partial Class Options
         Me.Panel7.Controls.Add(Me.CheckBox14)
         Me.Panel7.Controls.Add(Me.Label48)
         Me.Panel7.Controls.Add(Me.TableLayoutPanel2)
-        Me.Panel7.Location = New System.Drawing.Point(0, 640)
+        Me.Panel7.Location = New System.Drawing.Point(0, 680)
         Me.Panel7.Margin = New System.Windows.Forms.Padding(0)
         Me.Panel7.Name = "Panel7"
         Me.Panel7.Size = New System.Drawing.Size(728, 192)
         Me.Panel7.TabIndex = 1
+        '
+        'CheckBox27
+        '
+        Me.CheckBox27.AutoSize = True
+        Me.CheckBox27.Location = New System.Drawing.Point(41, 159)
+        Me.CheckBox27.Name = "CheckBox27"
+        Me.CheckBox27.Size = New System.Drawing.Size(464, 19)
+        Me.CheckBox27.TabIndex = 4
+        Me.CheckBox27.Text = "For elements I haven't checked above, do not ask me to save complete information"
+        Me.CheckBox27.UseVisualStyleBackColor = True
         '
         'Label9
         '
@@ -2115,7 +2041,7 @@ Partial Class Options
         Me.Panel21.Controls.Add(Me.Label69)
         Me.Panel21.Controls.Add(Me.Label67)
         Me.Panel21.Controls.Add(Me.Label68)
-        Me.Panel21.Location = New System.Drawing.Point(0, 832)
+        Me.Panel21.Location = New System.Drawing.Point(0, 872)
         Me.Panel21.Margin = New System.Windows.Forms.Padding(0)
         Me.Panel21.Name = "Panel21"
         Me.Panel21.Size = New System.Drawing.Size(728, 256)
@@ -2189,6 +2115,86 @@ Partial Class Options
         Me.Label68.TabIndex = 0
         Me.Label68.Text = "If you want to learn more about an item online, you can leverage Web search. Choo" & _
     "se the settings the program should consider for web searches:"
+        '
+        'Options_Program
+        '
+        Me.Options_Program.Controls.Add(Me.FlowLayoutPanel2)
+        Me.Options_Program.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Options_Program.Location = New System.Drawing.Point(0, 0)
+        Me.Options_Program.Name = "Options_Program"
+        Me.Options_Program.Size = New System.Drawing.Size(748, 465)
+        Me.Options_Program.TabIndex = 0
+        Me.Options_Program.Visible = False
+        '
+        'FlowLayoutPanel2
+        '
+        Me.FlowLayoutPanel2.AutoScroll = True
+        Me.FlowLayoutPanel2.Controls.Add(Me.Panel14)
+        Me.FlowLayoutPanel2.Controls.Add(Me.Panel15)
+        Me.FlowLayoutPanel2.Controls.Add(Me.Panel13)
+        Me.FlowLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.FlowLayoutPanel2.Location = New System.Drawing.Point(0, 0)
+        Me.FlowLayoutPanel2.Name = "FlowLayoutPanel2"
+        Me.FlowLayoutPanel2.Size = New System.Drawing.Size(748, 465)
+        Me.FlowLayoutPanel2.TabIndex = 0
+        '
+        'Panel14
+        '
+        Me.Panel14.Controls.Add(Me.Label2)
+        Me.Panel14.Controls.Add(Me.Label3)
+        Me.Panel14.Controls.Add(Me.Label4)
+        Me.Panel14.Controls.Add(Me.LinkLabel1)
+        Me.Panel14.Controls.Add(Me.TextBox1)
+        Me.Panel14.Controls.Add(Me.PictureBox2)
+        Me.Panel14.Controls.Add(Me.Button1)
+        Me.Panel14.Controls.Add(Me.Button2)
+        Me.Panel14.Location = New System.Drawing.Point(0, 0)
+        Me.Panel14.Margin = New System.Windows.Forms.Padding(0)
+        Me.Panel14.Name = "Panel14"
+        Me.Panel14.Size = New System.Drawing.Size(748, 138)
+        Me.Panel14.TabIndex = 0
+        '
+        'Panel15
+        '
+        Me.Panel15.Controls.Add(Me.Label5)
+        Me.Panel15.Controls.Add(Me.ComboBox1)
+        Me.Panel15.Location = New System.Drawing.Point(0, 138)
+        Me.Panel15.Margin = New System.Windows.Forms.Padding(0)
+        Me.Panel15.Name = "Panel15"
+        Me.Panel15.Size = New System.Drawing.Size(748, 54)
+        Me.Panel15.TabIndex = 1
+        '
+        'Panel13
+        '
+        Me.Panel13.Controls.Add(Me.Label36)
+        Me.Panel13.Controls.Add(Me.CheckBox26)
+        Me.Panel13.Location = New System.Drawing.Point(0, 192)
+        Me.Panel13.Margin = New System.Windows.Forms.Padding(0)
+        Me.Panel13.Name = "Panel13"
+        Me.Panel13.Size = New System.Drawing.Size(748, 96)
+        Me.Panel13.TabIndex = 2
+        '
+        'Label36
+        '
+        Me.Label36.AutoSize = True
+        Me.Label36.Location = New System.Drawing.Point(16, 52)
+        Me.Label36.Name = "Label36"
+        Me.Label36.Size = New System.Drawing.Size(111, 15)
+        Me.Label36.TabIndex = 1
+        Me.Label36.Text = "Network cost status"
+        '
+        'CheckBox26
+        '
+        Me.CheckBox26.AutoSize = True
+        Me.CheckBox26.Checked = True
+        Me.CheckBox26.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.CheckBox26.Location = New System.Drawing.Point(20, 20)
+        Me.CheckBox26.Name = "CheckBox26"
+        Me.CheckBox26.Size = New System.Drawing.Size(573, 19)
+        Me.CheckBox26.TabIndex = 0
+        Me.CheckBox26.Text = "When initiating a network transfer on a metered network connection, warn me about" & _
+    " additional charges"
+        Me.CheckBox26.UseVisualStyleBackColor = True
         '
         'Options_FileAssocs
         '
@@ -3020,15 +3026,15 @@ Partial Class Options
         Me.ImageTaskHeader1.Size = New System.Drawing.Size(1008, 48)
         Me.ImageTaskHeader1.TabIndex = 6
         '
-        'CheckBox27
+        'CheckBox28
         '
-        Me.CheckBox27.AutoSize = True
-        Me.CheckBox27.Location = New System.Drawing.Point(41, 159)
-        Me.CheckBox27.Name = "CheckBox27"
-        Me.CheckBox27.Size = New System.Drawing.Size(464, 19)
-        Me.CheckBox27.TabIndex = 4
-        Me.CheckBox27.Text = "For elements I haven't checked above, do not ask me to save complete information"
-        Me.CheckBox27.UseVisualStyleBackColor = True
+        Me.CheckBox28.AutoSize = True
+        Me.CheckBox28.Location = New System.Drawing.Point(21, 630)
+        Me.CheckBox28.Name = "CheckBox28"
+        Me.CheckBox28.Size = New System.Drawing.Size(275, 19)
+        Me.CheckBox28.TabIndex = 13
+        Me.CheckBox28.Text = "Show Quick Start task group in the project view"
+        Me.CheckBox28.UseVisualStyleBackColor = True
         '
         'Options
         '
@@ -3107,13 +3113,6 @@ Partial Class Options
         Me.ShutdownSectionBtn.PerformLayout()
         CType(Me.PictureBox20, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ValueContainer.ResumeLayout(False)
-        Me.Options_Program.ResumeLayout(False)
-        Me.FlowLayoutPanel2.ResumeLayout(False)
-        Me.Panel14.ResumeLayout(False)
-        Me.Panel14.PerformLayout()
-        Me.Panel15.ResumeLayout(False)
-        Me.Panel13.ResumeLayout(False)
-        Me.Panel13.PerformLayout()
         Me.Options_ImgOps.ResumeLayout(False)
         Me.FlowLayoutPanel5.ResumeLayout(False)
         Me.Panel6.ResumeLayout(False)
@@ -3125,6 +3124,13 @@ Partial Class Options
         Me.Panel7.PerformLayout()
         Me.Panel21.ResumeLayout(False)
         Me.Panel21.PerformLayout()
+        Me.Options_Program.ResumeLayout(False)
+        Me.FlowLayoutPanel2.ResumeLayout(False)
+        Me.Panel14.ResumeLayout(False)
+        Me.Panel14.PerformLayout()
+        Me.Panel15.ResumeLayout(False)
+        Me.Panel13.ResumeLayout(False)
+        Me.Panel13.PerformLayout()
         Me.Options_FileAssocs.ResumeLayout(False)
         Me.FlowLayoutPanel10.ResumeLayout(False)
         Me.Options_Shutdown.ResumeLayout(False)
@@ -3425,5 +3431,6 @@ Partial Class Options
     Friend WithEvents Label36 As DISMTools.ThemedLabel
     Friend WithEvents CheckBox26 As DISMTools.ThemedCheckBox
     Friend WithEvents CheckBox27 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox28 As DISMTools.ThemedCheckBox
 
 End Class

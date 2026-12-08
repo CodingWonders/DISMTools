@@ -165,6 +165,7 @@ Public Class ThemedListView
             If m.Msg = ThemedNativeHelper.WM_NOTIFY AndAlso HandleHeaderCustomDraw(m) Then Exit Sub
             If m.Msg = ThemedNativeHelper.WM_REFLECT + ThemedNativeHelper.WM_NOTIFY Then
                 MyBase.WndProc(m)
+                If HandleGroupHeaderDraw(m) Then Exit Sub
                 If Not Enabled AndAlso ThemedControlHelper.HasTheme(Me) Then HandleDisabledBackground(m)
                 HandleAccentSelection(m)
                 HandleTrailingAreaPaint(m)
@@ -418,6 +419,90 @@ Public Class ThemedListView
                 Return True
         End Select
         Return False
+    End Function
+
+#End Region
+
+#Region "Group headers"
+
+    ''' <summary>
+    ''' The custom draw information of a list view (NMLVCUSTOMDRAW), up to the fields group headers use
+    ''' </summary>
+    <Runtime.InteropServices.StructLayout(Runtime.InteropServices.LayoutKind.Sequential)>
+    Private Structure NMLVCUSTOMDRAW
+        Public nmcd As ThemedNativeHelper.NMCUSTOMDRAW
+        Public clrText As Integer
+        Public clrTextBk As Integer
+        Public iSubItem As Integer
+        Public dwItemType As Integer
+        Public clrFace As Integer
+        Public iIconEffect As Integer
+        Public iIconPhase As Integer
+        Public iPartId As Integer
+        Public iStateId As Integer
+        Public rcText As ThemedNativeHelper.RECT
+        Public uAlign As Integer
+    End Structure
+
+    ''' <summary>
+    ''' The custom draw notification is about a group header (dwItemType)
+    ''' </summary>
+    Private Const LVCDI_GROUP As Integer = 1
+
+    ''' <summary>
+    ''' The internal ID of a group, which the list view uses to identify it in notifications
+    ''' </summary>
+    Private Shared ReadOnly GroupIdProperty As Reflection.PropertyInfo = GetType(ListViewGroup).GetProperty("ID", Reflection.BindingFlags.NonPublic Or Reflection.BindingFlags.Instance)
+
+    ''' <summary>
+    ''' Draws group headers with the theme colors, like group boxes: the header in the theme's foreground color, followed
+    ''' by a line in the border color. Windows draws them in its own blue otherwise, which ignores the theme
+    ''' </summary>
+    ''' <returns>Whether the notification was about a group header and was handled</returns>
+    Private Function HandleGroupHeaderDraw(ByRef m As Message) As Boolean
+        If OwnerDraw OrElse m.LParam = IntPtr.Zero OrElse Groups.Count = 0 OrElse Not ShowGroups Then Return False
+        If Not ThemedControlHelper.HasTheme(Me) OrElse GroupIdProperty Is Nothing Then Return False
+        Dim header As ThemedNativeHelper.NMHDR = ThemedNativeHelper.ReadNotifyHeader(m.LParam)
+        If header.hwndFrom <> Handle OrElse header.code <> ThemedNativeHelper.NM_CUSTOMDRAW Then Return False
+        Dim draw As NMLVCUSTOMDRAW = CType(Runtime.InteropServices.Marshal.PtrToStructure(m.LParam, GetType(NMLVCUSTOMDRAW)), NMLVCUSTOMDRAW)
+        If draw.dwItemType <> LVCDI_GROUP OrElse draw.nmcd.dwDrawStage <> ThemedNativeHelper.CDDS_PREPAINT Then Return False
+
+        Dim groupId As Integer = draw.nmcd.dwItemSpec.ToInt32()
+        Dim group As ListViewGroup = Groups.Cast(Of ListViewGroup)().FirstOrDefault(Function(candidate) CInt(GroupIdProperty.GetValue(candidate, Nothing)) = groupId)
+        If group Is Nothing Then Return False
+
+        Try
+            Dim bounds As Rectangle = draw.rcText.ToRectangle()
+            If bounds.Width <= 0 OrElse bounds.Height <= 0 Then Return False
+            Dim background As Color = ThemedButtonPainter.EffectiveBackColor(Me)
+            Dim textColor As Color = If(Enabled, ThemedControlHelper.ThemeForeColor(), ThemedControlHelper.DisabledForeColor())
+            Dim lineColor As Color = ThemedControlHelper.ControlBorder()
+            If Not Enabled Then lineColor = ThemedControlHelper.BlendColors(lineColor, background, 0.4)
+            Dim padding As Integer = Math.Max(4, Font.Height \ 3)
+            Dim flags As TextFormatFlags = TextFormatFlags.Left Or TextFormatFlags.VerticalCenter Or TextFormatFlags.SingleLine Or
+                                           TextFormatFlags.NoPrefix Or TextFormatFlags.EndEllipsis
+            Using g As Graphics = Graphics.FromHdc(draw.nmcd.hdc)
+                Using brush As New SolidBrush(background)
+                    g.FillRectangle(brush, bounds)
+                End Using
+                Dim textBounds As New Rectangle(bounds.Left + padding, bounds.Top, Math.Max(0, bounds.Width - 2 * padding), bounds.Height)
+                Dim textWidth As Integer = Math.Min(textBounds.Width, TextRenderer.MeasureText(g, group.Header, Font, textBounds.Size, flags).Width)
+                TextRenderer.DrawText(g, group.Header, Font, textBounds, textColor, flags)
+                Dim lineStart As Integer = textBounds.Left + textWidth + padding
+                Dim lineEnd As Integer = bounds.Right - padding
+                If lineEnd > lineStart Then
+                    Dim lineY As Integer = bounds.Top + bounds.Height \ 2
+                    Using pen As New Pen(lineColor)
+                        g.DrawLine(pen, lineStart, lineY, lineEnd, lineY)
+                    End Using
+                End If
+            End Using
+            m.Result = New IntPtr(ThemedNativeHelper.CDRF_SKIPDEFAULT)
+            Return True
+        Catch ex As Exception
+            ' Leave the native drawing in place
+            Return False
+        End Try
     End Function
 
 #End Region
