@@ -34,11 +34,26 @@ Namespace Elements.Contemporaneus.ImageOperations
         Public Property NetworkSafeBoot As Nullable(Of Boolean)
 
         ''' <summary>
+        ''' The XML backup to restore the service from (see ServiceInformationBackup), with all its values, subkeys and Safe Mode settings.
+        ''' Used to create deleted services again. The service is restored before the other settings are applied
+        ''' </summary>
+        Public Property RestoreFromBackup As String
+
+        ''' <summary>
         ''' Whether the change sets any setting
         ''' </summary>
         Public ReadOnly Property HasSettings As Boolean
             Get
-                Return StartType.HasValue OrElse DelayedStart.HasValue OrElse MinimalSafeBoot.HasValue OrElse NetworkSafeBoot.HasValue
+                Return StartType.HasValue OrElse DelayedStart.HasValue OrElse MinimalSafeBoot.HasValue OrElse NetworkSafeBoot.HasValue OrElse IsRestore
+            End Get
+        End Property
+
+        ''' <summary>
+        ''' Whether the service is restored from a backup
+        ''' </summary>
+        Public ReadOnly Property IsRestore As Boolean
+            Get
+                Return Not String.IsNullOrEmpty(RestoreFromBackup)
             End Get
         End Property
 
@@ -55,6 +70,8 @@ Namespace Elements.Contemporaneus.ImageOperations
     ''' Used to revert service changes from the change history. The services are read from the image, the settings given for each one are
     ''' applied, and they are saved like the service management window saves them (WindowsServiceHelper.SaveServiceInformation, which also
     ''' backs up the current settings). Every service is an item, with the same details as the changes of the service management window.
+    ''' Services with a backup to restore from (RestoreFromBackup, used to revert deletions) are restored first, with all their values,
+    ''' subkeys and Safe Mode settings (WindowsServiceHelper.RestoreServiceInformation); their items have the details Restored and BackupFile.
     ''' Uses the common option MountDir. Cannot be cancelled once saving starts
     ''' </remarks>
     Public Class SetServiceSettingsIO
@@ -79,14 +96,41 @@ Namespace Elements.Contemporaneus.ImageOperations
         ''' </summary>
         Public Const ServiceNotFoundCode As Integer = &H80070424
 
+        ''' <summary>
+        ''' The error code of backups that no longer exist (ERROR_FILE_NOT_FOUND)
+        ''' </summary>
+        Public Const BackupNotFoundCode As Integer = &H80070002
+
+        ''' <summary>
+        ''' The error code of backups that could not be restored (E_FAIL)
+        ''' </summary>
+        Public Const RestoreFailedCode As Integer = &H80004005
+
         Public Overrides Function RunOperation() As ImageOperationResult
             Dim changes As List(Of ServiceSettingChange) = GetOption(Of List(Of ServiceSettingChange))(OptionServices, New List(Of ServiceSettingChange))
             Dim mountDir As String = GetOption(Of String)(CommonOptionKeys.MountDir, "")
 
             DynaLog.LogMessage("Preparing to set the settings of " & changes.Count & " service(s)...")
             ReportLogAllTasks(UiText("Progress.ServiceSettings", "Setting.Button"))
-            ReportLogCurrTask(UiText("Progress.ServiceSettings", "Reading.Button"))
             ReportLogActivity(CrLf & UiTextFormat("Progress.ServiceSettings", "Services.Log", changes.Count))
+
+            Dim result As ImageOperationResult = ImageOperationResult.Succeeded()
+            Dim lastFailureCode As Integer = 0
+
+            ' Deleted services are created again from their backups first, so their settings come back with them
+            Dim restores As List(Of ServiceSettingChange) = changes.Where(Function(serviceChange) serviceChange IsNot Nothing AndAlso serviceChange.IsRestore).ToList()
+            If restores.Count > 0 Then
+                ReportLogCurrTask(UiText("Progress.ServiceSettings", "Restoring.Button"))
+                ReportIndeterminate(True)
+                For Each backupGroup In restores.GroupBy(Function(serviceChange) serviceChange.RestoreFromBackup, StringComparer.OrdinalIgnoreCase)
+                    ThrowIfCancelled()
+                    Dim exitCode As Integer = RestoreServices(mountDir, backupGroup.Key, backupGroup.Select(Function(serviceChange) serviceChange.Name).ToList(), result)
+                    If exitCode <> 0 Then lastFailureCode = exitCode
+                Next
+                ReportIndeterminate(False)
+            End If
+
+            ReportLogCurrTask(UiText("Progress.ServiceSettings", "Reading.Button"))
             ReportIndeterminate(True)
 
             ' Read the services as they are now
@@ -94,11 +138,9 @@ Namespace Elements.Contemporaneus.ImageOperations
             ThrowIfCancelled()
             ReportIndeterminate(False)
 
-            Dim result As ImageOperationResult = ImageOperationResult.Succeeded()
-            Dim lastFailureCode As Integer = 0
             Dim servicesToSave As New List(Of WindowsService)
             Dim snapshots As New Dictionary(Of String, ServiceSnapshot)(StringComparer.OrdinalIgnoreCase)
-            For Each change As ServiceSettingChange In changes.Where(Function(serviceChange) serviceChange IsNot Nothing AndAlso serviceChange.HasSettings)
+            For Each change As ServiceSettingChange In changes.Where(Function(serviceChange) serviceChange IsNot Nothing AndAlso serviceChange.HasSettings AndAlso Not serviceChange.IsRestore)
                 Dim serviceName As String = change.Name
                 Dim service As WindowsService = services.FirstOrDefault(Function(imageService) String.Equals(imageService.Name, serviceName, StringComparison.OrdinalIgnoreCase))
                 If service Is Nothing Then
@@ -157,6 +199,57 @@ Namespace Elements.Contemporaneus.ImageOperations
                 result.Status = ImageOperationStatus.Failed
             End If
             Return result
+        End Function
+
+        ''' <summary>
+        ''' Restores services from a backup, recording an item for each one
+        ''' </summary>
+        ''' <returns>The error code of the last service that could not be restored, or 0</returns>
+        Private Function RestoreServices(MountDir As String, BackupFile As String, ServiceNames As List(Of String), Result As ImageOperationResult) As Integer
+            DynaLog.LogMessage("Restoring " & ServiceNames.Count & " service(s) from backup " & BackupFile & "...")
+            ReportLogActivity(CrLf & UiTextFormat("Progress.ServiceSettings", "Restoring.Log", ServiceNames.Count, BackupFile))
+
+            ' Every service gets the result of the restore, unless it is not in the backup
+            Dim exitCodes As New Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase)
+            If Not System.IO.File.Exists(BackupFile) Then
+                DynaLog.LogMessage("The backup no longer exists.")
+                For Each serviceName As String In ServiceNames
+                    exitCodes(serviceName) = BackupNotFoundCode
+                Next
+            Else
+                Dim backedUpNames As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+                Try
+                    backedUpNames.UnionWith(ServiceInformationBackup.GetServiceNames(BackupFile))
+                Catch ex As Exception
+                    DynaLog.LogMessage("Could not read the backup. Error message: " & ex.Message)
+                End Try
+                Dim namesToRestore As List(Of String) = ServiceNames.Where(Function(serviceName) backedUpNames.Contains(serviceName)).ToList()
+                Dim restoreCode As Integer = 0
+                If namesToRestore.Count > 0 Then
+                    restoreCode = If(WindowsServiceHelper.RestoreServiceInformation(MountDir, BackupFile, namesToRestore), 0, RestoreFailedCode)
+                End If
+                For Each serviceName As String In ServiceNames
+                    exitCodes(serviceName) = If(backedUpNames.Contains(serviceName), restoreCode, ServiceNotFoundCode)
+                Next
+            End If
+
+            Dim lastFailureCode As Integer = 0
+            For Each serviceName As String In ServiceNames
+                Dim exitCode As Integer = exitCodes(serviceName)
+                ReportItemStarted(0, 0)
+                AddItemDetail("Restored", True)
+                AddItemDetail("BackupFile", BackupFile)
+                ReportLogActivity(CrLf & UiTextFormat("Progress.ServiceSettings", "Service.Log", serviceName, FormatItemErrorCode(exitCode)))
+                Result.ItemErrorCodes.Add(FormatItemErrorCode(exitCode))
+                RecordItemResult(Result, serviceName, exitCode)
+                If exitCode = 0 Then
+                    Result.SuccessfulItems += 1
+                Else
+                    Result.FailedItems += 1
+                    lastFailureCode = exitCode
+                End If
+            Next
+            Return lastFailureCode
         End Function
 
     End Class

@@ -726,26 +726,52 @@ Module WindowsServiceHelper
     End Function
 
     ''' <summary>
-    ''' Backs up the services and Safe Mode settings of the image to the desktop, from the SYSTEM hive loaded under the specified name
+    ''' Backs up the services and Safe Mode settings of the image to an XML file on the desktop, from the SYSTEM hive loaded under the specified name
     ''' </summary>
-    ''' <remarks>The file names carry the ID of the hive, as the backups refer to its key</remarks>
-    Private Function ExportCurrentServiceInformation(SystemHive As RegistryHiveName) As Boolean
+    ''' <remarks>
+    ''' The backup stores keys relative to the control set, so it does not depend on the ID of the hive and can be restored with
+    ''' <see cref="RestoreServiceInformation"/> (see <see cref="ServiceInformationBackup"/>)
+    ''' </remarks>
+    ''' <returns>The path of the backup, or Nothing when it could not be made</returns>
+    Private Function ExportCurrentServiceInformation(SystemHive As RegistryHiveName, MountPath As String) As String
         Dim defaultControlSet As Integer = GetDefaultControlSet(SystemHive.KeyName)
-        If defaultControlSet = -1 Then Return False
+        If defaultControlSet = -1 Then Return Nothing
 
-        If Not RegistryHelper.ExportRegistryToFile(String.Format(SystemHive.RegistryPath & "\ControlSet{0}\Services", defaultControlSet.ToString().PadLeft(3, "0"c)),
-                                                   Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                                                                SystemHive.GetBackupFileName("CurrentServiceInformation"))) = 0 Then Return False
+        Dim backupFile As String = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
+                                                ServiceInformationBackup.GetBackupFileName("CurrentServiceInformation"))
+        Return If(ServiceInformationBackup.Export(SystemHive.KeyName, defaultControlSet, backupFile, MountPath), backupFile, Nothing)
+    End Function
 
-        ' Export safeboot information
-        If Not RegistryHelper.ExportRegistryToFile(String.Format(SystemHive.RegistryPath & "\ControlSet{0}\Control\SafeBoot\Minimal", defaultControlSet.ToString().PadLeft(3, "0"c)),
-                                                   Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                                                                SystemHive.GetBackupFileName("MinimalSafebootInformation"))) = 0 Then Return False
-        If Not RegistryHelper.ExportRegistryToFile(String.Format(SystemHive.RegistryPath & "\ControlSet{0}\Control\SafeBoot\Network", defaultControlSet.ToString().PadLeft(3, "0"c)),
-                                                   Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
-                                                                SystemHive.GetBackupFileName("NetworkSafebootInformation"))) = 0 Then Return False
+    ''' <summary>
+    ''' Restores services and their Safe Mode settings from a backup made before saving service information to the image mounted at a path
+    ''' </summary>
+    ''' <param name="MountPath">The mount directory of the image</param>
+    ''' <param name="BackupFile">The XML file of the backup</param>
+    ''' <param name="ServiceNames">The services to restore. All services of the backup are restored when not specified</param>
+    ''' <returns>Whether the backup was restored</returns>
+    ''' <remarks>Restoring a service replaces its key, so it also creates services that were deleted after the backup</remarks>
+    Public Function RestoreServiceInformation(MountPath As String, BackupFile As String, Optional ServiceNames As IEnumerable(Of String) = Nothing) As Boolean
+        DynaLog.LogMessage("Restoring service information from " & BackupFile & "...")
+        If Not File.Exists(BackupFile) Then Return False
 
-        Return True
+        ' The hive is loaded under a name with an ID of its own (see RegistryHiveName). The backup does not depend on it
+        Dim systemHive As RegistryHiveName = RegistryHiveName.Create("SYSTEM")
+        If RegistryHelper.LoadRegistryHive(Path.Combine(MountPath, "Windows", "system32", "config", "SYSTEM"), systemHive.RegistryPath) <> 0 Then Return False
+
+        Dim result As Integer = -1
+        Try
+            Dim defaultControlSet As Integer = GetDefaultControlSet(systemHive.KeyName)
+            If defaultControlSet <> -1 Then
+                result = ServiceInformationBackup.Restore(BackupFile, systemHive.RegistryPath, defaultControlSet, ServiceNames)
+                DynaLog.LogMessage("Restore result: " & result)
+            End If
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not restore service information. Error message: " & ex.Message)
+        Finally
+            RegistryHelper.UnloadRegistryHive(systemHive.RegistryPath)
+        End Try
+
+        Return result = 0
     End Function
 
     ''' <summary>
@@ -755,16 +781,21 @@ Module WindowsServiceHelper
     ''' <param name="ServiceList">The services to save</param>
     ''' <param name="reportProgress">Called after each service with the number of services processed and the number of services</param>
     ''' <param name="reportServiceResult">Called after each service with the service and the exit code of saving it (0 when every registry change was made), for the change history</param>
+    ''' <param name="reportBackupFile">Called before saving with the path of the backup of the services (see RestoreServiceInformation), when it was made</param>
     ''' <returns>Whether the registry of the image could be loaded and the services were processed</returns>
     Public Function SaveServiceInformation(MountPath As String, ServiceList As List(Of WindowsService), Optional reportProgress As Action(Of Integer, Integer) = Nothing,
-                                           Optional reportServiceResult As Action(Of WindowsService, Integer) = Nothing) As Boolean
+                                           Optional reportServiceResult As Action(Of WindowsService, Integer) = Nothing,
+                                           Optional reportBackupFile As Action(Of String) = Nothing) As Boolean
         ' The hive is loaded under a name with an ID of its own (see RegistryHiveName)
         Dim systemHive As RegistryHiveName = RegistryHiveName.Create("SYSTEM")
         If RegistryHelper.LoadRegistryHive(Path.Combine(MountPath, "Windows", "system32", "config", "SYSTEM"), systemHive.RegistryPath) = 0 Then
 
             ' Export current key to at least have a backup, in case either we or the user
             ' screws up with service information.
-            If Not ExportCurrentServiceInformation(systemHive) Then
+            Dim backupFile As String = ExportCurrentServiceInformation(systemHive, MountPath)
+            If backupFile IsNot Nothing Then
+                If reportBackupFile IsNot Nothing Then reportBackupFile.Invoke(backupFile)
+            Else
                 ' Current service information could not be backed up. We'll ask the user
                 ' if we can continue or not given the backup.
                 If UiThread.MsgBoxOnUi(MainForm.Current, LocalizationService.ForSection("WindowsServices.Helper")("Service.Backed.Message"), vbYesNo + vbExclamation, LocalizationService.ForSection("WindowsServices.Helper")("Service.Backed.Up.Title")) = MsgBoxResult.No Then

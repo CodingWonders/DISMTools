@@ -136,6 +136,7 @@ Partial Class AppxRevertMappingDialog
         '
         Me.OK_Button.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.OK_Button.DialogResult = System.Windows.Forms.DialogResult.OK
+        Me.OK_Button.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.OK_Button.Location = New System.Drawing.Point(3, 3)
         Me.OK_Button.Name = "OK_Button"
         Me.OK_Button.Size = New System.Drawing.Size(71, 23)
@@ -147,6 +148,7 @@ Partial Class AppxRevertMappingDialog
         '
         Me.Cancel_Button.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Cancel_Button.DialogResult = System.Windows.Forms.DialogResult.Cancel
+        Me.Cancel_Button.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Cancel_Button.Location = New System.Drawing.Point(80, 3)
         Me.Cancel_Button.Name = "Cancel_Button"
         Me.Cancel_Button.Size = New System.Drawing.Size(71, 23)

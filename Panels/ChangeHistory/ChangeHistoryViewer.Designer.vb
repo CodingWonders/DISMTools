@@ -152,6 +152,7 @@ Partial Class ChangeHistoryViewer
         'btnExportChangesToPreset
         '
         Me.btnExportChangesToPreset.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.btnExportChangesToPreset.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnExportChangesToPreset.Location = New System.Drawing.Point(279, 3)
         Me.btnExportChangesToPreset.Name = "btnExportChangesToPreset"
         Me.btnExportChangesToPreset.Size = New System.Drawing.Size(132, 23)
@@ -163,6 +164,7 @@ Partial Class ChangeHistoryViewer
         '
         Me.btnRevertOperation.Dock = System.Windows.Forms.DockStyle.Fill
         Me.btnRevertOperation.Enabled = False
+        Me.btnRevertOperation.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnRevertOperation.Location = New System.Drawing.Point(141, 3)
         Me.btnRevertOperation.Name = "btnRevertOperation"
         Me.btnRevertOperation.Size = New System.Drawing.Size(132, 23)
@@ -173,6 +175,7 @@ Partial Class ChangeHistoryViewer
         'btnGenerateChangeReport
         '
         Me.btnGenerateChangeReport.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.btnGenerateChangeReport.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnGenerateChangeReport.Location = New System.Drawing.Point(3, 3)
         Me.btnGenerateChangeReport.Name = "btnGenerateChangeReport"
         Me.btnGenerateChangeReport.Size = New System.Drawing.Size(132, 23)
@@ -195,6 +198,7 @@ Partial Class ChangeHistoryViewer
         'btnRefreshImageFileList
         '
         Me.btnRefreshImageFileList.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnRefreshImageFileList.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnRefreshImageFileList.Location = New System.Drawing.Point(1124, 6)
         Me.btnRefreshImageFileList.Name = "btnRefreshImageFileList"
         Me.btnRefreshImageFileList.Size = New System.Drawing.Size(128, 23)
@@ -205,6 +209,7 @@ Partial Class ChangeHistoryViewer
         'btnUseCurrentImage
         '
         Me.btnUseCurrentImage.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnUseCurrentImage.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.btnUseCurrentImage.Location = New System.Drawing.Point(990, 6)
         Me.btnUseCurrentImage.Name = "btnUseCurrentImage"
         Me.btnUseCurrentImage.Size = New System.Drawing.Size(128, 23)

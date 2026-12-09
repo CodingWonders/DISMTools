@@ -89,13 +89,15 @@ Namespace Utilities.ReportingUtilities
         ''' <param name="Started">When saving started</param>
         ''' <param name="Ended">When saving finished</param>
         ''' <param name="MountDir">The directory the image is mounted to</param>
+        ''' <param name="BackupFile">The backup made before saving (see WindowsServiceHelper.SaveServiceInformation), so deleted services can be restored</param>
         ''' <returns>The path of the change file, or Nothing when nothing was recorded</returns>
         Public Shared Function Record(Snapshots As Dictionary(Of String, ServiceSnapshot), SavedServices As IEnumerable(Of WindowsService),
-                                      Results As Dictionary(Of String, Integer), Started As DateTimeOffset, Ended As DateTimeOffset, MountDir As String) As String
+                                      Results As Dictionary(Of String, Integer), Started As DateTimeOffset, Ended As DateTimeOffset, MountDir As String,
+                                      Optional BackupFile As String = Nothing) As String
             Try
                 If Not IsRecorded(MountDir) Then Return Nothing
                 Dim changeRecord As ImageChangeRecord = BuildRecord(Snapshots, SavedServices, Results, Started, Ended,
-                                                              ReportingServices.GetImageEntry(MainForm.SourceImg, MainForm.ImgIndex), MountDir)
+                                                              ReportingServices.GetImageEntry(MainForm.SourceImg, MainForm.ImgIndex), MountDir, BackupFile)
                 If changeRecord Is Nothing Then
                     DynaLog.LogMessage("No service settings changed. Nothing to record.")
                     Return Nothing
@@ -114,7 +116,7 @@ Namespace Utilities.ReportingUtilities
         ''' <remarks>Before the record is built, the image must be in the image map (RecordChange needs its GUID). This method adds it</remarks>
         Public Shared Function BuildRecord(Snapshots As Dictionary(Of String, ServiceSnapshot), SavedServices As IEnumerable(Of WindowsService),
                                            Results As Dictionary(Of String, Integer), Started As DateTimeOffset, Ended As DateTimeOffset,
-                                           Image As ImageMapEntry, MountDir As String) As ImageChangeRecord
+                                           Image As ImageMapEntry, MountDir As String, Optional BackupFile As String = Nothing) As ImageChangeRecord
             If Image Is Nothing AndAlso ReportingServices.IsRunning Then
                 ReportingServices.GetOrCreateImageId(MainForm.SourceImg, MainForm.ImgIndex)
                 Image = ReportingServices.GetImageEntry(MainForm.SourceImg, MainForm.ImgIndex)
@@ -124,7 +126,7 @@ Namespace Utilities.ReportingUtilities
             Dim lastFailureCode As Integer = 0
             For Each service As WindowsService In SavedServices
                 If service Is Nothing OrElse Results Is Nothing OrElse Not Results.ContainsKey(service.Name) Then Continue For
-                Dim item As ChangeItem = BuildItem(service, If(Snapshots IsNot Nothing AndAlso Snapshots.ContainsKey(service.Name), Snapshots(service.Name), Nothing))
+                Dim item As ChangeItem = BuildItem(service, If(Snapshots IsNot Nothing AndAlso Snapshots.ContainsKey(service.Name), Snapshots(service.Name), Nothing), BackupFile)
                 If item Is Nothing Then Continue For
                 Dim exitCode As Integer = Results(service.Name)
                 item.Succeeded = (exitCode = 0)
@@ -152,12 +154,12 @@ Namespace Utilities.ReportingUtilities
         ''' </summary>
         ''' <returns>The item, or Nothing when nothing changed</returns>
         ''' <remarks>
-        ''' Detail keys: DisplayName, Deleted, PreviousStartType and StartType, PreviousDelayedStart and DelayedStart, PreviousMinimalSafeBoot
+        ''' Detail keys: DisplayName, Deleted and BackupFile, PreviousStartType and StartType, PreviousDelayedStart and DelayedStart, PreviousMinimalSafeBoot
         ''' and MinimalSafeBoot, PreviousNetworkSafeBoot and NetworkSafeBoot. Only the settings that changed are recorded. Without a snapshot,
         ''' only the new settings are recorded
         ''' </remarks>
-        Private Shared Function BuildItem(Service As WindowsService, Before As ServiceSnapshot) As ChangeItem
-            Dim details As List(Of KeyValuePair(Of String, Object)) = GetChangeDetails(Before, Service)
+        Private Shared Function BuildItem(Service As WindowsService, Before As ServiceSnapshot, BackupFile As String) As ChangeItem
+            Dim details As List(Of KeyValuePair(Of String, Object)) = GetChangeDetails(Before, Service, BackupFile)
             If details.Count = 0 Then Return Nothing
 
             Dim item As New ChangeItem()
@@ -174,19 +176,21 @@ Namespace Utilities.ReportingUtilities
         ''' </summary>
         ''' <param name="Before">The settings before the change. Without them, only the new settings are returned</param>
         ''' <param name="Service">The service, with its new settings</param>
+        ''' <param name="BackupFile">The backup made before saving, recorded for deleted services so they can be restored from it</param>
         ''' <returns>The details, empty when nothing changed</returns>
         ''' <remarks>
-        ''' Keys: Deleted, StartType, DelayedStart, MinimalSafeBoot and NetworkSafeBoot. Delayed start only means something for services that start
+        ''' Keys: Deleted, BackupFile, StartType, DelayedStart, MinimalSafeBoot and NetworkSafeBoot. Delayed start only means something for services that start
         ''' automatically, so it is recorded on the side (before or after) where the service starts automatically, whenever the start type or
-        ''' delayed start changes. Deleted services also get their previous settings. Used by the service management window and by SetServiceSettingsIO,
-        ''' so reverting a change has the settings to go back to
+        ''' delayed start changes. Deleted services also get their previous settings, and the backup that has them. Used by the service management
+        ''' window and by SetServiceSettingsIO, so reverting a change has the settings to go back to
         ''' </remarks>
-        Public Shared Function GetChangeDetails(Before As ServiceSnapshot, Service As WindowsService) As List(Of KeyValuePair(Of String, Object))
+        Public Shared Function GetChangeDetails(Before As ServiceSnapshot, Service As WindowsService, Optional BackupFile As String = Nothing) As List(Of KeyValuePair(Of String, Object))
             Dim after As ServiceSnapshot = ServiceSnapshot.FromService(Service)
             Dim details As New List(Of KeyValuePair(Of String, Object))
             Const automatic As WindowsService.ServiceStartType = WindowsService.ServiceStartType.Automatic
             If Service.MarkedForDeletion Then
                 details.Add(New KeyValuePair(Of String, Object)("Deleted", True))
+                If Not String.IsNullOrEmpty(BackupFile) Then details.Add(New KeyValuePair(Of String, Object)("BackupFile", BackupFile))
                 If Before IsNot Nothing Then
                     details.Add(New KeyValuePair(Of String, Object)("PreviousStartType", Before.StartType))
                     If Before.StartType = automatic Then details.Add(New KeyValuePair(Of String, Object)("PreviousDelayedStart", Before.DelayedStart))
@@ -239,6 +243,20 @@ Namespace Utilities.ReportingUtilities
         ''' </summary>
         Public Shared Function IsDeleted(Item As ChangeItem) As Boolean
             Return String.Equals(GetDetail(Item, "Deleted"), "True", StringComparison.OrdinalIgnoreCase)
+        End Function
+
+        ''' <summary>
+        ''' Gets whether a recorded item is a service that was restored from a backup (by SetServiceSettingsIO, when reverting its deletion)
+        ''' </summary>
+        Public Shared Function IsRestored(Item As ChangeItem) As Boolean
+            Return String.Equals(GetDetail(Item, "Restored"), "True", StringComparison.OrdinalIgnoreCase)
+        End Function
+
+        ''' <summary>
+        ''' Gets the backup a recorded item refers to: the one made before a service was deleted, or the one it was restored from. Empty when there is none
+        ''' </summary>
+        Public Shared Function GetBackupFile(Item As ChangeItem) As String
+            Return GetDetail(Item, "BackupFile")
         End Function
 
         Private Shared Function GetDetail(Item As ChangeItem, Key As String) As String

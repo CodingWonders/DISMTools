@@ -486,6 +486,7 @@
     </Compile>
     <Compile Include="Elements\ServiceManagement\MuiStringReader.vb" />
     <Compile Include="Elements\ServiceManagement\NTSecurityPrivilegeConstant.vb" />
+    <Compile Include="Elements\ServiceManagement\ServiceInformationBackup.vb" />
     <Compile Include="Elements\ServiceManagement\WindowsService.vb" />
     <Compile Include="Elements\ServiceManagement\WindowsServiceHelper.vb" />
     <Compile Include="Elements\ServiceManagement\WindowsServiceHostGroup.vb" />

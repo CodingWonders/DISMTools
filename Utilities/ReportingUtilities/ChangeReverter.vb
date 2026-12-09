@@ -60,7 +60,7 @@ Namespace Utilities.ReportingUtilities
         ''' </summary>
         AlreadyReverted
         ''' <summary>
-        ''' The services were deleted (they cannot be created again), or their previous settings were not recorded
+        ''' The services were deleted and their backup is gone, they were restored from a backup (they cannot be deleted again), or their previous settings were not recorded
         ''' </summary>
         ServicesNotRevertible
     End Enum
@@ -148,7 +148,7 @@ Namespace Utilities.ReportingUtilities
         ''' </summary>
         Public Shared Function IsRevertibleKind(Change As ChangeHistoryEntry) As Boolean
             If Change Is Nothing OrElse Change.Record Is Nothing Then Return False
-            If IsServiceChange(Change) Then Return GetPreviousServiceSettings(Change.Items.Where(Function(item) item.Succeeded), New List(Of String)).Count > 0
+            If IsServiceChange(Change) Then Return GetPreviousServiceSettings(Change.Items.Where(Function(item) item.Succeeded), New List(Of String), False).Count > 0
             Select Case Change.OperationNumber
                 Case 26, 30, 31, 37, 64
                     Return Change.Items.Any(Function(item) item.Succeeded)
@@ -417,12 +417,25 @@ Namespace Utilities.ReportingUtilities
         ''' Gets the settings the services of a service change had before it, from the Previous details of its items (see ServiceChangeRecorder.GetChangeDetails)
         ''' </summary>
         ''' <param name="Items">The items that succeeded</param>
-        ''' <param name="KeptItems">Gets the services that cannot be reverted: deleted services, and services without previous settings</param>
-        Private Shared Function GetPreviousServiceSettings(Items As IEnumerable(Of ChangeItem), KeptItems As List(Of String)) As List(Of ServiceSettingChange)
+        ''' <param name="KeptItems">
+        ''' Gets the services that cannot be reverted: deleted services whose backup is gone (or was not recorded), restored services (they cannot
+        ''' be deleted again), and services without previous settings
+        ''' </param>
+        ''' <param name="ReadBackups">Whether to read the backups of deleted services to check they have them. Otherwise, only their existence is checked</param>
+        ''' <remarks>Deleted services are restored from the backup made before they were deleted, which has everything needed to create them again</remarks>
+        Private Shared Function GetPreviousServiceSettings(Items As IEnumerable(Of ChangeItem), KeptItems As List(Of String), Optional ReadBackups As Boolean = True) As List(Of ServiceSettingChange)
             Dim settings As New List(Of ServiceSettingChange)
+            Dim backupContents As New Dictionary(Of String, HashSet(Of String))(StringComparer.OrdinalIgnoreCase)
             For Each item As ChangeItem In Items
-                ' Deleted services are gone from the registry of the image, with everything needed to create them again
-                Dim setting As ServiceSettingChange = If(ServiceChangeRecorder.IsDeleted(item), Nothing, ServiceChangeRecorder.ReadSettings(item, True))
+                Dim setting As ServiceSettingChange = Nothing
+                If ServiceChangeRecorder.IsDeleted(item) Then
+                    Dim backupFile As String = ServiceChangeRecorder.GetBackupFile(item)
+                    If If(ReadBackups, BackupHasService(backupFile, item.Name, backupContents), Not String.IsNullOrEmpty(backupFile) AndAlso File.Exists(backupFile)) Then
+                        setting = New ServiceSettingChange() With {.Name = item.Name, .RestoreFromBackup = backupFile}
+                    End If
+                ElseIf Not ServiceChangeRecorder.IsRestored(item) Then
+                    setting = ServiceChangeRecorder.ReadSettings(item, True)
+                End If
                 If setting IsNot Nothing Then
                     settings.Add(setting)
                 Else
@@ -430,6 +443,24 @@ Namespace Utilities.ReportingUtilities
                 End If
             Next
             Return settings
+        End Function
+
+        ''' <summary>
+        ''' Determines whether a service backup still exists and has a service. Backups that were read are kept in Cache
+        ''' </summary>
+        Private Shared Function BackupHasService(BackupFile As String, ServiceName As String, Cache As Dictionary(Of String, HashSet(Of String))) As Boolean
+            If String.IsNullOrEmpty(BackupFile) Then Return False
+            Dim names As HashSet(Of String) = Nothing
+            If Not Cache.TryGetValue(BackupFile, names) Then
+                names = New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)
+                Try
+                    If File.Exists(BackupFile) Then names.UnionWith(ServiceInformationBackup.GetServiceNames(BackupFile))
+                Catch ex As Exception
+                    DynaLog.LogMessage("Could not read service backup " & BackupFile & ". Error message: " & ex.Message)
+                End Try
+                Cache(BackupFile) = names
+            End If
+            Return names.Contains(ServiceName)
         End Function
 
         Private Shared Function GetDomain(Change As ChangeHistoryEntry) As ItemDomain

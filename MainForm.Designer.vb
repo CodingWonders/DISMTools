@@ -3455,6 +3455,7 @@ Partial Class MainForm
         '
         'Button33
         '
+        Me.Button33.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button33.ForeColor = System.Drawing.Color.Black
         Me.Button33.Location = New System.Drawing.Point(501, 158)
         Me.Button33.Name = "Button33"
@@ -3504,6 +3505,7 @@ Partial Class MainForm
         '
         Me.Button29.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button29.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button29.ForeColor = System.Drawing.Color.Black
         Me.Button29.Location = New System.Drawing.Point(336, 54)
         Me.Button29.Name = "Button29"
@@ -3516,6 +3518,7 @@ Partial Class MainForm
         '
         Me.Button28.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Button28.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button28.ForeColor = System.Drawing.Color.Black
         Me.Button28.Location = New System.Drawing.Point(336, 20)
         Me.Button28.Name = "Button28"
@@ -3552,6 +3555,7 @@ Partial Class MainForm
         '
         'Button38
         '
+        Me.Button38.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button38.ForeColor = System.Drawing.Color.Black
         Me.Button38.Location = New System.Drawing.Point(446, 20)
         Me.Button38.Name = "Button38"
@@ -3624,6 +3628,7 @@ Partial Class MainForm
         '
         'Button42
         '
+        Me.Button42.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button42.ForeColor = System.Drawing.Color.Black
         Me.Button42.Location = New System.Drawing.Point(336, 20)
         Me.Button42.Name = "Button42"
@@ -3684,6 +3689,7 @@ Partial Class MainForm
         '
         'Button46
         '
+        Me.Button46.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button46.ForeColor = System.Drawing.Color.Black
         Me.Button46.Location = New System.Drawing.Point(336, 20)
         Me.Button46.Name = "Button46"
@@ -3744,6 +3750,7 @@ Partial Class MainForm
         '
         'Button50
         '
+        Me.Button50.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button50.ForeColor = System.Drawing.Color.Black
         Me.Button50.Location = New System.Drawing.Point(336, 20)
         Me.Button50.Name = "Button50"
@@ -3804,6 +3811,7 @@ Partial Class MainForm
         '
         'Button54
         '
+        Me.Button54.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button54.ForeColor = System.Drawing.Color.Black
         Me.Button54.Location = New System.Drawing.Point(336, 20)
         Me.Button54.Name = "Button54"
@@ -3866,6 +3874,7 @@ Partial Class MainForm
         '
         Me.Button58.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.Button58.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button58.ForeColor = System.Drawing.Color.Black
         Me.Button58.Location = New System.Drawing.Point(501, 20)
         Me.Button58.Name = "Button58"
@@ -3879,6 +3888,7 @@ Partial Class MainForm
         '
         Me.Button57.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.Button57.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button57.ForeColor = System.Drawing.Color.Black
         Me.Button57.Location = New System.Drawing.Point(336, 20)
         Me.Button57.Name = "Button57"
@@ -3892,6 +3902,7 @@ Partial Class MainForm
         '
         Me.Button56.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.Button56.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button56.ForeColor = System.Drawing.Color.Black
         Me.Button56.Location = New System.Drawing.Point(171, 20)
         Me.Button56.Name = "Button56"
@@ -3905,6 +3916,7 @@ Partial Class MainForm
         '
         Me.Button55.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.Button55.FlatStyle = System.Windows.Forms.FlatStyle.System
         Me.Button55.ForeColor = System.Drawing.Color.Black
         Me.Button55.Location = New System.Drawing.Point(7, 20)
         Me.Button55.Name = "Button55"

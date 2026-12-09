@@ -163,6 +163,7 @@ Public Class ServiceManagementForm
         ServiceInfoSFD.Filter = LocalizationService.ForSection("Designer.Services")("MarkdownFiles.Filter")
         RestoreServiceBtn.Text = LocalizationService.ForSection("Designer.Services")("RestoreService.Label")
         DeleteServiceBtn.Text = LocalizationService.ForSection("Designer.Services")("DeleteService.Label")
+        btnRestoreServiceBackup.Text = LocalizationService.ForSection("Designer.Services")("Restore.Button")
         Text = LocalizationService.ForSection("Designer.Services")("System.Label")
 
         ListView1.Items.Clear()
@@ -362,15 +363,20 @@ Public Class ServiceManagementForm
         Dim serviceResults As New Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase)
         Dim savedServices As New List(Of WindowsService)(ModifiedServiceList)
         Dim started As DateTimeOffset = DateTimeOffset.Now
+        ' The backup made before saving is recorded, so deleted services can be restored when the change is reverted
+        Dim backupFile As String = Nothing
         Dim saved As Boolean = Await Task.Run(Function()
                                                   Return WindowsServiceHelper.SaveServiceInformation(mntPath, savedServices, Sub(current, count)
                                                                                                                                  ReportServiceSave(current, count)
                                                                                                                              End Sub,
                                                                                                      Sub(service, exitCode)
                                                                                                          serviceResults(service.Name) = exitCode
+                                                                                                     End Sub,
+                                                                                                     Sub(file)
+                                                                                                         backupFile = file
                                                                                                      End Sub)
                                               End Function)
-        If serviceResults.Count > 0 Then ServiceChangeRecorder.Record(ServiceSnapshots, savedServices, serviceResults, started, DateTimeOffset.Now, mntPath)
+        If serviceResults.Count > 0 Then ServiceChangeRecorder.Record(ServiceSnapshots, savedServices, serviceResults, started, DateTimeOffset.Now, mntPath, backupFile)
         If saved Then
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("System.Done.Message"), vbOKOnly + vbInformation)
         Else
@@ -382,6 +388,32 @@ Public Class ServiceManagementForm
         Timer1.Enabled = False
         isBusy = False
         ReloadServiceInformation()
+    End Sub
+
+    Private Async Sub btnRestoreServiceBackup_Click(sender As Object, e As EventArgs) Handles btnRestoreServiceBackup.Click
+        If isBusy Then Exit Sub
+
+        If ServiceBackupOFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            Cursor = Cursors.WaitCursor
+            Dim mntPath As String = MainForm.MountDir
+            isBusy = True
+            WindowHelper.DisableCloseCapability(Handle)
+            Dim restored As Boolean = Await Task.Run(Function()
+                                                         Return WindowsServiceHelper.RestoreServiceInformation(mntPath, ServiceBackupOFD.FileName)
+                                                     End Function)
+
+            If restored Then
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("ServiceRestore.Success"), vbOKOnly + vbInformation)
+            Else
+                ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("ServiceRestore.Failure"), vbOKOnly + vbExclamation)
+            End If
+            WindowHelper.EnableCloseCapability(Handle)
+            Cursor = Cursors.Arrow
+            ProgressLabel.Visible = False
+            Timer1.Enabled = False
+            isBusy = False
+            ReloadServiceInformation()
+        End If
     End Sub
 
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick

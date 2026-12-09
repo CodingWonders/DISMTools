@@ -201,7 +201,8 @@ Namespace Utilities.PresetUtilities
                 .Options = Task.Options
             }
             If Task.OperationNumber = 980 Then
-                presetTask.Items = Task.Items.Where(Function(item) Not ServiceChangeRecorder.IsDeleted(item)).Select(Function(item) item.Name).ToList()
+                ' Deleted and restored services have no settings to apply
+                presetTask.Items = Task.Items.Where(Function(item) Not ServiceChangeRecorder.IsDeleted(item) AndAlso Not ServiceChangeRecorder.IsRestored(item)).Select(Function(item) item.Name).ToList()
             Else
                 presetTask.Items = Task.Items.Select(Function(item) item.Name).ToList()
             End If
