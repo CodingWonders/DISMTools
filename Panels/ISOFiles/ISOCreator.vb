@@ -637,7 +637,7 @@ Public Class ISOCreator
         PECustomizerDialog.ShowDialog(Me)
     End Sub
 
-    Private Sub CheckBox4_MouseHover(sender As Object, e As EventArgs) Handles CheckBox4.MouseHover, CheckBox6.MouseHover
+    Private Sub CheckBox4_MouseHover(sender As Object, e As EventArgs) Handles CheckBox4.MouseHover
         WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("ISOCreator")("Check.Option.Storage.Message"))
     End Sub
 
