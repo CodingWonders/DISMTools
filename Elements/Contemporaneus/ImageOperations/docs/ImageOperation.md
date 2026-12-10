@@ -111,7 +111,7 @@ This class is `MustInherit` (abstract in VB).
   - Summary: Reports the progress of the process or DISM API call that is running, as a percentage.
   - Parameters:
     - `Percentage` (Double): The percentage, from 0 to 100.
-  - Remarks: `RunProcess` and `CreateDismProgressCallback` call this for you, with the progress bar of DISM. While an item is being processed (see `ReportItemStarted`), the percentage fills the part of the bar that belongs to that item; otherwise, it fills the whole bar. The progress never goes backwards within a process or an item, even when DISM starts a new progress bar. The first time a process reports progress, the bar stops being indeterminate.
+  - Remarks: `RunProcess` and `CreateDismProgressCallback` call this for you, with the progress bar of DISM. While an item is being processed (see `ReportItemStarted`), the percentage fills the part of the bar that belongs to that item; otherwise, it fills the whole bar. When DISM goes back (for example, when it starts a new progress bar after reaching 100%), the bar goes back with it, but never below the start of the item being processed. The first time a process reports progress, the bar stops being indeterminate.
 
 - `ReportIndeterminate`
   - Summary: Switches the progress of the current task between indeterminate and determinate.

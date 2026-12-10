@@ -147,13 +147,15 @@ Partial Class ProgressPanel
     ''' <param name="StepFraction">How much of the step that is running has been done, from 0 to 1</param>
     ''' <remarks>
     ''' Each planned step owns an equal part of the bar (StepProgressUnits units of AllPB.Maximum, which is the number of
-    ''' planned steps times StepProgressUnits). The bar never goes backwards, so a process that starts a new progress bar within a step does not move it back
+    ''' planned steps times StepProgressUnits). The bar follows the step that is running, also when its progress goes back (for
+    ''' example, when DISM starts a new progress bar), but never goes below the start of that step
     ''' </remarks>
     Private Sub UpdateOverallProgress(StepFraction As Double)
         Dim stepIndex As Integer = Math.Max(0, LastStartedStepIndex)
         Dim overallValue As Integer = CInt(Math.Round((stepIndex + Math.Max(0, Math.Min(1, StepFraction))) * StepProgressUnits))
         overallValue = Math.Min(overallValue, AllPB.Maximum)
-        If overallValue > AllPB.Value Then AllPB.Value = overallValue
+        overallValue = Math.Max(overallValue, Math.Min(stepIndex * StepProgressUnits, AllPB.Maximum))
+        If overallValue <> AllPB.Value Then AllPB.Value = overallValue
     End Sub
 
     ''' <summary>

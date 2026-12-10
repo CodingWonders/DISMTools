@@ -348,7 +348,6 @@ Namespace Elements.Contemporaneus.ImageOperations
             If ItemCount < 1 Then Exit Sub
             Me.ItemNumber = Math.Max(1, Math.Min(ItemNumber, ItemCount))
             Me.ItemCount = ItemCount
-            ProcessProgressFloor = 0
             ReportFraction((Me.ItemNumber - 1) / CDbl(ItemCount))
         End Sub
 
@@ -368,19 +367,14 @@ Namespace Elements.Contemporaneus.ImageOperations
         Private ProcessProgressStarted As Boolean
 
         ''' <summary>
-        ''' The highest progress (0 to 1) reported by the process that is running, or by the item being processed
-        ''' </summary>
-        Private ProcessProgressFloor As Double
-
-        ''' <summary>
         ''' Reports the progress of the process or DISM API call that is running, as a percentage
         ''' </summary>
         ''' <param name="Percentage">The percentage, from 0 to 100</param>
         ''' <remarks>
         ''' RunProcess and CreateDismProgressCallback call this for you, with the progress bar of DISM. While an item is being
         ''' processed (see ReportItemStarted), the percentage fills the part of the bar that belongs to that item; otherwise,
-        ''' it fills the whole bar. The progress never goes backwards within a process or an item, even when DISM starts a new
-        ''' progress bar. The first time a process reports progress, the bar stops being indeterminate
+        ''' it fills the whole bar. When DISM goes back (for example, when it starts a new progress bar after reaching 100%), the
+        ''' bar goes back with it, but never below the start of the item being processed. The first time a process reports progress, the bar stops being indeterminate
         ''' </remarks>
         Public Sub ReportProcessProgress(Percentage As Double)
             If Not ProcessProgressStarted Then
@@ -388,8 +382,6 @@ Namespace Elements.Contemporaneus.ImageOperations
                 ReportIndeterminate(False)
             End If
             Dim processFraction As Double = Math.Max(0, Math.Min(100, Percentage)) / 100
-            If processFraction < ProcessProgressFloor Then processFraction = ProcessProgressFloor
-            ProcessProgressFloor = processFraction
             If ItemCount > 0 Then
                 ReportFraction(((ItemNumber - 1) + processFraction) / ItemCount)
             Else
@@ -784,7 +776,6 @@ Namespace Elements.Contemporaneus.ImageOperations
             End If
             If ProcessExecutor IsNot Nothing Then
                 ProcessProgressStarted = False
-                ProcessProgressFloor = 0
                 Return ProcessExecutor(FilePath, CommandArguments, WorkingDirectory, DoNotRedirect, ProcessCancellation, AddressOf ReportProcessProgress)
             End If
             Return -1
