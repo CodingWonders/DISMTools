@@ -58,6 +58,8 @@ Public Class ISOCreator
         CheckBox2.Text = LocalizationService.ForSection("ISOCreator")("Copy.Ventoy.Drives.CheckBox")
         CheckBox3.Text = LocalizationService.ForSection("ISOCreator")("Newly.Signed.Boot.CheckBox")
         CheckBox4.Text = LocalizationService.ForSection("ISOCreator")("Include.Essential.CheckBox")
+        CheckBox5.Text = LocalizationService.ForSection("ISOCreator")("IncludeBIOSOption")
+        CheckBox6.Text = LocalizationService.ForSection("ISOCreator")("SetCustomIsoLabel")
         ImageTaskHeader1.SetColors()
         ImageTaskHeader1.HideWindowTitle(Me.Handle)
         BackColor = CurrentTheme.SectionBackgroundColor
@@ -66,6 +68,7 @@ Public Class ISOCreator
         lbImageFiles.BackColor = CurrentTheme.SectionBackgroundColor
         ListView1.BackColor = CurrentTheme.SectionBackgroundColor
         CreationJobsLV.BackColor = CurrentTheme.SectionBackgroundColor
+        TextBox2.BackColor = CurrentTheme.SectionBackgroundColor
         TextBox3.BackColor = CurrentTheme.SectionBackgroundColor
         TextBox4.BackColor = CurrentTheme.SectionBackgroundColor
         ComboBox1.BackColor = CurrentTheme.SectionBackgroundColor
@@ -73,6 +76,7 @@ Public Class ISOCreator
         lbImageFiles.ForeColor = ForeColor
         ListView1.ForeColor = ForeColor
         CreationJobsLV.ForeColor = ForeColor
+        TextBox2.ForeColor = ForeColor
         TextBox3.ForeColor = ForeColor
         TextBox4.ForeColor = ForeColor
         GroupBox1.ForeColor = ForeColor
@@ -139,6 +143,8 @@ Public Class ISOCreator
         DynaLog.LogMessage("- Use new EFI boot binaries? " & MainForm.PEHelper_Use2023EFI)
         DynaLog.LogMessage("- Include System Drivers? " & MainForm.PEHelper_IncludeSysDrvs)
         DynaLog.LogMessage("- " & MainForm.PEHelper_MaxConcurrentISO & " ISO file(s) can be created at the same time")
+        DynaLog.LogMessage("- Include BIOS bootcode? " & Not MainForm.PEHelper_UEFIOnly)
+        DynaLog.LogMessage("- ISO label: " & MainForm.PEHelper_ISOLabel)
         _jobManager = New IsoCreationJobManager(MainForm.PEHelper_MaxConcurrentISO)
 
         ' get build time to show on watermark
@@ -161,6 +167,9 @@ Public Class ISOCreator
         CheckBox2.Checked = MainForm.PEHelper_CopyToVentoy
         CheckBox3.Checked = MainForm.PEHelper_Use2023EFI
         CheckBox4.Checked = MainForm.PEHelper_IncludeSysDrvs
+        CheckBox5.Checked = Not MainForm.PEHelper_UEFIOnly
+        CheckBox6.Checked = MainForm.PEHelper_ISOLabel <> "DISMTools_PE"
+        TextBox2.Text = MainForm.PEHelper_ISOLabel
 
         AddHandler CheckBox3.CheckedChanged, AddressOf CheckBox3_CheckedChanged
 
@@ -353,7 +362,7 @@ Public Class ISOCreator
         Dim architecture As IsoArchitecture = GetArchitectureFromString(ComboBox1.SelectedItem.ToString())
         Dim unattFile As String = If(CheckBox1.Checked, TextBox4.Text, "")
 
-        _currentJobId = _jobManager.QueueJob(lbImageFiles.Items.Cast(Of String)().ToList(), ImageInformationCollection, TextBox3.Text, architecture, unattFile, CheckBox2.Checked, CheckBox3.Checked, CheckBox4.Checked)
+        _currentJobId = _jobManager.QueueJob(lbImageFiles.Items.Cast(Of String)().ToList(), ImageInformationCollection, TextBox3.Text, architecture, unattFile, CheckBox2.Checked, CheckBox3.Checked, CheckBox4.Checked, If(CheckBox6.Checked, If(Not String.IsNullOrWhiteSpace(TextBox2.Text), TextBox2.Text, "DISMTools_PE"), "DISMTools_PE"), CheckBox5.Checked)
 
         DynaLog.LogMessage("ISO creation job queued with ID: " & _currentJobId)
     End Sub
@@ -375,14 +384,12 @@ Public Class ISOCreator
             Exit Sub
         End If
         DynaLog.LogMessage("Saving settings...")
-        If CheckBox1.Checked Then
-            MainForm.PEHelper_UnattendedFile = TextBox4.Text
-        Else
-            MainForm.PEHelper_UnattendedFile = ""
-        End If
+        MainForm.PEHelper_UnattendedFile = If(CheckBox1.Checked, TextBox4.Text, "")
         MainForm.PEHelper_CopyToVentoy = CheckBox2.Checked
         MainForm.PEHelper_Use2023EFI = CheckBox3.Checked
         MainForm.PEHelper_IncludeSysDrvs = CheckBox4.Checked
+        MainForm.PEHelper_UEFIOnly = Not CheckBox5.Checked
+        MainForm.PEHelper_ISOLabel = If(CheckBox6.Checked, If(Not String.IsNullOrWhiteSpace(TextBox2.Text), TextBox2.Text, "DISMTools_PE"), "DISMTools_PE")
 
         Dim customPolicyPath As String = Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "files", "CustomPolicy.reg")
         If File.Exists(customPolicyPath) Then
@@ -612,6 +619,7 @@ Public Class ISOCreator
                                LocalizationService.ForSection("ISOCreator.Background")("Failed.Create.Message"))
         WindowHelper.DisplayNotificationBalloon(If(isSuccess, ToolTipIcon.Info, ToolTipIcon.Warning), ImageTaskHeader1.ItemText, msg)
     End Sub
+
     Private Sub ADKDownloaderBW_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles ADKDownloaderBW.DoWork
         DownloadADK()
     End Sub
@@ -629,12 +637,24 @@ Public Class ISOCreator
         PECustomizerDialog.ShowDialog(Me)
     End Sub
 
-    Private Sub CheckBox4_MouseHover(sender As Object, e As EventArgs) Handles CheckBox4.MouseHover
+    Private Sub CheckBox4_MouseHover(sender As Object, e As EventArgs) Handles CheckBox4.MouseHover, CheckBox6.MouseHover
         WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("ISOCreator")("Check.Option.Storage.Message"))
     End Sub
 
     Private Sub CheckBox3_MouseHover(sender As Object, e As EventArgs) Handles CheckBox3.MouseHover
         WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("ISOCreator")("AvailableADK.Message"))
+    End Sub
+
+    Private Sub CheckBox5_MouseHover(sender As Object, e As EventArgs) Handles CheckBox5.MouseHover
+        WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("ISOCreator")("UEFIOnlyDescription"))
+    End Sub
+
+    Private Sub CheckBox6_MouseHover(sender As Object, e As EventArgs) Handles CheckBox6.MouseHover
+        WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("ISOCreator")("CustomLabelDescription"))
+    End Sub
+
+    Private Sub CheckBox6_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox6.CheckedChanged
+        TextBox2.Enabled = CheckBox6.Checked
     End Sub
 
     Private Sub CreationJobsLV_MouseDoubleClick(sender As Object, e As MouseEventArgs) Handles CreationJobsLV.MouseDoubleClick
@@ -664,6 +684,9 @@ Public Class ISOCreator
                     CheckBox2.Checked = SelectedIsoTaskInQueue.CopyToVentoy
                     CheckBox3.Checked = SelectedIsoTaskInQueue.UseUEFICA2023Binaries
                     CheckBox4.Checked = SelectedIsoTaskInQueue.IncludeSystemDrivers
+                    CheckBox5.Checked = Not SelectedIsoTaskInQueue.UEFIOnly
+                    CheckBox6.Checked = SelectedIsoTaskInQueue.ISOLabel <> "DISMTools_PE"
+                    TextBox2.Text = SelectedIsoTaskInQueue.ISOLabel
                 End If
             End If
         Catch ex As Exception

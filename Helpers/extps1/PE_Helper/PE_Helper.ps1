@@ -39,6 +39,8 @@ param (
     [Parameter(ParameterSetName = 'StartPEGen', Position = 6)] [switch]$bootex,
     [Parameter(ParameterSetName = 'StartPEGen', Position = 7)] [switch]$includeSysDrivers,
     [Parameter(ParameterSetName = 'StartPEGen', Position = 8)] [string]$scratchPath = "",
+    [Parameter(ParameterSetName = 'StartPEGen', Position = 9)] [string]$isoLabel = "DISMTools_PE",
+    [Parameter(ParameterSetName = 'StartPEGen', Position = 10)] [switch]$onlyUEFI,
     [Parameter(ParameterSetName = 'StartDevelopment', Mandatory = $true, Position = 1)] [string]$testArch,
     [Parameter(ParameterSetName = 'StartDevelopment', Mandatory = $true, Position = 2)] [string]$targetPath
 )
@@ -398,7 +400,21 @@ icon=autorun.ico
             $autoRunContents | Out-File -FilePath "$taskRoot\media\autorun.inf" -Encoding utf8 -Force
         }
         Write-Host "The ISO file structure has been successfully created. Creating ISO file..."
-        $isoCreationSuccessful = if ($bootEx) { New-WinPEIso -taskRoot "$taskRoot" -peToolsPath $peToolsPath -isoLocation $isoPath -bootex } else { New-WinPEIso -taskRoot "$taskRoot" -peToolsPath $peToolsPath -isoLocation $isoPath }
+        $isoCreationSuccessful = $false
+        if ($bootEx) {
+            if ($onlyUEFI) {
+                $isoCreationSuccessful = New-WinPEIso -taskRoot "$taskRoot" -peToolsPath $peToolsPath -isoLocation $isoPath -bootex -isoLabel "$isoLabel"
+            } else {
+                $isoCreationSuccessful = New-WinPEIso -taskRoot "$taskRoot" -peToolsPath $peToolsPath -isoLocation $isoPath -bootex -isoLabel "$isoLabel" -includeBIOS
+            }
+        } else {
+            if ($onlyUEFI) {
+                $isoCreationSuccessful = New-WinPEIso -taskRoot "$taskRoot" -peToolsPath $peToolsPath -isoLocation $isoPath -isoLabel "$isoLabel"
+            } else {
+                $isoCreationSuccessful = New-WinPEIso -taskRoot "$taskRoot" -peToolsPath $peToolsPath -isoLocation $isoPath -isoLabel "$isoLabel" -includeBIOS
+            }
+        }
+
         if (-not ($isoCreationSuccessful))
         {
             Write-Host "The ISO file has not been created successfully."
@@ -415,7 +431,7 @@ icon=autorun.ico
             Remove-Item -Path "$mountDirectory" -Recurse -Force -ErrorAction SilentlyContinue
         }
         Write-Host "The ISO file has been successfully created on the location you specified"
-        Start-Sleep -Seconds 5
+        Start-Sleep -Seconds 1
         if ($copyToVentoy)
         {
             Write-Host "Please insert a Ventoy drive and press ENTER. To create Ventoy drives, follow the guide over at https://www.ventoy.net/en/doc_start.html"
@@ -499,7 +515,7 @@ function Copy-PEFiles
         # This relies on yet another environment variable created by DandISetEnv.bat. Create it for our caller for copype to work. This should not matter
         # on older assessment and deployment kits, since they use this variable for nothing.
         #
-        # CopyPE sets this variable to its version of DISM. We'll use the system DISM. Basically, all dism executables mount images with readonly
+        # CopyPE sets this variable to its version of DISM. We'll use the system DISM. Basically, all dism executables can mount images with readonly
         # privileges.
         Set-Item -Path "env:DISMRoot" -Value "$env:SYSTEMROOT\system32"
         $copype = Start-Process -FilePath "$peToolsPath\copype.cmd" -ArgumentList "$architecture `"$targetDir`"" -Wait -PassThru -NoNewWindow
@@ -1122,7 +1138,9 @@ function New-WinPEIso
         [Parameter(Mandatory, Position = 0)] [string]$taskRoot,
         [Parameter(Mandatory, Position = 1)] [string]$peToolsPath,
         [Parameter(Mandatory, Position = 2)] [string]$isoLocation,
-        [Parameter(Position = 3)] [switch]$bootex
+        [Parameter(Position = 3)] [switch]$bootex,
+        [Parameter(Position = 4)] [string]$isoLabel = "DISMTools_PE",
+        [Parameter(Position = 5)] [switch]$includeBIOS
     )
     try
     {
@@ -1171,7 +1189,7 @@ function New-WinPEIso
         {
             $efiVars = $efiVars.Replace("<EFIFILE_REPLACE>", "efisys.bin").Trim()
         }
-        if (Test-Path "$taskRoot\$finalPath\etfsboot.com" -PathType Leaf)
+        if (($includeBIOS) -and (Test-Path "$taskRoot\$finalPath\etfsboot.com" -PathType Leaf))
         {
             Write-Host "Generating ISO file with BIOS and UEFI compatibility..."
             $bootData = "2#p0,e,b`"$taskRoot\$finalPath\etfsboot.com`"$($efiVars)"
@@ -1182,10 +1200,15 @@ function New-WinPEIso
             $bootData = "1$($efiVars)"
         }
 
+        if ($isoLabel.Length -gt 32) {
+            Write-Host "NOTE: ISO label is over 32 characters and will be trimmed to the first 32 characters..."
+            $isoLabel = $isoLabel.Substring(0, 32)
+        }
+
         $success = $false
 
         do {
-            $oscdimgProc = Start-Process "$env:NewPath\oscdimg.exe" -ArgumentList "-lDISMTools_PE -bootdata:$bootData -u2 -udfver102 `"$taskRoot\media`" `"$isoLocation`"" -Wait -PassThru -NoNewWindow
+            $oscdimgProc = Start-Process "$env:NewPath\oscdimg.exe" -ArgumentList "-l`"$isoLabel`" -bootdata:$bootData -u2 -udfver102 `"$taskRoot\media`" `"$isoLocation`"" -Wait -PassThru -NoNewWindow
             $success = ($oscdimgProc.ExitCode -eq 0)
             if ($success -eq $false) {
                 Write-Host "Could not generate ISO file. This can happen if the destination file is in use. Trying again after 5 seconds..."

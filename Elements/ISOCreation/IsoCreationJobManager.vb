@@ -43,10 +43,10 @@ Namespace Elements.ISOCreation
         ''' </summary>
         Public Function QueueJob(sourceImage As List(Of String), infoCollection As List(Of DismImageInfoCollection), destinationIso As String, architecture As IsoArchitecture,
                                 unattendedFile As String, copyToVentoy As Boolean, useUEFICA2023 As Boolean,
-                                includeSystemDrivers As Boolean) As Integer
+                                includeSystemDrivers As Boolean, isoLabel As String, isoIncludesBIOS As Boolean) As Integer
 
             Dim task As New IsoCreationTask(sourceImage, infoCollection, destinationIso, architecture, unattendedFile,
-                                            copyToVentoy, useUEFICA2023, includeSystemDrivers)
+                                            copyToVentoy, useUEFICA2023, includeSystemDrivers, isoLabel, isoIncludesBIOS)
 
             Dim jobId = System.Threading.Interlocked.Increment(_nextJobId)
 

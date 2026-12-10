@@ -29,6 +29,8 @@ Partial Class ISOCreator
         Me.lbImageFiles = New DISMTools.ThemedListBox()
         Me.btnRemoveImage = New DISMTools.ThemedButton()
         Me.btnAddImage = New DISMTools.ThemedButton()
+        Me.CheckBox6 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox5 = New DISMTools.ThemedCheckBox()
         Me.CheckBox4 = New DISMTools.ThemedCheckBox()
         Me.Button6 = New DISMTools.ThemedButton()
         Me.ListView1 = New DISMTools.ThemedListView()
@@ -48,6 +50,7 @@ Partial Class ISOCreator
         Me.Button2 = New DISMTools.ThemedButton()
         Me.Button3 = New DISMTools.ThemedButton()
         Me.Button1 = New DISMTools.ThemedButton()
+        Me.TextBox2 = New DISMTools.ThemedTextBox()
         Me.TextBox3 = New DISMTools.ThemedTextBox()
         Me.TextBox1 = New DISMTools.ThemedTextBox()
         Me.Label7 = New DISMTools.ThemedLabel()
@@ -101,6 +104,8 @@ Partial Class ISOCreator
         Me.GroupBox1.Controls.Add(Me.Panel3)
         Me.GroupBox1.Controls.Add(Me.btnRemoveImage)
         Me.GroupBox1.Controls.Add(Me.btnAddImage)
+        Me.GroupBox1.Controls.Add(Me.CheckBox6)
+        Me.GroupBox1.Controls.Add(Me.CheckBox5)
         Me.GroupBox1.Controls.Add(Me.CheckBox4)
         Me.GroupBox1.Controls.Add(Me.Button6)
         Me.GroupBox1.Controls.Add(Me.ListView1)
@@ -111,6 +116,7 @@ Partial Class ISOCreator
         Me.GroupBox1.Controls.Add(Me.Button2)
         Me.GroupBox1.Controls.Add(Me.Button3)
         Me.GroupBox1.Controls.Add(Me.Button1)
+        Me.GroupBox1.Controls.Add(Me.TextBox2)
         Me.GroupBox1.Controls.Add(Me.TextBox3)
         Me.GroupBox1.Controls.Add(Me.TextBox1)
         Me.GroupBox1.Controls.Add(Me.Label7)
@@ -168,11 +174,35 @@ Partial Class ISOCreator
         Me.btnAddImage.Text = "+"
         Me.btnAddImage.UseVisualStyleBackColor = True
         '
+        'CheckBox6
+        '
+        Me.CheckBox6.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.CheckBox6.AutoSize = True
+        Me.CheckBox6.Location = New System.Drawing.Point(666, 368)
+        Me.CheckBox6.Name = "CheckBox6"
+        Me.CheckBox6.Size = New System.Drawing.Size(109, 17)
+        Me.CheckBox6.TabIndex = 12
+        Me.CheckBox6.Text = "Set ISO file label:"
+        Me.CheckBox6.UseVisualStyleBackColor = True
+        '
+        'CheckBox5
+        '
+        Me.CheckBox5.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.CheckBox5.AutoSize = True
+        Me.CheckBox5.Checked = True
+        Me.CheckBox5.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.CheckBox5.Location = New System.Drawing.Point(344, 390)
+        Me.CheckBox5.Name = "CheckBox5"
+        Me.CheckBox5.Size = New System.Drawing.Size(246, 17)
+        Me.CheckBox5.TabIndex = 12
+        Me.CheckBox5.Text = "Include BIOS boot binaries for legacy systems"
+        Me.CheckBox5.UseVisualStyleBackColor = True
+        '
         'CheckBox4
         '
         Me.CheckBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.CheckBox4.AutoSize = True
-        Me.CheckBox4.Location = New System.Drawing.Point(384, 368)
+        Me.CheckBox4.Location = New System.Drawing.Point(344, 368)
         Me.CheckBox4.Name = "CheckBox4"
         Me.CheckBox4.Size = New System.Drawing.Size(224, 17)
         Me.CheckBox4.TabIndex = 12
@@ -348,6 +378,17 @@ Partial Class ISOCreator
         Me.Button1.TabIndex = 2
         Me.Button1.Text = "Browse..."
         Me.Button1.UseVisualStyleBackColor = True
+        '
+        'TextBox2
+        '
+        Me.TextBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.TextBox2.Enabled = False
+        Me.TextBox2.Location = New System.Drawing.Point(799, 366)
+        Me.TextBox2.MaxLength = 32
+        Me.TextBox2.Name = "TextBox2"
+        Me.TextBox2.Size = New System.Drawing.Size(220, 21)
+        Me.TextBox2.TabIndex = 1
+        Me.TextBox2.Text = "DISMTools_PE"
         '
         'TextBox3
         '
@@ -651,4 +692,7 @@ Partial Class ISOCreator
     Friend WithEvents lbImageFiles As DISMTools.ThemedListBox
     Friend WithEvents btnRemoveImage As DISMTools.ThemedButton
     Friend WithEvents btnAddImage As DISMTools.ThemedButton
+    Friend WithEvents CheckBox6 As DISMTools.ThemedCheckBox
+    Friend WithEvents CheckBox5 As DISMTools.ThemedCheckBox
+    Friend WithEvents TextBox2 As DISMTools.ThemedTextBox
 End Class

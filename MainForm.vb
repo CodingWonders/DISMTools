@@ -277,7 +277,7 @@ Public Class MainForm
 
     Public NoNTSamMappings As Boolean = False       ' Whether to map AppX pckgdep SIDs with SIDs from system's SAM file
 
-    Public AppxDisplayNameFormatOnRemoval As Integer = 1        ' The format to use when showing disply names in the appx removal dialog. 0: display name only; 1: disp name + friendly disp name; 2: friendly disp name only
+    Public AppxDisplayNameFormatOnRemoval As Integer = 1        ' The format to use when showing display names in the appx removal dialog. 0: display name only; 1: disp name + friendly disp name; 2: friendly disp name only
 
     Public IsFirstTime As Boolean = False           ' Whether the user has launched this software for the first time
 
@@ -287,6 +287,8 @@ Public Class MainForm
     Public PEHelper_Use2023EFI As Boolean = False       ' Whether to use Windows UEFI CA 2023-signed boot binaries (EFI ONLY)
     Public PEHelper_IncludeSysDrvs As Boolean = True    ' Whether to include SCSI adapters and network controllers in the DTPE
     Public PEHelper_MaxConcurrentISO As Integer = 2     ' Limit for concurrent ISO file creation
+    Public PEHelper_UEFIOnly As Boolean = False         ' Whether to include BIOS bootcode in ISO files
+    Public PEHelper_ISOLabel As String = "DISMTools_PE" ' The label of the ISO file (max length 32 characters)
 
     ' Web Search Settings
     Public SearchEngineName As String = "DuckDuckGo" ' The name of the selected search engine
@@ -1403,6 +1405,8 @@ Public Class MainForm
                 PEHelper_Use2023EFI = (CInt(ImgOpKey.GetValue("PEHelper.Use2023EFI")) = 1)
                 PEHelper_IncludeSysDrvs = (CInt(ImgOpKey.GetValue("PEHelper.IncludeSysDrvs")) = 1)
                 PEHelper_MaxConcurrentISO = CInt(ImgOpKey.GetValue("PEHelper.MaxConcurrentISO"))
+                PEHelper_UEFIOnly = (CInt(ImgOpKey.GetValue("PEHelper.UEFIOnly")) = 1)
+                PEHelper_ISOLabel = ImgOpKey.GetValue("PEHelper.ISOLabel").ToString().Replace(Quote, "").Trim()
                 AppxDisplayNameFormatOnRemoval = CInt(ImgOpKey.GetValue("AppxRemovalDisplayNameFormat"))
                 PreventSystemFromSleeping = CInt(ImgOpKey.GetValue("PreventSystemFromSleeping", 1)) = 1
                 HumanizeDates = CInt(ImgOpKey.GetValue("HumanizeDates", 1)) = 1
@@ -1541,6 +1545,8 @@ Public Class MainForm
                     PEHelper_CopyToVentoy = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.CopyToVentoy", "0")) = 1
                     PEHelper_Use2023EFI = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.Use2023EFI", "0")) = 1
                     PEHelper_IncludeSysDrvs = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.IncludeSysDrvs", "1")) = 1
+                    PEHelper_UEFIOnly = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.UEFIOnly", "1")) = 1
+                    PEHelper_ISOLabel = GetIniSettingValue(settingData, "ImgOps", "PEHelper.ISOLabel", Quote & "DISMTools_PE" & Quote).Replace(Quote, "").Trim()
                     PEHelper_MaxConcurrentISO = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.MaxConcurrentISO", "2"))
                     AppxDisplayNameFormatOnRemoval = CInt(GetIniSettingValue(settingData, "ImgOps", "AppxRemovalDisplayNameFormat", "1"))
                     PreventSystemFromSleeping = CInt(GetIniSettingValue(settingData, "ImgOps", "PreventSystemFromSleeping", "1")) = 1
@@ -1677,6 +1683,7 @@ Public Class MainForm
         End Try
         WriteDefaultPEPolicy()
 
+        If PEHelper_ISOLabel.Length > 32 Then PEHelper_ISOLabel = PEHelper_ISOLabel.Substring(0, 32)
         If PEHelper_MaxConcurrentISO < 1 OrElse PEHelper_MaxConcurrentISO > 10 Then PEHelper_MaxConcurrentISO = 2
     End Sub
 
@@ -1768,6 +1775,8 @@ Public Class MainForm
                            "PEHelper_Use2023EFI                 =    " & PEHelper_Use2023EFI & CrLf &
                            "PEHelper_IncludeSysDrvs             =    " & PEHelper_IncludeSysDrvs & CrLf &
                            "PEHelper_MaxConcurrentISO           =    " & PEHelper_MaxConcurrentISO & CrLf &
+                           "PEHelper_UEFIOnly                   =    " & PEHelper_UEFIOnly & CrLf &
+                           "PEHelper_ISOLabel                   =    " & Quote & PEHelper_ISOLabel & Quote & CrLf &
                            "NoRestart                           =    " & SysNoRestart & CrLf &
                            "AppxRemovalDisplayNameFrmt          =    " & AppxDisplayNameFormatOnRemoval & CrLf &
                            "PreventSystemFromSleeping           =    " & PreventSystemFromSleeping & CrLf &
@@ -3706,6 +3715,8 @@ Public Class MainForm
         settingsData("ImgOps").AddKey("PEHelper.Use2023EFI", 0)
         settingsData("ImgOps").AddKey("PEHelper.IncludeSysDrvs", 1)
         settingsData("ImgOps").AddKey("PEHelper.MaxConcurrentISO", 2)
+        settingsData("ImgOps").AddKey("PEHelper.UEFIOnly", 0)
+        settingsData("ImgOps").AddKey("PEHelper.ISOLabel", Quote & "DISMTools_PE" & Quote)
         settingsData("ImgOps").AddKey("AppxRemovalDisplayNameFormat", 1)
         settingsData("ImgOps").AddKey("PreventSystemFromSleeping", 1)
         settingsData("ImgOps").AddKey("HumanizeDates", 1)
@@ -3812,6 +3823,8 @@ Public Class MainForm
         ImgOpKey.SetValue("PEHelper.Use2023EFI", 0, RegistryValueKind.DWord)
         ImgOpKey.SetValue("PEHelper.IncludeSysDrvs", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("PEHelper.MaxConcurrentISO", 2, RegistryValueKind.DWord)
+        ImgOpKey.SetValue("PEHelper.UEFIOnly", 0, RegistryValueKind.DWord)
+        ImgOpKey.SetValue("PEHelper.ISOLabel", "DISMTools_PE", RegistryValueKind.String)
         ImgOpKey.SetValue("AppxRemovalDisplayNameFormat", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("PreventSystemFromSleeping", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("HumanizeDates", 1, RegistryValueKind.DWord)
@@ -3926,6 +3939,8 @@ Public Class MainForm
             settingsData("ImgOps").AddKey("PEHelper.Use2023EFI", If(PEHelper_Use2023EFI, 1, 0))
             settingsData("ImgOps").AddKey("PEHelper.IncludeSysDrvs", If(PEHelper_IncludeSysDrvs, 1, 0))
             settingsData("ImgOps").AddKey("PEHelper.MaxConcurrentISO", PEHelper_MaxConcurrentISO)
+            settingsData("ImgOps").AddKey("PEHelper.UEFIOnly", If(PEHelper_UEFIOnly, 1, 0))
+            settingsData("ImgOps").AddKey("PEHelper.ISOLabel", Quote & If(String.IsNullOrWhiteSpace(PEHelper_ISOLabel), "DISMTools_PE", PEHelper_ISOLabel) & Quote)
             settingsData("ImgOps").AddKey("AppxRemovalDisplayNameFormat", AppxDisplayNameFormatOnRemoval)
             settingsData("ImgOps").AddKey("PreventSystemFromSleeping", If(PreventSystemFromSleeping, 1, 0))
             settingsData("ImgOps").AddKey("HumanizeDates", If(HumanizeDates, 1, 0))
@@ -4037,6 +4052,8 @@ Public Class MainForm
                 ImgOpKey.SetValue("PEHelper.Use2023EFI", PEHelper_Use2023EFI, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("PEHelper.IncludeSysDrvs", PEHelper_IncludeSysDrvs, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("PEHelper.MaxConcurrentISO", PEHelper_MaxConcurrentISO, RegistryValueKind.DWord)
+                ImgOpKey.SetValue("PEHelper.UEFIOnly", PEHelper_UEFIOnly, RegistryValueKind.DWord)
+                ImgOpKey.SetValue("PEHelper.ISOLabel", If(String.IsNullOrWhiteSpace(PEHelper_ISOLabel), "DISMTools_PE", PEHelper_ISOLabel), RegistryValueKind.String)
                 ImgOpKey.SetValue("AppxRemovalDisplayNameFormat", AppxDisplayNameFormatOnRemoval, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("PreventSystemFromSleeping", PreventSystemFromSleeping, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("HumanizeDates", HumanizeDates, RegistryValueKind.DWord)
