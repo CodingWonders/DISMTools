@@ -2634,7 +2634,7 @@ Public Class MainForm
         Try
             ' Restore enabled properties of each menu item and group in the new design
             DynaLog.LogMessage("Restoring state of items...")
-            For Each Item As ToolStripDropDownItem In CommandsToolStripMenuItem.DropDownItems
+            For Each Item As ToolStripDropDownItem In CommandsToolStripMenuItem.DropDownItems.OfType(Of ToolStripDropDownItem)()
                 Item.Enabled = True
                 Try
                     For Each DropDownItem As ToolStripDropDownItem In Item.DropDownItems
