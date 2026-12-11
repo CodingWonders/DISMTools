@@ -59,7 +59,13 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.pnlLenovoModels = New System.Windows.Forms.Panel()
+        Me.lvLenovoModels = New System.Windows.Forms.ListView()
+        Me.ColumnHeader7 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.ColumnHeader8 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.pnlDellModels = New System.Windows.Forms.Panel()
+        Me.lvDellModels = New System.Windows.Forms.ListView()
+        Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.ColumnHeader6 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.pnlModelDetailContainer = New System.Windows.Forms.Panel()
         Me.lblDrvPackCount = New System.Windows.Forms.Label()
         Me.lblSysId = New System.Windows.Forms.Label()
@@ -101,6 +107,8 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.pnlModelSelectorContainer.SuspendLayout()
         Me.pnlModelContainer.SuspendLayout()
         Me.pnlHPModels.SuspendLayout()
+        Me.pnlLenovoModels.SuspendLayout()
+        Me.pnlDellModels.SuspendLayout()
         Me.pnlModelDetailContainer.SuspendLayout()
         Me.pnlModelSearch.SuspendLayout()
         Me.pnlManufacturerSelect.SuspendLayout()
@@ -482,19 +490,69 @@ Partial Class AddComputerFromModelCatalogDialog
         '
         'pnlLenovoModels
         '
+        Me.pnlLenovoModels.Controls.Add(Me.lvLenovoModels)
         Me.pnlLenovoModels.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlLenovoModels.Location = New System.Drawing.Point(0, 0)
         Me.pnlLenovoModels.Name = "pnlLenovoModels"
         Me.pnlLenovoModels.Size = New System.Drawing.Size(624, 190)
         Me.pnlLenovoModels.TabIndex = 0
         '
+        'lvLenovoModels
+        '
+        Me.lvLenovoModels.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader7, Me.ColumnHeader8})
+        Me.lvLenovoModels.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.lvLenovoModels.FullRowSelect = True
+        Me.lvLenovoModels.HideSelection = False
+        Me.lvLenovoModels.Location = New System.Drawing.Point(0, 0)
+        Me.lvLenovoModels.MultiSelect = False
+        Me.lvLenovoModels.Name = "lvLenovoModels"
+        Me.lvLenovoModels.Size = New System.Drawing.Size(624, 190)
+        Me.lvLenovoModels.TabIndex = 1
+        Me.lvLenovoModels.UseCompatibleStateImageBehavior = False
+        Me.lvLenovoModels.View = System.Windows.Forms.View.Details
+        '
+        'ColumnHeader7
+        '
+        Me.ColumnHeader7.Text = "Model"
+        Me.ColumnHeader7.Width = 363
+        '
+        'ColumnHeader8
+        '
+        Me.ColumnHeader8.Text = "Operating System"
+        Me.ColumnHeader8.Width = 163
+        '
         'pnlDellModels
         '
+        Me.pnlDellModels.Controls.Add(Me.lvDellModels)
         Me.pnlDellModels.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlDellModels.Location = New System.Drawing.Point(0, 0)
         Me.pnlDellModels.Name = "pnlDellModels"
         Me.pnlDellModels.Size = New System.Drawing.Size(624, 190)
         Me.pnlDellModels.TabIndex = 0
+        '
+        'lvDellModels
+        '
+        Me.lvDellModels.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader5, Me.ColumnHeader6})
+        Me.lvDellModels.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.lvDellModels.FullRowSelect = True
+        Me.lvDellModels.HideSelection = False
+        Me.lvDellModels.Location = New System.Drawing.Point(0, 0)
+        Me.lvDellModels.MultiSelect = False
+        Me.lvDellModels.Name = "lvDellModels"
+        Me.lvDellModels.Size = New System.Drawing.Size(624, 190)
+        Me.lvDellModels.TabIndex = 1
+        Me.lvDellModels.UseCompatibleStateImageBehavior = False
+        Me.lvDellModels.View = System.Windows.Forms.View.Details
+        '
+        'ColumnHeader5
+        '
+        Me.ColumnHeader5.Text = "Model"
+        Me.ColumnHeader5.Width = 363
+        '
+        'ColumnHeader6
+        '
+        Me.ColumnHeader6.Text = "Operating System"
+        Me.ColumnHeader6.Width = 163
         '
         'pnlModelDetailContainer
         '
@@ -800,6 +858,8 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.pnlModelSelectorContainer.ResumeLayout(False)
         Me.pnlModelContainer.ResumeLayout(False)
         Me.pnlHPModels.ResumeLayout(False)
+        Me.pnlLenovoModels.ResumeLayout(False)
+        Me.pnlDellModels.ResumeLayout(False)
         Me.pnlModelDetailContainer.ResumeLayout(False)
         Me.pnlModelDetailContainer.PerformLayout()
         Me.pnlModelSearch.ResumeLayout(False)
@@ -863,6 +923,12 @@ Partial Class AddComputerFromModelCatalogDialog
     Friend WithEvents lvHpProducts As System.Windows.Forms.ListView
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents lvDellModels As System.Windows.Forms.ListView
+    Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents ColumnHeader6 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents lvLenovoModels As System.Windows.Forms.ListView
+    Friend WithEvents ColumnHeader7 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents ColumnHeader8 As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label9 As System.Windows.Forms.Label
     Friend WithEvents lblSysId As System.Windows.Forms.Label
     Friend WithEvents Label10 As System.Windows.Forms.Label

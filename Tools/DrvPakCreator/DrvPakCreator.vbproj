@@ -153,10 +153,22 @@
     <Compile Include="Dialogs\Computers\AddCurrentComputerDialog.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Dialogs\Computers\ModelCatalogPreparers\DellDriverPackPreparerDialog.Designer.vb">
+      <DependentUpon>DellDriverPackPreparerDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ModelCatalogPreparers\DellDriverPackPreparerDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dialogs\Computers\ModelCatalogPreparers\HPSoftPaqPreparerDialog.Designer.vb">
       <DependentUpon>HPSoftPaqPreparerDialog.vb</DependentUpon>
     </Compile>
     <Compile Include="Dialogs\Computers\ModelCatalogPreparers\HPSoftPaqPreparerDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ModelCatalogPreparers\LenovoDriverPackPreparerDialog.Designer.vb">
+      <DependentUpon>LenovoDriverPackPreparerDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ModelCatalogPreparers\LenovoDriverPackPreparerDialog.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dialogs\DriverPack\DriverPackImportProgressDialog.Designer.vb">
@@ -298,9 +310,17 @@
       <DependentUpon>AddCurrentComputerDialog.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\Computers\ModelCatalogPreparers\DellDriverPackPreparerDialog.resx">
+      <DependentUpon>DellDriverPackPreparerDialog.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Dialogs\Computers\ModelCatalogPreparers\HPSoftPaqPreparerDialog.resx">
       <SubType>Designer</SubType>
       <DependentUpon>HPSoftPaqPreparerDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\Computers\ModelCatalogPreparers\LenovoDriverPackPreparerDialog.resx">
+      <DependentUpon>LenovoDriverPackPreparerDialog.vb</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Dialogs\DriverPack\DriverPackImportProgressDialog.resx">
       <DependentUpon>DriverPackImportProgressDialog.vb</DependentUpon>

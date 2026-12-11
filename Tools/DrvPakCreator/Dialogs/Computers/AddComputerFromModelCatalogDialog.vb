@@ -40,13 +40,17 @@ Public Class AddComputerFromModelCatalogDialog
 
     Private ModelSelected As Boolean
 
+    ' --- SHARED DRIVER PACK FIELDS (ALL MANUFACTURERS) ---
+    ' Location the downloaded driver pack (HP SoftPAQ, Dell CAB, Lenovo SCCM pack) was extracted to
+    Private DestinationExtractedPackLocation As String
+    ' Location within the extracted driver pack whose top-level subdirectories are the driver categories
+    Private FinalExtractedDriverLocation As String
+    Private DriverFileMappings As New Dictionary(Of String, String())
+    Private CategorySelectedFiles As New Dictionary(Of String, String())
+
     ' --- HEWLETT-PACKARD (HP) ---
     ' ---- PRIVATE FIELDS FOR HEWLETT-PACKARD ----
-    Private HPDestinationSoftpaqExtractedLocation As String
     Private HPSelectedModel As HPProductOSDriverPack
-    Private HPFinalExtractedDriverLocation As String
-    Private HPDriverFileMappings As New Dictionary(Of String, String())
-    Private HPSelectedFiles As New Dictionary(Of String, String())
 
     ' ---- CONSTANT FIELDS FOR HEWLETT-PACKARD ----
     Private Const HPOS_WIN11_26H2 As Integer = 4347, _
@@ -71,6 +75,98 @@ Public Class AddComputerFromModelCatalogDialog
                   HPOS_WIN10_1703 As Integer = 4244, _
                   HPOS_WIN10_IOTENT_1607 As Integer = 4260
     Private HPOsVersionMapping As New Dictionary(Of Short, Version)
+
+    ' --- DELL ---
+    ' ---- PRIVATE FIELDS FOR DELL ----
+    Private DellSelectedModel As DellModelCatalogEntry
+
+    ''' <summary>A Dell computer model, along with the driver pack that targets it.</summary>
+    Private Class DellModelCatalogEntry
+        Public DriverPackage As DellDriverPackage
+        Public Brand As DellBrand
+        Public Model As DellModel
+
+        Public Sub New(ByVal Package As DellDriverPackage, ByVal ModelBrand As DellBrand, ByVal BrandModel As DellModel)
+            DriverPackage = Package
+            Brand = ModelBrand
+            Model = BrandModel
+        End Sub
+
+        Public ReadOnly Property ModelName() As String
+            Get
+                Dim brandName As String = ""
+                If Brand IsNot Nothing Then
+                    If Brand.Display IsNot Nothing AndAlso Brand.Display.ToString() <> "" Then
+                        brandName = Brand.Display.ToString()
+                    Else
+                        brandName = Brand.Prefix
+                    End If
+                End If
+                Dim brandModelName As String = Model.Name
+                If Model.Display IsNot Nothing AndAlso Model.Display.ToString() <> "" Then brandModelName = Model.Display.ToString()
+                Return String.Format("{0} {1}", brandName, brandModelName).Trim()
+            End Get
+        End Property
+
+        Public ReadOnly Property OperatingSystemName() As String
+            Get
+                Dim osNames As New List(Of String)
+                If DriverPackage.OperatingSystems IsNot Nothing Then
+                    For Each os As DellOperatingSystemDefinition In DriverPackage.OperatingSystems.OperatingSystems
+                        Dim osName As String = os.Code
+                        If os.Display IsNot Nothing AndAlso os.Display.ToString() <> "" Then osName = os.Display.ToString()
+                        If Not osNames.Contains(osName) Then osNames.Add(osName)
+                    Next
+                End If
+                Return String.Join(", ", osNames.ToArray())
+            End Get
+        End Property
+    End Class
+
+    ' ---- CONSTANT FIELDS FOR DELL ----
+    Private Const DellDownloadBaseLocation As String = "downloads.dell.com", _
+                  DellDriverPackTypeWindows As String = "win"
+
+    ' --- LENOVO ---
+    ' ---- PRIVATE FIELDS FOR LENOVO ----
+    Private LenovoSelectedModel As LenovoModelCatalogEntry
+
+    ''' <summary>A Lenovo computer model, along with one of its SCCM driver packs.</summary>
+    Private Class LenovoModelCatalogEntry
+        Public Model As LenovoModel
+        Public DriverPack As LenovoDriverPack
+
+        Public Sub New(ByVal CatalogModel As LenovoModel, ByVal ModelDriverPack As LenovoDriverPack)
+            Model = CatalogModel
+            DriverPack = ModelDriverPack
+        End Sub
+
+        Public ReadOnly Property OperatingSystemName() As String
+            Get
+                Dim osName As String = DriverPack.OSName
+                If osName Is Nothing Then osName = ""
+                ' Lenovo identifies operating systems as "win10", "win11"...
+                If osName.StartsWith("win", StringComparison.OrdinalIgnoreCase) Then
+                    osName = String.Format("Windows {0}", osName.Substring(3))
+                End If
+                If DriverPack.OSVersion <> "" Then
+                    osName = String.Format("{0} {1}", osName, DriverPack.OSVersion)
+                End If
+                Return osName
+            End Get
+        End Property
+
+        Public ReadOnly Property MachineTypes() As String
+            Get
+                If Model.MachineTypes Is Nothing Then Return ""
+                Return String.Join(", ", Model.MachineTypes.MachineTypes.ToArray())
+            End Get
+        End Property
+    End Class
+
+    ' Maps Windows releases ("10 22H2", "11 24H2"...) to their versions, for manufacturers that
+    ' identify operating systems by their release names
+    Private WindowsReleaseVersionMapping As New Dictionary(Of String, Version)(StringComparer.OrdinalIgnoreCase)
 
     ' Wizard Fields
 
@@ -133,7 +229,7 @@ Public Class AddComputerFromModelCatalogDialog
 
         If TypeOf LoadedModelCatalog Is HPDriverPackCatalog Then
             Try
-                Directory.Delete(HPDestinationSoftpaqExtractedLocation, True)
+                Directory.Delete(DestinationExtractedPackLocation, True)
             Catch ex As Exception
 
             End Try
@@ -170,31 +266,164 @@ Public Class AddComputerFromModelCatalogDialog
 
             If HPSoftPaqPreparerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
                 ' On the treeview display the directories of the extracted softpaq
-                HPDestinationSoftpaqExtractedLocation = HPSoftPaqPreparerDialog.DestinationExtractedSoftPaqDir
+                DestinationExtractedPackLocation = HPSoftPaqPreparerDialog.DestinationExtractedSoftPaqDir
                 tvSoftPaqSubdirs.Nodes.Clear()
-                HPDriverFileMappings.Clear()
-                HPSelectedFiles.Clear()
+                DriverFileMappings.Clear()
+                CategorySelectedFiles.Clear()
 
-                AdvanceHPExtractedSoftpaqDirectoryStructure(HPDestinationSoftpaqExtractedLocation, HPFinalExtractedDriverLocation)
+                AdvanceHPExtractedSoftpaqDirectoryStructure(DestinationExtractedPackLocation, FinalExtractedDriverLocation)
 
-                Dim SoftpaqTopLevelSubdirs() As String = Directory.GetDirectories(HPFinalExtractedDriverLocation, "*", SearchOption.TopDirectoryOnly)
+                PopulateDriverCategories()
+            End If
+        ElseIf TypeOf LoadedModelCatalog Is DellDriverPackCatalog Then
+            DeleteExtractedDriverPack()
 
-                For Each SoftpaqTopLevelSubdir As String In SoftpaqTopLevelSubdirs
-                    Dim subdirName As String = PathUtilities.GetDirectoryName(SoftpaqTopLevelSubdir)
-                    tvSoftPaqSubdirs.Nodes.Add(subdirName, subdirName)
-                    HPSelectedFiles.Add(subdirName, New String() {})
+            If DellSelectedModel Is Nothing Then Exit Sub
 
-                    Dim SubDirInfFiles() As String = Directory.GetFiles(SoftpaqTopLevelSubdir, "*.inf", SearchOption.AllDirectories)
+            ' Begin populating the computer
+            NewComputer.ComputerInformation.Manufacturer = "Dell Inc."
+            NewComputer.ComputerInformation.Model = DellSelectedModel.ModelName
+            If DellSelectedModel.DriverPackage.OperatingSystems IsNot Nothing AndAlso _
+               DellSelectedModel.DriverPackage.OperatingSystems.OperatingSystems.Count > 0 Then
+                ' Dell driver packs target an operating system generation, not a specific release
+                Dim dellOS As DellOperatingSystemDefinition = DellSelectedModel.DriverPackage.OperatingSystems.OperatingSystems(0)
+                NewComputer.ComputerInformation.OperatingSystem.Name = DellSelectedModel.OperatingSystemName
+                If dellOS.Code IsNot Nothing AndAlso dellOS.Code.IndexOf("10", StringComparison.OrdinalIgnoreCase) > -1 Then
+                    NewComputer.ComputerInformation.OperatingSystem.VersionString = WindowsReleaseVersionMapping("10 22H2").ToString()
+                End If
+            End If
+            ' Sample data is populated for processor, RAM and storage
+            NewComputer.ComputerInformation.Processor = "Generic Processor. Populate this information."
+            NewComputer.ComputerInformation.MemoryCapacity = 16384
+            NewComputer.ComputerInformation.StorageCapacity = 524288
 
-                    If HPDriverFileMappings.ContainsKey(subdirName) Then
-                        HPDriverFileMappings(subdirName) = SubDirInfFiles
-                    Else
-                        HPDriverFileMappings.Add(subdirName, SubDirInfFiles)
-                    End If
-                Next
+            DellDriverPackPreparerDialog.DriverPackUri = GetDellDriverPackUri(CType(LoadedModelCatalog, DellDriverPackCatalog), DellSelectedModel.DriverPackage)
+            DellDriverPackPreparerDialog.DriverPackMD5 = DellSelectedModel.DriverPackage.MD5
+            DellDriverPackPreparerDialog.DriverPackSHA256 = ""
+            If DellSelectedModel.DriverPackage.Hashes IsNot Nothing Then
+                DellDriverPackPreparerDialog.DriverPackSHA256 = DellSelectedModel.DriverPackage.Hashes.SHA256
+            End If
+
+            If DellDriverPackPreparerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                DestinationExtractedPackLocation = DellDriverPackPreparerDialog.DestinationExtractedDriverPackDir
+                AdvanceExtractedDriverPackDirectoryStructure(DestinationExtractedPackLocation, FinalExtractedDriverLocation)
+
+                PopulateDriverCategories()
+            End If
+        ElseIf TypeOf LoadedModelCatalog Is LenovoDriverPackCatalog Then
+            DeleteExtractedDriverPack()
+
+            If LenovoSelectedModel Is Nothing Then Exit Sub
+
+            ' Begin populating the computer
+            NewComputer.ComputerInformation.Manufacturer = "LENOVO"
+            NewComputer.ComputerInformation.Model = LenovoSelectedModel.Model.Name
+            NewComputer.ComputerInformation.OperatingSystem.Name = LenovoSelectedModel.OperatingSystemName
+            Dim lenovoRelease As String = String.Format("{0} {1}", LenovoSelectedModel.DriverPack.OSName, LenovoSelectedModel.DriverPack.OSVersion)
+            If lenovoRelease.StartsWith("win", StringComparison.OrdinalIgnoreCase) Then lenovoRelease = lenovoRelease.Substring(3)
+            If WindowsReleaseVersionMapping.ContainsKey(lenovoRelease) Then
+                NewComputer.ComputerInformation.OperatingSystem.VersionString = WindowsReleaseVersionMapping(lenovoRelease).ToString()
+            End If
+            ' Sample data is populated for processor, RAM and storage
+            NewComputer.ComputerInformation.Processor = "Generic Processor. Populate this information."
+            NewComputer.ComputerInformation.MemoryCapacity = 16384
+            NewComputer.ComputerInformation.StorageCapacity = 524288
+
+            LenovoDriverPackPreparerDialog.DriverPackUri = LenovoSelectedModel.DriverPack.Uri.Trim()
+            LenovoDriverPackPreparerDialog.DriverPackSHA256 = LenovoSelectedModel.DriverPack.SHA256
+            LenovoDriverPackPreparerDialog.DriverPackMD5 = LenovoSelectedModel.DriverPack.MD5
+
+            If LenovoDriverPackPreparerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                DestinationExtractedPackLocation = LenovoDriverPackPreparerDialog.DestinationExtractedDriverPackDir
+                AdvanceExtractedDriverPackDirectoryStructure(DestinationExtractedPackLocation, FinalExtractedDriverLocation)
+
+                PopulateDriverCategories()
             End If
         End If
     End Sub
+
+    ''' <summary>
+    ''' Fills the driver category tree with the top-level subdirectories of the extracted driver pack,
+    ''' and maps each of them to the INF files they contain.
+    ''' </summary>
+    Private Sub PopulateDriverCategories()
+        tvSoftPaqSubdirs.Nodes.Clear()
+        lvHPDriverFiles.Items.Clear()
+        lbSelectedDrivers.Items.Clear()
+        DriverFileMappings.Clear()
+        CategorySelectedFiles.Clear()
+
+        Dim DriverPackTopLevelSubdirs() As String = Directory.GetDirectories(FinalExtractedDriverLocation, "*", SearchOption.TopDirectoryOnly)
+
+        For Each DriverPackTopLevelSubdir As String In DriverPackTopLevelSubdirs
+            Dim subdirName As String = PathUtilities.GetDirectoryName(DriverPackTopLevelSubdir)
+            tvSoftPaqSubdirs.Nodes.Add(subdirName, subdirName)
+            CategorySelectedFiles.Add(subdirName, New String() {})
+
+            Dim SubDirInfFiles() As String = Directory.GetFiles(DriverPackTopLevelSubdir, "*.inf", SearchOption.AllDirectories)
+
+            If DriverFileMappings.ContainsKey(subdirName) Then
+                DriverFileMappings(subdirName) = SubDirInfFiles
+            Else
+                DriverFileMappings.Add(subdirName, SubDirInfFiles)
+            End If
+        Next
+    End Sub
+
+    Private Sub DeleteExtractedDriverPack()
+        If String.IsNullOrEmpty(DestinationExtractedPackLocation) Then Exit Sub
+        Try
+            Directory.Delete(DestinationExtractedPackLocation, True)
+        Catch ex As Exception
+
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' Dell and Lenovo driver packs are laid out as nested folders (model, operating system, architecture...)
+    ''' before reaching the driver categories. This advances through every folder that only contains one
+    ''' subfolder, picking the 64-bit drivers when a driver pack contains drivers for multiple architectures.
+    ''' </summary>
+    Private Sub AdvanceExtractedDriverPackDirectoryStructure(ByVal SourceDirectory As String, ByRef FinalDirectory As String)
+        FinalDirectory = SourceDirectory
+
+        Do
+            ' Stop if we reached a folder that contains drivers by itself
+            If Directory.GetFiles(FinalDirectory, "*.inf", SearchOption.TopDirectoryOnly).Length > 0 Then Exit Do
+
+            Dim subdirs() As String = Directory.GetDirectories(FinalDirectory, "*", SearchOption.TopDirectoryOnly)
+            If subdirs.Length = 1 Then
+                FinalDirectory = subdirs(0)
+                Continue Do
+            End If
+
+            ' Prefer 64-bit drivers if the driver pack contains folders for different architectures
+            Dim archSubdir As String = ""
+            For Each subdir As String In subdirs
+                Dim subdirName As String = PathUtilities.GetDirectoryName(subdir)
+                If subdirName.Equals("x64", StringComparison.OrdinalIgnoreCase) OrElse _
+                   subdirName.Equals("amd64", StringComparison.OrdinalIgnoreCase) Then
+                    archSubdir = subdir
+                    Exit For
+                End If
+            Next
+            If archSubdir <> "" Then
+                FinalDirectory = archSubdir
+                Continue Do
+            End If
+
+            Exit Do
+        Loop
+    End Sub
+
+    Private Function GetDellDriverPackUri(ByVal Catalog As DellDriverPackCatalog, ByVal Package As DellDriverPackage) As String
+        Dim baseLocation As String = Catalog.BaseLocation
+        If String.IsNullOrEmpty(baseLocation) Then baseLocation = DellDownloadBaseLocation
+        If Not baseLocation.StartsWith("http", StringComparison.OrdinalIgnoreCase) Then
+            baseLocation = "https://" & baseLocation
+        End If
+        Return String.Format("{0}/{1}", baseLocation.TrimEnd("/"c), Package.Path.TrimStart("/"c))
+    End Function
 
     Private Sub AdvanceHPExtractedSoftpaqDirectoryStructure(SourceDirectory As String, ByRef FinalDirectory As String)
         Dim SoftpaqTopLevelSubdirs() As String = Directory.GetDirectories(SourceDirectory, "*", SearchOption.TopDirectoryOnly)
@@ -203,7 +432,7 @@ Public Class AddComputerFromModelCatalogDialog
         ' If we have a CVA file in the extracted dir we have to advance one directory, 
         ' as well as any additional directories until we have a README.
         ' TODO some older softpaqs are laid out differently; the file we have to check is readme.txt
-        If Directory.GetFiles(HPDestinationSoftpaqExtractedLocation, "*.cva", SearchOption.TopDirectoryOnly).Length = 1 Then
+        If Directory.GetFiles(DestinationExtractedPackLocation, "*.cva", SearchOption.TopDirectoryOnly).Length = 1 Then
             FinalDirectory = SoftpaqTopLevelSubdirs(0)
 
             Do Until File.Exists(Path.Combine(FinalDirectory, "readme.txt"))
@@ -215,12 +444,12 @@ Public Class AddComputerFromModelCatalogDialog
     Private Sub ShowComputerAdditionOverview()
         Dim SelectedDriverFileString As String = ""
 
-        If TypeOf LoadedModelCatalog Is HPDriverPackCatalog Then
+        If LoadedModelCatalog IsNot Nothing Then
             Dim SelectedDriverFiles As New Dictionary(Of String, String())
             ' filter by actually selected items; then show them in the report
-            For Each driverCategory As String In HPSelectedFiles.Keys
-                If HPSelectedFiles(driverCategory).Length > 0 Then
-                    SelectedDriverFiles.Add(driverCategory, HPSelectedFiles(driverCategory))
+            For Each driverCategory As String In CategorySelectedFiles.Keys
+                If CategorySelectedFiles(driverCategory).Length > 0 Then
+                    SelectedDriverFiles.Add(driverCategory, CategorySelectedFiles(driverCategory))
                 End If
             Next
 
@@ -253,11 +482,11 @@ Public Class AddComputerFromModelCatalogDialog
             lvHPDriverFiles.Items.Clear()
             Dim lvItems As New List(Of ListViewItem)
 
-            If HPDriverFileMappings.ContainsKey(tvSoftPaqSubdirs.SelectedNode.Name) Then
+            If DriverFileMappings.ContainsKey(tvSoftPaqSubdirs.SelectedNode.Name) Then
                 RemoveHandler lvHPDriverFiles.ItemChecked, AddressOf lvHPDriverFiles_ItemChecked
-                For Each DriverFile As String In HPDriverFileMappings(tvSoftPaqSubdirs.SelectedNode.Name)
-                    Dim lvi As New ListViewItem(New String() {DriverFile.Replace(Path.Combine(HPFinalExtractedDriverLocation, tvSoftPaqSubdirs.SelectedNode.Name), "").TrimStart("\")})
-                    lvi.Checked = Array.IndexOf(HPSelectedFiles(tvSoftPaqSubdirs.SelectedNode.Name), String.Format("{0}\{1}", tvSoftPaqSubdirs.SelectedNode.Name, lvi.Text)) > -1
+                For Each DriverFile As String In DriverFileMappings(tvSoftPaqSubdirs.SelectedNode.Name)
+                    Dim lvi As New ListViewItem(New String() {DriverFile.Replace(Path.Combine(FinalExtractedDriverLocation, tvSoftPaqSubdirs.SelectedNode.Name), "").TrimStart("\")})
+                    lvi.Checked = Array.IndexOf(CategorySelectedFiles(tvSoftPaqSubdirs.SelectedNode.Name), String.Format("{0}\{1}", tvSoftPaqSubdirs.SelectedNode.Name, lvi.Text)) > -1
 
                     lvItems.Add(lvi)
                 Next
@@ -274,11 +503,11 @@ Public Class AddComputerFromModelCatalogDialog
                 selectedFiles(i) = String.Format("{0}\{1}", tvSoftPaqSubdirs.SelectedNode.Name, lvHPDriverFiles.CheckedItems(i).Text)
             Next
 
-            HPSelectedFiles(tvSoftPaqSubdirs.SelectedNode.Name) = selectedFiles
+            CategorySelectedFiles(tvSoftPaqSubdirs.SelectedNode.Name) = selectedFiles
 
             lbSelectedDrivers.Items.Clear()
             For Each Node As TreeNode In tvSoftPaqSubdirs.Nodes
-                lbSelectedDrivers.Items.AddRange(HPSelectedFiles(Node.Name))
+                lbSelectedDrivers.Items.AddRange(CategorySelectedFiles(Node.Name))
             Next
         End If
     End Sub
@@ -290,6 +519,10 @@ Public Class AddComputerFromModelCatalogDialog
         lvHPDriverFiles.ForeColor = ForeColor
         lvHpProducts.BackColor = BackColor
         lvHpProducts.ForeColor = ForeColor
+        lvDellModels.BackColor = BackColor
+        lvDellModels.ForeColor = ForeColor
+        lvLenovoModels.BackColor = BackColor
+        lvLenovoModels.ForeColor = ForeColor
         TextBox1.BackColor = BackColor
         TextBox1.ForeColor = ForeColor
         tvSoftPaqSubdirs.BackColor = BackColor
@@ -325,6 +558,26 @@ Public Class AddComputerFromModelCatalogDialog
         HPOsVersionMapping.Add(HPOS_WIN10_1709, New Version(10, 0, 16299, 15))
         HPOsVersionMapping.Add(HPOS_WIN10_1703, New Version(10, 0, 15063, 0))
         HPOsVersionMapping.Add(HPOS_WIN10_IOTENT_1607, New Version(10, 0, 14393, 0))
+        ' Fill in Windows release mapping dictionary (Dell, Lenovo)
+        WindowsReleaseVersionMapping.Clear()
+        WindowsReleaseVersionMapping.Add("11 26H2", HPOsVersionMapping(HPOS_WIN11_26H2))
+        WindowsReleaseVersionMapping.Add("11 25H2", HPOsVersionMapping(HPOS_WIN11_25H2))
+        WindowsReleaseVersionMapping.Add("11 24H2", HPOsVersionMapping(HPOS_WIN11_24H2))
+        WindowsReleaseVersionMapping.Add("11 23H2", HPOsVersionMapping(HPOS_WIN11_23H2))
+        WindowsReleaseVersionMapping.Add("11 22H2", HPOsVersionMapping(HPOS_WIN11_22H2))
+        WindowsReleaseVersionMapping.Add("11 21H2", HPOsVersionMapping(HPOS_WIN11_21H2))
+        WindowsReleaseVersionMapping.Add("10 22H2", HPOsVersionMapping(HPOS_WIN10_22H2))
+        WindowsReleaseVersionMapping.Add("10 21H2", HPOsVersionMapping(HPOS_WIN10_21H2))
+        WindowsReleaseVersionMapping.Add("10 21H1", HPOsVersionMapping(HPOS_WIN10_21H1))
+        WindowsReleaseVersionMapping.Add("10 20H2", HPOsVersionMapping(HPOS_WIN10_20H2))
+        WindowsReleaseVersionMapping.Add("10 2004", HPOsVersionMapping(HPOS_WIN10_2004))
+        WindowsReleaseVersionMapping.Add("10 1909", HPOsVersionMapping(HPOS_WIN10_1909))
+        WindowsReleaseVersionMapping.Add("10 1903", HPOsVersionMapping(HPOS_WIN10_1903))
+        WindowsReleaseVersionMapping.Add("10 1809", HPOsVersionMapping(HPOS_WIN10_1809))
+        WindowsReleaseVersionMapping.Add("10 1803", HPOsVersionMapping(HPOS_WIN10_1803))
+        WindowsReleaseVersionMapping.Add("10 1709", HPOsVersionMapping(HPOS_WIN10_1709))
+        WindowsReleaseVersionMapping.Add("10 1703", HPOsVersionMapping(HPOS_WIN10_1703))
+        WindowsReleaseVersionMapping.Add("10 1607", HPOsVersionMapping(HPOS_WIN10_IOTENT_1607))
         ChangePage(WizardPage.Welcome)
 
         lbSelectedDrivers.Items.Clear()
@@ -340,22 +593,22 @@ Public Class AddComputerFromModelCatalogDialog
         If CurrentWizardPage = WizardPage.Finish Then
             MessageBox.Show(Me, "This operation will take a while. Please wait until we finish. Click OK to begin the addition.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Cursor = Cursors.WaitCursor
-            If TypeOf LoadedModelCatalog Is HPDriverPackCatalog Then
+            If LoadedModelCatalog IsNot Nothing Then
 
-                ' For each selected category in a SoftPAQ, the first checked item is the main driver and any
+                ' For each selected category in a driver pack (HP SoftPAQ, Dell/Lenovo driver pack), the first checked item is the main driver and any
                 ' other drivers are considered subdrivers.
                 Dim SelectedDriverFiles As New Dictionary(Of String, String())
                 ' filter by actually selected items
-                For Each driverCategory As String In HPSelectedFiles.Keys
-                    If HPSelectedFiles(driverCategory).Length > 0 Then
-                        SelectedDriverFiles.Add(driverCategory, HPSelectedFiles(driverCategory))
+                For Each driverCategory As String In CategorySelectedFiles.Keys
+                    If CategorySelectedFiles(driverCategory).Length > 0 Then
+                        SelectedDriverFiles.Add(driverCategory, CategorySelectedFiles(driverCategory))
                     End If
                 Next
 
                 DriverAdditionProgressDialog.DriverPackProjectFilesRoot = DriverPackProjectFilesRoot
 
                 For Each SelectedFilesCategory As String In SelectedDriverFiles.Keys
-                    Dim SourceDriverPath As String = Path.Combine(HPFinalExtractedDriverLocation, SelectedFilesCategory)
+                    Dim SourceDriverPath As String = Path.Combine(FinalExtractedDriverLocation, SelectedFilesCategory)
 
                     DriverAdditionProgressDialog.DriverSource = SourceDriverPath
                     DriverAdditionProgressDialog.DriverMetadata = CurrentDriverPack
@@ -368,7 +621,7 @@ Public Class AddComputerFromModelCatalogDialog
                         Dim className As String = "", _
                             classGuid As Guid = Guid.Empty
 
-                        Dim infFile As String = Path.Combine(HPFinalExtractedDriverLocation, SelectedDriverFiles(SelectedFilesCategory)(i))
+                        Dim infFile As String = Path.Combine(FinalExtractedDriverLocation, SelectedDriverFiles(SelectedFilesCategory)(i))
 
                         If Not InfParser.GetInfClassInfo(infFile, className, classGuid) Then Continue For
 
@@ -438,11 +691,49 @@ Public Class AddComputerFromModelCatalogDialog
     End Sub
 
     Private Sub DisplayDellModels()
+        Dim lvItems As New List(Of ListViewItem)
 
+        lvDellModels.Items.Clear()
+
+        ' Driver Packs, in Dell land, list the systems they support. Flatten them so each
+        ' model/driver pack pair is an item, like HP does in its catalog.
+        For Each CatalogPackage As DellDriverPackage In CType(LoadedModelCatalog, DellDriverPackCatalog).DriverPackages
+            ' Skip WinPE driver packs; only full OS driver packs are relevant to computers
+            If CatalogPackage.PackageType IsNot Nothing AndAlso _
+               Not CatalogPackage.PackageType.Equals(DellDriverPackTypeWindows, StringComparison.OrdinalIgnoreCase) Then Continue For
+            If CatalogPackage.Brands Is Nothing Then Continue For
+
+            For Each PackageBrand As DellBrand In CatalogPackage.Brands.Brands
+                For Each BrandModel As DellModel In PackageBrand.Models
+                    Dim entry As New DellModelCatalogEntry(CatalogPackage, PackageBrand, BrandModel)
+                    Dim lvi As New ListViewItem(New String() {entry.ModelName, entry.OperatingSystemName})
+                    lvi.Tag = entry
+                    lvItems.Add(lvi)
+                Next
+            Next
+        Next
+
+        lvDellModels.Items.AddRange(lvItems.ToArray())
     End Sub
 
     Private Sub DisplayLenovoModels()
+        Dim lvItems As New List(Of ListViewItem)
 
+        lvLenovoModels.Items.Clear()
+
+        ' Lenovo models list their SCCM driver packs, one for each operating system release
+        For Each CatalogModel As LenovoModel In CType(LoadedModelCatalog, LenovoDriverPackCatalog).Models
+            For Each ModelDriverPack As LenovoDriverPack In CatalogModel.SCCMDriverPacks
+                If String.IsNullOrEmpty(ModelDriverPack.Uri) Then Continue For
+
+                Dim entry As New LenovoModelCatalogEntry(CatalogModel, ModelDriverPack)
+                Dim lvi As New ListViewItem(New String() {CatalogModel.Name, entry.OperatingSystemName})
+                lvi.Tag = entry
+                lvItems.Add(lvi)
+            Next
+        Next
+
+        lvLenovoModels.Items.AddRange(lvItems.ToArray())
     End Sub
 
     Private Sub UpdateModelCatalogViews()
@@ -481,6 +772,18 @@ Public Class AddComputerFromModelCatalogDialog
         ChangePage(CurrentWizardPage + 1)
     End Sub
 
+    Private Sub btnSelectDell_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnSelectDell.Click
+        SelectedComputerManufacturer = SourceManufacturer.Dell
+        UpdateModelCatalogViews()
+        ChangePage(CurrentWizardPage + 1)
+    End Sub
+
+    Private Sub btnSelectLenovo_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btnSelectLenovo.Click
+        SelectedComputerManufacturer = SourceManufacturer.Lenovo
+        UpdateModelCatalogViews()
+        ChangePage(CurrentWizardPage + 1)
+    End Sub
+
     Private Sub lvHpProducts_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lvHpProducts.SelectedIndexChanged
         pnlModelDetailContainer.Visible = lvHpProducts.SelectedItems.Count = 1
 
@@ -508,7 +811,67 @@ Public Class AddComputerFromModelCatalogDialog
                     Next
 
                     lblDrvPackCount.Text = softpaqCount
+                    ModelSelected = True
 
+                End If
+            Catch ex As Exception
+
+            End Try
+        End If
+    End Sub
+
+    Private Sub lvDellModels_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lvDellModels.SelectedIndexChanged
+        pnlModelDetailContainer.Visible = lvDellModels.SelectedItems.Count = 1
+
+        If lvDellModels.SelectedItems.Count = 1 Then
+            Try
+                If LoadedModelCatalog IsNot Nothing AndAlso TypeOf LoadedModelCatalog Is DellDriverPackCatalog Then
+                    ' Each Dell model/operating system pair is backed by a single driver pack (CAB file)
+                    ' containing every driver for that computer.
+                    Dim obtainedDellModel As DellModelCatalogEntry = CType(lvDellModels.SelectedItems(0).Tag, DellModelCatalogEntry)
+
+                    lblModelName.Text = obtainedDellModel.ModelName
+                    lblSysId.Text = obtainedDellModel.Model.SystemId
+
+                    DellSelectedModel = obtainedDellModel
+
+                    Dim driverPackCount As Integer = 0
+                    For Each CatalogPackage As DellDriverPackage In CType(LoadedModelCatalog, DellDriverPackCatalog).DriverPackages
+                        If CatalogPackage.Brands Is Nothing Then Continue For
+                        For Each PackageBrand As DellBrand In CatalogPackage.Brands.Brands
+                            For Each BrandModel As DellModel In PackageBrand.Models
+                                If BrandModel.SystemId IsNot Nothing AndAlso BrandModel.SystemId.Equals(obtainedDellModel.Model.SystemId, StringComparison.OrdinalIgnoreCase) Then
+                                    driverPackCount += 1
+                                End If
+                            Next
+                        Next
+                    Next
+
+                    lblDrvPackCount.Text = driverPackCount
+                    ModelSelected = True
+                End If
+            Catch ex As Exception
+
+            End Try
+        End If
+    End Sub
+
+    Private Sub lvLenovoModels_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lvLenovoModels.SelectedIndexChanged
+        pnlModelDetailContainer.Visible = lvLenovoModels.SelectedItems.Count = 1
+
+        If lvLenovoModels.SelectedItems.Count = 1 Then
+            Try
+                If LoadedModelCatalog IsNot Nothing AndAlso TypeOf LoadedModelCatalog Is LenovoDriverPackCatalog Then
+                    ' Lenovo models are identified by their machine types (the first 4 characters of the MTM)
+                    Dim obtainedLenovoModel As LenovoModelCatalogEntry = CType(lvLenovoModels.SelectedItems(0).Tag, LenovoModelCatalogEntry)
+
+                    lblModelName.Text = obtainedLenovoModel.Model.Name
+                    lblSysId.Text = obtainedLenovoModel.MachineTypes
+
+                    LenovoSelectedModel = obtainedLenovoModel
+
+                    lblDrvPackCount.Text = obtainedLenovoModel.Model.SCCMDriverPacks.Count
+                    ModelSelected = True
                 End If
             Catch ex As Exception
 
@@ -520,9 +883,7 @@ Public Class AddComputerFromModelCatalogDialog
         ' Delete temporary files
         Try
             If LoadedModelCatalog IsNot Nothing Then
-                If TypeOf LoadedModelCatalog Is HPDriverPackCatalog Then
-                    Directory.Delete(HPDestinationSoftpaqExtractedLocation, True)
-                End If
+                Directory.Delete(DestinationExtractedPackLocation, True)
             End If
         Catch ex As Exception
 

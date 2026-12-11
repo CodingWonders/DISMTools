@@ -10016,7 +10016,22 @@ Public Class MainForm
     End Sub
 
     Private Sub DrvPakCreator_TSMI_Click(sender As Object, e As EventArgs) Handles DrvPakCreator_TSMI.Click
+        ' We may need 7-Zip in the driver pack creator for things like computer addition from model catalogs; we don't
+        ' ship a distribution with that alone, so just copy the one we use.
         Dim DrvPakCreatorPath As String = Path.Combine(Application.StartupPath, "tools", "DrvPakCreator", "DrvPakCreator.exe")
+
+        Dim SevenZipPath As String = Path.Combine(Application.StartupPath, "bin", "utils", If(Environment.Is64BitOperatingSystem, "x64", "x86"))
+        If Directory.Exists(SevenZipPath) Then
+            Try
+                For Each SevenZipFile In Directory.EnumerateFiles(SevenZipPath, "7z*.*", SearchOption.TopDirectoryOnly)
+                    Dim filename As String = Path.GetFileName(SevenZipFile)
+                    File.Copy(SevenZipFile, Path.Combine(Path.GetDirectoryName(DrvPakCreatorPath), filename), True)
+                Next
+            Catch ex As Exception
+
+            End Try
+        End If
+
         If File.Exists(DrvPakCreatorPath) Then
             Process.Start(DrvPakCreatorPath)
         End If

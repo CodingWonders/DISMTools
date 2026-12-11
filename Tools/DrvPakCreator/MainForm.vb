@@ -23,7 +23,7 @@ Public Class MainForm
         ThemeHelper.LoadThemes()
         SetColorMode(Options.ColorMode)
         Visible = True
-        MessageBox.Show(Me, "Welcome to Preview 1 of the Driver Pack Creator. Begin using it to create your driver packs. There will be issues and incomplete features, so report your feedback via GitHub Issues." & Environment.NewLine & Environment.NewLine & "Thanks!", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+        MessageBox.Show(Me, "Welcome to Preview 2 of the Driver Pack Creator. Begin using it to create your driver packs. There will be issues and incomplete features, so report your feedback via GitHub Issues." & Environment.NewLine & Environment.NewLine & "Thanks!", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
     End Sub
 
     Private Sub ChangeMenuItemColors(ByVal bgColor As Color, ByVal fgColor As Color, ByVal itemCollection As ToolStripItemCollection)
