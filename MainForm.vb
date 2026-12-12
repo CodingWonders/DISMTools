@@ -258,6 +258,11 @@ Public Class MainForm
     Dim FeedContents As New SyndicationFeed()
     Dim FeedLinks As New List(Of Uri)
     Dim FeedEx As Exception
+    Dim SortedNewsItems As New List(Of SyndicationItem)
+    ' The name of the source each news item was pulled from
+    Dim NewsItemSources As New Dictionary(Of SyndicationItem, String)
+    Dim NewsFeedCurrentPage As Integer = 0
+    Const NewsFeedItemsPerPage As Integer = 25
 
     Dim ImageStatus As ImageWatcher.Status
 
@@ -1049,6 +1054,8 @@ Public Class MainForm
         NewsContentPreviewerPanel.Controls.Add(NewsFeedWebContent)
         NewsFeedWebContent.BringToFront()
         AddHandler NewsFeedWebContent.DocumentCompleted, AddressOf NewsFeedWebContent_DocumentCompleted
+        AddHandler NewsFeedWebContent.Navigating, AddressOf NewsFeedWebContent_Navigating
+        AddHandler NewsFeedWebContent.NewWindow, AddressOf NewsFeedWebContent_NewWindow
 
         ' Load the facts
         Dim FactsFile As String = Path.Combine(Application.StartupPath, "bin", "facts.xml")
@@ -4693,6 +4700,8 @@ Public Class MainForm
         LinkLabel32.Text = LocalizationService.ForSection("Main.Interface")("Retry.Button")
         LinkLabel33.Text = LocalizationService.ForSection("Main.News.Load")("Retry.Button")
         LinkLabel34.Text = LocalizationService.ForSection("Main.News")("LearnMore.Link")
+        NewsPreviousPageLink.Text = LocalizationService.ForSection("Main.Interface")("News.Previous.Page.Link")
+        NewsNextPageLink.Text = LocalizationService.ForSection("Main.Interface")("News.Next.Page.Link")
 
         RefreshInfinityHomeLocalizedInformation()
         RefreshNewsFeedLocalizedInformation()
@@ -4707,6 +4716,7 @@ Public Class MainForm
             If FeedContents IsNot Nothing AndAlso FeedContents.Items IsNot Nothing AndAlso FeedContents.Items.Any() Then
                 Label8.Text = GetNewsLastUpdatedText()
             End If
+            UpdateNewsFeedPager()
         Catch ex As Exception
             DynaLog.LogMessage("Could not refresh localized news feed information: " & ex.Message)
         End Try
@@ -8584,27 +8594,52 @@ Public Class MainForm
 
     Private Sub GetFeedNews()
         NewsLastUpdateDate = Date.Now
-        DynaLog.LogMessage("Pulling news feed from DISMTools subreddit...")
-        FeedContents = New SyndicationFeed()
+        FeedEx = Nothing
+        Dim sources As List(Of NewsFeedSource) = NewsFeedSourcesDocument.GetEnabledSources()
+        DynaLog.LogMessage("Pulling news feed from " & sources.Count & " source(s)...")
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
-        Try
-            Dim rssUrl As String = "https://codingwonders.github.io/feed.xml"
-            Dim rssContent As String = ""
-            Using client As New WebClient()
-                client.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0")
-                rssContent = client.DownloadString(rssUrl)
-            End Using
-            If Not String.IsNullOrWhiteSpace(rssContent) Then
-                DynaLog.LogMessage("RSS Feed Content is not nothing. Attempting to create XML reader from content...")
-                Dim reader As XmlReader = XmlReader.Create(New StringReader(rssContent))
-                DynaLog.LogMessage("Loading reader...")
-                FeedContents = SyndicationFeed.Load(reader)
-                reader.Close()
-            End If
-        Catch ex As Exception
-            DynaLog.LogMessage("Failed to get feed news. Error message: " & ex.Message)
-            FeedEx = ex
-        End Try
+        Dim allItems As New List(Of SyndicationItem)
+        Dim itemSources As New Dictionary(Of SyndicationItem, String)
+        For Each source As NewsFeedSource In sources
+            If FeedWorker.CancellationPending Then Exit For
+            Try
+                DynaLog.LogMessage("Getting news from " & source.Url & "...")
+                ' Download the raw bytes and let the XML reader detect the encoding (BOM or XML declaration). DownloadString
+                ' decodes with the system ANSI code page unless the server sends a charset, which garbles UTF-8 text
+                Dim rssContent As Byte() = Nothing
+                Using client As New WebClient()
+                    client.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0")
+                    rssContent = client.DownloadData(source.Url)
+                End Using
+                If rssContent IsNot Nothing AndAlso rssContent.Length > 0 Then
+                    DynaLog.LogMessage("RSS Feed Content is not nothing. Attempting to create XML reader from content...")
+                    Using reader As XmlReader = XmlReader.Create(New MemoryStream(rssContent))
+                        DynaLog.LogMessage("Loading reader...")
+                        Dim sourceFeed As SyndicationFeed = SyndicationFeed.Load(reader)
+                        If sourceFeed IsNot Nothing AndAlso sourceFeed.Items IsNot Nothing Then
+                            ' Name the source as the sources file does. If it has no name, use the title of the feed or its host
+                            Dim sourceName As String = source.Name
+                            If String.IsNullOrWhiteSpace(sourceName) AndAlso sourceFeed.Title IsNot Nothing Then sourceName = sourceFeed.Title.Text
+                            If String.IsNullOrWhiteSpace(sourceName) Then sourceName = New Uri(source.Url).Host
+                            sourceName = WebUtility.HtmlDecode(sourceName).Trim()
+                            For Each sourceItem As SyndicationItem In sourceFeed.Items
+                                If sourceItem Is Nothing OrElse itemSources.ContainsKey(sourceItem) Then Continue For
+                                allItems.Add(sourceItem)
+                                itemSources.Add(sourceItem, sourceName)
+                            Next
+                        End If
+                    End Using
+                End If
+            Catch ex As Exception
+                DynaLog.LogMessage("Failed to get feed news from " & source.Url & ". Error message: " & ex.Message)
+                FeedEx = ex
+            End Try
+        Next
+        ' Only keep items we can show: they need a title and a link
+        allItems = allItems.Where(Function(item) item IsNot Nothing AndAlso item.Title IsNot Nothing AndAlso item.Links IsNot Nothing AndAlso item.Links.Any()).ToList()
+        If Not allItems.Any() AndAlso FeedEx Is Nothing Then FeedEx = New Exception("The news feed sources did not return any items.")
+        NewsItemSources = itemSources
+        FeedContents = New SyndicationFeed(allItems)
     End Sub
 
     Private Sub HelpTopicsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles HelpTopicsToolStripMenuItem.Click
@@ -8656,7 +8691,7 @@ Public Class MainForm
     End Sub
 
     Private Sub DisplayFeedItemCardContent(sender As Object, e As NewsFeedItemCardLinkClickedEventArgs)
-        NewsFeedTextLabel.Text = e.Title
+        NewsFeedTextLabel.Text = String.Format("{0} - {1}", e.Title, e.Source)
         SelectedNewsItemSite = e.Site
         Dim currentOSCulture As CultureInfo = CultureInfo.CurrentCulture
         NewsFeedDateLabel.Text = String.Format("{0}", e.PublishDate.ToString(currentOSCulture.DateTimeFormat.LongDatePattern, currentOSCulture))
@@ -8689,8 +8724,9 @@ Public Class MainForm
                                      "    }" & CrLf &
                                      "</style>" & CrLf
         Try
-            ' Quotes don't like to be displayed as such by default; we'll help.
-            Dim baseContents As String = UTF8.GetString(GetEncoding(1252).GetBytes(e.Contents))
+            ' Feeds are decoded with their own encoding (see GetFeedNews), so the contents can be used as they are.
+            ' Drop the styling of the source so that the item follows the look of the program
+            Dim baseContents As String = SanitizeNewsItemContents(e.Contents, e.Site)
 
             ' If the post has pictures a column with the first picture will show up. We don't want this.
             If baseContents.StartsWith("<table> <tr><td> <a href=", StringComparison.OrdinalIgnoreCase) Then
@@ -8704,17 +8740,87 @@ Public Class MainForm
             Dim parsedContents As String = Regex.Replace(baseContents, "<p><a href=" & Quote & "(https?://preview\.redd\.it/[^" & Quote & "]+)" & Quote & ">\1</a></p>", "<p align=" & Quote & "center" & Quote & "><img src=" & Quote & "$1" & Quote & " /></p>")
             NewsFeedContent = contentStyle & parsedContents
         Catch ex As Exception
-            NewsFeedContent = contentStyle & e.Contents
+            ' Show the text alone rather than markup we could not clean up
+            NewsFeedContent = contentStyle & Regex.Replace(e.Contents, "<[^>]+>", "")
         End Try
         NewsFeedWebContent.Navigate("about:blank")
         NewsContentPreviewerPanel.Visible = True
     End Sub
 
+    ''' <summary>
+    ''' Removes the styling of a news item so that it follows the look of the program, and makes its relative links absolute
+    ''' </summary>
+    ''' <param name="Contents">The HTML contents of the news item</param>
+    ''' <param name="Site">The address of the news item, which relative links are resolved against</param>
+    Private Shared Function SanitizeNewsItemContents(Contents As String, Site As String) As String
+        Dim options As RegexOptions = RegexOptions.IgnoreCase Or RegexOptions.Singleline
+        ' Style sheets, scripts and other elements that change the look or behavior of the page
+        Dim sanitized As String = Regex.Replace(Contents, "<(style|script|noscript)\b[^>]*>.*?</\1\s*>", "", options)
+        sanitized = Regex.Replace(sanitized, "<(link|meta|base)\b[^>]*>", "", options)
+        ' Inline styling and presentational attributes. Link targets go too, so that links open in the default browser
+        ' (see NewsFeedWebContent_Navigating) and not in a new Internet Explorer window
+        sanitized = Regex.Replace(sanitized, "\s(style|class|color|bgcolor|background|face|target|on[a-z]+)\s*=\s*(""[^""]*""|'[^']*'|[^\s>]+)", "", options)
+
+        Dim siteUri As Uri = Nothing
+        If Uri.TryCreate(If(Site, ""), UriKind.Absolute, siteUri) Then
+            sanitized = Regex.Replace(sanitized, "\s(href|src)\s*=\s*(""([^""]*)""|'([^']*)')",
+                                      Function(m As Match)
+                                          Dim value As String = If(m.Groups(3).Success, m.Groups(3).Value, m.Groups(4).Value)
+                                          Dim resolved As Uri = Nothing
+                                          If value.StartsWith("#") OrElse Uri.IsWellFormedUriString(value, UriKind.Absolute) OrElse
+                                              Not Uri.TryCreate(siteUri, value, resolved) Then
+                                              Return m.Value
+                                          End If
+                                          Return String.Format(" {0}=""{1}""", m.Groups(1).Value, resolved.AbsoluteUri)
+                                      End Function, options)
+        End If
+        Return sanitized
+    End Function
+
+    ''' <summary>
+    ''' Opens a link of a news item in the default browser. Only web and e-mail links are opened
+    ''' </summary>
+    Private Sub OpenNewsItemLink(Link As Uri)
+        If Link Is Nothing OrElse Not Link.IsAbsoluteUri Then Exit Sub
+        If Link.Scheme <> Uri.UriSchemeHttp AndAlso Link.Scheme <> Uri.UriSchemeHttps AndAlso Link.Scheme <> Uri.UriSchemeMailto Then
+            DynaLog.LogMessage("Not opening news item link with unsupported scheme: " & Link.Scheme)
+            Exit Sub
+        End If
+        Try
+            Process.Start(New ProcessStartInfo(Link.AbsoluteUri) With {.UseShellExecute = True})
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not open news item link. Error message: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub NewsFeedWebContent_Navigating(sender As Object, e As WebBrowserNavigatingEventArgs)
+        ' Our own content is written to about:blank. Anything else is a link the user clicked
+        If e.Url Is Nothing OrElse e.Url.Scheme = "about" Then Exit Sub
+        e.Cancel = True
+        OpenNewsItemLink(e.Url)
+    End Sub
+
+    Private Sub NewsFeedWebContent_NewWindow(sender As Object, e As System.ComponentModel.CancelEventArgs)
+        ' The browser does not tell us the address of the new window; get it from the link that was clicked
+        e.Cancel = True
+        Try
+            Dim element As HtmlElement = NewsFeedWebContent.Document.ActiveElement
+            While element IsNot Nothing AndAlso Not element.TagName.Equals("A", StringComparison.OrdinalIgnoreCase)
+                element = element.Parent
+            End While
+            If element Is Nothing Then Exit Sub
+            Dim link As Uri = Nothing
+            If Uri.TryCreate(element.GetAttribute("href"), UriKind.Absolute, link) Then OpenNewsItemLink(link)
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not open news item link in new window. Error message: " & ex.Message)
+        End Try
+    End Sub
+
     Private Sub NewsFeedWebContent_DocumentCompleted(sender As Object, e As WebBrowserDocumentCompletedEventArgs)
-        If e.Url.ToString() <> "about:blank" Then
-            Process.Start(e.Url.AbsoluteUri)
+        If e.Url.Scheme <> "about" Then
+            ' Navigating should have stopped this. Send it to the default browser and go back to the item
+            OpenNewsItemLink(e.Url)
             NewsFeedWebContent.Navigate("about:blank")
-            NewsFeedWebContent.Document.OpenNew(True)
             Exit Sub
         End If
 
@@ -8724,26 +8830,67 @@ Public Class MainForm
 
     Private Sub FeedWorker_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles FeedWorker.ProgressChanged
         DynaLog.LogMessage("Refreshing news feed...")
-        Dim currentOSCulture As CultureInfo = CultureInfo.CurrentCulture
+        DisplayNewsFeed()
+    End Sub
+
+    ''' <summary>
+    ''' Shows the items of the news feed that was last pulled, starting from the first page
+    ''' </summary>
+    Private Sub DisplayNewsFeed()
         Label8.Text = GetNewsLastUpdatedText()
-        NewsItemCardContainerPanel.Controls.Clear()
         FeedLinks.Clear()
         Try
-            DynaLog.LogMessage("Items in feed: " & FeedContents.Items.Count)
-            If FeedContents.Items.Count > 0 Then
-                Dim ValueAddedTop As Integer = WindowHelper.ScaleLogical(8),
-                    PreviousTop As Integer
-                Dim FirstCard As Boolean = True
+            DynaLog.LogMessage("Items in feed: " & FeedContents.Items.Count())
+            SortedNewsItems = FeedContents.Items.OrderByDescending(Function(article) article.PublishDate).ToList()
+            If Not SortedNewsItems.Any() Then
+                DynaLog.LogMessage("Could not get feed news. Error message: " & If(FeedEx IsNot Nothing, FeedEx.Message, "no items"))
+            End If
+            DisplayNewsFeedPage(0)
+            Panel12.Visible = Not SortedNewsItems.Any()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not get feed news. Error message: " & ex.Message)
+            SortedNewsItems = New List(Of SyndicationItem)
+            DisplayNewsFeedPage(0)
+            Panel12.Visible = True
+        End Try
+    End Sub
 
-                Dim sortedArticles As IOrderedEnumerable(Of SyndicationItem) = FeedContents.Items.OrderByDescending(Function(article) article.PublishDate)
-                Dim ItemCardControls As New List(Of NewsFeedItemCard)
-                For Each Article In sortedArticles
+    Private Function GetNewsFeedPageCount() As Integer
+        Return Math.Max(1, CInt(Math.Ceiling(SortedNewsItems.Count / NewsFeedItemsPerPage)))
+    End Function
+
+    ''' <summary>
+    ''' Shows a page of news feed items
+    ''' </summary>
+    ''' <param name="Page">The zero-based index of the page. It is clamped to the available pages</param>
+    Private Sub DisplayNewsFeedPage(Page As Integer)
+        Dim pageCount As Integer = GetNewsFeedPageCount()
+        NewsFeedCurrentPage = Math.Max(0, Math.Min(Page, pageCount - 1))
+
+        NewsItemCardContainerPanel.SuspendLayout()
+        Try
+            Dim oldCards As List(Of Control) = NewsItemCardContainerPanel.Controls.Cast(Of Control)().ToList()
+            NewsItemCardContainerPanel.Controls.Clear()
+            For Each oldCard As Control In oldCards
+                oldCard.Dispose()
+            Next
+            ' Card positions are relative to the scroll position, so go back to the top before placing them
+            NewsItemCardContainerPanel.AutoScrollPosition = New Point(0, 0)
+
+            Dim ValueAddedTop As Integer = WindowHelper.ScaleLogical(8),
+                PreviousTop As Integer
+            Dim FirstCard As Boolean = True
+            Dim ItemCardControls As New List(Of NewsFeedItemCard)
+            For Each Article As SyndicationItem In SortedNewsItems.Skip(NewsFeedCurrentPage * NewsFeedItemsPerPage).Take(NewsFeedItemsPerPage)
+                Try
                     Dim newsCard As New NewsFeedItemCard()
                     newsCard.SetColors()
-                    newsCard.FeedItemText = Article.Title.Text
+                    newsCard.FeedItemText = WebUtility.HtmlDecode(Article.Title.Text)
                     newsCard.FeedItemDate = TimeZoneInfo.ConvertTime(Article.PublishDate.DateTime, TimeZoneInfo.FindSystemTimeZoneById("GMT Standard Time"), TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time"))
                     newsCard.FeedItemLink = Article.Links(0).Uri.AbsoluteUri
-                    newsCard.FeedItemContents = CType(Article.Summary, TextSyndicationContent).Text
+                    newsCard.FeedItemContents = GetNewsItemContents(Article)
+                    Dim articleSource As String = Nothing
+                    newsCard.FeedSource = If(NewsItemSources.TryGetValue(Article, articleSource), articleSource, "")
                     newsCard.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
                     newsCard.Left = WindowHelper.ScaleLogical(8)
                     newsCard.Top = If(FirstCard, ValueAddedTop, PreviousTop + newsCard.Height + ValueAddedTop)
@@ -8752,16 +8899,39 @@ Public Class MainForm
                     PreviousTop = newsCard.Top
                     AddHandler newsCard.LinkContentsEvent, AddressOf DisplayFeedItemCardContent
                     ItemCardControls.Add(newsCard)
-                Next
-                NewsItemCardContainerPanel.Controls.AddRange(ItemCardControls.ToArray())
-            Else
-                DynaLog.LogMessage("Could not get feed news. Error message: " & FeedEx.Message)
-            End If
-            Panel12.Visible = Not FeedContents.Items.Any()
-        Catch ex As Exception
-            DynaLog.LogMessage("Could not get feed news. Error message: " & ex.Message)
-            Panel12.Visible = True
+                Catch ex As Exception
+                    DynaLog.LogMessage("Could not display news item. Error message: " & ex.Message)
+                End Try
+            Next
+            NewsItemCardContainerPanel.Controls.AddRange(ItemCardControls.ToArray())
+        Finally
+            NewsItemCardContainerPanel.ResumeLayout()
         End Try
+        UpdateNewsFeedPager()
+    End Sub
+
+    Private Shared Function GetNewsItemContents(Article As SyndicationItem) As String
+        Dim summary As TextSyndicationContent = TryCast(Article.Summary, TextSyndicationContent)
+        If summary IsNot Nothing Then Return summary.Text
+        Dim content As TextSyndicationContent = TryCast(Article.Content, TextSyndicationContent)
+        If content IsNot Nothing Then Return content.Text
+        Return ""
+    End Function
+
+    Private Sub UpdateNewsFeedPager()
+        Dim pageCount As Integer = GetNewsFeedPageCount()
+        NewsPagerPanel.Visible = SortedNewsItems.Count > NewsFeedItemsPerPage
+        NewsPageLabel.Text = String.Format(LocalizationService.ForSection("Main.Interface")("News.Page.Label"), NewsFeedCurrentPage + 1, pageCount)
+        NewsPreviousPageLink.Enabled = NewsFeedCurrentPage > 0
+        NewsNextPageLink.Enabled = NewsFeedCurrentPage < pageCount - 1
+    End Sub
+
+    Private Sub NewsPreviousPageLink_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles NewsPreviousPageLink.LinkClicked
+        DisplayNewsFeedPage(NewsFeedCurrentPage - 1)
+    End Sub
+
+    Private Sub NewsNextPageLink_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles NewsNextPageLink.LinkClicked
+        DisplayNewsFeedPage(NewsFeedCurrentPage + 1)
     End Sub
 
     Private Sub LinkLabel6_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs)
@@ -10198,40 +10368,9 @@ Public Class MainForm
 
     Private Sub LinkLabel33_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel33.LinkClicked
         DynaLog.LogMessage("Refreshing news feed...")
-        NewsItemCardContainerPanel.Controls.Clear()
-        FeedLinks.Clear()
+        If FeedWorker.IsBusy Then Exit Sub
         GetFeedNews()
-        DynaLog.LogMessage("Items in feed: " & FeedContents.Items.Count)
-        Dim currentOSCulture As CultureInfo = CultureInfo.CurrentCulture
-        Label8.Text = GetNewsLastUpdatedText()
-        Dim sortedArticles As IOrderedEnumerable(Of SyndicationItem) = FeedContents.Items.OrderByDescending(Function(article) article.PublishDate)
-        If FeedContents.Items.Count > 0 Then
-            Dim ValueAddedTop As Integer = WindowHelper.ScaleLogical(8),
-                PreviousTop As Integer
-            Dim FirstCard As Boolean = True
-
-            Dim ItemCardControls As New List(Of NewsFeedItemCard)
-            For Each Article In sortedArticles
-                Dim newsCard As New NewsFeedItemCard()
-                newsCard.SetColors()
-                newsCard.FeedItemText = Article.Title.Text
-                newsCard.FeedItemDate = TimeZoneInfo.ConvertTime(Article.PublishDate.DateTime, TimeZoneInfo.FindSystemTimeZoneById("GMT Standard Time"), TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time"))
-                newsCard.FeedItemLink = Article.Links(0).Uri.AbsoluteUri
-                newsCard.FeedItemContents = CType(Article.Summary, TextSyndicationContent).Text
-                newsCard.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-                newsCard.Left = WindowHelper.ScaleLogical(8)
-                newsCard.Top = If(FirstCard, ValueAddedTop, PreviousTop + newsCard.Height + ValueAddedTop)
-                newsCard.Width = NewsItemCardContainerPanel.Width - 32
-                FirstCard = False
-                PreviousTop = newsCard.Top
-                AddHandler newsCard.LinkContentsEvent, AddressOf DisplayFeedItemCardContent
-                ItemCardControls.Add(newsCard)
-            Next
-            NewsItemCardContainerPanel.Controls.AddRange(ItemCardControls.ToArray())
-        Else
-            DynaLog.LogMessage("Could not get feed news. Error message: " & FeedEx.Message)
-        End If
-        Panel12.Visible = Not FeedContents.Items.Any()
+        DisplayNewsFeed()
     End Sub
 
     Private Sub LinkLabel31_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel31.LinkClicked
@@ -10239,7 +10378,7 @@ Public Class MainForm
     End Sub
 
     Private Sub LinkLabel34_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel34.LinkClicked
-        ThemedMessageBox.Show(FeedEx.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+        ThemedMessageBox.Show(If(FeedEx IsNot Nothing, FeedEx.Message, LocalizationService.ForSection("Main.Interface")("News.Feed.Loaded.Label")), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
     End Sub
 
     Private Sub ComputerNameLabel_MouseHover(sender As Object, e As EventArgs) Handles ComputerNameLabel.MouseHover
@@ -10413,8 +10552,24 @@ Public Class MainForm
         End Using
     End Sub
 
-    Private Sub DISMToolsTourToolStripMenuItem_Click(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel28.LinkClicked, DISMToolsTourToolStripMenuItem.Click
+    Private Sub NewsFeedCustomizeBtn_Click(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.Click
+        CustomizeNewsSourcesDialog.NewsSources = NewsFeedSourcesDocument.GetSources()
+        If CustomizeNewsSourcesDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            DynaLog.LogMessage("Saving news feed sources...")
+            Try
+                NewsFeedSourcesDocument.SaveSources(CustomizeNewsSourcesDialog.NewsSources)
+            Catch ex As Exception
+                DynaLog.LogMessage("Could not save news feed sources. Error message: " & ex.Message)
+                ThemedMessageBox.Show(String.Format(LocalizationService.ForSection("NewsSources")("SaveFailed.Message"), ex.Message), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Exit Sub
+            End Try
+            ' Pull the news again from the saved sources
+            If Not FeedWorker.IsBusy Then FeedWorker.RunWorkerAsync()
+        End If
+    End Sub
 
+    Private Sub NewsFeedCustomizeBtn_MouseHover(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.MouseHover
+        WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("NewsSources")("Customize.Tooltip"))
     End Sub
 End Class
 

@@ -329,12 +329,6 @@ Partial Class MainForm
         Me.HomePanel = New DISMTools.ThemedPanel()
         Me.WelcomePanel = New DISMTools.ThemedPanel()
         Me.InfinityStartPanel = New DISMTools.ThemedPanel()
-        Me.NewsContentPreviewerPanel = New DISMTools.ThemedPanel()
-        Me.pnlNewsFeedItemHeader = New DISMTools.ThemedPanel()
-        Me.NewsFeedTextLabel = New DISMTools.ThemedLabel()
-        Me.NewsFeedDateLabel = New DISMTools.ThemedLabel()
-        Me.VisitNewsItemSiteBtn = New DISMTools.ThemedButton()
-        Me.NewsFeedCloseBtn = New DISMTools.ThemedButton()
         Me.SplitContainer1 = New DISMTools.ThemedSplitContainer()
         Me.HelpLinksPanel = New DISMTools.ThemedPanel()
         Me.Panel8 = New DISMTools.ThemedPanel()
@@ -356,6 +350,10 @@ Partial Class MainForm
         Me.Label4 = New DISMTools.ThemedLabel()
         Me.NewsPanel = New DISMTools.ThemedPanel()
         Me.NewsItemCardContainerPanel = New DISMTools.ThemedPanel()
+        Me.NewsPagerPanel = New DISMTools.ThemedPanel()
+        Me.NewsPageLabel = New DISMTools.ThemedLabel()
+        Me.NewsNextPageLink = New DISMTools.ThemedLinkLabel()
+        Me.NewsPreviousPageLink = New DISMTools.ThemedLinkLabel()
         Me.Panel12 = New DISMTools.ThemedPanel()
         Me.Label7 = New DISMTools.ThemedLabel()
         Me.LinkLabel34 = New DISMTools.ThemedLinkLabel()
@@ -363,6 +361,13 @@ Partial Class MainForm
         Me.Panel7 = New DISMTools.ThemedPanel()
         Me.Label5 = New DISMTools.ThemedLabel()
         Me.Label8 = New DISMTools.ThemedLabel()
+        Me.NewsFeedCustomizeBtn = New DISMTools.ThemedButton()
+        Me.NewsContentPreviewerPanel = New DISMTools.ThemedPanel()
+        Me.pnlNewsFeedItemHeader = New DISMTools.ThemedPanel()
+        Me.NewsFeedTextLabel = New DISMTools.ThemedLabel()
+        Me.NewsFeedDateLabel = New DISMTools.ThemedLabel()
+        Me.VisitNewsItemSiteBtn = New DISMTools.ThemedButton()
+        Me.NewsFeedCloseBtn = New DISMTools.ThemedButton()
         Me.ComputerInfoPanel = New DISMTools.ThemedPanel()
         Me.ComputerOSLabel = New DISMTools.ThemedLabel()
         Me.AdminToolsBtn = New DISMTools.ThemedButton()
@@ -543,8 +548,6 @@ Partial Class MainForm
         Me.HomePanel.SuspendLayout()
         Me.WelcomePanel.SuspendLayout()
         Me.InfinityStartPanel.SuspendLayout()
-        Me.NewsContentPreviewerPanel.SuspendLayout()
-        Me.pnlNewsFeedItemHeader.SuspendLayout()
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SplitContainer1.Panel1.SuspendLayout()
         Me.SplitContainer1.Panel2.SuspendLayout()
@@ -554,8 +557,11 @@ Partial Class MainForm
         Me.Panel9.SuspendLayout()
         Me.Panel5.SuspendLayout()
         Me.NewsPanel.SuspendLayout()
+        Me.NewsPagerPanel.SuspendLayout()
         Me.Panel12.SuspendLayout()
         Me.Panel7.SuspendLayout()
+        Me.NewsContentPreviewerPanel.SuspendLayout()
+        Me.pnlNewsFeedItemHeader.SuspendLayout()
         Me.ComputerInfoPanel.SuspendLayout()
         Me.ComputerInfoTLP.SuspendLayout()
         CType(Me.ComputerWallpaperPB, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -2487,77 +2493,6 @@ Partial Class MainForm
         Me.InfinityStartPanel.Size = New System.Drawing.Size(1008, 657)
         Me.InfinityStartPanel.TabIndex = 9
         '
-        'NewsContentPreviewerPanel
-        '
-        Me.NewsContentPreviewerPanel.Controls.Add(Me.pnlNewsFeedItemHeader)
-        Me.NewsContentPreviewerPanel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.NewsContentPreviewerPanel.Location = New System.Drawing.Point(0, 160)
-        Me.NewsContentPreviewerPanel.Name = "NewsContentPreviewerPanel"
-        Me.NewsContentPreviewerPanel.Size = New System.Drawing.Size(1008, 497)
-        Me.NewsContentPreviewerPanel.TabIndex = 3
-        Me.NewsContentPreviewerPanel.Visible = False
-        '
-        'pnlNewsFeedItemHeader
-        '
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedTextLabel)
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedDateLabel)
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.VisitNewsItemSiteBtn)
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedCloseBtn)
-        Me.pnlNewsFeedItemHeader.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlNewsFeedItemHeader.Location = New System.Drawing.Point(0, 0)
-        Me.pnlNewsFeedItemHeader.Name = "pnlNewsFeedItemHeader"
-        Me.pnlNewsFeedItemHeader.Size = New System.Drawing.Size(1008, 32)
-        Me.pnlNewsFeedItemHeader.TabIndex = 3
-        '
-        'NewsFeedTextLabel
-        '
-        Me.NewsFeedTextLabel.AutoEllipsis = True
-        Me.NewsFeedTextLabel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.NewsFeedTextLabel.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.NewsFeedTextLabel.Location = New System.Drawing.Point(41, 0)
-        Me.NewsFeedTextLabel.Name = "NewsFeedTextLabel"
-        Me.NewsFeedTextLabel.Padding = New System.Windows.Forms.Padding(6, 0, 0, 0)
-        Me.NewsFeedTextLabel.Size = New System.Drawing.Size(670, 32)
-        Me.NewsFeedTextLabel.TabIndex = 1
-        Me.NewsFeedTextLabel.Text = "Item Feed Text"
-        Me.NewsFeedTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'NewsFeedDateLabel
-        '
-        Me.NewsFeedDateLabel.Dock = System.Windows.Forms.DockStyle.Right
-        Me.NewsFeedDateLabel.Location = New System.Drawing.Point(711, 0)
-        Me.NewsFeedDateLabel.Name = "NewsFeedDateLabel"
-        Me.NewsFeedDateLabel.Padding = New System.Windows.Forms.Padding(0, 0, 6, 0)
-        Me.NewsFeedDateLabel.Size = New System.Drawing.Size(256, 32)
-        Me.NewsFeedDateLabel.TabIndex = 3
-        Me.NewsFeedDateLabel.Text = "Item Feed Date"
-        Me.NewsFeedDateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        '
-        'VisitNewsItemSiteBtn
-        '
-        Me.VisitNewsItemSiteBtn.Dock = System.Windows.Forms.DockStyle.Right
-        Me.VisitNewsItemSiteBtn.FlatAppearance.BorderSize = 0
-        Me.VisitNewsItemSiteBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.VisitNewsItemSiteBtn.Image = Global.DISMTools.My.Resources.Resources.newsfeed_visitsite_light
-        Me.VisitNewsItemSiteBtn.Location = New System.Drawing.Point(967, 0)
-        Me.VisitNewsItemSiteBtn.Name = "VisitNewsItemSiteBtn"
-        Me.VisitNewsItemSiteBtn.Size = New System.Drawing.Size(41, 32)
-        Me.VisitNewsItemSiteBtn.TabIndex = 4
-        Me.VisitNewsItemSiteBtn.UseVisualStyleBackColor = False
-        '
-        'NewsFeedCloseBtn
-        '
-        Me.NewsFeedCloseBtn.BackColor = System.Drawing.Color.Black
-        Me.NewsFeedCloseBtn.Dock = System.Windows.Forms.DockStyle.Left
-        Me.NewsFeedCloseBtn.FlatAppearance.BorderSize = 0
-        Me.NewsFeedCloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.NewsFeedCloseBtn.Image = Global.DISMTools.My.Resources.Resources.backbox
-        Me.NewsFeedCloseBtn.Location = New System.Drawing.Point(0, 0)
-        Me.NewsFeedCloseBtn.Name = "NewsFeedCloseBtn"
-        Me.NewsFeedCloseBtn.Size = New System.Drawing.Size(41, 32)
-        Me.NewsFeedCloseBtn.TabIndex = 2
-        Me.NewsFeedCloseBtn.UseVisualStyleBackColor = False
-        '
         'SplitContainer1
         '
         Me.SplitContainer1.Dock = System.Windows.Forms.DockStyle.Fill
@@ -2796,6 +2731,7 @@ Partial Class MainForm
         'NewsPanel
         '
         Me.NewsPanel.Controls.Add(Me.NewsItemCardContainerPanel)
+        Me.NewsPanel.Controls.Add(Me.NewsPagerPanel)
         Me.NewsPanel.Controls.Add(Me.Panel12)
         Me.NewsPanel.Controls.Add(Me.Panel7)
         Me.NewsPanel.Dock = System.Windows.Forms.DockStyle.Fill
@@ -2810,8 +2746,61 @@ Partial Class MainForm
         Me.NewsItemCardContainerPanel.Dock = System.Windows.Forms.DockStyle.Fill
         Me.NewsItemCardContainerPanel.Location = New System.Drawing.Point(0, 32)
         Me.NewsItemCardContainerPanel.Name = "NewsItemCardContainerPanel"
-        Me.NewsItemCardContainerPanel.Size = New System.Drawing.Size(576, 433)
+        Me.NewsItemCardContainerPanel.Size = New System.Drawing.Size(576, 401)
         Me.NewsItemCardContainerPanel.TabIndex = 4
+        '
+        'NewsPagerPanel
+        '
+        Me.NewsPagerPanel.Controls.Add(Me.NewsPageLabel)
+        Me.NewsPagerPanel.Controls.Add(Me.NewsNextPageLink)
+        Me.NewsPagerPanel.Controls.Add(Me.NewsPreviousPageLink)
+        Me.NewsPagerPanel.Dock = System.Windows.Forms.DockStyle.Bottom
+        Me.NewsPagerPanel.Location = New System.Drawing.Point(0, 433)
+        Me.NewsPagerPanel.Name = "NewsPagerPanel"
+        Me.NewsPagerPanel.Size = New System.Drawing.Size(576, 32)
+        Me.NewsPagerPanel.TabIndex = 5
+        Me.NewsPagerPanel.Visible = False
+        '
+        'NewsPageLabel
+        '
+        Me.NewsPageLabel.AutoEllipsis = True
+        Me.NewsPageLabel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.NewsPageLabel.Location = New System.Drawing.Point(96, 0)
+        Me.NewsPageLabel.Name = "NewsPageLabel"
+        Me.NewsPageLabel.Size = New System.Drawing.Size(384, 32)
+        Me.NewsPageLabel.TabIndex = 1
+        Me.NewsPageLabel.Text = "Page 1 of 1"
+        Me.NewsPageLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'NewsNextPageLink
+        '
+        Me.NewsNextPageLink.AutoEllipsis = True
+        Me.NewsNextPageLink.Dock = System.Windows.Forms.DockStyle.Right
+        Me.NewsNextPageLink.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline
+        Me.NewsNextPageLink.LinkColor = System.Drawing.Color.DodgerBlue
+        Me.NewsNextPageLink.Location = New System.Drawing.Point(480, 0)
+        Me.NewsNextPageLink.Name = "NewsNextPageLink"
+        Me.NewsNextPageLink.Padding = New System.Windows.Forms.Padding(8, 0, 8, 0)
+        Me.NewsNextPageLink.Size = New System.Drawing.Size(96, 32)
+        Me.NewsNextPageLink.TabIndex = 2
+        Me.NewsNextPageLink.TabStop = True
+        Me.NewsNextPageLink.Text = "Next"
+        Me.NewsNextPageLink.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
+        '
+        'NewsPreviousPageLink
+        '
+        Me.NewsPreviousPageLink.AutoEllipsis = True
+        Me.NewsPreviousPageLink.Dock = System.Windows.Forms.DockStyle.Left
+        Me.NewsPreviousPageLink.LinkBehavior = System.Windows.Forms.LinkBehavior.NeverUnderline
+        Me.NewsPreviousPageLink.LinkColor = System.Drawing.Color.DodgerBlue
+        Me.NewsPreviousPageLink.Location = New System.Drawing.Point(0, 0)
+        Me.NewsPreviousPageLink.Name = "NewsPreviousPageLink"
+        Me.NewsPreviousPageLink.Padding = New System.Windows.Forms.Padding(8, 0, 8, 0)
+        Me.NewsPreviousPageLink.Size = New System.Drawing.Size(96, 32)
+        Me.NewsPreviousPageLink.TabIndex = 0
+        Me.NewsPreviousPageLink.TabStop = True
+        Me.NewsPreviousPageLink.Text = "Previous"
+        Me.NewsPreviousPageLink.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
         'Panel12
         '
@@ -2871,6 +2860,7 @@ Partial Class MainForm
         '
         Me.Panel7.Controls.Add(Me.Label5)
         Me.Panel7.Controls.Add(Me.Label8)
+        Me.Panel7.Controls.Add(Me.NewsFeedCustomizeBtn)
         Me.Panel7.Dock = System.Windows.Forms.DockStyle.Top
         Me.Panel7.Location = New System.Drawing.Point(0, 0)
         Me.Panel7.Name = "Panel7"
@@ -2884,7 +2874,7 @@ Partial Class MainForm
         Me.Label5.Location = New System.Drawing.Point(0, 0)
         Me.Label5.Name = "Label5"
         Me.Label5.Padding = New System.Windows.Forms.Padding(6, 0, 0, 0)
-        Me.Label5.Size = New System.Drawing.Size(216, 32)
+        Me.Label5.Size = New System.Drawing.Size(175, 32)
         Me.Label5.TabIndex = 1
         Me.Label5.Text = "Stay up-to-date"
         Me.Label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -2892,13 +2882,97 @@ Partial Class MainForm
         'Label8
         '
         Me.Label8.Dock = System.Windows.Forms.DockStyle.Right
-        Me.Label8.Location = New System.Drawing.Point(216, 0)
+        Me.Label8.Location = New System.Drawing.Point(175, 0)
         Me.Label8.Name = "Label8"
         Me.Label8.Padding = New System.Windows.Forms.Padding(0, 0, 6, 0)
         Me.Label8.Size = New System.Drawing.Size(360, 32)
         Me.Label8.TabIndex = 2
         Me.Label8.Text = "News last updated: "
         Me.Label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'NewsFeedCustomizeBtn
+        '
+        Me.NewsFeedCustomizeBtn.BackColor = System.Drawing.Color.Black
+        Me.NewsFeedCustomizeBtn.Dock = System.Windows.Forms.DockStyle.Right
+        Me.NewsFeedCustomizeBtn.FlatAppearance.BorderSize = 0
+        Me.NewsFeedCustomizeBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.NewsFeedCustomizeBtn.Image = Global.DISMTools.My.Resources.Resources.options_bgprocs_dark
+        Me.NewsFeedCustomizeBtn.Location = New System.Drawing.Point(535, 0)
+        Me.NewsFeedCustomizeBtn.Name = "NewsFeedCustomizeBtn"
+        Me.NewsFeedCustomizeBtn.Size = New System.Drawing.Size(41, 32)
+        Me.NewsFeedCustomizeBtn.TabIndex = 3
+        Me.NewsFeedCustomizeBtn.UseVisualStyleBackColor = False
+        '
+        'NewsContentPreviewerPanel
+        '
+        Me.NewsContentPreviewerPanel.Controls.Add(Me.pnlNewsFeedItemHeader)
+        Me.NewsContentPreviewerPanel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.NewsContentPreviewerPanel.Location = New System.Drawing.Point(0, 160)
+        Me.NewsContentPreviewerPanel.Name = "NewsContentPreviewerPanel"
+        Me.NewsContentPreviewerPanel.Size = New System.Drawing.Size(1008, 497)
+        Me.NewsContentPreviewerPanel.TabIndex = 3
+        Me.NewsContentPreviewerPanel.Visible = False
+        '
+        'pnlNewsFeedItemHeader
+        '
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedTextLabel)
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedDateLabel)
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.VisitNewsItemSiteBtn)
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedCloseBtn)
+        Me.pnlNewsFeedItemHeader.Dock = System.Windows.Forms.DockStyle.Top
+        Me.pnlNewsFeedItemHeader.Location = New System.Drawing.Point(0, 0)
+        Me.pnlNewsFeedItemHeader.Name = "pnlNewsFeedItemHeader"
+        Me.pnlNewsFeedItemHeader.Size = New System.Drawing.Size(1008, 32)
+        Me.pnlNewsFeedItemHeader.TabIndex = 3
+        '
+        'NewsFeedTextLabel
+        '
+        Me.NewsFeedTextLabel.AutoEllipsis = True
+        Me.NewsFeedTextLabel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.NewsFeedTextLabel.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.NewsFeedTextLabel.Location = New System.Drawing.Point(41, 0)
+        Me.NewsFeedTextLabel.Name = "NewsFeedTextLabel"
+        Me.NewsFeedTextLabel.Padding = New System.Windows.Forms.Padding(6, 0, 0, 0)
+        Me.NewsFeedTextLabel.Size = New System.Drawing.Size(670, 32)
+        Me.NewsFeedTextLabel.TabIndex = 1
+        Me.NewsFeedTextLabel.Text = "Item Feed Text"
+        Me.NewsFeedTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'NewsFeedDateLabel
+        '
+        Me.NewsFeedDateLabel.Dock = System.Windows.Forms.DockStyle.Right
+        Me.NewsFeedDateLabel.Location = New System.Drawing.Point(711, 0)
+        Me.NewsFeedDateLabel.Name = "NewsFeedDateLabel"
+        Me.NewsFeedDateLabel.Padding = New System.Windows.Forms.Padding(0, 0, 6, 0)
+        Me.NewsFeedDateLabel.Size = New System.Drawing.Size(256, 32)
+        Me.NewsFeedDateLabel.TabIndex = 3
+        Me.NewsFeedDateLabel.Text = "Item Feed Date"
+        Me.NewsFeedDateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'VisitNewsItemSiteBtn
+        '
+        Me.VisitNewsItemSiteBtn.Dock = System.Windows.Forms.DockStyle.Right
+        Me.VisitNewsItemSiteBtn.FlatAppearance.BorderSize = 0
+        Me.VisitNewsItemSiteBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.VisitNewsItemSiteBtn.Image = Global.DISMTools.My.Resources.Resources.newsfeed_visitsite_light
+        Me.VisitNewsItemSiteBtn.Location = New System.Drawing.Point(967, 0)
+        Me.VisitNewsItemSiteBtn.Name = "VisitNewsItemSiteBtn"
+        Me.VisitNewsItemSiteBtn.Size = New System.Drawing.Size(41, 32)
+        Me.VisitNewsItemSiteBtn.TabIndex = 4
+        Me.VisitNewsItemSiteBtn.UseVisualStyleBackColor = False
+        '
+        'NewsFeedCloseBtn
+        '
+        Me.NewsFeedCloseBtn.BackColor = System.Drawing.Color.Black
+        Me.NewsFeedCloseBtn.Dock = System.Windows.Forms.DockStyle.Left
+        Me.NewsFeedCloseBtn.FlatAppearance.BorderSize = 0
+        Me.NewsFeedCloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.NewsFeedCloseBtn.Image = Global.DISMTools.My.Resources.Resources.backbox
+        Me.NewsFeedCloseBtn.Location = New System.Drawing.Point(0, 0)
+        Me.NewsFeedCloseBtn.Name = "NewsFeedCloseBtn"
+        Me.NewsFeedCloseBtn.Size = New System.Drawing.Size(41, 32)
+        Me.NewsFeedCloseBtn.TabIndex = 2
+        Me.NewsFeedCloseBtn.UseVisualStyleBackColor = False
         '
         'ComputerInfoPanel
         '
@@ -4953,8 +5027,6 @@ Partial Class MainForm
         Me.HomePanel.ResumeLayout(False)
         Me.WelcomePanel.ResumeLayout(False)
         Me.InfinityStartPanel.ResumeLayout(False)
-        Me.NewsContentPreviewerPanel.ResumeLayout(False)
-        Me.pnlNewsFeedItemHeader.ResumeLayout(False)
         Me.SplitContainer1.Panel1.ResumeLayout(False)
         Me.SplitContainer1.Panel2.ResumeLayout(False)
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -4965,8 +5037,11 @@ Partial Class MainForm
         Me.Panel9.ResumeLayout(False)
         Me.Panel5.ResumeLayout(False)
         Me.NewsPanel.ResumeLayout(False)
+        Me.NewsPagerPanel.ResumeLayout(False)
         Me.Panel12.ResumeLayout(False)
         Me.Panel7.ResumeLayout(False)
+        Me.NewsContentPreviewerPanel.ResumeLayout(False)
+        Me.pnlNewsFeedItemHeader.ResumeLayout(False)
         Me.ComputerInfoPanel.ResumeLayout(False)
         Me.ComputerInfoPanel.PerformLayout()
         Me.ComputerInfoTLP.ResumeLayout(False)
@@ -5509,6 +5584,10 @@ Partial Class MainForm
     Friend WithEvents LinkLabel31 As DISMTools.ThemedLinkLabel
     Friend WithEvents Label6 As DISMTools.ThemedLabel
     Friend WithEvents Panel12 As DISMTools.ThemedPanel
+    Friend WithEvents NewsPagerPanel As DISMTools.ThemedPanel
+    Friend WithEvents NewsPageLabel As DISMTools.ThemedLabel
+    Friend WithEvents NewsPreviousPageLink As DISMTools.ThemedLinkLabel
+    Friend WithEvents NewsNextPageLink As DISMTools.ThemedLinkLabel
     Friend WithEvents LinkLabel33 As DISMTools.ThemedLinkLabel
     Friend WithEvents LinkLabel34 As DISMTools.ThemedLinkLabel
     Friend WithEvents Label7 As DISMTools.ThemedLabel
@@ -5539,4 +5618,5 @@ Partial Class MainForm
     Friend WithEvents btnImportNTLitePreset As DISMTools.ThemedButton
     Friend WithEvents btnImportDTPreset As DISMTools.ThemedButton
     Friend WithEvents btnHideQuickStart As DISMTools.ThemedButton
+    Friend WithEvents NewsFeedCustomizeBtn As DISMTools.ThemedButton
 End Class
