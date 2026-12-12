@@ -68,9 +68,9 @@
     <UserLocale Id="brx-IN" DisplayName="Bodo (India)" LCID="1000" KeyboardLayout="00000409" GeoLocation="113"/>
     <UserLocale Id="bs" DisplayName="Bosnian" LCID="781a"/>
     <UserLocale Id="bs-Cyrl" DisplayName="Bosnian (Cyrillic)" LCID="641a"/>
-    <UserLocale Id="bs-Cyrl-BA" DisplayName="Bosnian (Cyrillic, Bosnia &amp;Herzegovina)" LCID="201a" KeyboardLayout="0000201a" GeoLocation="25"/>
+    <UserLocale Id="bs-Cyrl-BA" DisplayName="Bosnian (Cyrillic, Bosnia &amp; Herzegovina)" LCID="201a" KeyboardLayout="0000201a" GeoLocation="25"/>
     <UserLocale Id="bs-Latn" DisplayName="Bosnian (Latin)" LCID="681a"/>
-    <UserLocale Id="bs-Latn-BA" DisplayName="Bosnian (Latin, Bosnia &amp;Herzegovina)" LCID="141a" GeoLocation="25"/>
+    <UserLocale Id="bs-Latn-BA" DisplayName="Bosnian (Latin, Bosnia &amp; Herzegovina)" LCID="141a" GeoLocation="25"/>
     <UserLocale Id="byn" DisplayName="Blin" LCID="1000"/>
     <UserLocale Id="byn-ER" DisplayName="Blin (Eritrea)" LCID="1000" KeyboardLayout="00000409" GeoLocation="71"/>
     <UserLocale Id="ca-AD" DisplayName="Catalan (Andorra)" LCID="1000" GeoLocation="8"/>
@@ -128,7 +128,7 @@
     <UserLocale Id="en-001" DisplayName="English (World)" LCID="1000" KeyboardLayout="00000409"/>
     <UserLocale Id="en-150" DisplayName="English (Europe)" LCID="1000" KeyboardLayout="00000409"/>
     <UserLocale Id="en-AE" DisplayName="English (United Arab Emirates)" LCID="1000" KeyboardLayout="00000409" GeoLocation="224"/>
-    <UserLocale Id="en-AG" DisplayName="English (Antigua &amp;Barbuda)" LCID="1000" KeyboardLayout="00000409" GeoLocation="2"/>
+    <UserLocale Id="en-AG" DisplayName="English (Antigua &amp; Barbuda)" LCID="1000" KeyboardLayout="00000409" GeoLocation="2"/>
     <UserLocale Id="en-AI" DisplayName="English (Anguilla)" LCID="1000" KeyboardLayout="00000409" GeoLocation="300"/>
     <UserLocale Id="en-AS" DisplayName="English (American Samoa)" LCID="1000" KeyboardLayout="00000409" GeoLocation="10"/>
     <UserLocale Id="en-AT" DisplayName="English (Austria)" LCID="1000" KeyboardLayout="00000409" GeoLocation="14"/>
@@ -173,7 +173,7 @@
     <UserLocale Id="en-JM" DisplayName="English (Jamaica)" LCID="2009" KeyboardLayout="00000409" GeoLocation="124"/>
     <UserLocale Id="en-KE" DisplayName="English (Kenya)" LCID="1000" KeyboardLayout="00000409" GeoLocation="129"/>
     <UserLocale Id="en-KI" DisplayName="English (Kiribati)" LCID="1000" KeyboardLayout="00000409" GeoLocation="133"/>
-    <UserLocale Id="en-KN" DisplayName="English (St. Kitts &amp;Nevis)" LCID="1000" KeyboardLayout="00000409" GeoLocation="207"/>
+    <UserLocale Id="en-KN" DisplayName="English (St. Kitts &amp; Nevis)" LCID="1000" KeyboardLayout="00000409" GeoLocation="207"/>
     <UserLocale Id="en-KY" DisplayName="English (Cayman Islands)" LCID="1000" KeyboardLayout="00000409" GeoLocation="307"/>
     <UserLocale Id="en-LC" DisplayName="English (St. Lucia)" LCID="1000" KeyboardLayout="00000409" GeoLocation="218"/>
     <UserLocale Id="en-LR" DisplayName="English (Liberia)" LCID="1000" KeyboardLayout="00000409" GeoLocation="142"/>
@@ -212,17 +212,17 @@
     <UserLocale Id="en-SS" DisplayName="English (South Sudan)" LCID="1000" KeyboardLayout="00000409" GeoLocation="276"/>
     <UserLocale Id="en-SX" DisplayName="English (Sint Maarten)" LCID="1000" KeyboardLayout="00000409" GeoLocation="30967"/>
     <UserLocale Id="en-SZ" DisplayName="English (Eswatini)" LCID="1000" KeyboardLayout="00000409" GeoLocation="260"/>
-    <UserLocale Id="en-TC" DisplayName="English (Turks &amp;Caicos Islands)" LCID="1000" KeyboardLayout="00000409" GeoLocation="349"/>
+    <UserLocale Id="en-TC" DisplayName="English (Turks &amp; Caicos Islands)" LCID="1000" KeyboardLayout="00000409" GeoLocation="349"/>
     <UserLocale Id="en-TK" DisplayName="English (Tokelau)" LCID="1000" KeyboardLayout="00000409" GeoLocation="347"/>
     <UserLocale Id="en-TO" DisplayName="English (Tonga)" LCID="1000" KeyboardLayout="00000409" GeoLocation="231"/>
-    <UserLocale Id="en-TT" DisplayName="English (Trinidad &amp;Tobago)" LCID="2c09" KeyboardLayout="00000409" GeoLocation="225"/>
+    <UserLocale Id="en-TT" DisplayName="English (Trinidad &amp; Tobago)" LCID="2c09" KeyboardLayout="00000409" GeoLocation="225"/>
     <UserLocale Id="en-TV" DisplayName="English (Tuvalu)" LCID="1000" KeyboardLayout="00000409" GeoLocation="236"/>
     <UserLocale Id="en-TZ" DisplayName="English (Tanzania)" LCID="1000" KeyboardLayout="00000409" GeoLocation="239"/>
     <UserLocale Id="en-UG" DisplayName="English (Uganda)" LCID="1000" KeyboardLayout="00000409" GeoLocation="240"/>
     <UserLocale Id="en-UM" DisplayName="English (U.S. Outlying Islands)" LCID="1000" KeyboardLayout="00000409"/>
     <UserLocale Id="en-US" DisplayName="English (United States)" LCID="0409" KeyboardLayout="00000409" GeoLocation="244"/>
     <UserLocale Id="en-US-POSIX" DisplayName="English (United States, Computer)" LCID="1000" KeyboardLayout="00000409"/>
-    <UserLocale Id="en-VC" DisplayName="English (St. Vincent &amp;Grenadines)" LCID="1000" KeyboardLayout="00000409" GeoLocation="248"/>
+    <UserLocale Id="en-VC" DisplayName="English (St. Vincent &amp; Grenadines)" LCID="1000" KeyboardLayout="00000409" GeoLocation="248"/>
     <UserLocale Id="en-VG" DisplayName="English (British Virgin Islands)" LCID="1000" KeyboardLayout="00000409" GeoLocation="351"/>
     <UserLocale Id="en-VI" DisplayName="English (U.S. Virgin Islands)" LCID="1000" KeyboardLayout="00000409" GeoLocation="252"/>
     <UserLocale Id="en-VU" DisplayName="English (Vanuatu)" LCID="1000" KeyboardLayout="00000409" GeoLocation="174"/>
@@ -315,7 +315,7 @@
     <UserLocale Id="fr-NC" DisplayName="French (New Caledonia)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="334"/>
     <UserLocale Id="fr-NE" DisplayName="French (Niger)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="173"/>
     <UserLocale Id="fr-PF" DisplayName="French (French Polynesia)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="318"/>
-    <UserLocale Id="fr-PM" DisplayName="French (St. Pierre &amp;Miquelon)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="206"/>
+    <UserLocale Id="fr-PM" DisplayName="French (St. Pierre &amp; Miquelon)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="206"/>
     <UserLocale Id="fr-RE" DisplayName="French (Réunion)" LCID="200c" KeyboardLayout="0000040c" GeoLocation="198"/>
     <UserLocale Id="fr-RW" DisplayName="French (Rwanda)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="204"/>
     <UserLocale Id="fr-SC" DisplayName="French (Seychelles)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="208"/>
@@ -325,7 +325,7 @@
     <UserLocale Id="fr-TG" DisplayName="French (Togo)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="232"/>
     <UserLocale Id="fr-TN" DisplayName="French (Tunisia)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="234"/>
     <UserLocale Id="fr-VU" DisplayName="French (Vanuatu)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="174"/>
-    <UserLocale Id="fr-WF" DisplayName="French (Wallis &amp;Futuna)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="352"/>
+    <UserLocale Id="fr-WF" DisplayName="French (Wallis &amp; Futuna)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="352"/>
     <UserLocale Id="fr-YT" DisplayName="French (Mayotte)" LCID="1000" KeyboardLayout="0000040c" GeoLocation="331"/>
     <UserLocale Id="fur" DisplayName="Friulian" LCID="1000"/>
     <UserLocale Id="fur-IT" DisplayName="Friulian (Italy)" LCID="1000" KeyboardLayout="00000409" GeoLocation="118"/>
@@ -348,7 +348,7 @@
     <UserLocale Id="haw-US" DisplayName="Hawaiian (United States)" LCID="0475" KeyboardLayout="00000475" GeoLocation="244"/>
     <UserLocale Id="he-IL" DisplayName="Hebrew (Israel)" LCID="040d" KeyboardLayout="0000040d" GeoLocation="117"/>
     <UserLocale Id="hi-IN" DisplayName="Hindi (India)" LCID="0439" KeyboardLayout="00000439" GeoLocation="113"/>
-    <UserLocale Id="hr-BA" DisplayName="Croatian (Bosnia &amp;Herzegovina)" LCID="101a" KeyboardLayout="0000041a" GeoLocation="25"/>
+    <UserLocale Id="hr-BA" DisplayName="Croatian (Bosnia &amp; Herzegovina)" LCID="101a" KeyboardLayout="0000041a" GeoLocation="25"/>
     <UserLocale Id="hr-HR" DisplayName="Croatian (Croatia)" LCID="041a" KeyboardLayout="0000041a" GeoLocation="108"/>
     <UserLocale Id="hsb-DE" DisplayName="Upper Sorbian (Germany)" LCID="042e" KeyboardLayout="0000042e" GeoLocation="94"/>
     <UserLocale Id="hu-HU" DisplayName="Hungarian (Hungary)" LCID="040e" KeyboardLayout="0000040e" GeoLocation="109"/>
@@ -466,7 +466,7 @@
     <UserLocale Id="naq-NA" DisplayName="Nama (Namibia)" LCID="1000" KeyboardLayout="00000409" GeoLocation="254"/>
     <UserLocale Id="nb" DisplayName="Norwegian Bokmål" LCID="7c14"/>
     <UserLocale Id="nb-NO" DisplayName="Norwegian Bokmål (Norway)" LCID="0414" KeyboardLayout="00000414" GeoLocation="177"/>
-    <UserLocale Id="nb-SJ" DisplayName="Norwegian Bokmål (Svalbard &amp;Jan Mayen)" LCID="1000" GeoLocation="220"/>
+    <UserLocale Id="nb-SJ" DisplayName="Norwegian Bokmål (Svalbard &amp; Jan Mayen)" LCID="1000" GeoLocation="220"/>
     <UserLocale Id="nd" DisplayName="North Ndebele" LCID="1000"/>
     <UserLocale Id="nd-ZW" DisplayName="North Ndebele (Zimbabwe)" LCID="1000" KeyboardLayout="00000409" GeoLocation="264"/>
     <UserLocale Id="nds" DisplayName="Low German" LCID="1000"/>
@@ -522,7 +522,7 @@
     <UserLocale Id="pt-MO" DisplayName="Portuguese (Macao SAR)" LCID="1000" KeyboardLayout="00000416" GeoLocation="151"/>
     <UserLocale Id="pt-MZ" DisplayName="Portuguese (Mozambique)" LCID="1000" KeyboardLayout="00000416" GeoLocation="168"/>
     <UserLocale Id="pt-PT" DisplayName="Portuguese (Portugal)" LCID="0816" KeyboardLayout="00000816" GeoLocation="193"/>
-    <UserLocale Id="pt-ST" DisplayName="Portuguese (São Tomé &amp;Príncipe)" LCID="1000" KeyboardLayout="00000416" GeoLocation="233"/>
+    <UserLocale Id="pt-ST" DisplayName="Portuguese (São Tomé &amp; Príncipe)" LCID="1000" KeyboardLayout="00000416" GeoLocation="233"/>
     <UserLocale Id="pt-TL" DisplayName="Portuguese (Timor-Leste)" LCID="1000" KeyboardLayout="00000416" GeoLocation="7299303"/>
     <UserLocale Id="qu" DisplayName="Quechua" LCID="1000"/>
     <UserLocale Id="qu-BO" DisplayName="Quechua (Bolivia)" LCID="1000" KeyboardLayout="00000409" GeoLocation="26"/>
@@ -590,12 +590,12 @@
     <UserLocale Id="sq-XK" DisplayName="Albanian (Kosovo)" LCID="1000" KeyboardLayout="0000041c" GeoLocation="9914689"/>
     <UserLocale Id="sr" DisplayName="Serbian" LCID="7c1a"/>
     <UserLocale Id="sr-Cyrl" DisplayName="Serbian (Cyrillic)" LCID="6c1a"/>
-    <UserLocale Id="sr-Cyrl-BA" DisplayName="Serbian (Cyrillic, Bosnia &amp;Herzegovina)" LCID="1c1a" GeoLocation="25"/>
+    <UserLocale Id="sr-Cyrl-BA" DisplayName="Serbian (Cyrillic, Bosnia &amp; Herzegovina)" LCID="1c1a" GeoLocation="25"/>
     <UserLocale Id="sr-Cyrl-ME" DisplayName="Serbian (Cyrillic, Montenegro)" LCID="301a" GeoLocation="270"/>
     <UserLocale Id="sr-Cyrl-RS" DisplayName="Serbian (Cyrillic, Serbia)" LCID="281a" GeoLocation="271"/>
     <UserLocale Id="sr-Cyrl-XK" DisplayName="Serbian (Cyrillic, Kosovo)" LCID="1000" GeoLocation="9914689"/>
     <UserLocale Id="sr-Latn" DisplayName="Serbian (Latin)" LCID="701a"/>
-    <UserLocale Id="sr-Latn-BA" DisplayName="Serbian (Latin, Bosnia &amp;Herzegovina)" LCID="181a" GeoLocation="25"/>
+    <UserLocale Id="sr-Latn-BA" DisplayName="Serbian (Latin, Bosnia &amp; Herzegovina)" LCID="181a" GeoLocation="25"/>
     <UserLocale Id="sr-Latn-ME" DisplayName="Serbian (Latin, Montenegro)" LCID="2c1a" GeoLocation="270"/>
     <UserLocale Id="sr-Latn-RS" DisplayName="Serbian (Latin, Serbia)" LCID="241a" GeoLocation="271"/>
     <UserLocale Id="sr-Latn-XK" DisplayName="Serbian (Latin, Kosovo)" LCID="1000" GeoLocation="9914689"/>
