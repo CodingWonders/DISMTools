@@ -9,8 +9,9 @@
 
     The certificate covers the computer name (and its FQDN when the computer is in a domain),
     localhost and the machine's IP addresses, because browsers check the name in the address
-    bar against the certificate. Its subject is always "CN=SDS Server HTTPS", so the server
-    settings stay the same on every machine.
+    bar against the certificate. Its subject is always "CN=SDS Server HTTPS". The server and
+    the Web Console find it by its thumbprint, which this script stores in their application
+    settings (appsettings.json).
 
     Steps:
       1. Work out the names and addresses the certificate must cover.
@@ -19,10 +20,14 @@
          valid for 2 years from the moment it is created, with a private key that cannot be
          exported. Run the script again to renew it before it expires.
       4. Export the public certificate (.cer) for the browsers that must trust it.
-      5. Restart the SDS service when asked (-Restart), or say what to do next.
+      5. Store the thumbprint in the application settings: Sds:HttpsCertificateThumbprint in the
+         server's appsettings.json (next to this script), and HttpsCertificateThumbprint in the
+         Web Console's appsettings.json when the console is found on this machine (running,
+         installed as a service, or in an SdsWeb folder next to the server's folder).
+      6. Restart the SDS service when asked (-Restart), or say what to do next.
 
-    Nothing has to be configured: at startup the server looks for this certificate and, when it
-    finds it, adds an HTTPS endpoint on port 8352 (setting Sds:HttpsPort) limited to TLS 1.2 and
+    Nothing has to be configured by hand: at startup the server loads the certificate with the
+    stored thumbprint and, when it is valid, adds an HTTPS endpoint on port 8352 (setting Sds:HttpsPort) limited to TLS 1.2 and
     1.3, and adds the port to its firewall rule. The Web Console on the same machine then calls
     the API over HTTPS by itself. Explicit Kestrel:Endpoints settings turn this off.
 
@@ -45,6 +50,14 @@
 
 .PARAMETER ExportPath
     Where to write the public certificate. Defaults to SdsServer.cer next to this script.
+
+.PARAMETER SettingsPath
+    The server's appsettings.json. Defaults to appsettings.json next to this script (the
+    script ships next to SdsServer.exe).
+
+.PARAMETER WebSettingsPath
+    The Web Console's appsettings.json. Defaults to the one of the console found on this
+    machine; when none is found, only the server's settings are changed.
 
 .PARAMETER KeepExisting
     Keep certificates this script created before. By default they are removed (with their
@@ -78,6 +91,10 @@ param(
     # defaults when the script is started with powershell.exe -File.
     [string] $ExportPath,
 
+    [string] $SettingsPath,
+
+    [string[]] $WebSettingsPath,
+
     [switch] $KeepExisting,
 
     [switch] $Restart
@@ -105,9 +122,72 @@ $friendlyName = 'SDS Server HTTPS'
 # Fixed validity: 2 years from the moment of creation.
 $validYears = 2
 
+$scriptFolder = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $ExportPath) {
-    $scriptFolder = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
     $ExportPath = Join-Path $scriptFolder 'SdsServer.cer'
+}
+if (-not $SettingsPath) {
+    $SettingsPath = Join-Path $scriptFolder 'appsettings.json'
+}
+
+# Sets "<Name>": "<Value>" in an appsettings.json file, inside the top-level object $Section
+# (or at the top level when $Section is empty). Edits the text in place so comments, order and
+# formatting stay as they are; falls back to rewriting the JSON when the file has an unusual shape.
+function Set-SdsJsonSetting {
+    param([string] $Path, [string] $Section, [string] $Name, [string] $Value)
+
+    $text = [IO.File]::ReadAllText($Path)
+    $existing = '("' + [regex]::Escape($Name) + '"\s*:\s*)("[^"]*"|null)'
+    if ([regex]::IsMatch($text, $existing)) {
+        $text = ([regex] $existing).Replace($text, { param($m) $m.Groups[1].Value + '"' + $Value + '"' }, 1)
+    }
+    else {
+        $open = if ($Section) { '"' + [regex]::Escape($Section) + '"\s*:\s*\{' } else { '\A\s*\{' }
+        $match = [regex]::Match($text, $open)
+        if ($match.Success) {
+            $newline = if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }
+            $after = $text.Substring($match.Index + $match.Length)
+            $indent = [regex]::Match($after, '\A\s*?\n([ \t]*)"').Groups[1].Value
+            if (-not $indent) { $indent = if ($Section) { '    ' } else { '  ' } }
+            $isEmpty = [regex]::IsMatch($after, '\A\s*\}')
+            $entry = $newline + $indent + '"' + $Name + '": "' + $Value + '"' + $(if ($isEmpty) { '' } else { ',' })
+            $text = $text.Insert($match.Index + $match.Length, $entry)
+        }
+        else {
+            $json = $text | ConvertFrom-Json
+            if ($Section) {
+                if (-not $json.PSObject.Properties[$Section]) {
+                    $json | Add-Member -NotePropertyName $Section -NotePropertyValue ([pscustomobject]@{})
+                }
+                $json.$Section | Add-Member -NotePropertyName $Name -NotePropertyValue $Value -Force
+            }
+            else {
+                $json | Add-Member -NotePropertyName $Name -NotePropertyValue $Value -Force
+            }
+            $text = $json | ConvertTo-Json -Depth 32
+        }
+    }
+
+    [IO.File]::WriteAllText($Path, $text, (New-Object Text.UTF8Encoding $false))
+}
+
+# appsettings.json files of the Web Console on this machine: the running SdsWeb process, an
+# installed service that runs SdsWeb.exe, and an SdsWeb folder next to the server's folder.
+function Find-SdsWebSettings {
+    $folders = @()
+    $folders += @(Get-Process -Name 'SdsWeb' -ErrorAction SilentlyContinue |
+        ForEach-Object { try { Split-Path -Parent $_.Path } catch { } })
+    $folders += @(Get-CimInstance Win32_Service -ErrorAction SilentlyContinue |
+        Where-Object { $_.PathName -match 'SdsWeb\.exe' } |
+        ForEach-Object { Split-Path -Parent ($_.PathName -replace '^\s*"?([^"]*?SdsWeb\.exe).*$', '$1') })
+    $folders += Join-Path (Split-Path -Parent $scriptFolder) 'SdsWeb'
+    $folders += $scriptFolder
+    @($folders |
+        Where-Object { $_ -and ((Test-Path (Join-Path $_ 'SdsWeb.exe')) -or (Test-Path (Join-Path $_ 'SdsWeb.dll'))) } |
+        ForEach-Object { Join-Path $_ 'appsettings.json' } |
+        Where-Object { Test-Path $_ } |
+        ForEach-Object { (Resolve-Path $_).Path } |
+        Select-Object -Unique)
 }
 $storePath = "Cert:\$StoreLocation\My"
 
@@ -195,7 +275,32 @@ if ($exportFolder -and -not (Test-Path $exportFolder)) {
 Export-Certificate -Cert $certificate -FilePath $ExportPath -Type CERT | Out-Null
 
 # ---------------------------------------------------------------------
-# Step 5: what to do next
+# Step 5: thumbprint in the application settings
+# ---------------------------------------------------------------------
+$thumbprint = $certificate.Thumbprint
+$storedIn = @()
+if (Test-Path $SettingsPath) {
+    Set-SdsJsonSetting -Path $SettingsPath -Section 'Sds' -Name 'HttpsCertificateThumbprint' -Value $thumbprint
+    $storedIn += $SettingsPath
+}
+else {
+    Write-Warning "$SettingsPath does not exist, so the server's setting Sds:HttpsCertificateThumbprint was not set. Set it to $thumbprint, or run the script with -SettingsPath."
+}
+
+if (-not $WebSettingsPath) {
+    $WebSettingsPath = Find-SdsWebSettings
+}
+foreach ($webSettings in @($WebSettingsPath)) {
+    if (-not (Test-Path $webSettings)) {
+        Write-Warning "$webSettings does not exist; the Web Console's setting HttpsCertificateThumbprint was not set there."
+        continue
+    }
+    Set-SdsJsonSetting -Path $webSettings -Section '' -Name 'HttpsCertificateThumbprint' -Value $thumbprint
+    $storedIn += $webSettings
+}
+
+# ---------------------------------------------------------------------
+# Step 6: what to do next
 # ---------------------------------------------------------------------
 Write-Host ''
 Write-Host "Created $subject in $storePath" -ForegroundColor Green
@@ -203,6 +308,9 @@ Write-Host "  Thumbprint : $($certificate.Thumbprint)"
 Write-Host "  Valid      : $($certificate.NotBefore) to $($certificate.NotAfter) ($validYears years)"
 Write-Host "  Covers     : $($san -join ', ')"
 Write-Host "  Public cert: $ExportPath"
+foreach ($file in $storedIn) {
+    Write-Host "  Stored in  : $file"
+}
 Write-Host ''
 $service = Get-Service -Name 'SDS' -ErrorAction SilentlyContinue
 $restarted = $false
@@ -214,7 +322,7 @@ if ($Restart -and $service -and $service.Status -eq 'Running') {
     }
 }
 else {
-    Write-Host 'Restart the SDS server: it finds this certificate and turns on HTTPS by itself (port 8352'
+    Write-Host 'Restart the SDS server: it loads this certificate and turns on HTTPS by itself (port 8352'
     Write-Host 'unless Sds:HttpsPort says otherwise), opens the port in its firewall rule, and the Web'
     Write-Host 'Console on this machine (restart it too) answers https:// on its port and redirects http://'
     Write-Host 'there. Nothing has to be edited.'
