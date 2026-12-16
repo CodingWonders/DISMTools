@@ -45,13 +45,17 @@ Partial Class MainForm
         Me.AddCurrentComputerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
         Me.ToolStripSeparator9 = New System.Windows.Forms.ToolStripSeparator
         Me.ReuseComputerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.FromKnownComputersToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.FromAnotherDriverPackToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.ToolStripSeparator1 = New System.Windows.Forms.ToolStripSeparator
-        Me.ManageKnownComputersToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.ToolStripSeparator8 = New System.Windows.Forms.ToolStripSeparator
-        Me.TESTMODELCATALOGSToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
+        Me.OptionsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
+        Me.ColorModeTSMI = New System.Windows.Forms.ToolStripMenuItem
+        Me.LightToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
+        Me.DarkToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
+        Me.SystemToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
+        Me.UseLZMATSMI = New System.Windows.Forms.ToolStripMenuItem
+        Me.OpenInExplorerTSMI = New System.Windows.Forms.ToolStripMenuItem
         Me.HelpToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
+        Me.HelpTopicsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
+        Me.ToolStripSeparator10 = New System.Windows.Forms.ToolStripSeparator
+        Me.AboutToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
         Me.pnlHomeScreen = New System.Windows.Forms.Panel
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel
         Me.Panel1 = New System.Windows.Forms.Panel
@@ -145,16 +149,6 @@ Partial Class MainForm
         Me.tbBuild = New System.Windows.Forms.ToolStripButton
         Me.ofdProject = New System.Windows.Forms.OpenFileDialog
         Me.sfdDrvPackBuild = New System.Windows.Forms.SaveFileDialog
-        Me.OptionsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.ColorModeTSMI = New System.Windows.Forms.ToolStripMenuItem
-        Me.UseLZMATSMI = New System.Windows.Forms.ToolStripMenuItem
-        Me.OpenInExplorerTSMI = New System.Windows.Forms.ToolStripMenuItem
-        Me.LightToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.DarkToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.SystemToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.HelpTopicsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
-        Me.ToolStripSeparator10 = New System.Windows.Forms.ToolStripSeparator
-        Me.AboutToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem
         Me.msActions.SuspendLayout()
         Me.pnlHomeScreen.SuspendLayout()
         Me.TableLayoutPanel1.SuspendLayout()
@@ -202,175 +196,205 @@ Partial Class MainForm
         '
         Me.FileToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.NewProjectToolStripMenuItem, Me.OpenExistingProjectToolStripMenuItem, Me.ToolStripSeparator2, Me.SaveProjectToolStripMenuItem, Me.ToolStripSeparator5, Me.BuildDriverPackToolStripMenuItem, Me.CreateProjectFromDriverPackToolStripMenuItem, Me.ToolStripSeparator6, Me.ExitToolStripMenuItem})
         Me.FileToolStripMenuItem.Name = "FileToolStripMenuItem"
-        Me.FileToolStripMenuItem.Size = New System.Drawing.Size(37, 20)
+        Me.FileToolStripMenuItem.Size = New System.Drawing.Size(35, 20)
         Me.FileToolStripMenuItem.Text = "File"
         '
         'NewProjectToolStripMenuItem
         '
         Me.NewProjectToolStripMenuItem.Name = "NewProjectToolStripMenuItem"
         Me.NewProjectToolStripMenuItem.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.N), System.Windows.Forms.Keys)
-        Me.NewProjectToolStripMenuItem.Size = New System.Drawing.Size(248, 22)
+        Me.NewProjectToolStripMenuItem.Size = New System.Drawing.Size(249, 22)
         Me.NewProjectToolStripMenuItem.Text = "New Project..."
         '
         'OpenExistingProjectToolStripMenuItem
         '
         Me.OpenExistingProjectToolStripMenuItem.Name = "OpenExistingProjectToolStripMenuItem"
         Me.OpenExistingProjectToolStripMenuItem.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.O), System.Windows.Forms.Keys)
-        Me.OpenExistingProjectToolStripMenuItem.Size = New System.Drawing.Size(248, 22)
+        Me.OpenExistingProjectToolStripMenuItem.Size = New System.Drawing.Size(249, 22)
         Me.OpenExistingProjectToolStripMenuItem.Text = "Open Existing Project..."
         '
         'ToolStripSeparator2
         '
         Me.ToolStripSeparator2.Name = "ToolStripSeparator2"
-        Me.ToolStripSeparator2.Size = New System.Drawing.Size(245, 6)
+        Me.ToolStripSeparator2.Size = New System.Drawing.Size(246, 6)
         '
         'SaveProjectToolStripMenuItem
         '
         Me.SaveProjectToolStripMenuItem.Enabled = False
         Me.SaveProjectToolStripMenuItem.Name = "SaveProjectToolStripMenuItem"
         Me.SaveProjectToolStripMenuItem.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.S), System.Windows.Forms.Keys)
-        Me.SaveProjectToolStripMenuItem.Size = New System.Drawing.Size(248, 22)
+        Me.SaveProjectToolStripMenuItem.Size = New System.Drawing.Size(249, 22)
         Me.SaveProjectToolStripMenuItem.Text = "Save Project"
         '
         'ToolStripSeparator5
         '
         Me.ToolStripSeparator5.Name = "ToolStripSeparator5"
-        Me.ToolStripSeparator5.Size = New System.Drawing.Size(245, 6)
+        Me.ToolStripSeparator5.Size = New System.Drawing.Size(246, 6)
         '
         'BuildDriverPackToolStripMenuItem
         '
         Me.BuildDriverPackToolStripMenuItem.Enabled = False
         Me.BuildDriverPackToolStripMenuItem.Name = "BuildDriverPackToolStripMenuItem"
-        Me.BuildDriverPackToolStripMenuItem.Size = New System.Drawing.Size(248, 22)
+        Me.BuildDriverPackToolStripMenuItem.Size = New System.Drawing.Size(249, 22)
         Me.BuildDriverPackToolStripMenuItem.Text = "Build Driver Pack..."
         '
         'CreateProjectFromDriverPackToolStripMenuItem
         '
         Me.CreateProjectFromDriverPackToolStripMenuItem.Name = "CreateProjectFromDriverPackToolStripMenuItem"
-        Me.CreateProjectFromDriverPackToolStripMenuItem.Size = New System.Drawing.Size(248, 22)
+        Me.CreateProjectFromDriverPackToolStripMenuItem.Size = New System.Drawing.Size(249, 22)
         Me.CreateProjectFromDriverPackToolStripMenuItem.Text = "Create project from Driver Pack..."
         '
         'ToolStripSeparator6
         '
         Me.ToolStripSeparator6.Name = "ToolStripSeparator6"
-        Me.ToolStripSeparator6.Size = New System.Drawing.Size(245, 6)
+        Me.ToolStripSeparator6.Size = New System.Drawing.Size(246, 6)
         '
         'ExitToolStripMenuItem
         '
         Me.ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
         Me.ExitToolStripMenuItem.ShortcutKeys = CType((System.Windows.Forms.Keys.Control Or System.Windows.Forms.Keys.Q), System.Windows.Forms.Keys)
-        Me.ExitToolStripMenuItem.Size = New System.Drawing.Size(248, 22)
+        Me.ExitToolStripMenuItem.Size = New System.Drawing.Size(249, 22)
         Me.ExitToolStripMenuItem.Text = "Exit"
         '
         'DriversToolStripMenuItem
         '
         Me.DriversToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddDriverToolStripMenuItem, Me.AddDriversInBulkToolStripMenuItem, Me.ToolStripSeparator7, Me.ReuseDriverFromDriverPackToolStripMenuItem})
         Me.DriversToolStripMenuItem.Name = "DriversToolStripMenuItem"
-        Me.DriversToolStripMenuItem.Size = New System.Drawing.Size(55, 20)
+        Me.DriversToolStripMenuItem.Size = New System.Drawing.Size(53, 20)
         Me.DriversToolStripMenuItem.Text = "Drivers"
         Me.DriversToolStripMenuItem.Visible = False
         '
         'AddDriverToolStripMenuItem
         '
         Me.AddDriverToolStripMenuItem.Name = "AddDriverToolStripMenuItem"
-        Me.AddDriverToolStripMenuItem.Size = New System.Drawing.Size(239, 22)
+        Me.AddDriverToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
         Me.AddDriverToolStripMenuItem.Text = "Add Driver..."
         '
         'AddDriversInBulkToolStripMenuItem
         '
         Me.AddDriversInBulkToolStripMenuItem.Name = "AddDriversInBulkToolStripMenuItem"
-        Me.AddDriversInBulkToolStripMenuItem.Size = New System.Drawing.Size(239, 22)
+        Me.AddDriversInBulkToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
         Me.AddDriversInBulkToolStripMenuItem.Text = "Add Drivers in Bulk"
         '
         'ToolStripSeparator7
         '
         Me.ToolStripSeparator7.Name = "ToolStripSeparator7"
-        Me.ToolStripSeparator7.Size = New System.Drawing.Size(236, 6)
+        Me.ToolStripSeparator7.Size = New System.Drawing.Size(238, 6)
         '
         'ReuseDriverFromDriverPackToolStripMenuItem
         '
         Me.ReuseDriverFromDriverPackToolStripMenuItem.Name = "ReuseDriverFromDriverPackToolStripMenuItem"
-        Me.ReuseDriverFromDriverPackToolStripMenuItem.Size = New System.Drawing.Size(239, 22)
+        Me.ReuseDriverFromDriverPackToolStripMenuItem.Size = New System.Drawing.Size(241, 22)
         Me.ReuseDriverFromDriverPackToolStripMenuItem.Text = "Reuse Driver from Driver Pack..."
         '
         'ComputersToolStripMenuItem
         '
-        Me.ComputersToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddComputerToolStripMenuItem, Me.AddComputerFromManufacturerModelCatalogsToolStripMenuItem, Me.AddCurrentComputerToolStripMenuItem, Me.ToolStripSeparator9, Me.ReuseComputerToolStripMenuItem, Me.ToolStripSeparator1, Me.ManageKnownComputersToolStripMenuItem, Me.ToolStripSeparator8, Me.TESTMODELCATALOGSToolStripMenuItem})
+        Me.ComputersToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.AddComputerToolStripMenuItem, Me.AddComputerFromManufacturerModelCatalogsToolStripMenuItem, Me.AddCurrentComputerToolStripMenuItem, Me.ToolStripSeparator9, Me.ReuseComputerToolStripMenuItem})
         Me.ComputersToolStripMenuItem.Name = "ComputersToolStripMenuItem"
-        Me.ComputersToolStripMenuItem.Size = New System.Drawing.Size(78, 20)
+        Me.ComputersToolStripMenuItem.Size = New System.Drawing.Size(71, 20)
         Me.ComputersToolStripMenuItem.Text = "Computers"
         Me.ComputersToolStripMenuItem.Visible = False
         '
         'AddComputerToolStripMenuItem
         '
         Me.AddComputerToolStripMenuItem.Name = "AddComputerToolStripMenuItem"
-        Me.AddComputerToolStripMenuItem.Size = New System.Drawing.Size(352, 22)
+        Me.AddComputerToolStripMenuItem.Size = New System.Drawing.Size(335, 22)
         Me.AddComputerToolStripMenuItem.Text = "Add Computer..."
         '
         'AddComputerFromManufacturerModelCatalogsToolStripMenuItem
         '
         Me.AddComputerFromManufacturerModelCatalogsToolStripMenuItem.Name = "AddComputerFromManufacturerModelCatalogsToolStripMenuItem"
-        Me.AddComputerFromManufacturerModelCatalogsToolStripMenuItem.Size = New System.Drawing.Size(352, 22)
+        Me.AddComputerFromManufacturerModelCatalogsToolStripMenuItem.Size = New System.Drawing.Size(335, 22)
         Me.AddComputerFromManufacturerModelCatalogsToolStripMenuItem.Text = "Add Computer from Manufacturer Model Catalogs..."
         '
         'AddCurrentComputerToolStripMenuItem
         '
         Me.AddCurrentComputerToolStripMenuItem.Name = "AddCurrentComputerToolStripMenuItem"
-        Me.AddCurrentComputerToolStripMenuItem.Size = New System.Drawing.Size(352, 22)
+        Me.AddCurrentComputerToolStripMenuItem.Size = New System.Drawing.Size(335, 22)
         Me.AddCurrentComputerToolStripMenuItem.Text = "Add Current Computer..."
         '
         'ToolStripSeparator9
         '
         Me.ToolStripSeparator9.Name = "ToolStripSeparator9"
-        Me.ToolStripSeparator9.Size = New System.Drawing.Size(349, 6)
+        Me.ToolStripSeparator9.Size = New System.Drawing.Size(332, 6)
         '
         'ReuseComputerToolStripMenuItem
         '
-        Me.ReuseComputerToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FromKnownComputersToolStripMenuItem, Me.FromAnotherDriverPackToolStripMenuItem})
         Me.ReuseComputerToolStripMenuItem.Name = "ReuseComputerToolStripMenuItem"
-        Me.ReuseComputerToolStripMenuItem.Size = New System.Drawing.Size(352, 22)
-        Me.ReuseComputerToolStripMenuItem.Text = "Reuse Computer..."
+        Me.ReuseComputerToolStripMenuItem.Size = New System.Drawing.Size(335, 22)
+        Me.ReuseComputerToolStripMenuItem.Text = "Reuse Computer from Driver Pack..."
         '
-        'FromKnownComputersToolStripMenuItem
+        'OptionsToolStripMenuItem
         '
-        Me.FromKnownComputersToolStripMenuItem.Name = "FromKnownComputersToolStripMenuItem"
-        Me.FromKnownComputersToolStripMenuItem.Size = New System.Drawing.Size(208, 22)
-        Me.FromKnownComputersToolStripMenuItem.Text = "From known computers"
+        Me.OptionsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ColorModeTSMI, Me.UseLZMATSMI, Me.OpenInExplorerTSMI})
+        Me.OptionsToolStripMenuItem.Name = "OptionsToolStripMenuItem"
+        Me.OptionsToolStripMenuItem.Size = New System.Drawing.Size(56, 20)
+        Me.OptionsToolStripMenuItem.Text = "Options"
         '
-        'FromAnotherDriverPackToolStripMenuItem
+        'ColorModeTSMI
         '
-        Me.FromAnotherDriverPackToolStripMenuItem.Name = "FromAnotherDriverPackToolStripMenuItem"
-        Me.FromAnotherDriverPackToolStripMenuItem.Size = New System.Drawing.Size(208, 22)
-        Me.FromAnotherDriverPackToolStripMenuItem.Text = "From another Driver Pack"
+        Me.ColorModeTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.LightToolStripMenuItem, Me.DarkToolStripMenuItem, Me.SystemToolStripMenuItem})
+        Me.ColorModeTSMI.Name = "ColorModeTSMI"
+        Me.ColorModeTSMI.Size = New System.Drawing.Size(354, 22)
+        Me.ColorModeTSMI.Text = "Color Mode"
         '
-        'ToolStripSeparator1
+        'LightToolStripMenuItem
         '
-        Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
-        Me.ToolStripSeparator1.Size = New System.Drawing.Size(349, 6)
+        Me.LightToolStripMenuItem.Name = "LightToolStripMenuItem"
+        Me.LightToolStripMenuItem.Size = New System.Drawing.Size(120, 22)
+        Me.LightToolStripMenuItem.Text = "Light"
         '
-        'ManageKnownComputersToolStripMenuItem
+        'DarkToolStripMenuItem
         '
-        Me.ManageKnownComputersToolStripMenuItem.Name = "ManageKnownComputersToolStripMenuItem"
-        Me.ManageKnownComputersToolStripMenuItem.Size = New System.Drawing.Size(352, 22)
-        Me.ManageKnownComputersToolStripMenuItem.Text = "Manage Known Computers"
+        Me.DarkToolStripMenuItem.Name = "DarkToolStripMenuItem"
+        Me.DarkToolStripMenuItem.Size = New System.Drawing.Size(120, 22)
+        Me.DarkToolStripMenuItem.Text = "Dark"
         '
-        'ToolStripSeparator8
+        'SystemToolStripMenuItem
         '
-        Me.ToolStripSeparator8.Name = "ToolStripSeparator8"
-        Me.ToolStripSeparator8.Size = New System.Drawing.Size(349, 6)
+        Me.SystemToolStripMenuItem.Name = "SystemToolStripMenuItem"
+        Me.SystemToolStripMenuItem.Size = New System.Drawing.Size(120, 22)
+        Me.SystemToolStripMenuItem.Text = "System"
         '
-        'TESTMODELCATALOGSToolStripMenuItem
+        'UseLZMATSMI
         '
-        Me.TESTMODELCATALOGSToolStripMenuItem.Name = "TESTMODELCATALOGSToolStripMenuItem"
-        Me.TESTMODELCATALOGSToolStripMenuItem.Size = New System.Drawing.Size(352, 22)
-        Me.TESTMODELCATALOGSToolStripMenuItem.Text = "TEST MODEL CATALOGS"
+        Me.UseLZMATSMI.CheckOnClick = True
+        Me.UseLZMATSMI.Name = "UseLZMATSMI"
+        Me.UseLZMATSMI.Size = New System.Drawing.Size(354, 22)
+        Me.UseLZMATSMI.Text = "Use LZMA compression to build Driver Packs"
+        '
+        'OpenInExplorerTSMI
+        '
+        Me.OpenInExplorerTSMI.Checked = True
+        Me.OpenInExplorerTSMI.CheckOnClick = True
+        Me.OpenInExplorerTSMI.CheckState = System.Windows.Forms.CheckState.Checked
+        Me.OpenInExplorerTSMI.Name = "OpenInExplorerTSMI"
+        Me.OpenInExplorerTSMI.Size = New System.Drawing.Size(354, 22)
+        Me.OpenInExplorerTSMI.Text = "After building a Driver Pack, open its location in Explorer"
         '
         'HelpToolStripMenuItem
         '
         Me.HelpToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.HelpTopicsToolStripMenuItem, Me.ToolStripSeparator10, Me.AboutToolStripMenuItem})
         Me.HelpToolStripMenuItem.Name = "HelpToolStripMenuItem"
-        Me.HelpToolStripMenuItem.Size = New System.Drawing.Size(44, 20)
+        Me.HelpToolStripMenuItem.Size = New System.Drawing.Size(40, 20)
         Me.HelpToolStripMenuItem.Text = "Help"
+        '
+        'HelpTopicsToolStripMenuItem
+        '
+        Me.HelpTopicsToolStripMenuItem.Name = "HelpTopicsToolStripMenuItem"
+        Me.HelpTopicsToolStripMenuItem.Size = New System.Drawing.Size(139, 22)
+        Me.HelpTopicsToolStripMenuItem.Text = "Help Topics"
+        '
+        'ToolStripSeparator10
+        '
+        Me.ToolStripSeparator10.Name = "ToolStripSeparator10"
+        Me.ToolStripSeparator10.Size = New System.Drawing.Size(136, 6)
+        '
+        'AboutToolStripMenuItem
+        '
+        Me.AboutToolStripMenuItem.Name = "AboutToolStripMenuItem"
+        Me.AboutToolStripMenuItem.Size = New System.Drawing.Size(139, 22)
+        Me.AboutToolStripMenuItem.Text = "About..."
         '
         'pnlHomeScreen
         '
@@ -393,8 +417,8 @@ Partial Class MainForm
         Me.TableLayoutPanel1.Location = New System.Drawing.Point(356, 175)
         Me.TableLayoutPanel1.Name = "TableLayoutPanel1"
         Me.TableLayoutPanel1.RowCount = 2
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 29.1536!))
-        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 70.8464!))
+        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 29.1536007!))
+        Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 70.8463974!))
         Me.TableLayoutPanel1.Size = New System.Drawing.Size(561, 319)
         Me.TableLayoutPanel1.TabIndex = 0
         '
@@ -1138,8 +1162,8 @@ Partial Class MainForm
         'TableLayoutPanel2
         '
         Me.TableLayoutPanel2.ColumnCount = 2
-        Me.TableLayoutPanel2.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 31.28931!))
-        Me.TableLayoutPanel2.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 68.71069!))
+        Me.TableLayoutPanel2.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 31.2893105!))
+        Me.TableLayoutPanel2.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 68.7106934!))
         Me.TableLayoutPanel2.Controls.Add(Me.Panel7, 0, 0)
         Me.TableLayoutPanel2.Controls.Add(Me.pnlDriverPackDetails, 1, 0)
         Me.TableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill
@@ -1296,7 +1320,7 @@ Partial Class MainForm
         Me.tbUnload.Image = Global.DrvPakCreator.My.Resources.Resources.unload_project
         Me.tbUnload.ImageTransparentColor = System.Drawing.Color.Magenta
         Me.tbUnload.Name = "tbUnload"
-        Me.tbUnload.Size = New System.Drawing.Size(105, 22)
+        Me.tbUnload.Size = New System.Drawing.Size(97, 22)
         Me.tbUnload.Text = "Unload Project"
         '
         'ToolStripSeparator4
@@ -1309,7 +1333,7 @@ Partial Class MainForm
         Me.tbBuild.Image = Global.DrvPakCreator.My.Resources.Resources.build_pack
         Me.tbBuild.ImageTransparentColor = System.Drawing.Color.Magenta
         Me.tbBuild.Name = "tbBuild"
-        Me.tbBuild.Size = New System.Drawing.Size(116, 22)
+        Me.tbBuild.Size = New System.Drawing.Size(106, 22)
         Me.tbBuild.Text = "Build Driver Pack"
         '
         'ofdProject
@@ -1320,71 +1344,6 @@ Partial Class MainForm
         '
         Me.sfdDrvPackBuild.DefaultExt = "dtdrvpak"
         Me.sfdDrvPackBuild.Filter = "DISMTools Driver Pack|*.dtdrvpak"
-        '
-        'OptionsToolStripMenuItem
-        '
-        Me.OptionsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ColorModeTSMI, Me.UseLZMATSMI, Me.OpenInExplorerTSMI})
-        Me.OptionsToolStripMenuItem.Name = "OptionsToolStripMenuItem"
-        Me.OptionsToolStripMenuItem.Size = New System.Drawing.Size(61, 20)
-        Me.OptionsToolStripMenuItem.Text = "Options"
-        '
-        'ColorModeTSMI
-        '
-        Me.ColorModeTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.LightToolStripMenuItem, Me.DarkToolStripMenuItem, Me.SystemToolStripMenuItem})
-        Me.ColorModeTSMI.Name = "ColorModeTSMI"
-        Me.ColorModeTSMI.Size = New System.Drawing.Size(370, 22)
-        Me.ColorModeTSMI.Text = "Color Mode"
-        '
-        'UseLZMATSMI
-        '
-        Me.UseLZMATSMI.CheckOnClick = True
-        Me.UseLZMATSMI.Name = "UseLZMATSMI"
-        Me.UseLZMATSMI.Size = New System.Drawing.Size(370, 22)
-        Me.UseLZMATSMI.Text = "Use LZMA compression to build Driver Packs"
-        '
-        'OpenInExplorerTSMI
-        '
-        Me.OpenInExplorerTSMI.Checked = True
-        Me.OpenInExplorerTSMI.CheckOnClick = True
-        Me.OpenInExplorerTSMI.CheckState = System.Windows.Forms.CheckState.Checked
-        Me.OpenInExplorerTSMI.Name = "OpenInExplorerTSMI"
-        Me.OpenInExplorerTSMI.Size = New System.Drawing.Size(370, 22)
-        Me.OpenInExplorerTSMI.Text = "After building a Driver Pack, open its location in Explorer"
-        '
-        'LightToolStripMenuItem
-        '
-        Me.LightToolStripMenuItem.Name = "LightToolStripMenuItem"
-        Me.LightToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.LightToolStripMenuItem.Text = "Light"
-        '
-        'DarkToolStripMenuItem
-        '
-        Me.DarkToolStripMenuItem.Name = "DarkToolStripMenuItem"
-        Me.DarkToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.DarkToolStripMenuItem.Text = "Dark"
-        '
-        'SystemToolStripMenuItem
-        '
-        Me.SystemToolStripMenuItem.Name = "SystemToolStripMenuItem"
-        Me.SystemToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.SystemToolStripMenuItem.Text = "System"
-        '
-        'HelpTopicsToolStripMenuItem
-        '
-        Me.HelpTopicsToolStripMenuItem.Name = "HelpTopicsToolStripMenuItem"
-        Me.HelpTopicsToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.HelpTopicsToolStripMenuItem.Text = "Help Topics"
-        '
-        'ToolStripSeparator10
-        '
-        Me.ToolStripSeparator10.Name = "ToolStripSeparator10"
-        Me.ToolStripSeparator10.Size = New System.Drawing.Size(149, 6)
-        '
-        'AboutToolStripMenuItem
-        '
-        Me.AboutToolStripMenuItem.Name = "AboutToolStripMenuItem"
-        Me.AboutToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.AboutToolStripMenuItem.Text = "About..."
         '
         'MainForm
         '
@@ -1505,10 +1464,6 @@ Partial Class MainForm
     Friend WithEvents pnlSelectedComputer As System.Windows.Forms.Panel
     Friend WithEvents AddComputerToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ReuseComputerToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents FromKnownComputersToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents FromAnotherDriverPackToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents ToolStripSeparator1 As System.Windows.Forms.ToolStripSeparator
-    Friend WithEvents ManageKnownComputersToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents NewProjectToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents OpenExistingProjectToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ofdProject As System.Windows.Forms.OpenFileDialog
@@ -1568,8 +1523,6 @@ Partial Class MainForm
     Friend WithEvents Label26 As System.Windows.Forms.Label
     Friend WithEvents btnManageSubdrivers As System.Windows.Forms.Button
     Friend WithEvents AddComputerFromManufacturerModelCatalogsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents ToolStripSeparator8 As System.Windows.Forms.ToolStripSeparator
-    Friend WithEvents TESTMODELCATALOGSToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents AddCurrentComputerToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator9 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents OptionsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem

@@ -40,6 +40,23 @@ Public Class AddComputerFromModelCatalogDialog
 
     Private ModelSelected As Boolean
 
+    ' --- MODEL SEARCH ---
+    ''' <summary>A model list item, along with the lowercase text the search box matches against.</summary>
+    Private Class ModelSearchEntry
+        Public Item As ListViewItem
+        Public SearchText As String
+
+        Public Sub New(ByVal ModelItem As ListViewItem, ByVal ParamArray SearchFields() As String)
+            Item = ModelItem
+            SearchText = String.Join(" ", SearchFields).ToLowerInvariant()
+        End Sub
+    End Class
+
+    ' Every model in the loaded catalog; the list view only holds the ones matching the search
+    Private AllModelEntries As New List(Of ModelSearchEntry)
+    ' Delays filtering until the user stops typing, so large catalogs stay responsive
+    Private WithEvents tmrModelSearch As New System.Windows.Forms.Timer()
+
     ' --- SHARED DRIVER PACK FIELDS (ALL MANUFACTURERS) ---
     ' Location the downloaded driver pack (HP SoftPAQ, Dell CAB, Lenovo SCCM pack) was extracted to
     Private DestinationExtractedPackLocation As String
@@ -523,8 +540,10 @@ Public Class AddComputerFromModelCatalogDialog
         lvDellModels.ForeColor = ForeColor
         lvLenovoModels.BackColor = BackColor
         lvLenovoModels.ForeColor = ForeColor
-        TextBox1.BackColor = BackColor
-        TextBox1.ForeColor = ForeColor
+        txtModelSearch.BackColor = BackColor
+        txtModelSearch.ForeColor = ForeColor
+        tmrModelSearch.Interval = 250
+        ClearModelDetails()
         tvSoftPaqSubdirs.BackColor = BackColor
         tvSoftPaqSubdirs.ForeColor = ForeColor
         tbComputerAdditionOverview.BackColor = BackColor
@@ -684,7 +703,10 @@ Public Class AddComputerFromModelCatalogDialog
         lvHpProducts.Items.Clear()
 
         For Each CatalogProduct As HPProductOSDriverPack In CType(LoadedModelCatalog, HPDriverPackCatalog).Products.Products
-            lvItems.Add(New ListViewItem(New String() {CatalogProduct.SystemName, CatalogProduct.OSName}))
+            Dim lvi As New ListViewItem(New String() {CatalogProduct.SystemName, CatalogProduct.OSName})
+            lvi.Tag = CatalogProduct
+            lvItems.Add(lvi)
+            AllModelEntries.Add(New ModelSearchEntry(lvi, CatalogProduct.SystemName, CatalogProduct.OSName, CatalogProduct.SystemId))
         Next
 
         lvHpProducts.Items.AddRange(lvItems.ToArray())
@@ -709,6 +731,7 @@ Public Class AddComputerFromModelCatalogDialog
                     Dim lvi As New ListViewItem(New String() {entry.ModelName, entry.OperatingSystemName})
                     lvi.Tag = entry
                     lvItems.Add(lvi)
+                    AllModelEntries.Add(New ModelSearchEntry(lvi, entry.ModelName, entry.OperatingSystemName, BrandModel.SystemId))
                 Next
             Next
         Next
@@ -730,6 +753,7 @@ Public Class AddComputerFromModelCatalogDialog
                 Dim lvi As New ListViewItem(New String() {CatalogModel.Name, entry.OperatingSystemName})
                 lvi.Tag = entry
                 lvItems.Add(lvi)
+                AllModelEntries.Add(New ModelSearchEntry(lvi, CatalogModel.Name, entry.OperatingSystemName, entry.MachineTypes))
             Next
         Next
 
@@ -740,6 +764,12 @@ Public Class AddComputerFromModelCatalogDialog
         pnlHPModels.Visible = SelectedComputerManufacturer = SourceManufacturer.HP
         pnlDellModels.Visible = SelectedComputerManufacturer = SourceManufacturer.Dell
         pnlLenovoModels.Visible = SelectedComputerManufacturer = SourceManufacturer.Lenovo
+
+        ' Start the new catalog with a clean search and no selection
+        tmrModelSearch.Stop()
+        AllModelEntries.Clear()
+        txtModelSearch.Text = ""
+        ClearModelDetails()
 
         ' Begin the model load
         Dim modelLoader As ModelCatalogLoader
@@ -761,6 +791,7 @@ Public Class AddComputerFromModelCatalogDialog
                 Case SourceManufacturer.Dell : DisplayDellModels()
                 Case SourceManufacturer.Lenovo : DisplayLenovoModels()
             End Select
+            UpdateModelResultsLabel()
         Catch ex As Exception
             MessageBox.Show(Me, "Could not load computer manufacturer models for the selected manufacturer.", Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
@@ -785,9 +816,9 @@ Public Class AddComputerFromModelCatalogDialog
     End Sub
 
     Private Sub lvHpProducts_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lvHpProducts.SelectedIndexChanged
-        pnlModelDetailContainer.Visible = lvHpProducts.SelectedItems.Count = 1
-
-        If lvHpProducts.SelectedItems.Count = 1 Then
+        If lvHpProducts.SelectedItems.Count <> 1 Then
+            ClearModelDetails()
+        Else
             Try
                 If LoadedModelCatalog IsNot Nothing AndAlso TypeOf LoadedModelCatalog Is HPDriverPackCatalog Then
                     ' Driver Packs, in HP land, are SoftPAQs. A computer may have multiple SoftPAQs targeting
@@ -797,7 +828,7 @@ Public Class AddComputerFromModelCatalogDialog
 
                     Dim HPCatalog As HPDriverPackCatalog = CType(LoadedModelCatalog, HPDriverPackCatalog)
 
-                    Dim obtainedHPProduct As HPProductOSDriverPack = HPCatalog.Products.Products(lvHpProducts.FocusedItem.Index), _
+                    Dim obtainedHPProduct As HPProductOSDriverPack = CType(lvHpProducts.SelectedItems(0).Tag, HPProductOSDriverPack), _
                         softpaqId As String = obtainedHPProduct.SoftPaqId
 
                     Dim softpaqCount As Integer = 0
@@ -821,9 +852,9 @@ Public Class AddComputerFromModelCatalogDialog
     End Sub
 
     Private Sub lvDellModels_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lvDellModels.SelectedIndexChanged
-        pnlModelDetailContainer.Visible = lvDellModels.SelectedItems.Count = 1
-
-        If lvDellModels.SelectedItems.Count = 1 Then
+        If lvDellModels.SelectedItems.Count <> 1 Then
+            ClearModelDetails()
+        Else
             Try
                 If LoadedModelCatalog IsNot Nothing AndAlso TypeOf LoadedModelCatalog Is DellDriverPackCatalog Then
                     ' Each Dell model/operating system pair is backed by a single driver pack (CAB file)
@@ -857,9 +888,9 @@ Public Class AddComputerFromModelCatalogDialog
     End Sub
 
     Private Sub lvLenovoModels_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles lvLenovoModels.SelectedIndexChanged
-        pnlModelDetailContainer.Visible = lvLenovoModels.SelectedItems.Count = 1
-
-        If lvLenovoModels.SelectedItems.Count = 1 Then
+        If lvLenovoModels.SelectedItems.Count <> 1 Then
+            ClearModelDetails()
+        Else
             Try
                 If LoadedModelCatalog IsNot Nothing AndAlso TypeOf LoadedModelCatalog Is LenovoDriverPackCatalog Then
                     ' Lenovo models are identified by their machine types (the first 4 characters of the MTM)
@@ -879,7 +910,128 @@ Public Class AddComputerFromModelCatalogDialog
         End If
     End Sub
 
+    ''' <summary>Resets the model detail panel to its "nothing selected" state.</summary>
+    Private Sub ClearModelDetails()
+        lblModelName.Text = "No model selected"
+        lblSysId.Text = "-"
+        lblDrvPackCount.Text = "-"
+        ModelSelected = False
+    End Sub
+
+    ''' <summary>Gets the list view showing the models of the selected manufacturer.</summary>
+    Private Function GetActiveModelListView() As ListView
+        Select Case SelectedComputerManufacturer
+            Case SourceManufacturer.HP : Return lvHpProducts
+            Case SourceManufacturer.Dell : Return lvDellModels
+            Case SourceManufacturer.Lenovo : Return lvLenovoModels
+        End Select
+        Return Nothing
+    End Function
+
+    ''' <summary>Determines whether every word of the search query appears in the model's search text.</summary>
+    Private Shared Function MatchesSearch(ByVal Entry As ModelSearchEntry, ByVal SearchTerms() As String) As Boolean
+        For Each SearchTerm As String In SearchTerms
+            If Entry.SearchText.IndexOf(SearchTerm, StringComparison.Ordinal) < 0 Then Return False
+        Next
+        Return True
+    End Function
+
+    ''' <summary>Shows only the models matching the search box. Every space-separated word must match
+    ''' the model name, operating system or system ID, in any order and ignoring case.</summary>
+    Private Sub ApplyModelSearch()
+        tmrModelSearch.Stop()
+
+        Dim modelListView As ListView = GetActiveModelListView()
+        If modelListView Is Nothing Then Exit Sub
+
+        Dim SearchTerms() As String = txtModelSearch.Text.Trim().ToLowerInvariant().Split(New Char() {" "c, ControlChars.Tab}, StringSplitOptions.RemoveEmptyEntries)
+
+        ' Keep the selected model selected if it is still part of the results
+        Dim previouslySelected As ListViewItem = Nothing
+        If modelListView.SelectedItems.Count = 1 Then previouslySelected = modelListView.SelectedItems(0)
+
+        Dim matchingItems As New List(Of ListViewItem)
+        For Each Entry As ModelSearchEntry In AllModelEntries
+            If SearchTerms.Length = 0 OrElse MatchesSearch(Entry, SearchTerms) Then matchingItems.Add(Entry.Item)
+        Next
+
+        modelListView.BeginUpdate()
+        Try
+            modelListView.Items.Clear()
+            modelListView.Items.AddRange(matchingItems.ToArray())
+
+            If previouslySelected IsNot Nothing AndAlso matchingItems.Contains(previouslySelected) Then
+                previouslySelected.Selected = True
+                previouslySelected.EnsureVisible()
+            End If
+        Finally
+            modelListView.EndUpdate()
+        End Try
+
+        ' Removing the selected item does not always raise SelectedIndexChanged
+        If modelListView.SelectedItems.Count = 0 Then ClearModelDetails()
+
+        UpdateModelResultsLabel()
+    End Sub
+
+    Private Sub UpdateModelResultsLabel()
+        Dim modelListView As ListView = GetActiveModelListView()
+        If modelListView Is Nothing Then
+            lblModelResults.Text = ""
+        ElseIf modelListView.Items.Count = AllModelEntries.Count Then
+            lblModelResults.Text = String.Format("{0} models", AllModelEntries.Count)
+        ElseIf modelListView.Items.Count = 0 Then
+            lblModelResults.Text = "No models match your search"
+        Else
+            lblModelResults.Text = String.Format("Showing {0} of {1} models", modelListView.Items.Count, AllModelEntries.Count)
+        End If
+    End Sub
+
+    Private Sub txtModelSearch_TextChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles txtModelSearch.TextChanged
+        ' Restart the delay on every keystroke
+        tmrModelSearch.Stop()
+        tmrModelSearch.Start()
+    End Sub
+
+    Private Sub tmrModelSearch_Tick(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles tmrModelSearch.Tick
+        ApplyModelSearch()
+    End Sub
+
+    Protected Overrides Function ProcessCmdKey(ByRef msg As Message, ByVal keyData As Keys) As Boolean
+        ' While searching, Enter and Escape act on the search box instead of the
+        ' dialog's Next (AcceptButton) and Cancel (CancelButton) buttons
+        If txtModelSearch.Focused Then
+            If keyData = Keys.Enter Then
+                ApplyModelSearch()
+                Return True
+            ElseIf keyData = Keys.Escape AndAlso txtModelSearch.Text <> "" Then
+                txtModelSearch.Text = ""
+                ApplyModelSearch()
+                Return True
+            End If
+        End If
+        Return MyBase.ProcessCmdKey(msg, keyData)
+    End Function
+
+    Private Sub txtModelSearch_KeyDown(ByVal sender As System.Object, ByVal e As KeyEventArgs) Handles txtModelSearch.KeyDown
+        If e.KeyCode = Keys.Down Then
+            ' Jump into the results
+            Dim modelListView As ListView = GetActiveModelListView()
+            If modelListView IsNot Nothing AndAlso modelListView.Items.Count > 0 Then
+                modelListView.Focus()
+                If modelListView.SelectedItems.Count = 0 Then
+                    modelListView.Items(0).Selected = True
+                    modelListView.Items(0).Focused = True
+                End If
+                e.Handled = True
+            End If
+        End If
+    End Sub
+
     Private Sub AddComputerFromModelCatalogDialog_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
+        tmrModelSearch.Stop()
+        tmrModelSearch.Dispose()
+
         ' Delete temporary files
         Try
             If LoadedModelCatalog IsNot Nothing Then

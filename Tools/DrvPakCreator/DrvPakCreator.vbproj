@@ -219,18 +219,6 @@
     <Compile Include="Dialogs\Drivers\ManageDeviceSubdrivers.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Dialogs\ModelCatalogs\ModelCatalogDownloadDialog.Designer.vb">
-      <DependentUpon>ModelCatalogDownloadDialog.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Dialogs\ModelCatalogs\ModelCatalogDownloadDialog.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Dialogs\ModelCatalogs\ModelCatalogViewerForm.Designer.vb">
-      <DependentUpon>ModelCatalogViewerForm.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Dialogs\ModelCatalogs\ModelCatalogViewerForm.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="Dialogs\Projects\CreateProjectFromDriverPack.Designer.vb">
       <DependentUpon>CreateProjectFromDriverPack.vb</DependentUpon>
     </Compile>
@@ -353,14 +341,6 @@
     <EmbeddedResource Include="Dialogs\Drivers\ManageDeviceSubdrivers.resx">
       <SubType>Designer</SubType>
       <DependentUpon>ManageDeviceSubdrivers.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Dialogs\ModelCatalogs\ModelCatalogDownloadDialog.resx">
-      <SubType>Designer</SubType>
-      <DependentUpon>ModelCatalogDownloadDialog.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Dialogs\ModelCatalogs\ModelCatalogViewerForm.resx">
-      <SubType>Designer</SubType>
-      <DependentUpon>ModelCatalogViewerForm.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Dialogs\Projects\CreateProjectFromDriverPack.resx">
       <SubType>Designer</SubType>
