@@ -201,9 +201,9 @@ Public Class ImgInfoSaveDlg
 
             Dim revisionNumber As Integer
             Try
-                Dim ubrRk As RegistryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\Microsoft\Windows NT\CurrentVersion", False)
-                revisionNumber = ubrRk.GetValue("UBR")
-                ubrRk.Close()
+                Using ubrRk As RegistryKey = Registry.LocalMachine.OpenSubKey("SOFTWARE\Microsoft\Windows NT\CurrentVersion", False)
+                    revisionNumber = ubrRk.GetValue("UBR")
+                End Using
             Catch ex As Exception
                 revisionNumber = FileVersionInfo.GetVersionInfo(Environment.GetFolderPath(Environment.SpecialFolder.Windows) & "\system32\ntoskrnl.exe").ProductPrivatePart
             End Try
@@ -1457,34 +1457,37 @@ Public Class ImgInfoSaveDlg
             Debug.WriteLine("[GetWinPEConfiguration] Starting task...")
             Debug.WriteLine("[GetWinPEConfiguration] Detecting target path...")
             ReportChanges(msg, 0)
-            Dim regExitCode As Integer = RegistryHelper.LoadRegistryHive(Path.Combine(ImgMountDir, "Windows", "system32", "config", "SOFTWARE"), "HKLM\PE_SOFT")
-            If regExitCode <> 0 Then
-                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Target.Path.Get.Label")}.ToList()) & CrLf)
-            End If
-            regExitCode = RegistryHelper.LoadRegistryHive(Path.Combine(ImgMountDir, "Windows", "system32", "config", "SYSTEM"), "HKLM\PE_SYS")
-            If regExitCode <> 0 Then
-                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Get.Value.Label")}.ToList()) & CrLf & CrLf)
-                Exit Sub
-            End If
+            Dim softwareHiveLoaded As Boolean = False,
+                systemHiveLoaded As Boolean = False
             Try
+                softwareHiveLoaded = RegistryHelper.LoadRegistryHive(Path.Combine(ImgMountDir, "Windows", "system32", "config", "SOFTWARE"), "HKLM\PE_SOFT") = 0
+                If Not softwareHiveLoaded Then
+                    Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("Target.Path.Get.Label")}.ToList()) & CrLf)
+                End If
+                systemHiveLoaded = RegistryHelper.LoadRegistryHive(Path.Combine(ImgMountDir, "Windows", "system32", "config", "SYSTEM"), "HKLM\PE_SYS") = 0
+                If Not systemHiveLoaded Then
+                    Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Get.Value.Label")}.ToList()) & CrLf & CrLf)
+                    Exit Sub
+                End If
                 msg = LocalizationService.ForSection("ImageInfoSave.WinPE")("Get.Target.Message")
                 ReportChanges(msg, 50)
-                ' Get target path first
-                Dim regKey As RegistryKey = Registry.LocalMachine.OpenSubKey("PE_SOFT\Microsoft\Windows NT\CurrentVersion\WinPE", False)
-                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("TargetPath.Label") & regKey.GetValue("InstRoot", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label")).ToString()}.ToList()) & CrLf)
-                regKey.Close()
+                ' Get target path first. Keys are closed before the hives are unloaded: an open key keeps its hive loaded
+                Using regKey As RegistryKey = Registry.LocalMachine.OpenSubKey("PE_SOFT\Microsoft\Windows NT\CurrentVersion\WinPE", False)
+                    Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("TargetPath.Label") & regKey.GetValue("InstRoot", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label")).ToString()}.ToList()) & CrLf)
+                End Using
                 msg = LocalizationService.ForSection("ImageInfoSave.WinPE")("Get.Scratch.Message")
                 ReportChanges(msg, 75)
-                regKey = Registry.LocalMachine.OpenSubKey("PE_SYS\ControlSet001\Services\FBWF", False)
-                Dim scSize As String = regKey.GetValue("WinPECacheThreshold", "").ToString()
-                Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Label") & If(Not scSize = "", scSize & " MB", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label"))}.ToList()) & CrLf & CrLf)
-                regKey.Close()
+                Using regKey As RegistryKey = Registry.LocalMachine.OpenSubKey("PE_SYS\ControlSet001\Services\FBWF", False)
+                    Dim scSize As String = regKey.GetValue("WinPECacheThreshold", "").ToString()
+                    Contents.Append(GetListItems(New String() {LocalizationService.ForSection("ImageInfoSave.Report")("ScratchSpace.Label") & If(Not scSize = "", scSize & " MB", LocalizationService.ForSection("ImageInfoSave.Report")("GetValue.Label"))}.ToList()) & CrLf & CrLf)
+                End Using
             Catch ex As Exception
-
+                Debug.WriteLine("[GetWinPEConfiguration] Could not get Windows PE configuration: " & ex.Message)
+            Finally
+                ' Unload the registry hives that were loaded, even if getting the configuration failed
+                If softwareHiveLoaded Then RegistryHelper.UnloadRegistryHive("HKLM\PE_SOFT")
+                If systemHiveLoaded Then RegistryHelper.UnloadRegistryHive("HKLM\PE_SYS")
             End Try
-            ' Unload registry hives
-            RegistryHelper.UnloadRegistryHive("HKLM\PE_SOFT")
-            RegistryHelper.UnloadRegistryHive("HKLM\PE_SYS")
         End If
     End Sub
 
@@ -1873,9 +1876,14 @@ Public Class ImgInfoSaveDlg
         ' Save the file
         If Contents.Length > 0 Then File.WriteAllText(SaveTarget, Contents.ToString(), UTF8)
         Contents.Clear()
-        If Debugger.IsAttached Then Process.Start(SaveTarget)
+        If Debugger.IsAttached Then
+            Using reportProcess As Process = Process.Start(SaveTarget)
+            End Using
+        End If
         InfoSaveResults.FilePath = SaveTarget
         InfoSaveResults.StoredInformation = ReportedInformation
+        ' The results form owns the information from now on. Don't keep it alive through this dialog's default instance
+        ReportedInformation = New ObtainedImageInformation()
         MainForm.StartMountedImageDetector()
         WindowHelper.EnableCloseCapability(handle)
         Close()
