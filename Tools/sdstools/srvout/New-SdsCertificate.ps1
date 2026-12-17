@@ -189,6 +189,109 @@ function Find-SdsWebSettings {
         ForEach-Object { (Resolve-Path $_).Path } |
         Select-Object -Unique)
 }
+
+# Windows Server 2012 and 2012 R2 (NT 6.2 / 6.3) ship the first version of New-SelfSignedCertificate,
+# which only takes -DnsName, -CertStoreLocation and -CloneCert. There, the same certificate is made
+# with the CertEnroll COM API instead. Every other system keeps using New-SelfSignedCertificate.
+function Test-SdsWindowsServer2012 {
+    $os = Get-CimInstance Win32_OperatingSystem
+    $version = [version] $os.Version
+    # ProductType: 1 = workstation, 2 = domain controller, 3 = server.
+    ($os.ProductType -ne 1) -and ($version.Major -eq 6) -and ($version.Minor -eq 2 -or $version.Minor -eq 3)
+}
+
+# Creates the same certificate New-SelfSignedCertificate makes below (RSA 2048 in the Microsoft
+# Software Key Storage Provider, non-exportable key, SHA256, Digital Signature and Key Encipherment,
+# Server Authentication, the given SANs) with CertEnroll, and returns it from the store.
+function New-SdsCertificateWithCertEnroll {
+    param(
+        [string] $Subject,
+        [string] $FriendlyName,
+        [string[]] $DnsName,
+        [string[]] $IPAddress,
+        [string] $StoreLocation,
+        [datetime] $NotBefore,
+        [datetime] $NotAfter
+    )
+
+    $machine = $StoreLocation -eq 'LocalMachine'
+
+    $name = New-Object -ComObject X509Enrollment.CX500DistinguishedName
+    $name.Encode($Subject, 0)                                   # XCN_CERT_NAME_STR_NONE
+
+    $rsa = New-Object -ComObject X509Enrollment.CObjectId
+    $rsa.InitializeFromAlgorithmName(3, 0, 0, 'RSA')            # XCN_CRYPT_PUBKEY_ALG_OID_GROUP_ID
+
+    $key = New-Object -ComObject X509Enrollment.CX509PrivateKey
+    $key.ProviderName = 'Microsoft Software Key Storage Provider'
+    $key.Algorithm = $rsa
+    $key.Length = 2048
+    $key.KeySpec = 0                                            # XCN_AT_NONE (CNG key)
+    $key.KeyUsage = 0x3                                         # XCN_NCRYPT_ALLOW_DECRYPT_FLAG | XCN_NCRYPT_ALLOW_SIGNING_FLAG
+    $key.ExportPolicy = 0                                       # XCN_NCRYPT_ALLOW_EXPORT_NONE
+    $key.MachineContext = $machine
+    $key.Create()
+
+    try {
+        $request = New-Object -ComObject X509Enrollment.CX509CertificateRequestCertificate
+        $context = if ($machine) { 2 } else { 1 }               # ContextMachine / ContextUser
+        $request.InitializeFromPrivateKey($context, $key, '')
+        $request.Subject = $name
+        $request.Issuer = $name
+        # CertEnroll reads these dates as UTC.
+        $request.NotBefore = $NotBefore.ToUniversalTime()
+        $request.NotAfter = $NotAfter.ToUniversalTime()
+
+        $keyUsage = New-Object -ComObject X509Enrollment.CX509ExtensionKeyUsage
+        $keyUsage.InitializeEncode(0x80 -bor 0x20)              # DigitalSignature | KeyEncipherment
+        $keyUsage.Critical = $true
+        $request.X509Extensions.Add($keyUsage)
+
+        $serverAuth = New-Object -ComObject X509Enrollment.CObjectId
+        $serverAuth.InitializeFromValue('1.3.6.1.5.5.7.3.1')
+        $usages = New-Object -ComObject X509Enrollment.CObjectIds
+        $usages.Add($serverAuth)
+        $enhancedKeyUsage = New-Object -ComObject X509Enrollment.CX509ExtensionEnhancedKeyUsage
+        $enhancedKeyUsage.InitializeEncode($usages)
+        $request.X509Extensions.Add($enhancedKeyUsage)
+
+        $alternativeNames = New-Object -ComObject X509Enrollment.CAlternativeNames
+        foreach ($dns in $DnsName) {
+            $entry = New-Object -ComObject X509Enrollment.CAlternativeName
+            $entry.InitializeFromString(3, $dns)                # XCN_CERT_ALT_NAME_DNS_NAME
+            $alternativeNames.Add($entry)
+        }
+        foreach ($address in $IPAddress) {
+            $bytes = ([Net.IPAddress]::Parse($address)).GetAddressBytes()
+            $entry = New-Object -ComObject X509Enrollment.CAlternativeName
+            $entry.InitializeFromRawData(8, 1, [Convert]::ToBase64String($bytes))   # XCN_CERT_ALT_NAME_IP_ADDRESS, XCN_CRYPT_STRING_BASE64
+            $alternativeNames.Add($entry)
+        }
+        $sanExtension = New-Object -ComObject X509Enrollment.CX509ExtensionAlternativeNames
+        $sanExtension.InitializeEncode($alternativeNames)
+        $request.X509Extensions.Add($sanExtension)
+
+        $sha256 = New-Object -ComObject X509Enrollment.CObjectId
+        $sha256.InitializeFromAlgorithmName(1, 0, 0, 'SHA256')  # XCN_CRYPT_HASH_ALG_OID_GROUP_ID
+        $request.HashAlgorithm = $sha256
+        $request.Encode()
+
+        $enrollment = New-Object -ComObject X509Enrollment.CX509Enrollment
+        $enrollment.InitializeFromRequest($request)
+        $enrollment.CertificateFriendlyName = $FriendlyName
+        $signed = $enrollment.CreateRequest(1)                  # XCN_CRYPT_STRING_BASE64
+        $enrollment.InstallResponse(2, $signed, 1, '')          # AllowUntrustedRoot
+    }
+    catch {
+        # Do not leave an orphaned private key behind when the certificate could not be made.
+        try { $key.Delete() } catch { }
+        throw
+    }
+
+    $thumbprint = (New-Object Security.Cryptography.X509Certificates.X509Certificate2 (, [Convert]::FromBase64String($signed))).Thumbprint
+    Get-Item -Path "Cert:\$StoreLocation\My\$thumbprint"
+}
+
 $storePath = "Cert:\$StoreLocation\My"
 
 if ($StoreLocation -eq 'LocalMachine') {
@@ -250,20 +353,33 @@ if (-not $PSCmdlet.ShouldProcess($storePath, "Create '$subject' for $($san -join
 }
 
 $createdAt = Get-Date
-$certificate = New-SelfSignedCertificate `
-    -Subject $subject `
-    -FriendlyName $friendlyName `
-    -TextExtension @("2.5.29.17={text}$($san -join '&')") `
-    -CertStoreLocation $storePath `
-    -Type SSLServerAuthentication `
-    -Provider 'Microsoft Software Key Storage Provider' `
-    -KeyAlgorithm RSA `
-    -KeyLength 2048 `
-    -HashAlgorithm SHA256 `
-    -KeyUsage DigitalSignature, KeyEncipherment `
-    -KeyExportPolicy NonExportable `
-    -NotBefore $createdAt `
-    -NotAfter $createdAt.AddYears($validYears)
+if (Test-SdsWindowsServer2012) {
+    Write-Verbose 'Windows Server 2012 / 2012 R2: creating the certificate with CertEnroll.'
+    $certificate = New-SdsCertificateWithCertEnroll `
+        -Subject $subject `
+        -FriendlyName $friendlyName `
+        -DnsName $DnsName `
+        -IPAddress $IPAddress `
+        -StoreLocation $StoreLocation `
+        -NotBefore $createdAt `
+        -NotAfter $createdAt.AddYears($validYears)
+}
+else {
+    $certificate = New-SelfSignedCertificate `
+        -Subject $subject `
+        -FriendlyName $friendlyName `
+        -TextExtension @("2.5.29.17={text}$($san -join '&')") `
+        -CertStoreLocation $storePath `
+        -Type SSLServerAuthentication `
+        -Provider 'Microsoft Software Key Storage Provider' `
+        -KeyAlgorithm RSA `
+        -KeyLength 2048 `
+        -HashAlgorithm SHA256 `
+        -KeyUsage DigitalSignature, KeyEncipherment `
+        -KeyExportPolicy NonExportable `
+        -NotBefore $createdAt `
+        -NotAfter $createdAt.AddYears($validYears)
+}
 
 # ---------------------------------------------------------------------
 # Step 4: public certificate for the browsers
