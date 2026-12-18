@@ -112,7 +112,7 @@ Public Class MainForm
     ' Set branch name and codenames
     Public Shared dtBranch As String = "dt_pre_discovery"
     Public Shared dt_codeName As String = "Discovery"
-    Public Const SongCode As String = "High Life"
+    Public Const SongCode As String = "Something About Us"
 
     ' Arrays and other variables used on background processes
     Public areBackgroundProcessesDone As Boolean
