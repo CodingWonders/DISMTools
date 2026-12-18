@@ -12,6 +12,7 @@ Imports System.Drawing
 Imports Microsoft.Dism
 Imports System.Runtime.InteropServices
 Imports System.Globalization
+Imports System.Runtime
 
 Public Class InfoSaveResults
 
@@ -19,6 +20,9 @@ Public Class InfoSaveResults
 
     Private LogFont As String
     Private LogFontSize As Single
+
+    ' The font this form creates for the report text box. It is disposed when the form closes or the font is replaced
+    Private ReportFont As Font
 
     Public StoredInformation As ObtainedImageInformation
 
@@ -63,7 +67,10 @@ Public Class InfoSaveResults
                                Dim reportText As String = File.ReadAllText(FilePath)
                                UiThread.RunOnUi(Me, Sub()
                                                         TextBox1.Text = reportText
-                                                        TextBox1.Font = New Font(LogFont, LogFontSize, FontStyle.Regular)
+                                                        Dim previousFont As Font = ReportFont
+                                                        ReportFont = New Font(LogFont, LogFontSize, FontStyle.Regular)
+                                                        TextBox1.Font = ReportFont
+                                                        previousFont.Dispose()
                                                     End Sub)
 
                                ' Convert Markdown report to HTML and add style tags to make the HTML report prettier.
@@ -226,7 +233,8 @@ Public Class InfoSaveResults
                                    DynaLog.LogMessage("Could not convert to HTML. Error message: " & ex.Message)
                                    DynaLog.LogMessage("This could be an issue with Markdig.")
                                    If UiThread.MsgBoxOnUi(Me, LocalizationService.ForSection("InfoSave.Results.Messages").Format("HtmlFailed.Message", ex.Message), vbYesNo + vbCritical, LocalizationService.ForSection("InfoSave.Results.Messages")("ConversionError.Label")) = MsgBoxResult.Yes Then
-                                       Process.Start(FilePath)
+                                       Using reportProcess As Process = Process.Start(FilePath)
+                                       End Using
                                    End If
                                    UiThread.PostToUi(Me, Sub() Close())
                                    Exit Sub
@@ -255,6 +263,38 @@ Public Class InfoSaveResults
         End If
     End Sub
 
+    Private Sub InfoSaveResults_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
+        DynaLog.LogMessage("Freeing up resources used by the report...")
+        ' The default instance of this form stays referenced after it is closed, so release what it holds explicitly
+        TextBox1.Clear()
+        If ReportFont IsNot Nothing Then
+            TextBox1.ResetFont()
+            ReportFont.Dispose()
+            ReportFont = Nothing
+        End If
+        Try
+            WebBrowser1.Stop()
+            WebBrowser1.DocumentText = ""
+        Catch ex As Exception
+            ' The browser may already be gone
+        End Try
+        ' This object is shared with the information saver, which creates a new one every time it runs
+        If StoredInformation IsNot Nothing Then
+            StoredInformation.Clear()
+            StoredInformation = Nothing
+        End If
+        FilePath = ""
+        ' The information saver is shown with ShowDialog, so closing it doesn't dispose it, and its default instance would
+        ' stay alive until the next report. Dispose it now. Setting the default instance to Nothing disposes it without
+        ' creating a new one, which reading it (even to check IsDisposed) would do if it were already gone
+        My.Forms.ImgInfoSaveDlg = Nothing
+        ' Image reports can be large enough to land in the large object heap, so compact it on this collection
+        GCSettings.LargeObjectHeapCompactionMode = Global.System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce
+        GC.Collect()
+        GC.WaitForPendingFinalizers()
+        GC.Collect()
+    End Sub
+
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         cmsSaveTargets.Show(sender, New Point(0, Button2.Height))
     End Sub
@@ -262,7 +302,8 @@ Public Class InfoSaveResults
     Private Sub WebBrowser1_Navigating(sender As Object, e As WebBrowserNavigatingEventArgs) Handles WebBrowser1.Navigating
         If e.Url.AbsoluteUri.StartsWith("http", StringComparison.OrdinalIgnoreCase) Or e.Url.AbsoluteUri.StartsWith("ftp", StringComparison.OrdinalIgnoreCase) Then
             DynaLog.LogMessage("An external link has been clicked. Opening it in the default browser...")
-            Process.Start(e.Url.AbsoluteUri)
+            Using browserProcess As Process = Process.Start(e.Url.AbsoluteUri)
+            End Using
             WebBrowser1.Navigate("file:///" & Application.StartupPath.Replace("\", "/").Trim() & "/report.html")
         End If
     End Sub

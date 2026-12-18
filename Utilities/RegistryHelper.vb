@@ -175,4 +175,15 @@ Module RegistryHelper
                                            RegistryPath, TargetRegFile))
     End Function
 
+    ''' <summary>
+    ''' Imports a registry file to the system
+    ''' </summary>
+    ''' <param name="SourceRegFile">The registry file to import</param>
+    ''' <returns>The exit code of the underlying REG process call</returns>
+    Function ImportRegistryFromFile(SourceRegFile As String) As Integer
+        If String.IsNullOrEmpty(SourceRegFile) Then Return DTERR_RegItemObjectNull
+
+        Return RunRegProcess(String.Format("import " & ControlChars.Quote & "{0}" & ControlChars.Quote, SourceRegFile))
+    End Function
+
 End Module

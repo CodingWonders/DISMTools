@@ -6,31 +6,22 @@ Public Class DisableFeat
     Implements IImageTaskDialog
 
     Public featDisablementCount As Integer
-    Public featDisablementNames(65535) As String
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
         ProgressPanel.MountDir = MainForm.MountDir
         featDisablementCount = ListView1.CheckedItems.Count
-        ProgressPanel.featDisablementCount = featDisablementCount
         DynaLog.LogMessage("Detecting features to disable...")
         If ListView1.CheckedItems.Count <= 0 Then
             DynaLog.LogMessage("No items have been added to the queue.")
             ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("DisableFeat.Validation")("Features.Message"), LocalizationService.ForSection("DisableFeat.Validation")("FeaturesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             Exit Sub
         Else
-            Try
-                For x = 0 To featDisablementCount - 1
-                    featDisablementNames(x) = ListView1.CheckedItems(x).ToString()
-                Next
-                For x = 0 To featDisablementNames.Length
-                    ProgressPanel.featDisablementNames(x) = featDisablementNames(x)
-                Next
-            Catch ex As Exception
-
-            End Try
-            ProgressPanel.featDisablementLastName = ListView1.CheckedItems(featDisablementCount - 1).ToString()
+            ProgressPanel.featDisablementNames.Clear()
+            For x = 0 To featDisablementCount - 1
+                ProgressPanel.featDisablementNames.Add(ListView1.CheckedItems(x).ToString())
+            Next
             If CheckBox1.Checked Then
                 ProgressPanel.featDisablementParentPkgUsed = True
                 ProgressPanel.featDisablementParentPkg = TextBox1.Text

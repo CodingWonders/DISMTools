@@ -56,10 +56,9 @@
 ' -----------------------------------------------------------
 '   - Extraction supports Stored (0), Deflate (8), LZMA (14), and the
 '     method-33 LZMA2 variant documented by ZipLzmaDecoder.
-'   - File names are written as ASCII (no UTF-8 flag). Stick to standard
-'     characters in entry names, or extend WriteEntry/ReadCentralDirectory
-'     to set the UTF-8 general-purpose bit (0x0800) and use Encoding.UTF8
-'     if you need non-ASCII names.
+'   - File names are written as ASCII. Names with other characters are
+'     written as UTF-8 with the UTF-8 general-purpose bit (0x0800) set,
+'     which the extractor and other tools honor.
 '   - No support for encryption or spanned/multi-disk archives.
 '   - ZIP creation supports Stored (0), Deflate (8), and LZMA (14). The
 '     included LZMA encoder uses distance-one repetition matches for runs
@@ -417,27 +416,57 @@ Public Class ZipCompressor
         End If
         ValidateCompressionMethod(compressionMethod)
 
+        Dim archiveEntries As New List(Of KeyValuePair(Of String, String))()
+        For Each sourcePath As String In sourceFiles
+            Dim entryName As String = GetEntryName(sourcePath, baseFolder)
+
+            If String.IsNullOrEmpty(entryName) Then
+                Dim baseFolderText As String = baseFolder
+                If baseFolderText Is Nothing Then
+                    baseFolderText = "<Nothing>"
+                End If
+                Throw New InvalidOperationException("Computed an empty entry name for source file '" & sourcePath & "' (baseFolder='" & baseFolderText & "'). This usually means baseFolder is the file's own path rather than its containing folder, or the file list includes the base folder itself. Writing an archive with a nameless entry was refused.")
+            End If
+            archiveEntries.Add(New KeyValuePair(Of String, String)(entryName, sourcePath))
+        Next
+
+        WriteArchive(archiveEntries, zipFilePath, compressionMethod)
+    End Sub
+
+    ''' <summary>
+    ''' Compresses files into a new ZIP archive under the entry names given, so files from different folders can be laid out in the
+    ''' archive without copying them first. Each pair is an entry name (with forward slashes) and the path of the file to store under
+    ''' it. Entries are written in the order given.
+    ''' </summary>
+    Public Sub CreateZip(ByVal archiveEntries As IList(Of KeyValuePair(Of String, String)), ByVal zipFilePath As String, ByVal compressionMethod As ZipCompressionMethod)
+        If archiveEntries Is Nothing OrElse archiveEntries.Count = 0 Then
+            Throw New ArgumentException("No entries supplied.", "archiveEntries")
+        End If
+        ValidateCompressionMethod(compressionMethod)
+        For Each archiveEntry As KeyValuePair(Of String, String) In archiveEntries
+            If String.IsNullOrEmpty(archiveEntry.Key) Then
+                Throw New ArgumentException("An entry has no name (source file '" & archiveEntry.Value & "').", "archiveEntries")
+            End If
+        Next
+
+        WriteArchive(archiveEntries, zipFilePath, compressionMethod)
+    End Sub
+
+    ''' <summary>
+    ''' Writes the archive: every entry (name and source file), then the central directory
+    ''' </summary>
+    Private Sub WriteArchive(ByVal archiveEntries As IList(Of KeyValuePair(Of String, String)), ByVal zipFilePath As String, ByVal compressionMethod As ZipCompressionMethod)
         Dim entries As New List(Of ZipCentralDirectoryEntry)()
 
         Using outputStream As New FileStream(zipFilePath, FileMode.Create, FileAccess.Write)
             Using writer As New BinaryWriter(outputStream)
 
-                For fileIndex As Integer = 0 To sourceFiles.Length - 1
-                    Dim sourcePath As String = sourceFiles(fileIndex)
-                    Dim entryName As String = GetEntryName(sourcePath, baseFolder)
-
-                    If String.IsNullOrEmpty(entryName) Then
-                        Dim baseFolderText As String = baseFolder
-                        If baseFolderText Is Nothing Then
-                            baseFolderText = "<Nothing>"
-                        End If
-                        Throw New InvalidOperationException("Computed an empty entry name for source file '" & sourcePath & "' (baseFolder='" & baseFolderText & "'). This usually means baseFolder is the file's own path rather than its containing folder, or the file list includes the base folder itself. Writing an archive with a nameless entry was refused.")
-                    End If
-
-                    Dim record As ZipCentralDirectoryEntry = WriteEntry(writer, sourcePath, entryName, compressionMethod)
+                For fileIndex As Integer = 0 To archiveEntries.Count - 1
+                    Dim entryName As String = archiveEntries(fileIndex).Key
+                    Dim record As ZipCentralDirectoryEntry = WriteEntry(writer, archiveEntries(fileIndex).Value, entryName, compressionMethod)
                     entries.Add(record)
 
-                    RaiseEvent ProgressChanged(Me, New ZipProgressEventArgs(entryName, fileIndex + 1, sourceFiles.Length))
+                    RaiseEvent ProgressChanged(Me, New ZipProgressEventArgs(entryName, fileIndex + 1, archiveEntries.Count))
                 Next
 
                 ' --- Central directory: one header per entry, pointing back at its local header offset ---
@@ -506,7 +535,7 @@ Public Class ZipCompressor
         Dim dosDate As UShort = 0US
         GetDosDateTime(File.GetLastWriteTime(sourcePath), dosTime, dosDate)
 
-        Dim nameBytes As Byte() = Encoding.ASCII.GetBytes(entryName)
+        Dim nameBytes As Byte() = GetEntryNameBytes(entryName)
 
         writer.Write(ZipConstants.LocalFileHeaderSignature)
         Dim localVersionNeeded As UShort
@@ -516,7 +545,7 @@ Public Class ZipCompressor
             localVersionNeeded = CUShort(20)
         End If
         writer.Write(localVersionNeeded)                        ' Version needed to extract
-        writer.Write(CUShort(0))                                ' General purpose bit flag
+        writer.Write(GetEntryNameFlags(entryName))              ' General purpose bit flag
         writer.Write(compressionMethod)
         writer.Write(dosTime)
         writer.Write(dosDate)
@@ -614,8 +643,31 @@ Public Class ZipCompressor
         Return record
     End Function
 
+    ''' <summary>
+    ''' Gets whether an entry name has characters that are not ASCII, so it must be written as UTF-8
+    ''' </summary>
+    Private Shared Function IsUnicodeEntryName(ByVal entryName As String) As Boolean
+        For Each character As Char In entryName
+            If AscW(character) > 127 Then Return True
+        Next
+        Return False
+    End Function
+
+    Private Shared Function GetEntryNameBytes(ByVal entryName As String) As Byte()
+        If IsUnicodeEntryName(entryName) Then Return Encoding.UTF8.GetBytes(entryName)
+        Return Encoding.ASCII.GetBytes(entryName)
+    End Function
+
+    ''' <summary>
+    ''' Gets the general purpose bit flag of an entry: bit 11 (0x0800) when its name is written as UTF-8
+    ''' </summary>
+    Private Shared Function GetEntryNameFlags(ByVal entryName As String) As UShort
+        If IsUnicodeEntryName(entryName) Then Return &H800US
+        Return 0US
+    End Function
+
     Private Sub WriteCentralDirectoryHeader(ByVal writer As BinaryWriter, ByVal record As ZipCentralDirectoryEntry)
-        Dim nameBytes As Byte() = Encoding.ASCII.GetBytes(record.EntryName)
+        Dim nameBytes As Byte() = GetEntryNameBytes(record.EntryName)
 
         Dim uncompressedOverflow As Boolean = record.UncompressedSize >= CLng(ZipConstants.UInt32Max)
         Dim compressedOverflow As Boolean = record.CompressedSize >= CLng(ZipConstants.UInt32Max)
@@ -640,7 +692,7 @@ Public Class ZipCompressor
         writer.Write(ZipConstants.CentralDirectoryHeaderSignature)
         writer.Write(versionField)     ' Version made by
         writer.Write(versionField)     ' Version needed to extract
-        writer.Write(CUShort(0))       ' General purpose bit flag
+        writer.Write(GetEntryNameFlags(record.EntryName))       ' General purpose bit flag
         writer.Write(record.CompressionMethod)
         writer.Write(record.DosTime)
         writer.Write(record.DosDate)

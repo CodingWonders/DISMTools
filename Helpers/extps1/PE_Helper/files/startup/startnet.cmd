@@ -89,7 +89,7 @@ if %debug% lss 2 if not exist "%sysdrive%\HotInstall" (
 	powershell -noprofile -file "%sysdrive%\menu.ps1"
 	if exist "%sysdrive%\netinstall" (
 		REM Determine if we are in a PXE environment
-		reg query "HKLM\SYSTEM\CurrentControlSet\Control\PXE" >nul 2>&1
+		call :check_pxe_conditions
 		if !ERRORLEVEL! gtr 0 (
 			REM we are NOT in PXE
 			echo We have detected that you are launching the PXE Helpers in a non-PXE environment. This
@@ -120,7 +120,7 @@ if %debug% neq 2 if exist "%sysdrive%\HotInstall" (
 )
 if %debug% lss 2 (
 	REM Determine if we are in a PXE environment
-	reg query "HKLM\SYSTEM\CurrentControlSet\Control\PXE" >nul 2>&1
+	call :check_pxe_conditions
 	if !ERRORLEVEL! equ 0 (
 		REM we are in PXE
 		echo We have detected that you are launching the PE Helper in a PXE environment. This
@@ -186,3 +186,10 @@ if %debug% lss 2 (
 	doskey bdedecrypt=cmd /c "%sysdrive%\Tools\BDE-GUI\bdemgr.bat" decrypt
 	exit /b
 )
+
+:check_pxe_conditions
+REM SDS marker tells us we booted in SDS mode; don't check anything else
+if exist "%SYSTEMROOT%\system32\__SDS__" exit /b 0
+REM Booting in WDS mode creates a registry key
+reg query "HKLM\SYSTEM\CurrentControlSet\Control\PXE" >nul 2>&1
+exit /B %ERRORLEVEL%

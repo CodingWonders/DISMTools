@@ -113,6 +113,8 @@ Partial Class ServiceManagementForm
         Me.ServiceInfoSFD = New System.Windows.Forms.SaveFileDialog()
         Me.RestoreServiceBtn = New DISMTools.ThemedButton()
         Me.DeleteServiceBtn = New DISMTools.ThemedButton()
+        Me.btnRestoreServiceBackup = New DISMTools.ThemedButton()
+        Me.ServiceBackupOFD = New System.Windows.Forms.OpenFileDialog()
         Me.TabControl1.SuspendLayout()
         Me.TabPage1.SuspendLayout()
         Me.Panel3.SuspendLayout()
@@ -1007,11 +1009,26 @@ Partial Class ServiceManagementForm
         Me.DeleteServiceBtn.Text = "Delete service"
         Me.DeleteServiceBtn.UseVisualStyleBackColor = True
         '
+        'btnRestoreServiceBackup
+        '
+        Me.btnRestoreServiceBackup.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnRestoreServiceBackup.Location = New System.Drawing.Point(738, 647)
+        Me.btnRestoreServiceBackup.Name = "btnRestoreServiceBackup"
+        Me.btnRestoreServiceBackup.Size = New System.Drawing.Size(156, 23)
+        Me.btnRestoreServiceBackup.TabIndex = 9
+        Me.btnRestoreServiceBackup.Text = "Import Service Backup..."
+        Me.btnRestoreServiceBackup.UseVisualStyleBackColor = True
+        '
+        'ServiceBackupOFD
+        '
+        Me.ServiceBackupOFD.Filter = "Service Backup Information|*.xml"
+        '
         'ServiceManagementForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(96.0!, 96.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi
         Me.ClientSize = New System.Drawing.Size(1264, 681)
+        Me.Controls.Add(Me.btnRestoreServiceBackup)
         Me.Controls.Add(Me.DeleteServiceBtn)
         Me.Controls.Add(Me.RestoreServiceBtn)
         Me.Controls.Add(Me.ReportServiceInfoBtn)
@@ -1146,4 +1163,6 @@ Partial Class ServiceManagementForm
     Friend WithEvents ColumnHeader13 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader14 As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label18 As DISMTools.ThemedLabel
+    Friend WithEvents btnRestoreServiceBackup As DISMTools.ThemedButton
+    Friend WithEvents ServiceBackupOFD As System.Windows.Forms.OpenFileDialog
 End Class

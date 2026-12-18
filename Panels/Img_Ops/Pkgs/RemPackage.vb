@@ -7,69 +7,40 @@ Public Class RemPackage
     Implements IImageTaskDialog
 
     Public pkgRemovalCount As Integer
-    Public pkgRemovalNames(65535) As String
-    Public pkgRemovalFiles(65535) As String
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
         ProgressPanel.MountDir = MainForm.MountDir
-        ProgressPanel.pkgRemovalSource = TextBox1.Text
         DynaLog.LogMessage("Detecting packages to remove...")
         If RadioButton1.Checked Then
             DynaLog.LogMessage("A selective removal of package files will be done.")
             DynaLog.LogMessage("The selected items may not be even installed, but this is the least of our concerns.")
             pkgRemovalCount = CheckedListBox1.CheckedItems.Count
             ProgressPanel.pkgRemovalOp = 0
-            ProgressPanel.pkgRemovalCount = pkgRemovalCount
             If CheckedListBox1.CheckedItems.Count <= 0 Then
                 DynaLog.LogMessage("No items have been added to the queue.")
                 ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("RemPackage.Validation")("No.Packages.Selected.Message"), LocalizationService.ForSection("RemPackage.Validation")("Packages.Selected.None.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
                 Exit Sub
             Else
-                If pkgRemovalCount > 65535 Then
-                    ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.Message"), LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.Detail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
-                    Exit Sub
-                Else
-                    Try
-                        For x As Integer = 0 To pkgRemovalCount - 1
-                            pkgRemovalNames(x) = CheckedListBox1.CheckedItems(x).ToString()
-                        Next
-                        For x = 0 To pkgRemovalNames.Length
-                            ProgressPanel.pkgRemovalNames(x) = pkgRemovalNames(x)
-                        Next
-                    Catch ex As Exception
-
-                    End Try
-                End If
-                ProgressPanel.pkgRemovalLastName = CheckedListBox1.CheckedItems(pkgRemovalCount - 1).ToString()
+                ProgressPanel.pkgRemovalNames.Clear()
+                For x As Integer = 0 To pkgRemovalCount - 1
+                    ProgressPanel.pkgRemovalNames.Add(CheckedListBox1.CheckedItems(x).ToString())
+                Next
             End If
         Else
             DynaLog.LogMessage("A selective removal of installed packages will be done.")
             pkgRemovalCount = CheckedListBox2.CheckedItems.Count
             ProgressPanel.pkgRemovalOp = 1
-            ProgressPanel.pkgRemovalCount = pkgRemovalCount
             If CheckedListBox2.CheckedItems.Count <= 0 Then
                 DynaLog.LogMessage("No items have been added to the queue.")
                 ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("RemPackage.Validation")("No.Packages.Selected.Message"), LocalizationService.ForSection("RemPackage.Validation")("Packages.Selected.None.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
                 Exit Sub
             Else
-                If pkgRemovalCount > 65535 Then
-                    ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.SecondMessage"), LocalizationService.ForSection("Panels.Packages.Remove")("CurrentLimit.SecondDetail"), MessageBoxButtons.OK, MessageBoxIcon.Error)
-                    Exit Sub
-                Else
-                    Try
-                        For x As Integer = 0 To pkgRemovalCount - 1
-                            pkgRemovalFiles(x) = CheckedListBox2.CheckedItems(x).ToString()
-                        Next
-                        For x = 0 To pkgRemovalFiles.Length
-                            ProgressPanel.pkgRemovalFiles(x) = pkgRemovalFiles(x)
-                        Next
-                    Catch ex As Exception
-
-                    End Try
-                End If
-                ProgressPanel.pkgRemovalLastFile = CheckedListBox2.CheckedItems(pkgRemovalCount - 1).ToString()
+                ProgressPanel.pkgRemovalFiles.Clear()
+                For x As Integer = 0 To pkgRemovalCount - 1
+                    ProgressPanel.pkgRemovalFiles.Add(CheckedListBox2.CheckedItems(x).ToString())
+                Next
             End If
         End If
         ProgressPanel.OperationNum = 27

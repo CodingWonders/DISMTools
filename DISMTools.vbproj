@@ -252,6 +252,7 @@
   <ItemGroup>
     <Compile Include="ApplicationEvents.vb" />
     <Compile Include="Elements\AppxPackage.vb" />
+    <Compile Include="Elements\AppxManifestScanner.vb" />
     <Compile Include="Elements\AutoUnattend\ActiveDirectory\ADDSDomainControllerConnectionTestProgressForm.Designer.vb">
       <DependentUpon>ADDSDomainControllerConnectionTestProgressForm.vb</DependentUpon>
     </Compile>
@@ -305,8 +306,64 @@
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImageDriverEX.vb" />
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImageFeatureEX.vb" />
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImagePackageEX.vb" />
-    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageOperation.vb" />
-    <Compile Include="Elements\Contemporaneus\ImageOperations\MountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Appx\AddProvisionedAppxPackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Appx\RemoveProvisionedAppxPackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Capabilities\AddCapabilitiesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Capabilities\RemoveCapabilitiesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\CommonOptionKeys.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\IImageOperationCompletionHost.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperation.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationPipeline.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationRegistry.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationResult.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationItemResult.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageChangeTarget.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationNames.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ImageOperationStep.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\PipelineResult.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Core\ProcessExecutorDelegate.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\AddDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\DriverOperationHelpers.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\ExportDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\ImportDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Drivers\RemoveDriversIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Features\DisableFeaturesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Features\EnableFeaturesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\AppendImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ApplyFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ApplyImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CaptureFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CaptureImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CleanupMountpointsIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\CommitImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ConvertImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ExportImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\MergeSwmIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\MountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\OptimizeFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\OptimizeImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\RemountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\RemoveVolumeImagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\ReplaceFfuFileIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\SplitFfuImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\SplitImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\SwitchIndexesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\ImageFile\UnmountImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Packages\AddPackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Packages\AddProvisioningPackageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Packages\RemovePackagesIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Projects\CreateProjectIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\ApplyUnattendIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\CleanupImageIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\InitiateOSUninstallIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\RemoveOSUninstallIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetImageEditionIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetKeyboardLayeredDriverIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetOSUninstallWindowIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetProductKeyIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetScratchSpaceIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetServiceSettingsIO.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageOperations\Servicing\SetTargetPathIO.vb" />
     <Compile Include="Elements\Contemporaneus\ImagePackageFile.vb" />
     <Compile Include="Elements\Contemporaneus\PSInterop\PSObjects.vb" />
     <Compile Include="Elements\Contemporaneus\ImageFeature.vb" />
@@ -317,16 +374,54 @@
     <Compile Include="Elements\DriverPacks\Driver.vb" />
     <Compile Include="Elements\DriverPacks\DriverPack.vb" />
     <Compile Include="Elements\DriverPacks\DriverPackHelper.vb" />
+    <Compile Include="Elements\DriverPacks\DriverPackSource.vb" />
     <Compile Include="Elements\DriverPacks\ZipUtilities.vb" />
     <Compile Include="Elements\EnvVarManagement\EnvironmentVariable.vb" />
     <Compile Include="Elements\EnvVarManagement\EnvironmentVariableHelper.vb" />
     <Compile Include="Elements\InfinityHome\InfinityFact.vb" />
+    <Compile Include="Elements\InfinityHome\NewsFeedSource.vb" />
     <Compile Include="Elements\IniParserConfigurators\FfuIniParserConfiguration.vb" />
     <Compile Include="Elements\IniParserConfigurators\SettingsParserConfiguration.vb" />
     <Compile Include="Elements\ISOCreation\IsoCreationJobManager.vb" />
     <Compile Include="Elements\ISOCreation\IsoCreationTask.vb" />
     <Compile Include="Elements\KeyboardDrivers.vb" />
     <Compile Include="Elements\Recents.vb" />
+    <Compile Include="Panels\ChangeHistory\ChangeHistoryViewer.Designer.vb">
+      <DependentUpon>ChangeHistoryViewer.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\ChangeHistory\ChangeHistoryViewer.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Panels\ChangeHistory\AppxRevertMappingDialog.Designer.vb">
+      <DependentUpon>AppxRevertMappingDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\ChangeHistory\AppxRevertMappingDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Panels\ChangeHistory\PresetExports\ChangePresetExportDestinationDialog.Designer.vb">
+      <DependentUpon>ChangePresetExportDestinationDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\ChangeHistory\PresetExports\ChangePresetExportDestinationDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Panels\Exe_Ops\CustomizeNewsSourcesDialog.Designer.vb">
+      <DependentUpon>CustomizeNewsSourcesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\Exe_Ops\CustomizeNewsSourcesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportNTLitePresetDialog.Designer.vb">
+      <DependentUpon>ImportNTLitePresetDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportNTLitePresetDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportDTPresetDialog.Designer.vb">
+      <DependentUpon>ImportDTPresetDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\Img_Ops\Presets\ImportDTPresetDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="UserControls\ThemedControls\ThemedCheckedListBox.vb">
       <SubType>Component</SubType>
     </Compile>
@@ -398,6 +493,7 @@
     </Compile>
     <Compile Include="Elements\ServiceManagement\MuiStringReader.vb" />
     <Compile Include="Elements\ServiceManagement\NTSecurityPrivilegeConstant.vb" />
+    <Compile Include="Elements\ServiceManagement\ServiceInformationBackup.vb" />
     <Compile Include="Elements\ServiceManagement\WindowsService.vb" />
     <Compile Include="Elements\ServiceManagement\WindowsServiceHelper.vb" />
     <Compile Include="Elements\ServiceManagement\WindowsServiceHostGroup.vb" />
@@ -408,6 +504,10 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MainForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.HomeLayout.vb">
+      <DependentUpon>MainForm.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MainForm.Designer.vb">
@@ -461,6 +561,10 @@
     </Compile>
     <Compile Include="Panels\DoWork\ProgressPanel.Designer.vb">
       <DependentUpon>ProgressPanel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\DoWork\ProgressPanel.ImageOperations.vb">
+      <DependentUpon>ProgressPanel.vb</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Panels\DoWork\ProgressPanel.vb">
       <SubType>Form</SubType>
@@ -1200,6 +1304,26 @@
     <Compile Include="Utilities\NativeInterop\Network\Enums\ShareType.vb" />
     <Compile Include="Utilities\NativeInterop\Network\NetApi.vb" />
     <Compile Include="Utilities\NativeInterop\Network\Structures\ShareInfo.vb" />
+    <Compile Include="Utilities\ConsoleCtrlHelper.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ChangeHistoryQuery.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ChangeRecordBuilder.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ChangeReportBuilder.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ChangeReportExcelExporter.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ChangeReportStatistics.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ChangeReverter.vb" />
+    <Compile Include="Utilities\PresetUtilities\DismToolsPreset.vb" />
+    <Compile Include="Utilities\PresetUtilities\DismToolsPresetImporter.vb" />
+    <Compile Include="Utilities\PresetUtilities\DismToolsPresetReader.vb" />
+    <Compile Include="Utilities\PresetUtilities\DismToolsPresetWriter.vb" />
+    <Compile Include="Utilities\PresetUtilities\NTLitePresetExporter.vb" />
+    <Compile Include="Utilities\PresetUtilities\NTLitePresetImporter.vb" />
+    <Compile Include="Utilities\PresetUtilities\PresetTask.vb" />
+    <Compile Include="Utilities\PresetUtilities\PresetTaskCollector.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ServiceChangeRecorder.vb" />
+    <Compile Include="Utilities\ReportingUtilities\AppxRevertMatcher.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ImageChangeRecord.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ImageMap.vb" />
+    <Compile Include="Utilities\ReportingUtilities\ReportingServices.vb" />
     <Compile Include="Utilities\UiThread.vb" />
     <Compile Include="Utilities\FileAssociations\FileAssociationHelper.vb" />
     <Compile Include="Utilities\GroupPolicy\ServicingGPOHelper.vb" />
@@ -1219,6 +1343,7 @@
     <Compile Include="Utilities\PowerManagement\PowerManagementHelper.vb" />
     <Compile Include="Utilities\PriReader.vb" />
     <Compile Include="Utilities\RegistryHelper.vb" />
+    <Compile Include="Utilities\RegistryHiveName.vb" />
     <Compile Include="Utilities\SamHelper.vb" />
     <Compile Include="Utilities\TaskbarHelper.vb" />
     <Compile Include="Utilities\ThemeUtilities\ColorModeRenderers\DarkModeRenderer.vb" />
@@ -1260,6 +1385,15 @@
     <EmbeddedResource Include="Panels\BDE\UnlockVolumeDialog.resx">
       <DependentUpon>UnlockVolumeDialog.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Panels\ChangeHistory\ChangeHistoryViewer.resx">
+      <DependentUpon>ChangeHistoryViewer.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Panels\ChangeHistory\AppxRevertMappingDialog.resx">
+      <DependentUpon>AppxRevertMappingDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Panels\ChangeHistory\PresetExports\ChangePresetExportDestinationDialog.resx">
+      <DependentUpon>ChangePresetExportDestinationDialog.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Panels\ConfigLists\AddListEntryDlg.resx">
       <DependentUpon>AddListEntryDlg.vb</DependentUpon>
     </EmbeddedResource>
@@ -1277,6 +1411,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Panels\Exe_Ops\BGProcs\BGProcsAdvSettings.resx">
       <DependentUpon>BGProcsAdvSettings.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Panels\Exe_Ops\CustomizeNewsSourcesDialog.resx">
+      <DependentUpon>CustomizeNewsSourcesDialog.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Panels\Exe_Ops\DismComponents.resx">
       <DependentUpon>DismComponents.vb</DependentUpon>
@@ -1481,6 +1618,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Panels\Img_Ops\Pkgs\RemPackage.resx">
       <DependentUpon>RemPackage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Panels\Img_Ops\Presets\ImportNTLitePresetDialog.resx">
+      <DependentUpon>ImportNTLitePresetDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Panels\Img_Ops\Presets\ImportDTPresetDialog.resx">
+      <DependentUpon>ImportDTPresetDialog.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Panels\Img_Ops\ProvisioningPkgs\AddProvisioningPkg.resx">
       <DependentUpon>AddProvisioningPkg.vb</DependentUpon>
@@ -2115,6 +2258,7 @@
     <None Include="Resources\append_img.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\rocket_32px.png" />
     <None Include="Resources\settings.png" />
   </ItemGroup>
   <ItemGroup>
@@ -2295,6 +2439,8 @@
     <None Include="Resources\diagrams\diagram_navigate_to_svc_light.png" />
     <None Include="Resources\diagrams\diagram_navigate_to_svc_dark.png" />
     <None Include="Resources\computers_on_network.png" />
+    <None Include="Resources\dt_preset.png" />
+    <None Include="Resources\dt_preset_32px.png" />
     <Content Include="Resources\glyphs\scripts_addfirstscript_dark.png" />
     <Content Include="Resources\glyphs\scripts_addfirstscript_light.png" />
     <None Include="Resources\service_pic_32px.png" />
@@ -2312,6 +2458,8 @@
     <None Include="Resources\website.png" />
     <None Include="Resources\report_target_excel_dark.png" />
     <None Include="Resources\report_target_excel_light.png" />
+    <None Include="Resources\ntlite_preset.png" />
+    <None Include="Resources\ntlite_preset_32px.png" />
     <Content Include="Tools\sdstools\ipxetool\vistruct\src\config\local\console.h" />
     <Content Include="Tools\sdstools\ipxetool\vistruct\src\config\local\general.h" />
     <Content Include="Tools\sdstools\ipxe\contrib\coverity\model.c" />
@@ -4912,6 +5060,10 @@
       <Project>{4acfc225-f102-4c32-873f-b265793bacee}</Project>
       <Name>WimgApi.Interop</Name>
     </ProjectReference>
+    <ProjectReference Include="Tools\NTLite.Interop\NTLite.Interop.csproj">
+      <Project>{7c0b6d52-3e0f-4b0b-9a35-5d1c8e2f4a67}</Project>
+      <Name>NTLite.Interop</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <PropertyGroup>
@@ -5066,6 +5218,11 @@ IF EXIST "$(SolutionDir)Elements\InfinityHome\facts.xml" (
 	copy /y "$(SolutionDir)Elements\InfinityHome\facts.xml" bin\facts.xml
 )
 
+:: Copy the news feed sources
+IF EXIST "$(SolutionDir)Elements\InfinityHome\newsfeeds.xml" (
+	copy /y "$(SolutionDir)Elements\InfinityHome\newsfeeds.xml" bin\newsfeeds.xml
+)
+
 IF %25ISPREVIEW%25=="Yes" (
 	echo You will be running a preview release, which may not be ready for production. You may experience more bugs and less stability. Please switch to a stable release whenever possible.
 )
@@ -5081,7 +5238,7 @@ IF %25COPY_DOCS%25=="Yes" (
 IF %25CREATE_SAMPLE_USERDATA%25=="Yes" (
 	echo Creating sample userdata structure...
 	IF NOT EXIST "userdata" (md "userdata")
-	FOR %25%25A IN (dtpe_backgrounds themes starter_scripts sse_config_rules) DO (
+	FOR %25%25A IN (dtpe_backgrounds themes starter_scripts sse_config_rules news_sources) DO (
 		IF NOT EXIST "userdata\%25%25A" (md "userdata\%25%25A")
 	)
 )

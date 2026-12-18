@@ -245,7 +245,9 @@ Partial Class NewUnattendWiz
         Me.TimeZoneHeader = New DISMTools.ThemedLabel()
         Me.SysConfigPanel = New DISMTools.ThemedPanel()
         Me.CheckedListBox1 = New DISMTools.ThemedCheckedListBox()
+        Me.CheckBox19 = New DISMTools.ThemedCheckBox()
         Me.CheckBox3 = New DISMTools.ThemedCheckBox()
+        Me.Label62 = New DISMTools.ThemedLabel()
         Me.ComputerNamePanel = New DISMTools.ThemedPanel()
         Me.ScriptedComputerNamePanel = New DISMTools.ThemedPanel()
         Me.TextBox16 = New DISMTools.ThemedTextBox()
@@ -2902,7 +2904,9 @@ Partial Class NewUnattendWiz
         'SysConfigPanel
         '
         Me.SysConfigPanel.Controls.Add(Me.CheckedListBox1)
+        Me.SysConfigPanel.Controls.Add(Me.CheckBox19)
         Me.SysConfigPanel.Controls.Add(Me.CheckBox3)
+        Me.SysConfigPanel.Controls.Add(Me.Label62)
         Me.SysConfigPanel.Controls.Add(Me.ComputerNamePanel)
         Me.SysConfigPanel.Controls.Add(Me.WinSVSettingsPanel)
         Me.SysConfigPanel.Controls.Add(Me.Label13)
@@ -2927,6 +2931,16 @@ Partial Class NewUnattendWiz
         Me.CheckedListBox1.Size = New System.Drawing.Size(761, 68)
         Me.CheckedListBox1.TabIndex = 10
         '
+        'CheckBox19
+        '
+        Me.CheckBox19.AutoSize = True
+        Me.CheckBox19.Location = New System.Drawing.Point(54, 480)
+        Me.CheckBox19.Name = "CheckBox19"
+        Me.CheckBox19.Size = New System.Drawing.Size(236, 17)
+        Me.CheckBox19.TabIndex = 9
+        Me.CheckBox19.Text = "Use a configuration set or distribution share"
+        Me.CheckBox19.UseVisualStyleBackColor = True
+        '
         'CheckBox3
         '
         Me.CheckBox3.AutoSize = True
@@ -2938,6 +2952,17 @@ Partial Class NewUnattendWiz
         Me.CheckBox3.TabIndex = 8
         Me.CheckBox3.Text = "Let Windows set a random computer name"
         Me.CheckBox3.UseVisualStyleBackColor = True
+        '
+        'Label62
+        '
+        Me.Label62.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label62.AutoEllipsis = True
+        Me.Label62.Location = New System.Drawing.Point(70, 503)
+        Me.Label62.Name = "Label62"
+        Me.Label62.Size = New System.Drawing.Size(872, 33)
+        Me.Label62.TabIndex = 1
+        Me.Label62.Text = "Make sure that the configuration set or distribution share has been created before copying the resulting unattended answer file to an ISO file and installing the operating system. You can create configuration sets or distribution shares with the Windows System Image Manager (SIM)"
         '
         'ComputerNamePanel
         '
@@ -4269,6 +4294,8 @@ End Sub
     Friend WithEvents StageLink3 As DISMTools.ThemedLinkLabel
     Friend WithEvents ScriptEditorOFD As System.Windows.Forms.OpenFileDialog
     Friend WithEvents Label63 As DISMTools.ThemedLabel
+    Friend WithEvents CheckBox19 As DISMTools.ThemedCheckBox
+    Friend WithEvents Label62 As DISMTools.ThemedLabel
     Friend WithEvents CheckedListBox1 As DISMTools.ThemedCheckedListBox
     Friend WithEvents ToolStripButton1 As System.Windows.Forms.ToolStripButton
     Friend WithEvents CheckBox21 As DISMTools.ThemedCheckBox

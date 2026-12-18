@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  News feed sources for the home screen.
+
+  Each source is an RSS or Atom feed address (http or https). Items from all enabled sources are
+  merged and shown newest first, in pages of 25 items. Set enabled="false" to stop pulling from a
+  source without removing it. If no source can be used, the CodingWonders Software feed is used.
+
+  Example:
+    <source name="My blog" enabled="true">https://example.com/feed.xml</source>
+-->
+<NewsFeeds version="1.0">
+  <sources>
+    <source name="CodingWonders Software" enabled="true">https://codingwonders.github.io/feed.xml</source>
+    <source name="Windows IT Pro Blog" enabled="true">https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=Windows-ITPro-blog</source>
+  </sources>
+</NewsFeeds>

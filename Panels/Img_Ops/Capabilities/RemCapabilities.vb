@@ -6,7 +6,6 @@ Public Class RemCapabilities
     Implements IImageTaskDialog
 
     Dim capCount As Integer
-    Dim capIds(65535) As String
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
@@ -19,17 +18,13 @@ Public Class RemCapabilities
             For x = 0 To capCount - 1
                 capIdList.Add(ListView1.CheckedItems(x).SubItems(0).Text)
             Next
-            capIds = capIdList.ToArray()
-            For x = 0 To capIds.Length - 1
-                ProgressPanel.capRemovalIds(x) = capIds(x)
-            Next
-            ProgressPanel.capRemovalLastId = ListView1.CheckedItems(capCount - 1).SubItems(0).Text
+            ProgressPanel.capRemovalIds.Clear()
+            ProgressPanel.capRemovalIds.AddRange(capIdList)
         Else
             DynaLog.LogMessage("No items have been added to the queue.")
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemCapabilities.Validation")("Selected.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
-        ProgressPanel.capRemovalCount = capCount
         ProgressPanel.OperationNum = 68
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Visible = False

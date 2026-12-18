@@ -603,9 +603,43 @@ Namespace My.Resources
         '''        &lt;/component&gt;
         '''   [resto de la cadena truncado]&quot;;.
         '''</summary>
-        Friend ReadOnly Property DefaultUnattended_AuditMode() As String
+        Friend ReadOnly Property DefaultUnattended_AuditMode_amd64() As String
             Get
-                Return ResourceManager.GetString("DefaultUnattended_AuditMode", resourceCulture)
+                Return ResourceManager.GetString("DefaultUnattended_AuditMode_amd64", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca una cadena traducida similar a &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+        '''&lt;unattend xmlns=&quot;urn:schemas-microsoft-com:unattend&quot;&gt;
+        '''    &lt;settings pass=&quot;oobeSystem&quot;&gt;
+        '''        &lt;component name=&quot;Microsoft-Windows-Deployment&quot; processorArchitecture=&quot;arm64&quot; publicKeyToken=&quot;31bf3856ad364e35&quot; language=&quot;neutral&quot; versionScope=&quot;nonSxS&quot; xmlns:wcm=&quot;http://schemas.microsoft.com/WMIConfig/2002/State&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt;
+        '''            &lt;Reseal&gt;
+        '''                &lt;Mode&gt;Audit&lt;/Mode&gt;
+        '''            &lt;/Reseal&gt;
+        '''        &lt;/component&gt;
+        '''   [resto de la cadena truncado]&quot;;.
+        '''</summary>
+        Friend ReadOnly Property DefaultUnattended_AuditMode_arm64() As String
+            Get
+                Return ResourceManager.GetString("DefaultUnattended_AuditMode_arm64", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca una cadena traducida similar a &lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+        '''&lt;unattend xmlns=&quot;urn:schemas-microsoft-com:unattend&quot;&gt;
+        '''    &lt;settings pass=&quot;oobeSystem&quot;&gt;
+        '''        &lt;component name=&quot;Microsoft-Windows-Deployment&quot; processorArchitecture=&quot;x86&quot; publicKeyToken=&quot;31bf3856ad364e35&quot; language=&quot;neutral&quot; versionScope=&quot;nonSxS&quot; xmlns:wcm=&quot;http://schemas.microsoft.com/WMIConfig/2002/State&quot; xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;&gt;
+        '''            &lt;Reseal&gt;
+        '''                &lt;Mode&gt;Audit&lt;/Mode&gt;
+        '''            &lt;/Reseal&gt;
+        '''        &lt;/component&gt;
+        '''     [resto de la cadena truncado]&quot;;.
+        '''</summary>
+        Friend ReadOnly Property DefaultUnattended_AuditMode_x86() As String
+            Get
+                Return ResourceManager.GetString("DefaultUnattended_AuditMode_x86", resourceCulture)
             End Get
         End Property
         
@@ -825,6 +859,26 @@ Namespace My.Resources
         Friend ReadOnly Property dt_branding_preview() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("dt_branding_preview", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property dt_preset() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("dt_preset", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property dt_preset_32px() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("dt_preset_32px", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -1597,6 +1651,26 @@ Namespace My.Resources
         '''<summary>
         '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         '''</summary>
+        Friend ReadOnly Property ntlite_preset() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("ntlite_preset", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
+        Friend ReadOnly Property ntlite_preset_32px() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("ntlite_preset_32px", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
         Friend ReadOnly Property onedrive_exclusion() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("onedrive_exclusion", resourceCulture)
@@ -2107,6 +2181,16 @@ Namespace My.Resources
         '''<summary>
         '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
         '''</summary>
+        Friend ReadOnly Property rocket_32px() As System.Drawing.Bitmap
+            Get
+                Dim obj As Object = ResourceManager.GetObject("rocket_32px", resourceCulture)
+                Return CType(obj,System.Drawing.Bitmap)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        '''</summary>
         Friend ReadOnly Property save_glyph() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("save_glyph", resourceCulture)
@@ -2437,16 +2521,16 @@ Namespace My.Resources
         '''<summary>
         '''  Busca una cadena traducida similar a Bugfixes:
         '''
-        '''- Overall reliability has been improved
-        '''- Fixed a UI issue where disabled controls would be unreadable in dark color themes
+        '''- Fixed some memory leaks
+        '''- Fixed issues with system service restore
+        '''- Fixed potential crashes with the SharpPXE component of the System Deployment Services by using a different port
+        '''- Fixed an issue where self-signed SSL certificate creation would fail when preparing the System Deployment Services on Windows Server 2012
         '''
         '''New features:
         '''
-        '''- The DISMTools System Deployment Services have been introduced as the successor to WDS
-        '''- Recovery partitions created during disk configuration are now 2 GB in size
-        '''- Support for formatting and deploying to ReFS volumes has been added
-        '''- DISMTools now lets you manage installations in ReFS drives
-        '''- Driver exports can now be performed from installatio [resto de la cadena truncado]&quot;;.
+        '''- ISO file labels can now be customized and can now be created with UEFI boot binaries only
+        '''- UnattendGen has been updated to the latest version
+        '''- Chan [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend ReadOnly Property WhatsNew() As String
             Get

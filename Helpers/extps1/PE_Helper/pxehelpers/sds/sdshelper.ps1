@@ -82,16 +82,9 @@ enum BootPartitionFileSystem {
 
 $global:override = [PartitionTableOverride]::NoOverride
 
-$pxeReplySettings = $null
-
 $global:destShareLetter = ""
 
-function Invoke-ServerAuthentication {
-    if ($pxeReplySettings -ne $null) {
-        Write-Host "    We have detected the IP address of the server you started this environment from ($($pxeReplySettings['serverAddr'])). If the SDS server runs on this machine, you can use this address here."
-        Write-Host "    The IP address assigned to this device is $($pxeReplySettings['clientAddr']).`n"
-    }
-    
+function Invoke-ServerAuthentication {    
     $validAddress = $false
     $validPort = $false
     
@@ -100,17 +93,8 @@ function Invoke-ServerAuthentication {
     
     $ipMessage = "Please enter the IP address of the server"
     
-    if ($pxeReplySettings -ne $null) {
-        $ipMessage += ", or press ENTER to use this IP address [$($pxeReplySettings['serverAddr'])]"
-    }
-    
     do {
         $ip = Read-Host -Prompt "$ipMessage"
-        
-        if (($ip -eq "") -and ($pxeReplySettings -ne $null)) {
-            Write-Host "Using $($pxeReplySettings['serverAddr']) as the server..."
-            $ip = $pxeReplySettings["serverAddr"]
-        }
         
         if ((Test-IPAddressSyntax -ipAddr $ip) -ne [IPAddress]::Unknown) {
             $validAddress = $true
@@ -1833,57 +1817,8 @@ function Show-Timeout {
 }
 
 function Test-PxeBoot {
-    # First we check if we have PXE keys
-    if ((Test-Path -Path "HKLM:\SYSTEM\CurrentControlSet\Control\PXE") -eq $false) {
-        return $false
-    }
-    
-    # The user may have added that key manually. We'll see if we have a reply. Get-ItemPropertyValue
-    # does not respect error actions, so we'll have to intervene in a different way.
-    try {
-        $reply = Get-ItemPropertyValue -Path "HKLM:\SYSTEM\CurrentControlSet\Control\PXE" -Name "BootServerReply" -ErrorAction Stop
-    } catch {
-        return $false
-    }
-    
-    # Next we'll check if we ACTUALLY have a reply.
-    if ($reply -eq $null) {
-        return $false
-    }
-    
-    # All good.
-    return $true
-}
-
-function Get-PxeIpAddresses {
-    <#
-        .SYNOPSIS
-            Gets the client and DHCP server addresses from PXE boot server reply information.
-        .OUTPUTS
-            A hashtable containing both client and server addresses, a null object if PXE info could not be obtained or if the system is not in a PXE environment.
-        .NOTES
-            Hashtable values are in IPv4 form. IPv6 is not yet accounted for.
-    #>
-    
-    # if we haven't booted via PXE, then don't grab anything
-    if ((Test-PxeBoot) -eq $false) {
-        return $null
-    }
-    
-    $clientAddress = ""
-    $serverAddress = ""
-    
-    try {
-        $reply = Get-ItemPropertyValue -Path "HKLM:\SYSTEM\CurrentControlSet\Control\PXE" -Name "BootServerReply"
-        
-        # Bytes 13 through 16 contain our client address, while bytes 21 through 24 contain the server address
-        $clientAddress = $reply[12..15] -join "."
-        $serverAddress = $reply[20..23] -join "."
-    } catch {
-        return $null
-    }
-    
-    return @{"clientAddr" = $clientAddress; "serverAddr" = $serverAddress}
+    # In SDS we don't have PXE keys; it's much simpler
+    return Test-Path -Path "$env:SYSTEMROOT\system32\__SDS__" -PathType Leaf
 }
 
 $global:sdsDeployment = $null
@@ -2160,8 +2095,6 @@ if ((Test-PxeBoot) -eq $false) {
         exit 1
     }
 }
-
-$pxeReplySettings = Get-PxeIpAddresses
 
 Show-SectionMessage -sectionTitle "Connect to the server" -sectionDescription "The SDS server runs as a service, so there is nothing to start on the server. Provide server authentication information that will be used to communicate with the server and the API."
 

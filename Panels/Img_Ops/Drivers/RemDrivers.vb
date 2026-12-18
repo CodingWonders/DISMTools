@@ -6,7 +6,6 @@ Imports Microsoft.Dism
 Public Class RemDrivers
     Implements IImageTaskDialog
 
-    Dim drvPkgs(65535) As String
     Dim drvPkgCount As Integer
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
@@ -20,7 +19,6 @@ Public Class RemDrivers
             For x = 0 To ListView1.CheckedItems.Count - 1
                 drvPkgList.Add(ListView1.CheckedItems(x).SubItems(0).Text)
             Next
-            drvPkgs = drvPkgList.ToArray()
             ' Detect if there are boot-critical drivers checked
             For x = 0 To ListView1.CheckedItems.Count - 1
                 If ListView1.CheckedItems(x).SubItems(5).Text = LocalizationService.ForSection("RemDrivers.Validation")("Yes.Button") Then
@@ -38,16 +36,13 @@ Public Class RemDrivers
                     Exit For
                 End If
             Next
-            For x = 0 To drvPkgs.Length - 1
-                ProgressPanel.drvRemovalPkgs(x) = drvPkgs(x)
-            Next
-            ProgressPanel.drvRemovalLastPkg = ListView1.CheckedItems(drvPkgCount - 1).SubItems(0).Text
+            ProgressPanel.drvRemovalPkgs.Clear()
+            ProgressPanel.drvRemovalPkgs.AddRange(drvPkgList)
         Else
             DynaLog.LogMessage("No items have been added to the queue.")
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("RemDrivers.Validation")("Packages.Required.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
-        ProgressPanel.drvRemovalCount = drvPkgCount
         ProgressPanel.OperationNum = 76
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Visible = False

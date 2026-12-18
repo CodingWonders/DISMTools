@@ -23,7 +23,7 @@ Public Class MainForm
         ThemeHelper.LoadThemes()
         SetColorMode(Options.ColorMode)
         Visible = True
-        MessageBox.Show(Me, "Welcome to Preview 1 of the Driver Pack Creator. Begin using it to create your driver packs. There will be issues and incomplete features, so report your feedback via GitHub Issues." & Environment.NewLine & Environment.NewLine & "Thanks!", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+        MessageBox.Show(Me, "Welcome to Preview 2 of the Driver Pack Creator. Begin using it to create your driver packs. There will be issues and incomplete features, so report your feedback via GitHub Issues." & Environment.NewLine & Environment.NewLine & "Thanks!", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
     End Sub
 
     Private Sub ChangeMenuItemColors(ByVal bgColor As Color, ByVal fgColor As Color, ByVal itemCollection As ToolStripItemCollection)
@@ -693,15 +693,7 @@ Public Class MainForm
         OptionsHelper.SaveSettings()
     End Sub
 
-    Private Sub TESTMODELCATALOGSToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles TESTMODELCATALOGSToolStripMenuItem.Click
-        ModelCatalogViewerForm.Show()
-    End Sub
-
     Private Sub AddCurrentComputerToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles AddCurrentComputerToolStripMenuItem.Click
-        'Dim DriverPaths As List(Of String) = SystemDriverHelper.EnumerateInstalledThirdPartyDrivers()
-        'For Each DriverPath As String In DriverPaths
-        '    MessageBox.Show(Me, DriverPath, Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
-        'Next
         InvokeCurrentComputerAddition()
     End Sub
 
@@ -727,7 +719,7 @@ Public Class MainForm
         Options.UseLZMA = UseLZMATSMI.Checked
     End Sub
 
-    Private Const SongCode As String = "Nightvision"
+    Private Const SongCode As String = "High Life"
 
     Private Sub AboutToolStripMenuItem_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles AboutToolStripMenuItem.Click
         MessageBox.Show(Me, String.Format("DISMTools {1}Discovery{1} Driver Pack Creator, version {2} ({3}){0}{0}{4}", Environment.NewLine, Quote, My.Application.Info.Version.ToString(), SongCode, My.Application.Info.Copyright), "About the Driver Pack Creator", MessageBoxButtons.OK, MessageBoxIcon.Information)

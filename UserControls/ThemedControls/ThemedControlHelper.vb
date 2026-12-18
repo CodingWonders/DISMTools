@@ -557,8 +557,7 @@ Public NotInheritable Class ThemedControlHelper
         If img.Width > MaxGlyphSize OrElse img.Height > MaxGlyphSize Then Return GlyphTone.NotAGlyph
         If ImageAnimator.CanAnimate(img) Then Return GlyphTone.NotAGlyph
         Dim pixels() As Integer = ReadPixels(img)
-        Dim opaque, colored As Integer
-        Dim brightness As Double
+        Dim opaque, colored, darkPixels, lightPixels As Integer
         For Each argb As Integer In pixels
             Dim a As Integer = (argb >> 24) And &HFF
             If a <= 32 Then Continue For
@@ -567,14 +566,16 @@ Public NotInheritable Class ThemedControlHelper
             Dim b As Integer = argb And &HFF
             opaque += 1
             If Math.Max(r, Math.Max(gr, b)) - Math.Min(r, Math.Min(gr, b)) >= 40 Then colored += 1
-            brightness += (0.299 * r + 0.587 * gr + 0.114 * b) / 255.0
+            Dim brightness As Double = (0.29899999999999999 * r + 0.58699999999999997 * gr + 0.114 * b) / 255.0
+            If brightness <= 0.14999999999999999 Then darkPixels += 1
+            If brightness >= 0.84999999999999998 Then lightPixels += 1
         Next
-        ' A glyph has some shape, no color, and is close to black or white
+        ' A glyph has some shape, no color, and a single tone: nearly all of it is black, or nearly all of it is white.
+        ' Pictures that merely look gray-ish (a white page with a gray outline and gear, for example) are not glyphs
         If opaque < 4 OrElse opaque = pixels.Length Then Return GlyphTone.NotAGlyph
         If colored > opaque * 0.02 Then Return GlyphTone.NotAGlyph
-        brightness /= opaque
-        If brightness <= 0.2 Then Return GlyphTone.DarkGlyph
-        If brightness >= 0.85 Then Return GlyphTone.LightGlyph
+        If darkPixels >= opaque * 0.90000000000000002 Then Return GlyphTone.DarkGlyph
+        If lightPixels >= opaque * 0.90000000000000002 Then Return GlyphTone.LightGlyph
         Return GlyphTone.NotAGlyph
     End Function
 

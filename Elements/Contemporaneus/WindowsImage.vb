@@ -352,8 +352,9 @@ Namespace Elements.Contemporaneus
                 For Each subkeyName In wimmountRk.GetSubKeyNames()
                     Try
                         Dim subkeyRk As RegistryKey = wimmountRk.OpenSubKey(subkeyName, False)
-                        If subkeyRk.GetValue("Mount Path", "").Equals(ImageMountDirectory) Then
+                        If String.Equals(subkeyRk.GetValue("Mount Path", "").ToString().TrimEnd("\"c), ImageMountDirectory.TrimEnd("\"c), StringComparison.OrdinalIgnoreCase) Then
                             mountGuid = New Guid(subkeyName)
+                            found = True
                         End If
                         subkeyRk.Close()
 

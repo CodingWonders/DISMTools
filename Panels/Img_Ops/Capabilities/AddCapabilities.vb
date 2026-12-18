@@ -10,7 +10,6 @@ Public Class AddCapabilities
     Implements IImageTaskDialog
 
     Dim capCount As Integer
-    Dim capIds(65535) As String
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
@@ -23,10 +22,8 @@ Public Class AddCapabilities
             For x = 0 To capCount - 1
                 capIdList.Add(ListView1.CheckedItems(x).SubItems(0).Text)
             Next
-            capIds = capIdList.ToArray()
-            For x = 0 To capIds.Length - 1
-                ProgressPanel.capAdditionIds(x) = capIds(x)
-            Next
+            ProgressPanel.capAdditionIds.Clear()
+            ProgressPanel.capAdditionIds.AddRange(capIdList)
             DynaLog.LogMessage("Getting states of capabilities for any missing sources...")
             For x = 0 To capCount - 1
                 If MainForm.OnlineManagement And Not CheckBox2.Checked Then Exit For
@@ -40,7 +37,6 @@ Public Class AddCapabilities
                     End If
                 End If
             Next
-            ProgressPanel.capAdditionLastId = ListView1.CheckedItems(capCount - 1).SubItems(0).Text
             If CheckBox1.Checked Then
                 DynaLog.LogMessage("Specified source: " & Quote & RichTextBox1.Text & Quote)
                 If RichTextBox1.Text <> "" Then
@@ -74,8 +70,9 @@ Public Class AddCapabilities
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddCapabilities.Validation")("Selected.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
-        ProgressPanel.capAdditionCount = capCount
         ProgressPanel.OperationNum = 64
+        ' With experiments, the steps to run (and saving changes afterwards) are queued here
+        ProgressPanel.QueueOperation(64, ProgressPanel.capAdditionCommit)
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Visible = False
         ProgressPanel.ShowDialog(MainForm)

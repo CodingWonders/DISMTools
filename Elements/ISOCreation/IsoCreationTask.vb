@@ -28,18 +28,16 @@ Namespace Elements.ISOCreation
         Public Property UseUEFICA2023Binaries As Boolean
         Public Property IncludeSystemDrivers As Boolean
 
+#Region "ISO File Options"
+        Public Property ISOLabel As String
+        Public Property UEFIOnly As Boolean
+#End Region
+
         Public Sub New(SourceImage As List(Of String), InfoCollection As List(Of DismImageInfoCollection), DestinationIso As String, Architecture As IsoArchitecture)
-            SourceImageFiles = SourceImage
-            ImageInformationCollection = InfoCollection
-            DestinationIsoFile = DestinationIso
-            DestinationIsoArchitecture = Architecture
-            UnattendedAnswerFile = ""
-            CopyToVentoy = False
-            UseUEFICA2023Binaries = False
-            IncludeSystemDrivers = False
+            Me.New(SourceImage, InfoCollection, DestinationIso, Architecture, "", False, False, False, "DISMTools_PE", True)
         End Sub
 
-        Public Sub New(SourceImage As List(Of String), InfoCollection As List(Of DismImageInfoCollection), DestinationIso As String, Architecture As IsoArchitecture, AnswerFile As String, ToVentoyDrive As Boolean, UseUEFICA23BootBins As Boolean, IncludeSysDrivers As Boolean)
+        Public Sub New(SourceImage As List(Of String), InfoCollection As List(Of DismImageInfoCollection), DestinationIso As String, Architecture As IsoArchitecture, AnswerFile As String, ToVentoyDrive As Boolean, UseUEFICA23BootBins As Boolean, IncludeSysDrivers As Boolean, ImageLabel As String, IncludeBIOS As Boolean)
             SourceImageFiles = SourceImage
             ImageInformationCollection = InfoCollection
             DestinationIsoFile = DestinationIso
@@ -48,7 +46,13 @@ Namespace Elements.ISOCreation
             CopyToVentoy = ToVentoyDrive
             UseUEFICA2023Binaries = UseUEFICA23BootBins
             IncludeSystemDrivers = IncludeSysDrivers
+            ISOLabel = ImageLabel
+            UEFIOnly = Not IncludeBIOS
         End Sub
+
+        Private Function NormalizeISOFileLabel() As String
+            Return ISOLabel.Replace(Quote, String.Format("`{0}", Quote))
+        End Function
 
         Public Async Function StartTaskAsync() As Task(Of Boolean)
             Dim PWSHPath As String = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "WindowsPowerShell", "v1.0", "powershell.exe"),
@@ -66,8 +70,9 @@ Namespace Elements.ISOCreation
 
             Dim SourceImageFilePaths() As String = SourceImageFiles.ToArray()
 
-            ISOCreator.StartInfo.Arguments = String.Format("-noprofile -nologo -executionpolicy unrestricted -file {0}{1}{0} -cmd StartPEGen -arch {2} -imgFiles {0}{3}{0} -isoPath {0}{4}{0} -unattendFile {0}{5}{0}{6}{7}{8}",
-                                                           Quote, PEHelperScriptPath, IsoArchitectureString, String.Join("|", SourceImageFilePaths), DestinationIsoFile, UnattendedAnswerFile, If(CopyToVentoy, " -copytoventoy", ""), If(UseUEFICA2023Binaries, " -bootex", ""), If(IncludeSystemDrivers, " -includeSysDrivers", ""))
+            ISOCreator.StartInfo.Arguments = String.Format("-noprofile -nologo -executionpolicy unrestricted -file {0}{1}{0} -cmd StartPEGen -arch {2} -imgFiles {0}{3}{0} -isoPath {0}{4}{0} -unattendFile {0}{5}{0}{6}{7}{8} -isoLabel {0}{9}{0} {10}",
+                                                           Quote, PEHelperScriptPath, IsoArchitectureString, String.Join("|", SourceImageFilePaths), DestinationIsoFile, UnattendedAnswerFile, If(CopyToVentoy, " -copytoventoy", ""),
+                                                           If(UseUEFICA2023Binaries, " -bootex", ""), If(IncludeSystemDrivers, " -includeSysDrivers", ""), NormalizeISOFileLabel(), If(UEFIOnly, " -onlyUEFI", ""))
 
             Dim ExitCode As Integer = 0
 

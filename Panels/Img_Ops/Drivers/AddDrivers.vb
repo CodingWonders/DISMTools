@@ -7,15 +7,17 @@ Public Class AddDrivers
     Implements IImageTaskDialog
 
     Dim drvPkgList As New List(Of String)
-    Dim drvPkgs(65535) As String
     Dim drvRecursiveList As New List(Of String)
-    Dim drvRecursivePkgs(65535) As String
 
     Dim drvPkgCount As Integer
 
     Private IsDriverPack As Boolean
     Private SourceDriverPackLocations As New List(Of String)
     Private DriverPackExtractedFolders As New List(Of String)
+    ''' <summary>
+    ''' The driver folders that were extracted from driver packs, with the pack and driver they came from
+    ''' </summary>
+    Private DriverPackSources As New List(Of DriverPackSource)
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         DynaLog.LogMessage("Disposing of progress panel if not disposed of previously...")
@@ -51,10 +53,8 @@ Public Class AddDrivers
 
             drvPkgCount = lvDriverFiles.Items.Count
 
-            drvPkgs = drvPkgList.ToArray()
-            For x = 0 To drvPkgs.Length - 1
-                ProgressPanel.drvAdditionPkgs(x) = drvPkgs(x)
-            Next
+            ProgressPanel.drvAdditionPkgs.Clear()
+            ProgressPanel.drvAdditionPkgs.AddRange(drvPkgList)
             For x = 0 To drvPkgCount - 1
                 If lvDriverFiles.Items(x).SubItems(0).Text = "" Then Continue For
 
@@ -62,12 +62,10 @@ Public Class AddDrivers
                     drvRecursiveList.Add(lvDriverFiles.Items(x).SubItems(0).Text)
                 End If
             Next
-            If drvRecursiveList.Count > 0 Then
-                drvRecursivePkgs = drvRecursiveList.ToArray()
-                For x = 0 To drvRecursivePkgs.Length - 1
-                    ProgressPanel.drvAdditionFolderRecursiveScan(x) = drvRecursivePkgs(x)
-                Next
-            End If
+            ProgressPanel.drvAdditionFolderRecursiveScan.Clear()
+            ProgressPanel.drvAdditionFolderRecursiveScan.AddRange(drvRecursiveList)
+            ProgressPanel.drvAdditionPackSources.Clear()
+            ProgressPanel.drvAdditionPackSources.AddRange(DriverPackSources.Where(Function(source) drvPkgList.Contains(source.Folder)))
             If CheckBox1.Checked Then
                 ProgressPanel.drvAdditionForceUnsigned = True
             Else
@@ -83,9 +81,9 @@ Public Class AddDrivers
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("AddDrivers.Validation")("DriverPackages.None.Message"), vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
             Exit Sub
         End If
-        ProgressPanel.drvAdditionLastPkg = lvDriverFiles.Items(drvPkgCount - 1).SubItems(0).Text
-        ProgressPanel.drvAdditionCount = drvPkgCount
         ProgressPanel.OperationNum = 75
+        ' With experiments, the steps to run (and saving changes afterwards) are queued here
+        ProgressPanel.QueueOperation(75, ProgressPanel.drvAdditionCommit)
         Me.DialogResult = System.Windows.Forms.DialogResult.OK
         Visible = False
         ProgressPanel.ShowDialog(MainForm)
@@ -325,12 +323,13 @@ Public Class AddDrivers
 
             Dim driverFilesPath As String = Path.Combine(DriverPackExtractedFolders.Last(), "DRIVERS")
             For Each SelectedDriverId In SelectDriversFromDriverPack.SelectedDriverIDs
-                Dim folderName As String = String.Format("DRV_{0}", SelectedDriverId.ToString().PadLeft(10, "0")),
+                Dim folderName As String = DriverPackSource.GetDriverFolderName(SelectedDriverId),
                     finalFolderPath As String = Path.Combine(driverFilesPath, folderName)
 
                 lvDriverFiles.Items.Add(New ListViewItem(New String() {finalFolderPath, LocalizationService.ForSection("AddDrivers")("Folder.Label")}))
                 CheckedListBox1.Items.Add(finalFolderPath)
                 CheckedListBox1.SetItemChecked(CheckedListBox1.Items.IndexOf(finalFolderPath), True)
+                DriverPackSources.Add(New DriverPackSource(finalFolderPath, SourceDriverPackLocations.Last(), SelectedDriverId))
             Next
         End If
     End Sub

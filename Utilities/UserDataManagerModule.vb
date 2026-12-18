@@ -16,7 +16,8 @@ Module UserDataManagerModule
         {"dtpe_backgrounds", "bin\extps1\PE_Helper\backgrounds"},
         {"themes", "bin\themes"},
         {"starter_scripts", "AutoUnattend\StarterScripts\UserScripts"},
-        {"sse_config_rules", "Tools\StarterScriptEditor"}
+        {"sse_config_rules", "Tools\StarterScriptEditor"},
+        {"news_sources", "bin"}
     }
 
     ''' <summary>
@@ -69,6 +70,12 @@ Module UserDataManagerModule
             DynaLog.LogMessage("Proceeding to copy all user data files to program files...")
             For Each UserDataFolder In UserDataMapping.Keys
                 Dim UserDataDestinationPath As String = Path.Combine(Application.StartupPath, UserDataMapping(UserDataFolder))
+
+                ' User data folders added in later versions do not exist in user data folders created by earlier ones
+                If Not Directory.Exists(Path.Combine(UserDataPath, UserDataFolder)) Then
+                    DynaLog.LogMessage("User data subdirectory " & UserDataFolder & " does not exist. Skipping...")
+                    Continue For
+                End If
 
                 DynaLog.LogMessage("Checking if " & UserDataDestinationPath & " exists...")
                 If Not Directory.Exists(UserDataDestinationPath) Then

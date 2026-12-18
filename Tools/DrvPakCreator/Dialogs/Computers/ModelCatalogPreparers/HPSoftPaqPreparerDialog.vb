@@ -46,6 +46,7 @@ Public Class HPSoftPaqPreparerDialog
         SoftPaqPath = Path.Combine(Path.GetTempPath(), Path.GetFileName(SoftPaqUri))
         DestinationExtractedSoftPaqDir = Path.Combine(Path.GetTempPath(), String.Format("HPSOFTPAQ_{0}", New Random().Next()))
 
+        RemoveHandler unzipper.ProgressChanged, AddressOf OnZipProgress
         AddHandler unzipper.ProgressChanged, AddressOf OnZipProgress
 
 #If VBC_VER >= 10.0 Then
@@ -55,9 +56,14 @@ Public Class HPSoftPaqPreparerDialog
     ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls
 #End If
 
+        ' This dialog is shown multiple times through its default instance, so make sure the
+        ' handlers are only attached once
+        RemoveHandler Downloader.DownloadProgressChanged, AddressOf WebClient_DownloadProgressChanged
+        RemoveHandler Downloader.DownloadFileCompleted, AddressOf WebClient_DownloadFileCompleted
         AddHandler Downloader.DownloadProgressChanged, AddressOf WebClient_DownloadProgressChanged
         AddHandler Downloader.DownloadFileCompleted, AddressOf WebClient_DownloadFileCompleted
 
+        ResetDownloadStatus()
         sw.Start()
         tmrDownloadStatus.Start()
 
@@ -65,12 +71,29 @@ Public Class HPSoftPaqPreparerDialog
         Downloader.DownloadFileAsync(New Uri(SoftPaqUri), SoftPaqPath)
     End Sub
 
+    ''' <summary>
+    ''' Resets the download speed, ETA and status shown by this dialog, so they don't carry over
+    ''' from a previous download.
+    ''' </summary>
+    Private Sub ResetDownloadStatus()
+        tmrDownloadStatus.Stop()
+        sw.Reset()
+        ts = TimeSpan.Zero
+        DownloadSpeed = 0
+        ProgressString = "Downloading SoftPAQ..."
+        StatusLbl.Text = ProgressString
+        ProgressTask1.TaskPercentage = -1
+        ProgressTask2.TaskPercentage = -1
+    End Sub
+
     Private Sub WebClient_DownloadProgressChanged(ByVal sender As Object, ByVal e As DownloadProgressChangedEventArgs)
         ProgressTask1.TaskPercentage = e.ProgressPercentage
         Dim useFrenchSizeUnits As Boolean = My.Computer.Info.InstalledUICulture.ThreeLetterWindowsLanguageName.Equals("FRA", StringComparison.OrdinalIgnoreCase)
         ProgressString = String.Format("Downloading SoftPAQ... ({0} of {1} downloaded).", Converters.BytesToReadableSize(e.BytesReceived, useFrenchSizeUnits), Converters.BytesToReadableSize(e.TotalBytesToReceive, useFrenchSizeUnits))
-        DownloadSpeed = CLng(Math.Round(e.BytesReceived / sw.Elapsed.TotalSeconds, 2))
-        If e.TotalBytesToReceive > 0 Then
+        If sw.Elapsed.TotalSeconds > 0 Then
+            DownloadSpeed = CLng(Math.Round(e.BytesReceived / sw.Elapsed.TotalSeconds, 2))
+        End If
+        If e.TotalBytesToReceive > 0 AndAlso DownloadSpeed > 0 Then
             ts = TimeSpan.FromSeconds((e.TotalBytesToReceive - e.BytesReceived) / CDbl(DownloadSpeed))
         End If
     End Sub
@@ -78,14 +101,14 @@ Public Class HPSoftPaqPreparerDialog
     Private Sub WebClient_DownloadFileCompleted(ByVal sender As Object, ByVal e As AsyncCompletedEventArgs)
         ProgressTask1.TaskStatus = IIf(e.Error Is Nothing, ProgressTaskStatus.Succeeded, ProgressTaskStatus.Failed)
         ProgressTask1.TaskPercentage = -1
+        sw.Stop()
+        tmrDownloadStatus.Stop()
         If e.Error IsNot Nothing Then
             DownloadError = e.Error
             MessageBox.Show(Me, DownloadError.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
             Close()
             Exit Sub
         End If
-        sw.Stop()
-        tmrDownloadStatus.Stop()
 
         StatusLbl.Text = "Verifying SoftPAQ Integrity..."
         Refresh()

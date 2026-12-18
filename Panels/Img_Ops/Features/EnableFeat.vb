@@ -9,7 +9,6 @@ Public Class EnableFeat
     Implements IImageTaskDialog
 
     Public featEnablementCount As Integer
-    Public featEnablementNames(65535) As String
 
     Private RemovedFeatures As New List(Of String)
 
@@ -18,23 +17,16 @@ Public Class EnableFeat
         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
         ProgressPanel.MountDir = MainForm.MountDir
         featEnablementCount = ListView1.CheckedItems.Count
-        ProgressPanel.featEnablementCount = featEnablementCount
         DynaLog.LogMessage("Detecting features to enable...")
         If ListView1.CheckedItems.Count <= 0 Then
             DynaLog.LogMessage("No items have been added to the queue.")
             ThemedMessageBox.Show(MainForm, LocalizationService.ForSection("EnableFeat.Validation")("Features.Message"), LocalizationService.ForSection("EnableFeat.Validation")("FeaturesSelected.Title"), MessageBoxButtons.OK, MessageBoxIcon.Error)
             Exit Sub
         Else
-            Try
-                For x = 0 To featEnablementCount - 1
-                    featEnablementNames(x) = ListView1.CheckedItems(x).ToString()
-                Next
-                For x = 0 To featEnablementNames.Length
-                    ProgressPanel.featEnablementNames(x) = featEnablementNames(x)
-                Next
-            Catch ex As Exception
-
-            End Try
+            ProgressPanel.featEnablementNames.Clear()
+            For x = 0 To featEnablementCount - 1
+                ProgressPanel.featEnablementNames.Add(ListView1.CheckedItems(x).ToString())
+            Next
             DynaLog.LogMessage("Getting states of features for any missing sources...")
             For x = 0 To featEnablementCount - 1
                 If MainForm.OnlineManagement And CheckBox4.Checked Then Exit For
@@ -51,7 +43,6 @@ Public Class EnableFeat
                     Exit For
                 End If
             Next
-            ProgressPanel.featEnablementLastName = ListView1.CheckedItems(featEnablementCount - 1).ToString()
             If CheckBox1.Checked Then
                 ProgressPanel.featisParentPkgNameUsed = True
                 ProgressPanel.featParentPkgName = TextBox1.Text
@@ -94,6 +85,8 @@ Public Class EnableFeat
         ProgressPanel.featEnablementRequiredSources = RemovedFeatures
         ProgressPanel.featEnablementOnlyUseSourceWhenNeeded = CheckBox6.Checked
         ProgressPanel.OperationNum = 30
+        ' With experiments, the steps to run (and saving changes afterwards) are queued here
+        ProgressPanel.QueueOperation(30, ProgressPanel.featEnablementCommit)
         Visible = False
         ProgressPanel.ShowDialog(MainForm)
         Me.DialogResult = System.Windows.Forms.DialogResult.OK

@@ -106,6 +106,20 @@ Friend NotInheritable Class ThemedButtonPainter
         End If
 
         Dim gap As Integer = ThemedControlHelper.ScaleForDpi(2, g)
+
+        ' When the image is stacked with the text and the wrapped text (for example, a longer translation) does not fit
+        ' under or over it, the image is placed beside the text instead, as long as the text fits that way
+        If relation = TextImageRelation.ImageAboveText OrElse relation = TextImageRelation.TextAboveImage Then
+            Dim stackedTextHeight As Integer = TextRenderer.MeasureText(g, text, font, New Size(bounds.Width, Integer.MaxValue), flags).Height
+            If imageSize.Height + gap + stackedTextHeight > bounds.Height Then
+                Dim besideWidth As Integer = Math.Max(1, bounds.Width - imageSize.Width - gap)
+                Dim besideTextHeight As Integer = TextRenderer.MeasureText(g, text, font, New Size(besideWidth, Integer.MaxValue), flags).Height
+                If besideTextHeight <= bounds.Height Then
+                    relation = If(relation = TextImageRelation.ImageAboveText, TextImageRelation.ImageBeforeText, TextImageRelation.TextBeforeImage)
+                End If
+            End If
+        End If
+
         Dim horizontal As Boolean = (relation = TextImageRelation.ImageBeforeText OrElse relation = TextImageRelation.TextBeforeImage)
         Dim imageFirst As Boolean = (relation = TextImageRelation.ImageBeforeText OrElse relation = TextImageRelation.ImageAboveText)
         If horizontal AndAlso rtl Then imageFirst = Not imageFirst

@@ -12,6 +12,7 @@ Imports System.ServiceModel.Syndication
 Imports DISMTools.Utilities
 Imports DISMTools.Utilities.DotNet
 Imports DISMTools.Utilities.NetworkUtilities
+Imports DISMTools.Utilities.ReportingUtilities
 Imports DISMTools.Elements
 Imports DISMTools.Elements.Contemporaneus
 Imports DISMTools.Elements.IniParserConfigurators
@@ -111,7 +112,7 @@ Public Class MainForm
     ' Set branch name and codenames
     Public Shared dtBranch As String = "dt_pre_discovery"
     Public Shared dt_codeName As String = "Discovery"
-    Public Const SongCode As String = "Superheroes"
+    Public Const SongCode As String = "High Life"
 
     ' Arrays and other variables used on background processes
     Public areBackgroundProcessesDone As Boolean
@@ -257,6 +258,11 @@ Public Class MainForm
     Dim FeedContents As New SyndicationFeed()
     Dim FeedLinks As New List(Of Uri)
     Dim FeedEx As Exception
+    Dim SortedNewsItems As New List(Of SyndicationItem)
+    ' The name of the source each news item was pulled from
+    Dim NewsItemSources As New Dictionary(Of SyndicationItem, String)
+    Dim NewsFeedCurrentPage As Integer = 0
+    Const NewsFeedItemsPerPage As Integer = 25
 
     Dim ImageStatus As ImageWatcher.Status
 
@@ -276,7 +282,7 @@ Public Class MainForm
 
     Public NoNTSamMappings As Boolean = False       ' Whether to map AppX pckgdep SIDs with SIDs from system's SAM file
 
-    Public AppxDisplayNameFormatOnRemoval As Integer = 1        ' The format to use when showing disply names in the appx removal dialog. 0: display name only; 1: disp name + friendly disp name; 2: friendly disp name only
+    Public AppxDisplayNameFormatOnRemoval As Integer = 1        ' The format to use when showing display names in the appx removal dialog. 0: display name only; 1: disp name + friendly disp name; 2: friendly disp name only
 
     Public IsFirstTime As Boolean = False           ' Whether the user has launched this software for the first time
 
@@ -286,6 +292,8 @@ Public Class MainForm
     Public PEHelper_Use2023EFI As Boolean = False       ' Whether to use Windows UEFI CA 2023-signed boot binaries (EFI ONLY)
     Public PEHelper_IncludeSysDrvs As Boolean = True    ' Whether to include SCSI adapters and network controllers in the DTPE
     Public PEHelper_MaxConcurrentISO As Integer = 2     ' Limit for concurrent ISO file creation
+    Public PEHelper_UEFIOnly As Boolean = False         ' Whether to include BIOS bootcode in ISO files
+    Public PEHelper_ISOLabel As String = "DISMTools_PE" ' The label of the ISO file (max length 32 characters)
 
     ' Web Search Settings
     Public SearchEngineName As String = "DuckDuckGo" ' The name of the selected search engine
@@ -323,6 +331,9 @@ Public Class MainForm
     Public HumanizeDates As Boolean = True                  ' Whether to display all date fields in a human-readable format
     Public LockUnlockedVolumes As Boolean = True            ' Whether to lock unlocked bitlocker volumes after ending offline management
     Public WarnOnMetered As Boolean                         ' Whether to warn when performing network transfers on metered connections
+
+    ' DISCOVERY settings
+    Public ShowQuickStart As Boolean = True
 
     Public ReinitializeCurImage As Boolean = True
 
@@ -1043,6 +1054,8 @@ Public Class MainForm
         NewsContentPreviewerPanel.Controls.Add(NewsFeedWebContent)
         NewsFeedWebContent.BringToFront()
         AddHandler NewsFeedWebContent.DocumentCompleted, AddressOf NewsFeedWebContent_DocumentCompleted
+        AddHandler NewsFeedWebContent.Navigating, AddressOf NewsFeedWebContent_Navigating
+        AddHandler NewsFeedWebContent.NewWindow, AddressOf NewsFeedWebContent_NewWindow
 
         ' Load the facts
         Dim FactsFile As String = Path.Combine(Application.StartupPath, "bin", "facts.xml")
@@ -1399,10 +1412,13 @@ Public Class MainForm
                 PEHelper_Use2023EFI = (CInt(ImgOpKey.GetValue("PEHelper.Use2023EFI")) = 1)
                 PEHelper_IncludeSysDrvs = (CInt(ImgOpKey.GetValue("PEHelper.IncludeSysDrvs")) = 1)
                 PEHelper_MaxConcurrentISO = CInt(ImgOpKey.GetValue("PEHelper.MaxConcurrentISO"))
+                PEHelper_UEFIOnly = (CInt(ImgOpKey.GetValue("PEHelper.UEFIOnly")) = 1)
+                PEHelper_ISOLabel = ImgOpKey.GetValue("PEHelper.ISOLabel").ToString().Replace(Quote, "").Trim()
                 AppxDisplayNameFormatOnRemoval = CInt(ImgOpKey.GetValue("AppxRemovalDisplayNameFormat"))
                 PreventSystemFromSleeping = CInt(ImgOpKey.GetValue("PreventSystemFromSleeping", 1)) = 1
                 HumanizeDates = CInt(ImgOpKey.GetValue("HumanizeDates", 1)) = 1
                 LockUnlockedVolumes = CInt(ImgOpKey.GetValue("LockUnlockedVolumes", 1)) = 1
+                ShowQuickStart = CInt(ImgOpKey.GetValue("ShowQuickStart", 1)) = 1
                 ImgOpKey.Close()
                 Dim ScrDirKey As RegistryKey = Key.OpenSubKey("ScratchDir")
                 UseScratch = (CInt(ScrDirKey.GetValue("UseScratch")) = 1)
@@ -1536,11 +1552,14 @@ Public Class MainForm
                     PEHelper_CopyToVentoy = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.CopyToVentoy", "0")) = 1
                     PEHelper_Use2023EFI = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.Use2023EFI", "0")) = 1
                     PEHelper_IncludeSysDrvs = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.IncludeSysDrvs", "1")) = 1
+                    PEHelper_UEFIOnly = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.UEFIOnly", "1")) = 1
+                    PEHelper_ISOLabel = GetIniSettingValue(settingData, "ImgOps", "PEHelper.ISOLabel", Quote & "DISMTools_PE" & Quote).Replace(Quote, "").Trim()
                     PEHelper_MaxConcurrentISO = CInt(GetIniSettingValue(settingData, "ImgOps", "PEHelper.MaxConcurrentISO", "2"))
                     AppxDisplayNameFormatOnRemoval = CInt(GetIniSettingValue(settingData, "ImgOps", "AppxRemovalDisplayNameFormat", "1"))
                     PreventSystemFromSleeping = CInt(GetIniSettingValue(settingData, "ImgOps", "PreventSystemFromSleeping", "1")) = 1
                     HumanizeDates = CInt(GetIniSettingValue(settingData, "ImgOps", "HumanizeDates", "1")) = 1
                     LockUnlockedVolumes = CInt(GetIniSettingValue(settingData, "ImgOps", "LockUnlockedVolumes", "1")) = 1
+                    ShowQuickStart = CInt(GetIniSettingValue(settingData, "ImgOps", "ShowQuickStart", "1")) = 1
                     If AppxDisplayNameFormatOnRemoval < 0 Then AppxDisplayNameFormatOnRemoval = 0
                     If AppxDisplayNameFormatOnRemoval > 2 Then AppxDisplayNameFormatOnRemoval = 2
                     UseScratch = CInt(GetIniSettingValue(settingData, "ScratchDir", "UseScratch", "0")) = 1
@@ -1608,6 +1627,7 @@ Public Class MainForm
             End If
         End If
         StatusStrip.BackColor = CurrentTheme.AccentColors(1)
+        groupQuickStart.Visible = ShowQuickStart
         ShowDTSettings()
         If Not EnableDynaLog Then
             DynaLog.LogMessage("DynaLog Logger will be ultimately disabled")
@@ -1670,6 +1690,7 @@ Public Class MainForm
         End Try
         WriteDefaultPEPolicy()
 
+        If PEHelper_ISOLabel.Length > 32 Then PEHelper_ISOLabel = PEHelper_ISOLabel.Substring(0, 32)
         If PEHelper_MaxConcurrentISO < 1 OrElse PEHelper_MaxConcurrentISO > 10 Then PEHelper_MaxConcurrentISO = 2
     End Sub
 
@@ -1761,11 +1782,14 @@ Public Class MainForm
                            "PEHelper_Use2023EFI                 =    " & PEHelper_Use2023EFI & CrLf &
                            "PEHelper_IncludeSysDrvs             =    " & PEHelper_IncludeSysDrvs & CrLf &
                            "PEHelper_MaxConcurrentISO           =    " & PEHelper_MaxConcurrentISO & CrLf &
+                           "PEHelper_UEFIOnly                   =    " & PEHelper_UEFIOnly & CrLf &
+                           "PEHelper_ISOLabel                   =    " & Quote & PEHelper_ISOLabel & Quote & CrLf &
                            "NoRestart                           =    " & SysNoRestart & CrLf &
                            "AppxRemovalDisplayNameFrmt          =    " & AppxDisplayNameFormatOnRemoval & CrLf &
                            "PreventSystemFromSleeping           =    " & PreventSystemFromSleeping & CrLf &
                            "HumanizeDates                       =    " & HumanizeDates & CrLf &
                            "LockUnlockedVolumes                 =    " & LockUnlockedVolumes & CrLf &
+                           "ShowQuickStart                      =    " & ShowQuickStart & CrLf &
                            "UseScratch                          =    " & UseScratch & CrLf &
                            "AutoScratch                         =    " & AutoScrDir & CrLf &
                            "ScratchDirLocation                  =    " & Quote & ScratchDir & Quote & CrLf &
@@ -1821,6 +1845,15 @@ Public Class MainForm
     ''' <param name="OnlineMode">(Optional) Detects properties of an active Windows installation if this value is True. Otherwise, if it is False or is not set, it won't pass this option</param>
     ''' <remarks>Depending on the parameter of bgProcOptn, and on the power of the system, the background processes may take a longer time to finish</remarks>
     Sub RunBackgroundProcesses(bgProcOptn As Integer, GatherBasicInfo As Boolean, GatherAdvancedInfo As Boolean, Optional OnlineMode As Boolean = False, Optional OfflineMode As Boolean = False)
+        ' The DISM API scope opened in RunBackgroundProcessesCore stays open for every getter, and is closed here whichever way the processes end
+        Try
+            RunBackgroundProcessesCore(bgProcOptn, GatherBasicInfo, GatherAdvancedInfo, OnlineMode, OfflineMode)
+        Finally
+            EndBgDismScope()
+        End Try
+    End Sub
+
+    Private Sub RunBackgroundProcessesCore(bgProcOptn As Integer, GatherBasicInfo As Boolean, GatherAdvancedInfo As Boolean, OnlineMode As Boolean, OfflineMode As Boolean)
         ImgBW.CancellationToken.ThrowIfCancellationRequested()
         IsCompatible = True
         DynaLog.LogMessage("Preparing to run background processes...")
@@ -1875,12 +1908,11 @@ Public Class MainForm
                                  BackgroundProcessesButton.Image = GetGlyphResource("bg_ops")
                                  BackgroundProcessesButton.Visible = True
                              End Sub)
-        DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+        BeginBgDismScope()
         areBackgroundProcessesDone = False
         regJumps = False
         irregVal = 0
         pbOpNums = 0
-        Dim session As DismSession = Nothing
         If Not OnlineMode And Not OfflineMode Then
             ' Fix up paths, which, in some cases, may begin with <letter>:\\. The filters then fail and return nothing
             SourceImg = SourceImg.Replace("\\", "\")
@@ -1931,12 +1963,10 @@ Public Class MainForm
             ImgBW.ReportProgress(progressMin + progressDivs)
             GetBasicImageInfo(OnlineMode, OfflineMode)
             If isOrphaned Then
-                'If session IsNot Nothing Then DismApi.CloseSession(session)
                 DynaLog.LogMessage("The image we tried to get info about is orphaned. Exiting...")
                 Exit Sub
             End If
             If ImgBW.CancellationPending Then
-                'If session IsNot Nothing Then DismApi.CloseSession(session)
                 DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
                 Throw New OperationCanceledException(ImgBW.CancellationToken)
             End If
@@ -2018,7 +2048,6 @@ Public Class MainForm
                 GetImagePackages(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
                 progressLabel = LocalizationService.ForSection("Main.Run.BgProcesses")("Getting.Image.Features.Label")
@@ -2026,7 +2055,6 @@ Public Class MainForm
                 GetImageFeatures(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
                 If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
@@ -2038,7 +2066,6 @@ Public Class MainForm
                         GetImageAppxPackages(OnlineMode)
                         If ImgBW.CancellationPending Then
                             DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                            If session IsNot Nothing Then DismApi.CloseSession(session)
                             Throw New OperationCanceledException(ImgBW.CancellationToken)
                         End If
                     Else
@@ -2056,7 +2083,6 @@ Public Class MainForm
                         GetImageCapabilities(OnlineMode)
                         If ImgBW.CancellationPending Then
                             DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                            If session IsNot Nothing Then DismApi.CloseSession(session)
                             Throw New OperationCanceledException(ImgBW.CancellationToken)
                         End If
                     Else
@@ -2070,7 +2096,6 @@ Public Class MainForm
                 GetImageDrivers(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
             Case 1
@@ -2147,10 +2172,6 @@ Public Class MainForm
             ImgBW.CancellationToken.ThrowIfCancellationRequested()
             DynaLog.LogMessage("Deleting temporary files...")
             DeleteTempFiles()
-            If session IsNot Nothing Then
-                DynaLog.LogMessage("Closing sessions...")
-                DismApi.CloseSession(session)
-            End If
         End If
     End Sub
 
@@ -2253,6 +2274,7 @@ Public Class MainForm
                         CurrentImage.ImageVersion = ImageInformation.ProductVersion
                         CurrentImage.ImageName = ImageInformation.ImageName
                         CurrentImage.ImageDescription = ImageInformation.ImageDescription
+                        UpdateReportedImageDetails()
 
                         UiThread.RunOnUi(Me, Sub()
                                                  Label48.Text = ImageInformation.ProductVersion.ToString()
@@ -2485,6 +2507,7 @@ Public Class MainForm
                             CurrentImage.ImageModificationDate = Date.MinValue
                         End If
                         CurrentImage.ImageSize = ImageInformation.ImageSize
+                        UpdateReportedImageDetails()
                         DynaLog.LogMessage("Getting WIMBoot information")
                         Dim args As String = "/English",
                             out As String = ""
@@ -2618,7 +2641,7 @@ Public Class MainForm
         Try
             ' Restore enabled properties of each menu item and group in the new design
             DynaLog.LogMessage("Restoring state of items...")
-            For Each Item As ToolStripDropDownItem In CommandsToolStripMenuItem.DropDownItems
+            For Each Item As ToolStripDropDownItem In CommandsToolStripMenuItem.DropDownItems.OfType(Of ToolStripDropDownItem)()
                 Item.Enabled = True
                 Try
                     For Each DropDownItem As ToolStripDropDownItem In Item.DropDownItems
@@ -2970,16 +2993,121 @@ Public Class MainForm
         RaiseEvent APIExceptionThrown(errorEx, ProcessTitle)
     End Sub
 
+    ' Background processes share one DISM API initialization and one image session instead of each getter (packages,
+    ' features, AppX packages, capabilities, drivers) initializing the API and opening its own session. Opening a
+    ' session is the slowest part of a query, especially for offline images, so this saves one session per getter
+    Private bgDismScopeActive As Boolean = False
+    Private bgSharedSession As DismSession = Nothing
+    Private bgSharedSessionOnline As Boolean = False
+
+    Private NotInheritable Class BgDismSessionLease
+        Implements IDisposable
+
+        Public ReadOnly Session As DismSession
+        Private ReadOnly OwnsSession As Boolean
+        Private ReadOnly OwnsApi As Boolean
+
+        Public Sub New(session As DismSession, ownsSession As Boolean, ownsApi As Boolean)
+            Me.Session = session
+            Me.OwnsSession = ownsSession
+            Me.OwnsApi = ownsApi
+        End Sub
+
+        Public Sub Dispose() Implements IDisposable.Dispose
+            If OwnsSession AndAlso Session IsNot Nothing Then Session.Dispose()
+            If OwnsApi Then
+                Try
+                    DismApi.Shutdown()
+                Catch ex As Exception
+                    DynaLog.LogMessage("Could not shut down the DISM API: " & ex.Message)
+                End Try
+            End If
+        End Sub
+    End Class
+
+    Private Function OpenBgImageSession(OnlineMode As Boolean) As DismSession
+        Return If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+    End Function
+
+    ''' <summary>
+    ''' Gets an image session for a background process. Inside the shared DISM scope of RunBackgroundProcesses, this is the
+    ''' shared session (opened on first use), and disposing the lease leaves it open. Otherwise, the API is initialized and a
+    ''' new session is opened, and disposing the lease closes both
+    ''' </summary>
+    Private Function AcquireBgDismSession(OnlineMode As Boolean) As BgDismSessionLease
+        If Not bgDismScopeActive Then
+            DynaLog.LogMessage("Initializing API...")
+            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+            Try
+                DynaLog.LogMessage("Creating session...")
+                Return New BgDismSessionLease(OpenBgImageSession(OnlineMode), True, True)
+            Catch
+                Try
+                    DismApi.Shutdown()
+                Catch
+                End Try
+                Throw
+            End Try
+        End If
+        If bgSharedSession IsNot Nothing AndAlso bgSharedSessionOnline <> OnlineMode Then DiscardBgSharedSession()
+        If bgSharedSession Is Nothing Then
+            DynaLog.LogMessage("Creating shared session for background processes...")
+            bgSharedSession = OpenBgImageSession(OnlineMode)
+            bgSharedSessionOnline = OnlineMode
+        Else
+            DynaLog.LogMessage("Reusing shared session for background processes...")
+        End If
+        Return New BgDismSessionLease(bgSharedSession, False, False)
+    End Function
+
+    Private Sub BeginBgDismScope()
+        If bgDismScopeActive Then Exit Sub
+        Try
+            DynaLog.LogMessage("Initializing API for background processes...")
+            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+            bgDismScopeActive = True
+        Catch ex As Exception
+            ' Let every getter initialize the API on its own, as it did before, so each one reports its own error
+            DynaLog.LogMessage("Could not initialize the DISM API for background processes: " & ex.Message)
+            bgDismScopeActive = False
+        End Try
+    End Sub
+
+    Private Sub EndBgDismScope()
+        If Not bgDismScopeActive Then Exit Sub
+        DiscardBgSharedSession()
+        bgDismScopeActive = False
+        Try
+            DynaLog.LogMessage("Shutting down API for background processes...")
+            DismApi.Shutdown()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not shut down the DISM API: " & ex.Message)
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' Closes the shared session. The next getter opens a new one. Call this after a getter fails, so a session that may be in
+    ''' a bad state is not handed to the next getter
+    ''' </summary>
+    Private Sub DiscardBgSharedSession()
+        If bgSharedSession Is Nothing Then Exit Sub
+        Try
+            DynaLog.LogMessage("Closing shared session for background processes...")
+            bgSharedSession.Dispose()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not close the shared session: " & ex.Message)
+        End Try
+        bgSharedSession = Nothing
+    End Sub
+
     ''' <summary>
     ''' Gets installed packages in an image and puts them in separate arrays
     ''' </summary>
     Sub GetImagePackages(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting OS package information...")
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgPackageNameList As New List(Of String)
                 Dim imgPackageStateList As New List(Of String)
                 Dim imgPackageRelTypeList As New List(Of String)
@@ -2990,7 +3118,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImagePackages = PackageCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(0) = False
                     PendingTasks(0) = True
                     Exit Sub
@@ -2998,14 +3125,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get package information with DISM API. Error: " & ex.Message)
+            DiscardBgSharedSession()
             ThrowAPIException("Package Information", ex)
             DynaLog.LogMessage("Getting package information with DISM executable...")
             If Not GetImagePackagesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Package information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(0) = True
@@ -3083,10 +3208,8 @@ Public Class MainForm
     Sub GetImageFeatures(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting feature information...")
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgFeatureNameList As New List(Of String)
                 Dim imgFeatureStateList As New List(Of String)
                 Dim FeatureCollection As DismFeatureCollection = DismApi.GetFeatures(session)
@@ -3094,7 +3217,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImageFeatures = FeatureCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(1) = False
                     PendingTasks(1) = True
                     Exit Sub
@@ -3102,14 +3224,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get feature information. Error: " & ex.Message)
+            DiscardBgSharedSession()
             DynaLog.LogMessage("Getting feature information with DISM executable...")
             ThrowAPIException("Feature Information", ex)
             If Not GetImageFeaturesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Feature information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(1) = True
@@ -3179,17 +3299,14 @@ Public Class MainForm
         If Environment.OSVersion.Version.Major > 6 Then
             DynaLog.LogMessage("Host system is running Windows 10 or newer. We have the benefit of using the API")
             Try
-                DynaLog.LogMessage("Initializing API...")
-                DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-                DynaLog.LogMessage("Creating session...")
-                Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+                Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                    Dim session As DismSession = lease.Session
                     Dim imgAppxRegionList As New List(Of String)
                     Dim AppxPackageCollection As DismAppxPackageCollection = DismApi.GetProvisionedAppxPackages(session)
                     DynaLog.LogMessage("Total amount of AppX packages obtained: " & AppxPackageCollection.Count & ". Architectures will be parsed without logging.")
                     If CurrentImage IsNot Nothing Then CurrentImage.ImageAppxPackages = AppxPackageCollection
                     If ImgBW.CancellationPending Then
                         DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                        If session IsNot Nothing Then DismApi.CloseSession(session)
                         CompletedTasks(2) = False
                         PendingTasks(2) = True
                         Exit Sub
@@ -3220,10 +3337,8 @@ Public Class MainForm
                 End Using
             Catch ex As DismException
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
+                DiscardBgSharedSession()
                 ThrowAPIException("AppX Package Information", ex)
-            Finally
-                DynaLog.LogMessage("Shutting down API...")
-                DismApi.Shutdown()
             End Try
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(2) = True
@@ -3362,10 +3477,8 @@ Public Class MainForm
     Sub GetImageCapabilities(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting capability information...")
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgCapabilityNameList As New List(Of String)
                 Dim imgCapabilityStateList As New List(Of String)
                 Dim CapabilityCollection As DismCapabilityCollection = DismApi.GetCapabilities(session)
@@ -3373,7 +3486,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImageCapabilities = CapabilityCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(3) = False
                     PendingTasks(3) = True
                     Exit Sub
@@ -3381,14 +3493,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get capability information. Error: " & ex.Message)
+            DiscardBgSharedSession()
             DynaLog.LogMessage("Getting capability information with DISM executable...")
             ThrowAPIException("Capability Information", ex)
             If Not GetImageCapabilitiesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Capability information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(3) = True
@@ -3442,17 +3552,14 @@ Public Class MainForm
         If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("Image contains Windows 8 or later. Driver information can be obtained with the DISM API")
             Try
-                DynaLog.LogMessage("Initializing API...")
-                DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-                DynaLog.LogMessage("Creating session...")
-                Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+                Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                    Dim session As DismSession = lease.Session
                     If Not AllDrivers Then DynaLog.LogMessage("Not all drivers will be obtained because of a setting in background processes")
                     Dim DriverCollection As DismDriverPackageCollection = DismApi.GetDrivers(session, AllDrivers)
                     DynaLog.LogMessage("Total amount of drivers obtained: " & DriverCollection.Count)
                     If CurrentImage IsNot Nothing Then CurrentImage.ImageDrivers = DriverCollection
                     If ImgBW.CancellationPending Then
                         DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                        If session IsNot Nothing Then DismApi.CloseSession(session)
                         CompletedTasks(4) = False
                         PendingTasks(4) = True
                         Exit Sub
@@ -3460,10 +3567,8 @@ Public Class MainForm
                 End Using
             Catch ex As DismException
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
+                DiscardBgSharedSession()
                 ThrowAPIException("Driver Information", ex)
-            Finally
-                DynaLog.LogMessage("Shutting down API...")
-                DismApi.Shutdown()
             End Try
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(4) = True
@@ -3617,10 +3722,13 @@ Public Class MainForm
         settingsData("ImgOps").AddKey("PEHelper.Use2023EFI", 0)
         settingsData("ImgOps").AddKey("PEHelper.IncludeSysDrvs", 1)
         settingsData("ImgOps").AddKey("PEHelper.MaxConcurrentISO", 2)
+        settingsData("ImgOps").AddKey("PEHelper.UEFIOnly", 0)
+        settingsData("ImgOps").AddKey("PEHelper.ISOLabel", Quote & "DISMTools_PE" & Quote)
         settingsData("ImgOps").AddKey("AppxRemovalDisplayNameFormat", 1)
         settingsData("ImgOps").AddKey("PreventSystemFromSleeping", 1)
         settingsData("ImgOps").AddKey("HumanizeDates", 1)
         settingsData("ImgOps").AddKey("LockUnlockedVolumes", 1)
+        settingsData("ImgOps").AddKey("ShowQuickStart", 1)
         settingsData.Sections.AddSection("ScratchDir")
         settingsData("ScratchDir").AddKey("UseScratch", 0)
         settingsData("ScratchDir").AddKey("AutoScratch", 1)
@@ -3722,10 +3830,13 @@ Public Class MainForm
         ImgOpKey.SetValue("PEHelper.Use2023EFI", 0, RegistryValueKind.DWord)
         ImgOpKey.SetValue("PEHelper.IncludeSysDrvs", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("PEHelper.MaxConcurrentISO", 2, RegistryValueKind.DWord)
+        ImgOpKey.SetValue("PEHelper.UEFIOnly", 0, RegistryValueKind.DWord)
+        ImgOpKey.SetValue("PEHelper.ISOLabel", "DISMTools_PE", RegistryValueKind.String)
         ImgOpKey.SetValue("AppxRemovalDisplayNameFormat", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("PreventSystemFromSleeping", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("HumanizeDates", 1, RegistryValueKind.DWord)
         ImgOpKey.SetValue("LockUnlockedVolumes", 1, RegistryValueKind.DWord)
+        ImgOpKey.SetValue("ShowQuickStart", 1, RegistryValueKind.DWord)
         ImgOpKey.Close()
         Dim ScrDirKey As RegistryKey = Key.CreateSubKey("ScratchDir")
         ScrDirKey.SetValue("UseScratch", 0, RegistryValueKind.DWord)
@@ -3835,10 +3946,13 @@ Public Class MainForm
             settingsData("ImgOps").AddKey("PEHelper.Use2023EFI", If(PEHelper_Use2023EFI, 1, 0))
             settingsData("ImgOps").AddKey("PEHelper.IncludeSysDrvs", If(PEHelper_IncludeSysDrvs, 1, 0))
             settingsData("ImgOps").AddKey("PEHelper.MaxConcurrentISO", PEHelper_MaxConcurrentISO)
+            settingsData("ImgOps").AddKey("PEHelper.UEFIOnly", If(PEHelper_UEFIOnly, 1, 0))
+            settingsData("ImgOps").AddKey("PEHelper.ISOLabel", Quote & If(String.IsNullOrWhiteSpace(PEHelper_ISOLabel), "DISMTools_PE", PEHelper_ISOLabel) & Quote)
             settingsData("ImgOps").AddKey("AppxRemovalDisplayNameFormat", AppxDisplayNameFormatOnRemoval)
             settingsData("ImgOps").AddKey("PreventSystemFromSleeping", If(PreventSystemFromSleeping, 1, 0))
             settingsData("ImgOps").AddKey("HumanizeDates", If(HumanizeDates, 1, 0))
             settingsData("ImgOps").AddKey("LockUnlockedVolumes", If(LockUnlockedVolumes, 1, 0))
+            settingsData("ImgOps").AddKey("ShowQuickStart", If(ShowQuickStart, 1, 0))
             settingsData.Sections.AddSection("ScratchDir")
             settingsData("ScratchDir").AddKey("UseScratch", If(UseScratch, 1, 0))
             settingsData("ScratchDir").AddKey("AutoScratch", If(AutoScrDir, 1, 0))
@@ -3945,10 +4059,13 @@ Public Class MainForm
                 ImgOpKey.SetValue("PEHelper.Use2023EFI", PEHelper_Use2023EFI, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("PEHelper.IncludeSysDrvs", PEHelper_IncludeSysDrvs, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("PEHelper.MaxConcurrentISO", PEHelper_MaxConcurrentISO, RegistryValueKind.DWord)
+                ImgOpKey.SetValue("PEHelper.UEFIOnly", PEHelper_UEFIOnly, RegistryValueKind.DWord)
+                ImgOpKey.SetValue("PEHelper.ISOLabel", If(String.IsNullOrWhiteSpace(PEHelper_ISOLabel), "DISMTools_PE", PEHelper_ISOLabel), RegistryValueKind.String)
                 ImgOpKey.SetValue("AppxRemovalDisplayNameFormat", AppxDisplayNameFormatOnRemoval, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("PreventSystemFromSleeping", PreventSystemFromSleeping, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("HumanizeDates", HumanizeDates, RegistryValueKind.DWord)
                 ImgOpKey.SetValue("LockUnlockedVolumes", LockUnlockedVolumes, RegistryValueKind.DWord)
+                ImgOpKey.SetValue("ShowQuickStart", ShowQuickStart, RegistryValueKind.DWord)
                 ImgOpKey.Close()
                 DynaLog.LogMessage("Configuring scratch directory settings...")
                 Dim ScrDirKey As RegistryKey = Key.CreateSubKey("ScratchDir")
@@ -4399,7 +4516,7 @@ Public Class MainForm
         WebResourcesToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("WebResources.Label")
         LanguagesAndOptionalFeaturesISOToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Download.Languages.Button")
         LanguagesAndFODWin10ToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Download.FOD.Button")
-        ReportManagerToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ReportManager.Label")
+        ImageChangeViewerToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ImageChangeViewer.Label")
         MountedImageManagerTSMI.Text = LocalizationService.ForSection("Main.Interface")("Mounted.Image.Manager.Label")
         CreateDiscImageToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Disc.Image.Button")
         CreateTestingEnvironmentToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Testing.Button")
@@ -4461,7 +4578,7 @@ Public Class MainForm
         ManageToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Manage.Label")
         CreationWizardToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Label")
         ScratchDirectorySettingsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Configure.Scratch.Dir.Label")
-        ManageReportsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ManageReports.Label")
+        ViewImageChangesToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ViewImageChanges.Label")
         AddToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Add.Button")
         NewFileToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("NewFile.Button")
         ExistingFileToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("ExistingFile.Button")
@@ -4495,6 +4612,14 @@ Public Class MainForm
         LinkLabel20.Text = LocalizationService.ForSection("Main.Interface")("View.Image.Props.Link")
         LinkLabel19.Text = LocalizationService.ForSection("Main.Interface")("UnmountImage.Link")
         GroupBox4.Text = LocalizationService.ForSection("Main.Interface")("ImageOperations.Group")
+        Dim quickStartSection As SectionLocalizer = LocalizationService.ForSection("QuickStart")
+        groupQuickStart.Text = quickStartSection("Group.Label")
+        btnImportDTPreset.Text = quickStartSection("ImportDTPreset.Button")
+        btnImportNTLitePreset.Text = quickStartSection("ImportNTLitePreset.Button")
+        btnHideQuickStart.Text = quickStartSection("Hide.Button")
+        QuickStartToolStripMenuItem.Text = quickStartSection("Menu.Label")
+        ImportDTPresetTSMI.Text = quickStartSection("ImportDTPreset.Button")
+        ImportNTLitePresetTSMI.Text = quickStartSection("ImportNTLitePreset.Button")
         Button26.Text = LocalizationService.ForSection("Main.Interface")("MountImage.Button")
         Button27.Text = LocalizationService.ForSection("Main.Interface")("Commit.Changes.Button")
         Button28.Text = LocalizationService.ForSection("Main.Interface")("CommitImage.Button")
@@ -4575,6 +4700,8 @@ Public Class MainForm
         LinkLabel32.Text = LocalizationService.ForSection("Main.Interface")("Retry.Button")
         LinkLabel33.Text = LocalizationService.ForSection("Main.News.Load")("Retry.Button")
         LinkLabel34.Text = LocalizationService.ForSection("Main.News")("LearnMore.Link")
+        NewsPreviousPageLink.Text = LocalizationService.ForSection("Main.Interface")("News.Previous.Page.Link")
+        NewsNextPageLink.Text = LocalizationService.ForSection("Main.Interface")("News.Next.Page.Link")
 
         RefreshInfinityHomeLocalizedInformation()
         RefreshNewsFeedLocalizedInformation()
@@ -4589,6 +4716,7 @@ Public Class MainForm
             If FeedContents IsNot Nothing AndAlso FeedContents.Items IsNot Nothing AndAlso FeedContents.Items.Any() Then
                 Label8.Text = GetNewsLastUpdatedText()
             End If
+            UpdateNewsFeedPager()
         Catch ex As Exception
             DynaLog.LogMessage("Could not refresh localized news feed information: " & ex.Message)
         End Try
@@ -4666,9 +4794,11 @@ Public Class MainForm
                 DynaLog.LogMessage("Populating project tree view with detailed structure...")
                 PopulateProjectTree(prjName)
                 isProjectLoaded = True
+                ViewImageChangesToolStripMenuItem.Enabled = True
                 IsImageMounted = False
                 DynaLog.LogMessage("Updating project properties...")
                 UpdateProjProperties(False, False, SkipBGProcs)
+                StartReportingServices()
                 ' Update the buttons in the new design accordingly
                 Button26.Enabled = True
                 Button27.Enabled = False
@@ -4750,6 +4880,7 @@ Public Class MainForm
                         DynaLog.LogMessage("Populating project tree view with detailed structure...")
                         PopulateProjectTree(prjName)
                         isProjectLoaded = True
+                        ViewImageChangesToolStripMenuItem.Enabled = True
 
                         DynaLog.LogMessage("Loading project information...")
                         ' Load values (use same code as saving, but reversed)
@@ -4794,6 +4925,7 @@ Public Class MainForm
                             IsImageMounted = False
                             UpdateProjProperties(False, False, SkipBGProcs)
                         End If
+                        StartReportingServices()
                         If IsImageMounted Then
                             ' Update the buttons in the new design accordingly
                             Button26.Enabled = False
@@ -4896,6 +5028,7 @@ Public Class MainForm
                     DynaLog.LogMessage("Populating project tree view with detailed structure...")
                     PopulateProjectTree(prjName)
                     isProjectLoaded = True
+                    ViewImageChangesToolStripMenuItem.Enabled = True
 
                     ' Load values (use same code as saving, but reversed)
                     SourceImg = ProjectValueLoadForm.RichTextBox5.Text
@@ -4939,6 +5072,7 @@ Public Class MainForm
                         IsImageMounted = False
                         UpdateProjProperties(False, False)
                     End If
+                    StartReportingServices()
                     If IsImageMounted Then
                         ' Update the buttons in the new design accordingly
                         Button26.Enabled = False
@@ -5136,6 +5270,28 @@ Public Class MainForm
     End Sub
 
     ''' <summary>
+    ''' Copies the details of the mounted image of the project (name, version, edition...) to the image map of the reporting services. Called by the background processes
+    ''' </summary>
+    Private Sub UpdateReportedImageDetails()
+        If OnlineManagement Or OfflineManagement Then Exit Sub
+        If Not ReportingServices.IsRunning Then Exit Sub
+        ReportingServices.UpdateImageDetails(CurrentImage)
+    End Sub
+
+    ''' <summary>
+    ''' Starts the reporting services (the change history of the images) for the loaded project. When an image is already mounted, it is added to the image map
+    ''' </summary>
+    ''' <remarks>Called by LoadDTProj, after the project has been loaded and its mounted image detected. The services stop when the project is unloaded</remarks>
+    Private Sub StartReportingServices()
+        If OnlineManagement Or OfflineManagement Then Exit Sub
+        ReportingServices.Start(projPath)
+        If IsImageMounted AndAlso ReportingServices.IsValidImageFile(SourceImg) Then
+            DynaLog.LogMessage("An image is mounted in the project. Adding it to the image map...")
+            ReportingServices.RegisterImage(SourceImg, ImgIndex, MountDir)
+        End If
+    End Sub
+
+    ''' <summary>
     ''' Unloads the DISMTools project
     ''' </summary>
     ''' <param name="IsBeingClosed">Determines whether the program is being closed</param>
@@ -5245,6 +5401,8 @@ Public Class MainForm
         HomePanel.Visible = True
         PrjPanel.Visible = False
         isProjectLoaded = False
+        ViewImageChangesToolStripMenuItem.Enabled = False
+        ReportingServices.Stop()
         SaveProjectToolStripMenuItem.Enabled = False
         SaveProjectasToolStripMenuItem.Enabled = False
         DynaLog.LogMessage("Clearing completion state of background processes...")
@@ -5268,6 +5426,7 @@ Public Class MainForm
         End If
         IsImageMounted = True
         isProjectLoaded = True
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = LocalizationService.ForSection("Main.OnlineManagement.Start")("Install.DISM.Tools.Label")
         OnlineManagement = True
         ' Initialize background processes
@@ -5316,6 +5475,7 @@ Public Class MainForm
         DynaLog.LogMessage("Either the control panel was closed successfully or wasn't opened in the first place. Continuing project load...")
         IsImageMounted = True
         isProjectLoaded = True
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = LocalizationService.ForSection("Main.OfflineManagement")("OfflineInstall.Label")
         OfflineManagement = True
         ' Initialize background processes
@@ -5372,6 +5532,7 @@ Public Class MainForm
         bwGetAdvImgInfo = True
         IsImageMounted = False
         isProjectLoaded = False
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = "DISMTools"
         OfflineManagement = False
         Label50.Text = LocalizationService.ForSection("Main.EndOffline")("Yes.Button")
@@ -5428,6 +5589,7 @@ Public Class MainForm
         bwGetAdvImgInfo = True
         IsImageMounted = False
         isProjectLoaded = False
+        ViewImageChangesToolStripMenuItem.Enabled = False
         Text = "DISMTools"
         OnlineManagement = False
         Label50.Text = LocalizationService.ForSection("Main.EndOnline")("Yes.Button")
@@ -5811,7 +5973,7 @@ Public Class MainForm
         ShowChildDescs(True, 1)
     End Sub
 
-    Private Sub HideChildDescsTrigger(sender As Object, e As EventArgs) Handles AppendImage.MouseLeave, ApplyFFU.MouseLeave, ApplyImage.MouseLeave, CaptureCustomImage.MouseLeave, CaptureFFU.MouseLeave, CaptureImage.MouseLeave, CleanupMountpoints.MouseLeave, CommitImage.MouseLeave, DeleteImage.MouseLeave, ExportImage.MouseLeave, GetImageInfo.MouseLeave, GetWIMBootEntry.MouseLeave, ListImage.MouseLeave, MountImage.MouseLeave, OptimizeFFU.MouseLeave, OptimizeImage.MouseLeave, RemountImage.MouseLeave, SplitFFU.MouseLeave, SplitImage.MouseLeave, UnmountImage.MouseLeave, UpdateWIMBootEntry.MouseLeave, ApplySiloedPackage.MouseLeave, GetPackages.MouseLeave, AddPackage.MouseLeave, RemovePackage.MouseLeave, GetFeatures.MouseLeave, EnableFeature.MouseLeave, DisableFeature.MouseLeave, CleanupImage.MouseLeave, AddProvisionedAppxPackage.MouseLeave, GetProvisioningPackageInfo.MouseLeave, ApplyCustomDataImage.MouseLeave, GetProvisionedAppxPackages.MouseLeave, AddProvisionedAppxPackage.MouseLeave, RemoveProvisionedAppxPackage.MouseLeave, OptimizeProvisionedAppxPackages.MouseLeave, SetProvisionedAppxDataFile.MouseLeave, CheckAppPatch.MouseLeave, GetAppPatchInfo.MouseLeave, GetAppPatches.MouseLeave, GetAppInfo.MouseLeave, GetApps.MouseLeave, ExportDefaultAppAssociations.MouseLeave, GetDefaultAppAssociations.MouseLeave, ImportDefaultAppAssociations.MouseLeave, RemoveDefaultAppAssociations.MouseLeave, GetIntl.MouseLeave, SetUILangFallback.MouseLeave, SetSysUILang.MouseLeave, SetSysLocale.MouseLeave, SetUserLocale.MouseLeave, SetInputLocale.MouseLeave, SetAllIntl.MouseLeave, SetTimeZone.MouseLeave, SetSKUIntlDefaults.MouseLeave, SetLayeredDriver.MouseLeave, GenLangINI.MouseLeave, SetSetupUILang.MouseLeave, AddCapability.MouseLeave, ExportSource.MouseLeave, GetCapabilities.MouseLeave, RemoveCapability.MouseLeave, GetCurrentEdition.MouseLeave, GetTargetEditions.MouseLeave, SetEdition.MouseLeave, SetProductKey.MouseLeave, GetDrivers.MouseLeave, AddDriver.MouseLeave, RemoveDriver.MouseLeave, ExportDriver.MouseLeave, ApplyUnattend.MouseLeave, GetPESettings.MouseLeave, SetScratchSpace.MouseLeave, SetTargetPath.MouseLeave, GetOSUninstallWindow.MouseLeave, InitiateOSUninstall.MouseLeave, RemoveOSUninstall.MouseLeave, SetOSUninstallWindow.MouseLeave, SetReservedStorageState.MouseLeave, GetReservedStorageState.MouseLeave, NewProjectToolStripMenuItem.MouseLeave, OpenExistingProjectToolStripMenuItem.MouseLeave, SaveProjectToolStripMenuItem.MouseLeave, SaveProjectasToolStripMenuItem.MouseLeave, ExitToolStripMenuItem.MouseLeave, ViewProjectFilesInFileExplorerToolStripMenuItem.MouseLeave, UnloadProjectToolStripMenuItem.MouseLeave, SwitchImageIndexesToolStripMenuItem.MouseLeave, ProjectPropertiesToolStripMenuItem.MouseLeave, ImagePropertiesToolStripMenuItem.MouseLeave, ImageManagementToolStripMenuItem.MouseLeave, OSPackagesToolStripMenuItem.MouseLeave, ProvisioningPackagesToolStripMenuItem.MouseLeave, AppPackagesToolStripMenuItem.MouseLeave, AppPatchesToolStripMenuItem.MouseLeave, DefaultAppAssociationsToolStripMenuItem.MouseLeave, LanguagesAndRegionSettingsToolStripMenuItem.MouseLeave, CapabilitiesToolStripMenuItem.MouseLeave, WindowsEditionsToolStripMenuItem.MouseLeave, DriversToolStripMenuItem.MouseLeave, UnattendedAnswerFilesToolStripMenuItem.MouseLeave, WindowsPEServicingToolStripMenuItem.MouseLeave, OSUninstallToolStripMenuItem.MouseLeave, ReservedStorageToolStripMenuItem.MouseLeave, ImageConversionToolStripMenuItem.MouseLeave, WIMESDToolStripMenuItem.MouseLeave, RemountImageWithWritePermissionsToolStripMenuItem.MouseLeave, CommandShellToolStripMenuItem.MouseLeave, OptionsToolStripMenuItem.MouseLeave, HelpTopicsToolStripMenuItem.MouseLeave, AboutDISMToolsToolStripMenuItem.MouseLeave, UnattendedAnswerFileManagerToolStripMenuItem.MouseLeave, AddEdge.MouseLeave, AddEdgeBrowser.MouseLeave, AddEdgeWebView.MouseLeave, ReportManagerToolStripMenuItem.MouseLeave, MergeSWM.MouseLeave, MountedImageManagerTSMI.MouseLeave, ReportFeedbackToolStripMenuItem.MouseLeave, ManageOnlineInstallationToolStripMenuItem.MouseLeave, AddProvisioningPackage.MouseLeave, SaveImageInformationToolStripMenuItem.MouseLeave, ContributeToTheHelpSystemToolStripMenuItem.MouseLeave, ImportDriver.MouseLeave
+    Private Sub HideChildDescsTrigger(sender As Object, e As EventArgs) Handles AppendImage.MouseLeave, ApplyFFU.MouseLeave, ApplyImage.MouseLeave, CaptureCustomImage.MouseLeave, CaptureFFU.MouseLeave, CaptureImage.MouseLeave, CleanupMountpoints.MouseLeave, CommitImage.MouseLeave, DeleteImage.MouseLeave, ExportImage.MouseLeave, GetImageInfo.MouseLeave, GetWIMBootEntry.MouseLeave, ListImage.MouseLeave, MountImage.MouseLeave, OptimizeFFU.MouseLeave, OptimizeImage.MouseLeave, RemountImage.MouseLeave, SplitFFU.MouseLeave, SplitImage.MouseLeave, UnmountImage.MouseLeave, UpdateWIMBootEntry.MouseLeave, ApplySiloedPackage.MouseLeave, GetPackages.MouseLeave, AddPackage.MouseLeave, RemovePackage.MouseLeave, GetFeatures.MouseLeave, EnableFeature.MouseLeave, DisableFeature.MouseLeave, CleanupImage.MouseLeave, AddProvisionedAppxPackage.MouseLeave, GetProvisioningPackageInfo.MouseLeave, ApplyCustomDataImage.MouseLeave, GetProvisionedAppxPackages.MouseLeave, AddProvisionedAppxPackage.MouseLeave, RemoveProvisionedAppxPackage.MouseLeave, OptimizeProvisionedAppxPackages.MouseLeave, SetProvisionedAppxDataFile.MouseLeave, CheckAppPatch.MouseLeave, GetAppPatchInfo.MouseLeave, GetAppPatches.MouseLeave, GetAppInfo.MouseLeave, GetApps.MouseLeave, ExportDefaultAppAssociations.MouseLeave, GetDefaultAppAssociations.MouseLeave, ImportDefaultAppAssociations.MouseLeave, RemoveDefaultAppAssociations.MouseLeave, GetIntl.MouseLeave, SetUILangFallback.MouseLeave, SetSysUILang.MouseLeave, SetSysLocale.MouseLeave, SetUserLocale.MouseLeave, SetInputLocale.MouseLeave, SetAllIntl.MouseLeave, SetTimeZone.MouseLeave, SetSKUIntlDefaults.MouseLeave, SetLayeredDriver.MouseLeave, GenLangINI.MouseLeave, SetSetupUILang.MouseLeave, AddCapability.MouseLeave, ExportSource.MouseLeave, GetCapabilities.MouseLeave, RemoveCapability.MouseLeave, GetCurrentEdition.MouseLeave, GetTargetEditions.MouseLeave, SetEdition.MouseLeave, SetProductKey.MouseLeave, GetDrivers.MouseLeave, AddDriver.MouseLeave, RemoveDriver.MouseLeave, ExportDriver.MouseLeave, ApplyUnattend.MouseLeave, GetPESettings.MouseLeave, SetScratchSpace.MouseLeave, SetTargetPath.MouseLeave, GetOSUninstallWindow.MouseLeave, InitiateOSUninstall.MouseLeave, RemoveOSUninstall.MouseLeave, SetOSUninstallWindow.MouseLeave, SetReservedStorageState.MouseLeave, GetReservedStorageState.MouseLeave, NewProjectToolStripMenuItem.MouseLeave, OpenExistingProjectToolStripMenuItem.MouseLeave, SaveProjectToolStripMenuItem.MouseLeave, SaveProjectasToolStripMenuItem.MouseLeave, ExitToolStripMenuItem.MouseLeave, ViewProjectFilesInFileExplorerToolStripMenuItem.MouseLeave, UnloadProjectToolStripMenuItem.MouseLeave, SwitchImageIndexesToolStripMenuItem.MouseLeave, ProjectPropertiesToolStripMenuItem.MouseLeave, ImagePropertiesToolStripMenuItem.MouseLeave, ImageManagementToolStripMenuItem.MouseLeave, OSPackagesToolStripMenuItem.MouseLeave, ProvisioningPackagesToolStripMenuItem.MouseLeave, AppPackagesToolStripMenuItem.MouseLeave, AppPatchesToolStripMenuItem.MouseLeave, DefaultAppAssociationsToolStripMenuItem.MouseLeave, LanguagesAndRegionSettingsToolStripMenuItem.MouseLeave, CapabilitiesToolStripMenuItem.MouseLeave, WindowsEditionsToolStripMenuItem.MouseLeave, DriversToolStripMenuItem.MouseLeave, UnattendedAnswerFilesToolStripMenuItem.MouseLeave, WindowsPEServicingToolStripMenuItem.MouseLeave, OSUninstallToolStripMenuItem.MouseLeave, ReservedStorageToolStripMenuItem.MouseLeave, ImageConversionToolStripMenuItem.MouseLeave, WIMESDToolStripMenuItem.MouseLeave, RemountImageWithWritePermissionsToolStripMenuItem.MouseLeave, CommandShellToolStripMenuItem.MouseLeave, OptionsToolStripMenuItem.MouseLeave, HelpTopicsToolStripMenuItem.MouseLeave, AboutDISMToolsToolStripMenuItem.MouseLeave, UnattendedAnswerFileManagerToolStripMenuItem.MouseLeave, AddEdge.MouseLeave, AddEdgeBrowser.MouseLeave, AddEdgeWebView.MouseLeave, ImageChangeViewerToolStripMenuItem.MouseLeave, MergeSWM.MouseLeave, MountedImageManagerTSMI.MouseLeave, ReportFeedbackToolStripMenuItem.MouseLeave, ManageOnlineInstallationToolStripMenuItem.MouseLeave, AddProvisioningPackage.MouseLeave, SaveImageInformationToolStripMenuItem.MouseLeave, ContributeToTheHelpSystemToolStripMenuItem.MouseLeave, ImportDriver.MouseLeave
         HideChildDescs()
     End Sub
 
@@ -6219,7 +6381,7 @@ Public Class MainForm
         ShowChildDescs(False, 16)
     End Sub
 
-    Private Sub ReportManagerToolStripMenuItem_MouseEnter(sender As Object, e As EventArgs) Handles ReportManagerToolStripMenuItem.MouseEnter
+    Private Sub ImageChangeViewerToolStripMenuItem_MouseEnter(sender As Object, e As EventArgs) Handles ImageChangeViewerToolStripMenuItem.MouseEnter
         ShowChildDescs(False, 17)
     End Sub
 
@@ -7306,37 +7468,37 @@ Public Class MainForm
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "mount" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = True
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "unattend_xml" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = True
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "scr_temp" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = True
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             ElseIf e.Node.Name = "reports" Then
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = True
+                ViewImageChangesToolStripMenuItem.Enabled = True
             Else
                 CopyDeploymentToolsToolStripMenuItem.Enabled = False
                 ImageOperationsToolStripMenuItem.Enabled = False
                 UnattendedAnswerFilesToolStripMenuItem1.Enabled = False
                 ScratchDirectorySettingsToolStripMenuItem.Enabled = False
-                ManageReportsToolStripMenuItem.Enabled = False
+                ViewImageChangesToolStripMenuItem.Enabled = False
             End If
             Dim pnt As Point = e.Location
             TreeViewCMS.Show(sender, pnt)
@@ -8432,27 +8594,52 @@ Public Class MainForm
 
     Private Sub GetFeedNews()
         NewsLastUpdateDate = Date.Now
-        DynaLog.LogMessage("Pulling news feed from DISMTools subreddit...")
-        FeedContents = New SyndicationFeed()
+        FeedEx = Nothing
+        Dim sources As List(Of NewsFeedSource) = NewsFeedSourcesDocument.GetEnabledSources()
+        DynaLog.LogMessage("Pulling news feed from " & sources.Count & " source(s)...")
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
-        Try
-            Dim rssUrl As String = "https://codingwonders.github.io/feed.xml"
-            Dim rssContent As String = ""
-            Using client As New WebClient()
-                client.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0")
-                rssContent = client.DownloadString(rssUrl)
-            End Using
-            If Not String.IsNullOrWhiteSpace(rssContent) Then
-                DynaLog.LogMessage("RSS Feed Content is not nothing. Attempting to create XML reader from content...")
-                Dim reader As XmlReader = XmlReader.Create(New StringReader(rssContent))
-                DynaLog.LogMessage("Loading reader...")
-                FeedContents = SyndicationFeed.Load(reader)
-                reader.Close()
-            End If
-        Catch ex As Exception
-            DynaLog.LogMessage("Failed to get feed news. Error message: " & ex.Message)
-            FeedEx = ex
-        End Try
+        Dim allItems As New List(Of SyndicationItem)
+        Dim itemSources As New Dictionary(Of SyndicationItem, String)
+        For Each source As NewsFeedSource In sources
+            If FeedWorker.CancellationPending Then Exit For
+            Try
+                DynaLog.LogMessage("Getting news from " & source.Url & "...")
+                ' Download the raw bytes and let the XML reader detect the encoding (BOM or XML declaration). DownloadString
+                ' decodes with the system ANSI code page unless the server sends a charset, which garbles UTF-8 text
+                Dim rssContent As Byte() = Nothing
+                Using client As New WebClient()
+                    client.Headers.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36 Edg/154.0.0.0")
+                    rssContent = client.DownloadData(source.Url)
+                End Using
+                If rssContent IsNot Nothing AndAlso rssContent.Length > 0 Then
+                    DynaLog.LogMessage("RSS Feed Content is not nothing. Attempting to create XML reader from content...")
+                    Using reader As XmlReader = XmlReader.Create(New MemoryStream(rssContent))
+                        DynaLog.LogMessage("Loading reader...")
+                        Dim sourceFeed As SyndicationFeed = SyndicationFeed.Load(reader)
+                        If sourceFeed IsNot Nothing AndAlso sourceFeed.Items IsNot Nothing Then
+                            ' Name the source as the sources file does. If it has no name, use the title of the feed or its host
+                            Dim sourceName As String = source.Name
+                            If String.IsNullOrWhiteSpace(sourceName) AndAlso sourceFeed.Title IsNot Nothing Then sourceName = sourceFeed.Title.Text
+                            If String.IsNullOrWhiteSpace(sourceName) Then sourceName = New Uri(source.Url).Host
+                            sourceName = WebUtility.HtmlDecode(sourceName).Trim()
+                            For Each sourceItem As SyndicationItem In sourceFeed.Items
+                                If sourceItem Is Nothing OrElse itemSources.ContainsKey(sourceItem) Then Continue For
+                                allItems.Add(sourceItem)
+                                itemSources.Add(sourceItem, sourceName)
+                            Next
+                        End If
+                    End Using
+                End If
+            Catch ex As Exception
+                DynaLog.LogMessage("Failed to get feed news from " & source.Url & ". Error message: " & ex.Message)
+                FeedEx = ex
+            End Try
+        Next
+        ' Only keep items we can show: they need a title and a link
+        allItems = allItems.Where(Function(item) item IsNot Nothing AndAlso item.Title IsNot Nothing AndAlso item.Links IsNot Nothing AndAlso item.Links.Any()).ToList()
+        If Not allItems.Any() AndAlso FeedEx Is Nothing Then FeedEx = New Exception("The news feed sources did not return any items.")
+        NewsItemSources = itemSources
+        FeedContents = New SyndicationFeed(allItems)
     End Sub
 
     Private Sub HelpTopicsToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles HelpTopicsToolStripMenuItem.Click
@@ -8504,7 +8691,7 @@ Public Class MainForm
     End Sub
 
     Private Sub DisplayFeedItemCardContent(sender As Object, e As NewsFeedItemCardLinkClickedEventArgs)
-        NewsFeedTextLabel.Text = e.Title
+        NewsFeedTextLabel.Text = String.Format("{0} - {1}", e.Title, e.Source)
         SelectedNewsItemSite = e.Site
         Dim currentOSCulture As CultureInfo = CultureInfo.CurrentCulture
         NewsFeedDateLabel.Text = String.Format("{0}", e.PublishDate.ToString(currentOSCulture.DateTimeFormat.LongDatePattern, currentOSCulture))
@@ -8537,8 +8724,9 @@ Public Class MainForm
                                      "    }" & CrLf &
                                      "</style>" & CrLf
         Try
-            ' Quotes don't like to be displayed as such by default; we'll help.
-            Dim baseContents As String = UTF8.GetString(GetEncoding(1252).GetBytes(e.Contents))
+            ' Feeds are decoded with their own encoding (see GetFeedNews), so the contents can be used as they are.
+            ' Drop the styling of the source so that the item follows the look of the program
+            Dim baseContents As String = SanitizeNewsItemContents(e.Contents, e.Site)
 
             ' If the post has pictures a column with the first picture will show up. We don't want this.
             If baseContents.StartsWith("<table> <tr><td> <a href=", StringComparison.OrdinalIgnoreCase) Then
@@ -8552,17 +8740,87 @@ Public Class MainForm
             Dim parsedContents As String = Regex.Replace(baseContents, "<p><a href=" & Quote & "(https?://preview\.redd\.it/[^" & Quote & "]+)" & Quote & ">\1</a></p>", "<p align=" & Quote & "center" & Quote & "><img src=" & Quote & "$1" & Quote & " /></p>")
             NewsFeedContent = contentStyle & parsedContents
         Catch ex As Exception
-            NewsFeedContent = contentStyle & e.Contents
+            ' Show the text alone rather than markup we could not clean up
+            NewsFeedContent = contentStyle & Regex.Replace(e.Contents, "<[^>]+>", "")
         End Try
         NewsFeedWebContent.Navigate("about:blank")
         NewsContentPreviewerPanel.Visible = True
     End Sub
 
+    ''' <summary>
+    ''' Removes the styling of a news item so that it follows the look of the program, and makes its relative links absolute
+    ''' </summary>
+    ''' <param name="Contents">The HTML contents of the news item</param>
+    ''' <param name="Site">The address of the news item, which relative links are resolved against</param>
+    Private Shared Function SanitizeNewsItemContents(Contents As String, Site As String) As String
+        Dim options As RegexOptions = RegexOptions.IgnoreCase Or RegexOptions.Singleline
+        ' Style sheets, scripts and other elements that change the look or behavior of the page
+        Dim sanitized As String = Regex.Replace(Contents, "<(style|script|noscript)\b[^>]*>.*?</\1\s*>", "", options)
+        sanitized = Regex.Replace(sanitized, "<(link|meta|base)\b[^>]*>", "", options)
+        ' Inline styling and presentational attributes. Link targets go too, so that links open in the default browser
+        ' (see NewsFeedWebContent_Navigating) and not in a new Internet Explorer window
+        sanitized = Regex.Replace(sanitized, "\s(style|class|color|bgcolor|background|face|target|on[a-z]+)\s*=\s*(""[^""]*""|'[^']*'|[^\s>]+)", "", options)
+
+        Dim siteUri As Uri = Nothing
+        If Uri.TryCreate(If(Site, ""), UriKind.Absolute, siteUri) Then
+            sanitized = Regex.Replace(sanitized, "\s(href|src)\s*=\s*(""([^""]*)""|'([^']*)')",
+                                      Function(m As Match)
+                                          Dim value As String = If(m.Groups(3).Success, m.Groups(3).Value, m.Groups(4).Value)
+                                          Dim resolved As Uri = Nothing
+                                          If value.StartsWith("#") OrElse Uri.IsWellFormedUriString(value, UriKind.Absolute) OrElse
+                                              Not Uri.TryCreate(siteUri, value, resolved) Then
+                                              Return m.Value
+                                          End If
+                                          Return String.Format(" {0}=""{1}""", m.Groups(1).Value, resolved.AbsoluteUri)
+                                      End Function, options)
+        End If
+        Return sanitized
+    End Function
+
+    ''' <summary>
+    ''' Opens a link of a news item in the default browser. Only web and e-mail links are opened
+    ''' </summary>
+    Private Sub OpenNewsItemLink(Link As Uri)
+        If Link Is Nothing OrElse Not Link.IsAbsoluteUri Then Exit Sub
+        If Link.Scheme <> Uri.UriSchemeHttp AndAlso Link.Scheme <> Uri.UriSchemeHttps AndAlso Link.Scheme <> Uri.UriSchemeMailto Then
+            DynaLog.LogMessage("Not opening news item link with unsupported scheme: " & Link.Scheme)
+            Exit Sub
+        End If
+        Try
+            Process.Start(New ProcessStartInfo(Link.AbsoluteUri) With {.UseShellExecute = True})
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not open news item link. Error message: " & ex.Message)
+        End Try
+    End Sub
+
+    Private Sub NewsFeedWebContent_Navigating(sender As Object, e As WebBrowserNavigatingEventArgs)
+        ' Our own content is written to about:blank. Anything else is a link the user clicked
+        If e.Url Is Nothing OrElse e.Url.Scheme = "about" Then Exit Sub
+        e.Cancel = True
+        OpenNewsItemLink(e.Url)
+    End Sub
+
+    Private Sub NewsFeedWebContent_NewWindow(sender As Object, e As System.ComponentModel.CancelEventArgs)
+        ' The browser does not tell us the address of the new window; get it from the link that was clicked
+        e.Cancel = True
+        Try
+            Dim element As HtmlElement = NewsFeedWebContent.Document.ActiveElement
+            While element IsNot Nothing AndAlso Not element.TagName.Equals("A", StringComparison.OrdinalIgnoreCase)
+                element = element.Parent
+            End While
+            If element Is Nothing Then Exit Sub
+            Dim link As Uri = Nothing
+            If Uri.TryCreate(element.GetAttribute("href"), UriKind.Absolute, link) Then OpenNewsItemLink(link)
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not open news item link in new window. Error message: " & ex.Message)
+        End Try
+    End Sub
+
     Private Sub NewsFeedWebContent_DocumentCompleted(sender As Object, e As WebBrowserDocumentCompletedEventArgs)
-        If e.Url.ToString() <> "about:blank" Then
-            Process.Start(e.Url.AbsoluteUri)
+        If e.Url.Scheme <> "about" Then
+            ' Navigating should have stopped this. Send it to the default browser and go back to the item
+            OpenNewsItemLink(e.Url)
             NewsFeedWebContent.Navigate("about:blank")
-            NewsFeedWebContent.Document.OpenNew(True)
             Exit Sub
         End If
 
@@ -8572,26 +8830,67 @@ Public Class MainForm
 
     Private Sub FeedWorker_ProgressChanged(sender As Object, e As System.ComponentModel.ProgressChangedEventArgs) Handles FeedWorker.ProgressChanged
         DynaLog.LogMessage("Refreshing news feed...")
-        Dim currentOSCulture As CultureInfo = CultureInfo.CurrentCulture
+        DisplayNewsFeed()
+    End Sub
+
+    ''' <summary>
+    ''' Shows the items of the news feed that was last pulled, starting from the first page
+    ''' </summary>
+    Private Sub DisplayNewsFeed()
         Label8.Text = GetNewsLastUpdatedText()
-        NewsItemCardContainerPanel.Controls.Clear()
         FeedLinks.Clear()
         Try
-            DynaLog.LogMessage("Items in feed: " & FeedContents.Items.Count)
-            If FeedContents.Items.Count > 0 Then
-                Dim ValueAddedTop As Integer = WindowHelper.ScaleLogical(8),
-                    PreviousTop As Integer
-                Dim FirstCard As Boolean = True
+            DynaLog.LogMessage("Items in feed: " & FeedContents.Items.Count())
+            SortedNewsItems = FeedContents.Items.OrderByDescending(Function(article) article.PublishDate).ToList()
+            If Not SortedNewsItems.Any() Then
+                DynaLog.LogMessage("Could not get feed news. Error message: " & If(FeedEx IsNot Nothing, FeedEx.Message, "no items"))
+            End If
+            DisplayNewsFeedPage(0)
+            Panel12.Visible = Not SortedNewsItems.Any()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not get feed news. Error message: " & ex.Message)
+            SortedNewsItems = New List(Of SyndicationItem)
+            DisplayNewsFeedPage(0)
+            Panel12.Visible = True
+        End Try
+    End Sub
 
-                Dim sortedArticles As IOrderedEnumerable(Of SyndicationItem) = FeedContents.Items.OrderByDescending(Function(article) article.PublishDate)
-                Dim ItemCardControls As New List(Of NewsFeedItemCard)
-                For Each Article In sortedArticles
+    Private Function GetNewsFeedPageCount() As Integer
+        Return Math.Max(1, CInt(Math.Ceiling(SortedNewsItems.Count / NewsFeedItemsPerPage)))
+    End Function
+
+    ''' <summary>
+    ''' Shows a page of news feed items
+    ''' </summary>
+    ''' <param name="Page">The zero-based index of the page. It is clamped to the available pages</param>
+    Private Sub DisplayNewsFeedPage(Page As Integer)
+        Dim pageCount As Integer = GetNewsFeedPageCount()
+        NewsFeedCurrentPage = Math.Max(0, Math.Min(Page, pageCount - 1))
+
+        NewsItemCardContainerPanel.SuspendLayout()
+        Try
+            Dim oldCards As List(Of Control) = NewsItemCardContainerPanel.Controls.Cast(Of Control)().ToList()
+            NewsItemCardContainerPanel.Controls.Clear()
+            For Each oldCard As Control In oldCards
+                oldCard.Dispose()
+            Next
+            ' Card positions are relative to the scroll position, so go back to the top before placing them
+            NewsItemCardContainerPanel.AutoScrollPosition = New Point(0, 0)
+
+            Dim ValueAddedTop As Integer = WindowHelper.ScaleLogical(8),
+                PreviousTop As Integer
+            Dim FirstCard As Boolean = True
+            Dim ItemCardControls As New List(Of NewsFeedItemCard)
+            For Each Article As SyndicationItem In SortedNewsItems.Skip(NewsFeedCurrentPage * NewsFeedItemsPerPage).Take(NewsFeedItemsPerPage)
+                Try
                     Dim newsCard As New NewsFeedItemCard()
                     newsCard.SetColors()
-                    newsCard.FeedItemText = Article.Title.Text
+                    newsCard.FeedItemText = WebUtility.HtmlDecode(Article.Title.Text)
                     newsCard.FeedItemDate = TimeZoneInfo.ConvertTime(Article.PublishDate.DateTime, TimeZoneInfo.FindSystemTimeZoneById("GMT Standard Time"), TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time"))
                     newsCard.FeedItemLink = Article.Links(0).Uri.AbsoluteUri
-                    newsCard.FeedItemContents = CType(Article.Summary, TextSyndicationContent).Text
+                    newsCard.FeedItemContents = GetNewsItemContents(Article)
+                    Dim articleSource As String = Nothing
+                    newsCard.FeedSource = If(NewsItemSources.TryGetValue(Article, articleSource), articleSource, "")
                     newsCard.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
                     newsCard.Left = WindowHelper.ScaleLogical(8)
                     newsCard.Top = If(FirstCard, ValueAddedTop, PreviousTop + newsCard.Height + ValueAddedTop)
@@ -8600,16 +8899,39 @@ Public Class MainForm
                     PreviousTop = newsCard.Top
                     AddHandler newsCard.LinkContentsEvent, AddressOf DisplayFeedItemCardContent
                     ItemCardControls.Add(newsCard)
-                Next
-                NewsItemCardContainerPanel.Controls.AddRange(ItemCardControls.ToArray())
-            Else
-                DynaLog.LogMessage("Could not get feed news. Error message: " & FeedEx.Message)
-            End If
-            Panel12.Visible = Not FeedContents.Items.Any()
-        Catch ex As Exception
-            DynaLog.LogMessage("Could not get feed news. Error message: " & ex.Message)
-            Panel12.Visible = True
+                Catch ex As Exception
+                    DynaLog.LogMessage("Could not display news item. Error message: " & ex.Message)
+                End Try
+            Next
+            NewsItemCardContainerPanel.Controls.AddRange(ItemCardControls.ToArray())
+        Finally
+            NewsItemCardContainerPanel.ResumeLayout()
         End Try
+        UpdateNewsFeedPager()
+    End Sub
+
+    Private Shared Function GetNewsItemContents(Article As SyndicationItem) As String
+        Dim summary As TextSyndicationContent = TryCast(Article.Summary, TextSyndicationContent)
+        If summary IsNot Nothing Then Return summary.Text
+        Dim content As TextSyndicationContent = TryCast(Article.Content, TextSyndicationContent)
+        If content IsNot Nothing Then Return content.Text
+        Return ""
+    End Function
+
+    Private Sub UpdateNewsFeedPager()
+        Dim pageCount As Integer = GetNewsFeedPageCount()
+        NewsPagerPanel.Visible = SortedNewsItems.Count > NewsFeedItemsPerPage
+        NewsPageLabel.Text = String.Format(LocalizationService.ForSection("Main.Interface")("News.Page.Label"), NewsFeedCurrentPage + 1, pageCount)
+        NewsPreviousPageLink.Enabled = NewsFeedCurrentPage > 0
+        NewsNextPageLink.Enabled = NewsFeedCurrentPage < pageCount - 1
+    End Sub
+
+    Private Sub NewsPreviousPageLink_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles NewsPreviousPageLink.LinkClicked
+        DisplayNewsFeedPage(NewsFeedCurrentPage - 1)
+    End Sub
+
+    Private Sub NewsNextPageLink_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles NewsNextPageLink.LinkClicked
+        DisplayNewsFeedPage(NewsFeedCurrentPage + 1)
     End Sub
 
     Private Sub LinkLabel6_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs)
@@ -9796,10 +10118,18 @@ Public Class MainForm
 
     Private Sub AuditModeTSMI_Click(sender As Object, e As EventArgs) Handles AuditModeTSMI.Click
         ' Create a new answer file with default options for entering audit mode, then copy that file to the system
+        If CurrentImage Is Nothing OrElse CurrentImage Is New WindowsImage() Then Exit Sub
         Dim auditFile As String = Path.Combine(Path.GetTempPath(), "sysprep_audit_unatt.xml")
 
         Try
-            File.WriteAllText(auditFile, My.Resources.DefaultUnattended_AuditMode, UTF8)
+            Dim unattendContents As String = ""
+
+            Select Case CurrentImage.ImageArchitecture
+                Case DismProcessorArchitecture.Intel : unattendContents = My.Resources.DefaultUnattended_AuditMode_x86
+                Case DismProcessorArchitecture.AMD64 : unattendContents = My.Resources.DefaultUnattended_AuditMode_amd64
+                Case DismProcessorArchitecture.ARM64 : unattendContents = My.Resources.DefaultUnattended_AuditMode_arm64
+            End Select
+            File.WriteAllText(auditFile, unattendContents, UTF8)
             If File.Exists(auditFile) Then
                 If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
                 ProgressPanel.UnattendedFile = auditFile
@@ -9856,7 +10186,22 @@ Public Class MainForm
     End Sub
 
     Private Sub DrvPakCreator_TSMI_Click(sender As Object, e As EventArgs) Handles DrvPakCreator_TSMI.Click
+        ' We may need 7-Zip in the driver pack creator for things like computer addition from model catalogs; we don't
+        ' ship a distribution with that alone, so just copy the one we use.
         Dim DrvPakCreatorPath As String = Path.Combine(Application.StartupPath, "tools", "DrvPakCreator", "DrvPakCreator.exe")
+
+        Dim SevenZipPath As String = Path.Combine(Application.StartupPath, "bin", "utils", If(Environment.Is64BitOperatingSystem, "x64", "x86"))
+        If Directory.Exists(SevenZipPath) Then
+            Try
+                For Each SevenZipFile In Directory.EnumerateFiles(SevenZipPath, "7z*.*", SearchOption.TopDirectoryOnly)
+                    Dim filename As String = Path.GetFileName(SevenZipFile)
+                    File.Copy(SevenZipFile, Path.Combine(Path.GetDirectoryName(DrvPakCreatorPath), filename), True)
+                Next
+            Catch ex As Exception
+
+            End Try
+        End If
+
         If File.Exists(DrvPakCreatorPath) Then
             Process.Start(DrvPakCreatorPath)
         End If
@@ -10023,40 +10368,9 @@ Public Class MainForm
 
     Private Sub LinkLabel33_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel33.LinkClicked
         DynaLog.LogMessage("Refreshing news feed...")
-        NewsItemCardContainerPanel.Controls.Clear()
-        FeedLinks.Clear()
+        If FeedWorker.IsBusy Then Exit Sub
         GetFeedNews()
-        DynaLog.LogMessage("Items in feed: " & FeedContents.Items.Count)
-        Dim currentOSCulture As CultureInfo = CultureInfo.CurrentCulture
-        Label8.Text = GetNewsLastUpdatedText()
-        Dim sortedArticles As IOrderedEnumerable(Of SyndicationItem) = FeedContents.Items.OrderByDescending(Function(article) article.PublishDate)
-        If FeedContents.Items.Count > 0 Then
-            Dim ValueAddedTop As Integer = WindowHelper.ScaleLogical(8),
-                PreviousTop As Integer
-            Dim FirstCard As Boolean = True
-
-            Dim ItemCardControls As New List(Of NewsFeedItemCard)
-            For Each Article In sortedArticles
-                Dim newsCard As New NewsFeedItemCard()
-                newsCard.SetColors()
-                newsCard.FeedItemText = Article.Title.Text
-                newsCard.FeedItemDate = TimeZoneInfo.ConvertTime(Article.PublishDate.DateTime, TimeZoneInfo.FindSystemTimeZoneById("GMT Standard Time"), TimeZoneInfo.FindSystemTimeZoneById("Central European Standard Time"))
-                newsCard.FeedItemLink = Article.Links(0).Uri.AbsoluteUri
-                newsCard.FeedItemContents = CType(Article.Summary, TextSyndicationContent).Text
-                newsCard.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
-                newsCard.Left = WindowHelper.ScaleLogical(8)
-                newsCard.Top = If(FirstCard, ValueAddedTop, PreviousTop + newsCard.Height + ValueAddedTop)
-                newsCard.Width = NewsItemCardContainerPanel.Width - 32
-                FirstCard = False
-                PreviousTop = newsCard.Top
-                AddHandler newsCard.LinkContentsEvent, AddressOf DisplayFeedItemCardContent
-                ItemCardControls.Add(newsCard)
-            Next
-            NewsItemCardContainerPanel.Controls.AddRange(ItemCardControls.ToArray())
-        Else
-            DynaLog.LogMessage("Could not get feed news. Error message: " & FeedEx.Message)
-        End If
-        Panel12.Visible = Not FeedContents.Items.Any()
+        DisplayNewsFeed()
     End Sub
 
     Private Sub LinkLabel31_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel31.LinkClicked
@@ -10064,7 +10378,7 @@ Public Class MainForm
     End Sub
 
     Private Sub LinkLabel34_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel34.LinkClicked
-        ThemedMessageBox.Show(FeedEx.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+        ThemedMessageBox.Show(If(FeedEx IsNot Nothing, FeedEx.Message, LocalizationService.ForSection("Main.Interface")("News.Feed.Loaded.Label")), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
     End Sub
 
     Private Sub ComputerNameLabel_MouseHover(sender As Object, e As EventArgs) Handles ComputerNameLabel.MouseHover
@@ -10201,6 +10515,61 @@ Public Class MainForm
             }
             sdsPreparerProc.Start()
         End If
+    End Sub
+
+    Private Sub ImageChangeViewerToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ImageChangeViewerToolStripMenuItem.Click
+        ChangeHistoryViewer.Show()
+    End Sub
+
+    Private Sub ViewImageChangesToolStripMenuItem_EnabledChanged(sender As Object, e As EventArgs) Handles ViewImageChangesToolStripMenuItem.EnabledChanged
+        ImageChangeViewerToolStripMenuItem.Enabled = ViewImageChangesToolStripMenuItem.Enabled
+    End Sub
+
+    Private Sub btnHideQuickStart_Click(sender As Object, e As EventArgs) Handles btnHideQuickStart.Click
+        SetQuickStartVisible(False)
+        ThemedMessageBox.Show(Me, LocalizationService.ForSection("QuickStart")("Hidden.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+    End Sub
+
+    ''' <summary>
+    ''' Shows or hides the Quick Start group of the home screen. The choice is saved with the other settings
+    ''' </summary>
+    Private Sub SetQuickStartVisible(Visible As Boolean)
+        ShowQuickStart = Visible
+        groupQuickStart.Visible = Visible
+    End Sub
+
+    Private Sub btnImportDTPreset_Click(sender As Object, e As EventArgs) Handles btnImportDTPreset.Click, ImportDTPresetTSMI.Click
+        DynaLog.LogMessage("Opening the dialog to import DISMTools presets...")
+        Using importDialog As New ImportDTPresetDialog()
+            importDialog.ShowDialog(Me)
+        End Using
+    End Sub
+
+    Private Sub btnImportNTLitePreset_Click(sender As Object, e As EventArgs) Handles btnImportNTLitePreset.Click, ImportNTLitePresetTSMI.Click
+        DynaLog.LogMessage("Opening the NTLite preset import dialog...")
+        Using importDialog As New ImportNTLitePresetDialog()
+            importDialog.ShowDialog(Me)
+        End Using
+    End Sub
+
+    Private Sub NewsFeedCustomizeBtn_Click(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.Click
+        CustomizeNewsSourcesDialog.NewsSources = NewsFeedSourcesDocument.GetSources()
+        If CustomizeNewsSourcesDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            DynaLog.LogMessage("Saving news feed sources...")
+            Try
+                NewsFeedSourcesDocument.SaveSources(CustomizeNewsSourcesDialog.NewsSources)
+            Catch ex As Exception
+                DynaLog.LogMessage("Could not save news feed sources. Error message: " & ex.Message)
+                ThemedMessageBox.Show(String.Format(LocalizationService.ForSection("NewsSources")("SaveFailed.Message"), ex.Message), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Exit Sub
+            End Try
+            ' Pull the news again from the saved sources
+            If Not FeedWorker.IsBusy Then FeedWorker.RunWorkerAsync()
+        End If
+    End Sub
+
+    Private Sub NewsFeedCustomizeBtn_MouseHover(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.MouseHover
+        WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("NewsSources")("Customize.Tooltip"))
     End Sub
 End Class
 

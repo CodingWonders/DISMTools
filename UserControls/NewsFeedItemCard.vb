@@ -20,6 +20,7 @@ Public Class NewsFeedItemCard
     Private _date As Date
     Private _link As String
     Private _contents As String
+    Private _source As String
 
     Public Property FeedItemDate As Date
         Get
@@ -50,11 +51,21 @@ Public Class NewsFeedItemCard
         End Set
     End Property
 
+    Public Property FeedSource As String
+        Get
+            Return _source
+        End Get
+        Set(value As String)
+            _source = value
+            FeedItemSourceLabel.Text = value
+        End Set
+    End Property
+
     Public Delegate Sub NewsFeedItemCardLinkClickedEventHandler(sender As Object, e As NewsFeedItemCardLinkClickedEventArgs)
     Public Event LinkContentsEvent As NewsFeedItemCardLinkClickedEventHandler
 
     Private Sub FeedItemLinkLabel_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles FeedItemLinkLabel.LinkClicked
-        Dim lcea As New NewsFeedItemCardLinkClickedEventArgs(FeedItemText, FeedItemContents, FeedItemDate, FeedItemLink)
+        Dim lcea As New NewsFeedItemCardLinkClickedEventArgs(FeedItemText, FeedItemContents, FeedItemDate, FeedItemLink, FeedSource)
         RaiseEvent LinkContentsEvent(Me, lcea)
     End Sub
 End Class
@@ -66,12 +77,14 @@ Public Class NewsFeedItemCardLinkClickedEventArgs
     Private _contents As String
     Private _publishDate As Date
     Private _site As String
+    Private _source As String
 
-    Public Sub New(Title As String, Contents As String, PublishDate As Date, Site As String)
+    Public Sub New(Title As String, Contents As String, PublishDate As Date, Site As String, Source As String)
         _title = Title
         _contents = Contents
         _publishDate = PublishDate
         _site = Site
+        _source = Source
     End Sub
 
     Public ReadOnly Property Contents As String
@@ -95,6 +108,12 @@ Public Class NewsFeedItemCardLinkClickedEventArgs
     Public ReadOnly Property Site As String
         Get
             Return _site
+        End Get
+    End Property
+
+    Public ReadOnly Property Source As String
+        Get
+            Return _source
         End Get
     End Property
 

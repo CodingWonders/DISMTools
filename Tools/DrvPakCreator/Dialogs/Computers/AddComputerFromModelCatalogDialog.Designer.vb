@@ -59,7 +59,13 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.ColumnHeader3 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.pnlLenovoModels = New System.Windows.Forms.Panel()
+        Me.lvLenovoModels = New System.Windows.Forms.ListView()
+        Me.ColumnHeader7 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.ColumnHeader8 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.pnlDellModels = New System.Windows.Forms.Panel()
+        Me.lvDellModels = New System.Windows.Forms.ListView()
+        Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
+        Me.ColumnHeader6 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.pnlModelDetailContainer = New System.Windows.Forms.Panel()
         Me.lblDrvPackCount = New System.Windows.Forms.Label()
         Me.lblSysId = New System.Windows.Forms.Label()
@@ -67,7 +73,9 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.Label9 = New System.Windows.Forms.Label()
         Me.lblModelName = New System.Windows.Forms.Label()
         Me.pnlModelSearch = New System.Windows.Forms.Panel()
-        Me.TextBox1 = New System.Windows.Forms.TextBox()
+        Me.txtModelSearch = New System.Windows.Forms.TextBox()
+        Me.lblModelSearch = New System.Windows.Forms.Label()
+        Me.lblModelResults = New System.Windows.Forms.Label()
         Me.Label8 = New System.Windows.Forms.Label()
         Me.Label7 = New System.Windows.Forms.Label()
         Me.pnlManufacturerSelect = New System.Windows.Forms.Panel()
@@ -101,6 +109,8 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.pnlModelSelectorContainer.SuspendLayout()
         Me.pnlModelContainer.SuspendLayout()
         Me.pnlHPModels.SuspendLayout()
+        Me.pnlLenovoModels.SuspendLayout()
+        Me.pnlDellModels.SuspendLayout()
         Me.pnlModelDetailContainer.SuspendLayout()
         Me.pnlModelSearch.SuspendLayout()
         Me.pnlManufacturerSelect.SuspendLayout()
@@ -445,7 +455,7 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.pnlModelContainer.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlModelContainer.Location = New System.Drawing.Point(0, 28)
         Me.pnlModelContainer.Name = "pnlModelContainer"
-        Me.pnlModelContainer.Size = New System.Drawing.Size(624, 190)
+        Me.pnlModelContainer.Size = New System.Drawing.Size(624, 266)
         Me.pnlModelContainer.TabIndex = 3
         '
         'pnlHPModels
@@ -454,7 +464,7 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.pnlHPModels.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlHPModels.Location = New System.Drawing.Point(0, 0)
         Me.pnlHPModels.Name = "pnlHPModels"
-        Me.pnlHPModels.Size = New System.Drawing.Size(624, 190)
+        Me.pnlHPModels.Size = New System.Drawing.Size(624, 266)
         Me.pnlHPModels.TabIndex = 0
         '
         'lvHpProducts
@@ -465,7 +475,7 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.lvHpProducts.Location = New System.Drawing.Point(0, 0)
         Me.lvHpProducts.MultiSelect = False
         Me.lvHpProducts.Name = "lvHpProducts"
-        Me.lvHpProducts.Size = New System.Drawing.Size(624, 190)
+        Me.lvHpProducts.Size = New System.Drawing.Size(624, 266)
         Me.lvHpProducts.TabIndex = 1
         Me.lvHpProducts.UseCompatibleStateImageBehavior = False
         Me.lvHpProducts.View = System.Windows.Forms.View.Details
@@ -482,19 +492,69 @@ Partial Class AddComputerFromModelCatalogDialog
         '
         'pnlLenovoModels
         '
+        Me.pnlLenovoModels.Controls.Add(Me.lvLenovoModels)
         Me.pnlLenovoModels.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlLenovoModels.Location = New System.Drawing.Point(0, 0)
         Me.pnlLenovoModels.Name = "pnlLenovoModels"
-        Me.pnlLenovoModels.Size = New System.Drawing.Size(624, 190)
+        Me.pnlLenovoModels.Size = New System.Drawing.Size(624, 266)
         Me.pnlLenovoModels.TabIndex = 0
+        '
+        'lvLenovoModels
+        '
+        Me.lvLenovoModels.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader7, Me.ColumnHeader8})
+        Me.lvLenovoModels.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.lvLenovoModels.FullRowSelect = True
+        Me.lvLenovoModels.HideSelection = False
+        Me.lvLenovoModels.Location = New System.Drawing.Point(0, 0)
+        Me.lvLenovoModels.MultiSelect = False
+        Me.lvLenovoModels.Name = "lvLenovoModels"
+        Me.lvLenovoModels.Size = New System.Drawing.Size(624, 266)
+        Me.lvLenovoModels.TabIndex = 1
+        Me.lvLenovoModels.UseCompatibleStateImageBehavior = False
+        Me.lvLenovoModels.View = System.Windows.Forms.View.Details
+        '
+        'ColumnHeader7
+        '
+        Me.ColumnHeader7.Text = "Model"
+        Me.ColumnHeader7.Width = 363
+        '
+        'ColumnHeader8
+        '
+        Me.ColumnHeader8.Text = "Operating System"
+        Me.ColumnHeader8.Width = 163
         '
         'pnlDellModels
         '
+        Me.pnlDellModels.Controls.Add(Me.lvDellModels)
         Me.pnlDellModels.Dock = System.Windows.Forms.DockStyle.Fill
         Me.pnlDellModels.Location = New System.Drawing.Point(0, 0)
         Me.pnlDellModels.Name = "pnlDellModels"
-        Me.pnlDellModels.Size = New System.Drawing.Size(624, 190)
+        Me.pnlDellModels.Size = New System.Drawing.Size(624, 266)
         Me.pnlDellModels.TabIndex = 0
+        '
+        'lvDellModels
+        '
+        Me.lvDellModels.Columns.AddRange(New System.Windows.Forms.ColumnHeader() {Me.ColumnHeader5, Me.ColumnHeader6})
+        Me.lvDellModels.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.lvDellModels.FullRowSelect = True
+        Me.lvDellModels.HideSelection = False
+        Me.lvDellModels.Location = New System.Drawing.Point(0, 0)
+        Me.lvDellModels.MultiSelect = False
+        Me.lvDellModels.Name = "lvDellModels"
+        Me.lvDellModels.Size = New System.Drawing.Size(624, 266)
+        Me.lvDellModels.TabIndex = 1
+        Me.lvDellModels.UseCompatibleStateImageBehavior = False
+        Me.lvDellModels.View = System.Windows.Forms.View.Details
+        '
+        'ColumnHeader5
+        '
+        Me.ColumnHeader5.Text = "Model"
+        Me.ColumnHeader5.Width = 363
+        '
+        'ColumnHeader6
+        '
+        Me.ColumnHeader6.Text = "Operating System"
+        Me.ColumnHeader6.Width = 163
         '
         'pnlModelDetailContainer
         '
@@ -504,34 +564,37 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.pnlModelDetailContainer.Controls.Add(Me.Label9)
         Me.pnlModelDetailContainer.Controls.Add(Me.lblModelName)
         Me.pnlModelDetailContainer.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.pnlModelDetailContainer.Location = New System.Drawing.Point(0, 218)
+        Me.pnlModelDetailContainer.Location = New System.Drawing.Point(0, 294)
         Me.pnlModelDetailContainer.Name = "pnlModelDetailContainer"
-        Me.pnlModelDetailContainer.Size = New System.Drawing.Size(624, 128)
+        Me.pnlModelDetailContainer.Size = New System.Drawing.Size(624, 52)
         Me.pnlModelDetailContainer.TabIndex = 1
-        Me.pnlModelDetailContainer.Visible = False
         '
         'lblDrvPackCount
         '
+        Me.lblDrvPackCount.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblDrvPackCount.AutoSize = True
-        Me.lblDrvPackCount.Location = New System.Drawing.Point(130, 80)
+        Me.lblDrvPackCount.Location = New System.Drawing.Point(560, 30)
         Me.lblDrvPackCount.Name = "lblDrvPackCount"
-        Me.lblDrvPackCount.Size = New System.Drawing.Size(19, 13)
+        Me.lblDrvPackCount.Size = New System.Drawing.Size(11, 13)
         Me.lblDrvPackCount.TabIndex = 1
-        Me.lblDrvPackCount.Text = "    "
+        Me.lblDrvPackCount.Text = "-"
         '
         'lblSysId
         '
-        Me.lblSysId.AutoSize = True
-        Me.lblSysId.Location = New System.Drawing.Point(130, 58)
+        Me.lblSysId.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblSysId.AutoEllipsis = True
+        Me.lblSysId.Location = New System.Drawing.Point(70, 30)
         Me.lblSysId.Name = "lblSysId"
-        Me.lblSysId.Size = New System.Drawing.Size(19, 13)
+        Me.lblSysId.Size = New System.Drawing.Size(366, 13)
         Me.lblSysId.TabIndex = 1
-        Me.lblSysId.Text = "    "
+        Me.lblSysId.Text = "-"
         '
         'Label10
         '
+        Me.Label10.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label10.AutoSize = True
-        Me.Label10.Location = New System.Drawing.Point(16, 80)
+        Me.Label10.Location = New System.Drawing.Point(446, 30)
         Me.Label10.Name = "Label10"
         Me.Label10.Size = New System.Drawing.Size(108, 13)
         Me.Label10.TabIndex = 1
@@ -540,7 +603,7 @@ Partial Class AddComputerFromModelCatalogDialog
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Location = New System.Drawing.Point(16, 58)
+        Me.Label9.Location = New System.Drawing.Point(4, 30)
         Me.Label9.Name = "Label9"
         Me.Label9.Size = New System.Drawing.Size(60, 13)
         Me.Label9.TabIndex = 1
@@ -551,28 +614,51 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.lblModelName.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblModelName.AutoEllipsis = True
-        Me.lblModelName.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.lblModelName.Location = New System.Drawing.Point(12, 12)
+        Me.lblModelName.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblModelName.Location = New System.Drawing.Point(4, 8)
         Me.lblModelName.Name = "lblModelName"
-        Me.lblModelName.Size = New System.Drawing.Size(596, 42)
+        Me.lblModelName.Size = New System.Drawing.Size(616, 18)
         Me.lblModelName.TabIndex = 0
-        Me.lblModelName.Text = "Model"
+        Me.lblModelName.Text = "No model selected"
         '
         'pnlModelSearch
         '
-        Me.pnlModelSearch.Controls.Add(Me.TextBox1)
+        Me.pnlModelSearch.Controls.Add(Me.lblModelResults)
+        Me.pnlModelSearch.Controls.Add(Me.lblModelSearch)
+        Me.pnlModelSearch.Controls.Add(Me.txtModelSearch)
         Me.pnlModelSearch.Dock = System.Windows.Forms.DockStyle.Top
         Me.pnlModelSearch.Location = New System.Drawing.Point(0, 0)
         Me.pnlModelSearch.Name = "pnlModelSearch"
         Me.pnlModelSearch.Size = New System.Drawing.Size(624, 28)
         Me.pnlModelSearch.TabIndex = 0
         '
-        'TextBox1
+        'txtModelSearch
         '
-        Me.TextBox1.Location = New System.Drawing.Point(390, 4)
-        Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(231, 21)
-        Me.TextBox1.TabIndex = 0
+        Me.txtModelSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.txtModelSearch.Location = New System.Drawing.Point(390, 3)
+        Me.txtModelSearch.Name = "txtModelSearch"
+        Me.txtModelSearch.Size = New System.Drawing.Size(234, 21)
+        Me.txtModelSearch.TabIndex = 1
+        '
+        'lblModelSearch
+        '
+        Me.lblModelSearch.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblModelSearch.AutoSize = True
+        Me.lblModelSearch.Location = New System.Drawing.Point(342, 7)
+        Me.lblModelSearch.Name = "lblModelSearch"
+        Me.lblModelSearch.Size = New System.Drawing.Size(44, 13)
+        Me.lblModelSearch.TabIndex = 0
+        Me.lblModelSearch.Text = "&Search:"
+        '
+        'lblModelResults
+        '
+        Me.lblModelResults.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.lblModelResults.AutoEllipsis = True
+        Me.lblModelResults.Location = New System.Drawing.Point(0, 7)
+        Me.lblModelResults.Name = "lblModelResults"
+        Me.lblModelResults.Size = New System.Drawing.Size(336, 13)
+        Me.lblModelResults.TabIndex = 2
         '
         'Label8
         '
@@ -800,6 +886,8 @@ Partial Class AddComputerFromModelCatalogDialog
         Me.pnlModelSelectorContainer.ResumeLayout(False)
         Me.pnlModelContainer.ResumeLayout(False)
         Me.pnlHPModels.ResumeLayout(False)
+        Me.pnlLenovoModels.ResumeLayout(False)
+        Me.pnlDellModels.ResumeLayout(False)
         Me.pnlModelDetailContainer.ResumeLayout(False)
         Me.pnlModelDetailContainer.PerformLayout()
         Me.pnlModelSearch.ResumeLayout(False)
@@ -854,7 +942,9 @@ Partial Class AddComputerFromModelCatalogDialog
     Friend WithEvents pnlModelSelectorContainer As System.Windows.Forms.Panel
     Friend WithEvents pnlModelSearch As System.Windows.Forms.Panel
     Friend WithEvents pnlModelDetailContainer As System.Windows.Forms.Panel
-    Friend WithEvents TextBox1 As System.Windows.Forms.TextBox
+    Friend WithEvents txtModelSearch As System.Windows.Forms.TextBox
+    Friend WithEvents lblModelSearch As System.Windows.Forms.Label
+    Friend WithEvents lblModelResults As System.Windows.Forms.Label
     Friend WithEvents pnlModelContainer As System.Windows.Forms.Panel
     Friend WithEvents lblModelName As System.Windows.Forms.Label
     Friend WithEvents pnlHPModels As System.Windows.Forms.Panel
@@ -863,6 +953,12 @@ Partial Class AddComputerFromModelCatalogDialog
     Friend WithEvents lvHpProducts As System.Windows.Forms.ListView
     Friend WithEvents ColumnHeader3 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents lvDellModels As System.Windows.Forms.ListView
+    Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents ColumnHeader6 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents lvLenovoModels As System.Windows.Forms.ListView
+    Friend WithEvents ColumnHeader7 As System.Windows.Forms.ColumnHeader
+    Friend WithEvents ColumnHeader8 As System.Windows.Forms.ColumnHeader
     Friend WithEvents Label9 As System.Windows.Forms.Label
     Friend WithEvents lblSysId As System.Windows.Forms.Label
     Friend WithEvents Label10 As System.Windows.Forms.Label

@@ -24,6 +24,7 @@ Partial Class NewsFeedItemCard
     Private Sub InitializeComponent()
         Me.FeedItemLinkLabel = New DISMTools.ThemedLinkLabel()
         Me.FeedItemDateLabel = New DISMTools.ThemedLabel()
+        Me.FeedItemSourceLabel = New DISMTools.ThemedLabel()
         Me.SuspendLayout()
         '
         'FeedItemLinkLabel
@@ -37,7 +38,7 @@ Partial Class NewsFeedItemCard
         Me.FeedItemLinkLabel.LinkColor = System.Drawing.Color.DodgerBlue
         Me.FeedItemLinkLabel.Location = New System.Drawing.Point(15, 15)
         Me.FeedItemLinkLabel.Name = "FeedItemLinkLabel"
-        Me.FeedItemLinkLabel.Size = New System.Drawing.Size(293, 34)
+        Me.FeedItemLinkLabel.Size = New System.Drawing.Size(293, 17)
         Me.FeedItemLinkLabel.TabIndex = 0
         Me.FeedItemLinkLabel.TabStop = True
         Me.FeedItemLinkLabel.Text = "Feed Item Title"
@@ -54,11 +55,23 @@ Partial Class NewsFeedItemCard
         Me.FeedItemDateLabel.Text = "Item Date"
         Me.FeedItemDateLabel.TextAlign = System.Drawing.ContentAlignment.TopRight
         '
+        'FeedItemSourceLabel
+        '
+        Me.FeedItemSourceLabel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
+            Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.FeedItemSourceLabel.AutoEllipsis = True
+        Me.FeedItemSourceLabel.Location = New System.Drawing.Point(15, 34)
+        Me.FeedItemSourceLabel.Name = "FeedItemSourceLabel"
+        Me.FeedItemSourceLabel.Size = New System.Drawing.Size(293, 17)
+        Me.FeedItemSourceLabel.TabIndex = 1
+        Me.FeedItemSourceLabel.Text = "Item Source"
+        '
         'NewsFeedItemCard
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(96.0!, 96.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi
         Me.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
+        Me.Controls.Add(Me.FeedItemSourceLabel)
         Me.Controls.Add(Me.FeedItemDateLabel)
         Me.Controls.Add(Me.FeedItemLinkLabel)
         Me.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
@@ -69,5 +82,6 @@ Partial Class NewsFeedItemCard
     End Sub
     Friend WithEvents FeedItemLinkLabel As DISMTools.ThemedLinkLabel
     Friend WithEvents FeedItemDateLabel As DISMTools.ThemedLabel
+    Friend WithEvents FeedItemSourceLabel As DISMTools.ThemedLabel
 
 End Class

@@ -1,2 +1,2 @@
-4abea889636e25267f4a30594d1923c53b70a1abd9ddf9de2b31c2dce9799eb3  SdsServer-1.0.0-win-x64.zip
-842e63b74ddffc9023c3d586fb19e5adb1fba2ce9e98dd7373aff63ca29c2764  SdsWeb-1.0.0-win-x64.zip
+0ff374c4b0f40121f4314878638f339688eb86afbb52b7679a4ea9f2ab8e52a4  SdsServer-1.0.0-win-x64.zip
+557cb22d49bff9b3e22cd9063d07be2bfc043c0765a3a9d70a8c1dfad259e8fc  SdsWeb-1.0.0-win-x64.zip

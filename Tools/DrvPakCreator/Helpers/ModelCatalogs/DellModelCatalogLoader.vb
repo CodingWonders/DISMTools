@@ -11,7 +11,7 @@ Namespace Helpers.ModelCatalogs
 
         Public Overrides Function LoadManufacturerCatalog() As Classes.ModelCatalogs.ModelCatalog
             If Not DownloadFile(CatalogDownloadPath, Path.Combine(Path.GetTempPath(), CatalogDownloadedFilePath)) Then Return Nothing
-            If Not ExpandCabArchive(Path.Combine(Path.GetTempPath(), CatalogDownloadedFilePath), Path.Combine(Path.GetDirectoryName(CatalogDownloadedFilePath), "DELL_EXPANDEDCLG")) Then Return Nothing
+            If Not ExpandCabArchive(Path.Combine(Path.GetTempPath(), CatalogDownloadedFilePath), Path.Combine(Path.GetTempPath(), "DELL_EXPANDEDCLG")) Then Return Nothing
 
             Dim ResultingCatalogModel As Object = LoadCatalogFile(CatalogExpandedFilePath, GetType(DellDriverPackCatalog))
 
