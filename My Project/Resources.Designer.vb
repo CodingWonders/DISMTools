@@ -2521,16 +2521,16 @@ Namespace My.Resources
         '''<summary>
         '''  Busca una cadena traducida similar a Bugfixes:
         '''
-        '''- Overall reliability has been improved
-        '''- Fixed a UI issue where disabled controls would be unreadable in dark color themes
+        '''- Fixed some memory leaks
+        '''- Fixed issues with system service restore
+        '''- Fixed potential crashes with the SharpPXE component of the System Deployment Services by using a different port
+        '''- Fixed an issue where self-signed SSL certificate creation would fail when preparing the System Deployment Services on Windows Server 2012
         '''
         '''New features:
         '''
-        '''- The DISMTools System Deployment Services have been introduced as the successor to WDS
-        '''- Recovery partitions created during disk configuration are now 2 GB in size
-        '''- Support for formatting and deploying to ReFS volumes has been added
-        '''- DISMTools now lets you manage installations in ReFS drives
-        '''- Driver exports can now be performed from installatio [resto de la cadena truncado]&quot;;.
+        '''- ISO file labels can now be customized and can now be created with UEFI boot binaries only
+        '''- UnattendGen has been updated to the latest version
+        '''- Chan [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend ReadOnly Property WhatsNew() As String
             Get
