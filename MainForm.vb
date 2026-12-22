@@ -4520,6 +4520,9 @@ Public Class MainForm
         MountedImageManagerTSMI.Text = LocalizationService.ForSection("Main.Interface")("Mounted.Image.Manager.Label")
         CreateDiscImageToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Disc.Image.Button")
         CreateTestingEnvironmentToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Testing.Button")
+        DiskOperationsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Disk.Operations.Label")
+        CreateBootFilesTSMI.Text = LocalizationService.ForSection("Main.Interface")("Create.Boot.Files.Button")
+        DiskNoticeTSMI.Text = LocalizationService.ForSection("Main.Interface")("Disk.Operations.Notice.Label")
         WimScriptEditorCommand.Text = LocalizationService.ForSection("Main.Interface")("Config.List.Editor.Label")
         OptionsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Options.Label")
         HelpTopicsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("HelpTopics.Label")
@@ -9499,6 +9502,11 @@ Public Class MainForm
     Private Sub CreateTestingEnvironmentToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CreateTestingEnvironmentToolStripMenuItem.Click
         DynaLog.LogMessage("Opening test environment creator...")
         NewTestingEnv.Show()
+    End Sub
+
+    Private Sub CreateBootFilesTSMI_Click(sender As Object, e As EventArgs) Handles CreateBootFilesTSMI.Click
+        DynaLog.LogMessage("Opening boot configuration creator...")
+        CopyBootDataDialog.ShowDialog(Me)
     End Sub
 
     Private Sub ListImage_Click(sender As Object, e As EventArgs) Handles ListImage.Click
