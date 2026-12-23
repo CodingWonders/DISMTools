@@ -122,11 +122,11 @@ Namespace My
             End Try
             Try
                 DynaLog.LogMessage("Saving exception information to the error report...")
-                If Not Directory.Exists(Path.Combine(Windows.Forms.Application.StartupPath, "logs", "errors")) Then
+                If Not Directory.Exists(Path.Combine(System.Windows.Forms.Application.StartupPath, "logs", "errors")) Then
                     DynaLog.LogMessage("Creating directory for error reports...")
-                    Directory.CreateDirectory(Path.Combine(Windows.Forms.Application.StartupPath, "logs", "errors"))
+                    Directory.CreateDirectory(Path.Combine(System.Windows.Forms.Application.StartupPath, "logs", "errors"))
                 End If
-                File.WriteAllText(Path.Combine(Windows.Forms.Application.StartupPath, "logs", "errors") & "\DT-Error-" & Now.ToString().Replace("/", "-").Trim().Replace(":", "-").Trim() & ".log", ExceptionForm.ErrorText.Text, UTF8)
+                File.WriteAllText(Path.Combine(System.Windows.Forms.Application.StartupPath, "logs", "errors") & "\DT-Error-" & Now.ToString().Replace("/", "-").Trim().Replace(":", "-").Trim() & ".log", ExceptionForm.ErrorText.Text, UTF8)
             Catch ex As Exception
                 DynaLog.LogMessage("Could not create the error report. Error message: " & ex.Message)
                 ' Could not save error information

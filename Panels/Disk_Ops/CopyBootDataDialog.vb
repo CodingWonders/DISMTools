@@ -284,7 +284,7 @@ Public Class CopyBootDataDialog
     End Sub
 
     Private Sub NtldrFilesBrowseButton_Click(sender As Object, e As EventArgs) Handles NtldrFilesBrowseButton.Click
-        If FolderBrowserDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If FolderBrowserDialog1.ShowDialog(Me) = DialogResult.OK Then
             NtldrFilesTextBox.Text = FolderBrowserDialog1.SelectedPath
         End If
     End Sub

@@ -41,7 +41,7 @@ Public Class ServiceNavigatorDialog
             If CType(sender, ListView).SelectedItems.Count = 1 Then
                 NameOfFinalService = CType(sender, ListView).FocusedItem.Text
 
-                DialogResult = Windows.Forms.DialogResult.OK
+                DialogResult = DialogResult.OK
                 Close()
             End If
         End If

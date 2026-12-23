@@ -1377,7 +1377,7 @@ Public Class Options
     Private Sub PrefReset_Click(sender As Object, e As EventArgs) Handles PrefReset.Click
         DynaLog.LogMessage("Preparing to reset settings... It will be done if the user wants to do so")
         SettingsResetDlg.ShowDialog(Me)
-        If SettingsResetDlg.DialogResult = Windows.Forms.DialogResult.OK Then
+        If SettingsResetDlg.DialogResult = DialogResult.OK Then
             DynaLog.LogMessage("Proceeding to reset settings - User accepted the question.")
             MainForm.ResetDTSettings()
             Cancel_Button.PerformClick()
@@ -1529,7 +1529,7 @@ Public Class Options
         If SearchEngineHelper.GetAllSearchEngines().ElementAt(ComboBox7.SelectedIndex).AIPermission > ComboBox9.SelectedIndex Then
             ' The user has selected a search engine with a higher AI tolerance level.
             If ThemedMessageBox.Show(LocalizationService.ForSection("Options").Format("Selected.Search.Message", Environment.NewLine, Quote, ComboBox7.SelectedItem, ComboBox9.SelectedItem),
-                                         LocalizationService.ForSection("Options")("Aitolerance.Exceeded.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.No Then
+                                         LocalizationService.ForSection("Options")("Aitolerance.Exceeded.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.No Then
                 ComboBox7.SelectedItem = SearchEngineHelper.GetAllSearchEngines().First(Function(engine) engine.AIPermission = ComboBox9.SelectedIndex).Name
             End If
         End If

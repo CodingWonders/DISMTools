@@ -100,19 +100,19 @@ Public Class GetWinPESettings
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
         DynaLog.LogMessage("Preparing to configure target path...")
         Visible = False
-        If SetPETargetPath.ShowDialog(MainForm) = Windows.Forms.DialogResult.OK Then GetPESettings()
+        If SetPETargetPath.ShowDialog(MainForm) = DialogResult.OK Then GetPESettings()
         Visible = True
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
         DynaLog.LogMessage("Preparing to configure scratch space...")
         Visible = False
-        If SetPEScratchSpace.ShowDialog(MainForm) = Windows.Forms.DialogResult.OK Then GetPESettings()
+        If SetPEScratchSpace.ShowDialog(MainForm) = DialogResult.OK Then GetPESettings()
         Visible = True
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If MainForm.ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If MainForm.ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving Windows PE configuration information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = MainForm.SourceImg

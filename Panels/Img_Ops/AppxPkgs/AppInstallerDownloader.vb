@@ -59,7 +59,7 @@ Public Class AppInstallerDownloader
         DynaLog.LogMessage("App Installer file passed: " & Quote & Path.GetFileName(AppInstallerFile) & Quote)
         If AppInstallerFile IsNot Nothing And File.Exists(AppInstallerFile) Then
             DynaLog.LogMessage("App Installer file exists. Parsing XML information...")
-            TaskbarHelper.SetIndicatorState(0, Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
+            TaskbarHelper.SetIndicatorState(0, System.Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
             ' Create a reader and get the URL information, since .appinstaller files are XML
             Try
                 Dim reader As String() = File.ReadAllLines(AppInstallerFile, UTF8)
@@ -150,7 +150,7 @@ Public Class AppInstallerDownloader
 
                         MeteredConnectionWarningDialog.WarnOnMetered = WarnOnMetered
 
-                        If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then
+                        If MeteredConnectionWarningDialog.ShowDialog(Me) <> DialogResult.OK Then
                             Throw New Exception()
                         End If
                     End If
@@ -218,13 +218,13 @@ Public Class AppInstallerDownloader
         downSpdLbl.Text = LocalizationService.ForSection("AppInstaller.Status").Format("DownloadSpeed.Label", BytesToReadableSize(downSpd, useFrenchSizeUnits))
         downETALbl.Text = LocalizationService.ForSection("AppInstaller.Status").Format("EtaSeconds.Label", time.ToString("m\:ss"))
         If ProgressBar1.Value <= ProgressBar1.Maximum Then
-            If MainForm.Current IsNot Nothing Then TaskbarHelper.SetIndicatorState(ProgressBar1.Value, Windows.Shell.TaskbarItemProgressState.Normal, MainForm.Current.Handle)
+            If MainForm.Current IsNot Nothing Then TaskbarHelper.SetIndicatorState(ProgressBar1.Value, System.Windows.Shell.TaskbarItemProgressState.Normal, MainForm.Current.Handle)
             Text = String.Format("[{0}%] {1}", Math.Round(ProgressBar1.Value, 0), originalTitle)
         End If
     End Sub
 
     Private Sub AppInstallerDownloader_FormClosing(sender As Object, e As FormClosingEventArgs) Handles MyBase.FormClosing
-        If MainForm.Current IsNot Nothing Then TaskbarHelper.SetIndicatorState(100, Windows.Shell.TaskbarItemProgressState.None, MainForm.Current.Handle)
+        If MainForm.Current IsNot Nothing Then TaskbarHelper.SetIndicatorState(100, System.Windows.Shell.TaskbarItemProgressState.None, MainForm.Current.Handle)
         Timer1.Stop()
 
         If DownloadError IsNot Nothing Then

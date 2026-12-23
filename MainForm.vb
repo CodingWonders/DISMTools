@@ -306,7 +306,7 @@ Public Class MainForm
     ' Contemporaneus Preview
     Public MountedImageList As New List(Of WindowsImage)
     Public CurrentImage As New WindowsImage()
-    Private WithEvents MountedImageDetectorTimer As New Windows.Forms.Timer()
+    Private WithEvents MountedImageDetectorTimer As New System.Windows.Forms.Timer()
     Private MountedImageDetectionTask As Task
     Private MountedImageDetectionInProgress As Boolean
 
@@ -5425,7 +5425,7 @@ Public Class MainForm
     Sub BeginOnlineManagement(ShowDialog As Boolean)
         DynaLog.LogMessage("Beginning active installation management. Show warning? " & If(ShowDialog, "Yes", "No"))
         If ShowDialog Then
-            If ActiveInstAccessWarn.ShowDialog(Me) = Windows.Forms.DialogResult.Cancel Then Exit Sub
+            If ActiveInstAccessWarn.ShowDialog(Me) = DialogResult.Cancel Then Exit Sub
         End If
         IsImageMounted = True
         isProjectLoaded = True
@@ -6430,7 +6430,7 @@ Public Class MainForm
     Private Sub ExistingProjLink_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles ExistingProjLink.LinkClicked
         If Not HomePanel.Visible Then Exit Sub
         DynaLog.LogMessage("Opening project OFD...")
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("File specified in OFD: " & OpenFileDialog1.FileName)
             If File.Exists(OpenFileDialog1.FileName) Then
                 DynaLog.LogMessage("Project file exists")
@@ -6532,13 +6532,13 @@ Public Class MainForm
     Private Sub UnloadProjectToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UnloadProjectToolStripMenuItem.Click
         DynaLog.LogMessage("Showing save question...")
         SaveProjectQuestionDialog.ShowDialog(Me)
-        If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+        If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
             DynaLog.LogMessage("Saving project...")
             UnloadDTProj(False, True)
-        ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+        ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
             DynaLog.LogMessage("Discarding project changes...")
             UnloadDTProj(False, False)
-        ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+        ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
             DynaLog.LogMessage("Nothing happened here")
             Exit Sub
         End If
@@ -6560,13 +6560,13 @@ Public Class MainForm
             If isModified Then
                 DynaLog.LogMessage("The image this project contains has been modified")
                 SaveProjectQuestionDialog.ShowDialog(Me)
-                If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+                If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
                     DynaLog.LogMessage("Saving project...")
                     UnloadDTProj(True, True)
-                ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+                ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
                     DynaLog.LogMessage("Discarding project changes...")
                     UnloadDTProj(True, False)
-                ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                     DynaLog.LogMessage("Nothing happened here. Cancelling closure...")
                     e.Cancel = True
                 End If
@@ -6614,7 +6614,7 @@ Public Class MainForm
                 Exit Sub
             End If
         End If
-        If FormBorderStyle = Windows.Forms.FormBorderStyle.None Then
+        If FormBorderStyle = FormBorderStyle.None Then
             ToggleFullScreenMode()
         End If
         SaveDTSettings()
@@ -6681,13 +6681,13 @@ Public Class MainForm
         If isModified Then
             DynaLog.LogMessage("The image this project contains has been modified")
             SaveProjectQuestionDialog.ShowDialog(Me)
-            If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+            If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
                 DynaLog.LogMessage("Saving project...")
                 UnloadDTProj(False, True)
-            ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+            ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
                 DynaLog.LogMessage("Discarding project changes...")
                 UnloadDTProj(False, False)
-            ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("Nothing happened here.")
                 Exit Sub
             End If
@@ -6918,13 +6918,13 @@ Public Class MainForm
             End While
             If Not OrphanedMountedImgDialog.IsDisposed Then OrphanedMountedImgDialog.Dispose()
             OrphanedMountedImgDialog.ShowDialog(Me)
-            If OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+            If OrphanedMountedImgDialog.DialogResult = DialogResult.OK Then
                 DynaLog.LogMessage("User agreed to reload the servicing session")
                 ProgressPanel.Validate()
                 ProgressPanel.MountDir = MountDir
                 ProgressPanel.OperationNum = 18
                 ProgressPanel.ShowDialog(Me)
-            ElseIf OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf OrphanedMountedImgDialog.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("User decided not to reload the servicing session. Unloading project...")
                 UnloadDTProj(False, False)
             End If
@@ -6940,7 +6940,7 @@ Public Class MainForm
                         ProgressPanel.Close()
                     End If
                     ImgWinVistaIncompatibilityDialog.ShowDialog(Me)
-                    If ImgWinVistaIncompatibilityDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                    If ImgWinVistaIncompatibilityDialog.DialogResult = DialogResult.OK Then
                         DynaLog.LogMessage("User decided not to unmount the image")
                         ' Disable every option
                         ' Update the buttons in the new design accordingly
@@ -6984,7 +6984,7 @@ Public Class MainForm
                             WatcherTimer.Enabled = True
                         End If
                         Exit Sub
-                    ElseIf ImgWinVistaIncompatibilityDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                    ElseIf ImgWinVistaIncompatibilityDialog.DialogResult = DialogResult.Cancel Then
                         DynaLog.LogMessage("User decided to unmount the image")
                         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
                         ' Unmount the image
@@ -7146,7 +7146,7 @@ Public Class MainForm
 
     Private Sub OpenExistingProjectToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles OpenExistingProjectToolStripMenuItem.Click
         DynaLog.LogMessage("Opening project OFD...")
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("File specified in OFD: " & OpenFileDialog1.FileName)
             If File.Exists(OpenFileDialog1.FileName) Then
                 DynaLog.LogMessage("Project file exists")
@@ -7441,7 +7441,7 @@ Public Class MainForm
             Exit Sub
         End Try
         If NetworkCostHelper.IsNetworkConnectionMetered() Then
-            If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Exit Sub
+            If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Exit Sub
         End If
         Try
             DynaLog.LogMessage("Downloading " & Quote & "update.exe" & Quote & " from DISMTools repository...")
@@ -7461,8 +7461,8 @@ Public Class MainForm
     End Sub
 
     Private Sub prjTreeView_NodeMouseClick(sender As Object, e As TreeNodeMouseClickEventArgs) Handles prjTreeView.NodeMouseClick
-        DynaLog.LogMessage("Has the end-user right-clicked? " & If(e.Button = Windows.Forms.MouseButtons.Right, "Yes", "No"))
-        If e.Button = Windows.Forms.MouseButtons.Right Then
+        DynaLog.LogMessage("Has the end-user right-clicked? " & If(e.Button = MouseButtons.Right, "Yes", "No"))
+        If e.Button = MouseButtons.Right Then
             DynaLog.LogMessage("Name of clicked node: " & e.Node.Name)
             prjTreeView.SelectedNode = e.Node
             If e.Node.Name.StartsWith("dandi") Then
@@ -7772,8 +7772,8 @@ Public Class MainForm
         If isProjectLoaded Then
             DynaLog.LogMessage("Showing warning and proceeding to unload project...")
             ActiveInstAccessWarn.Label2.Visible = True
-            If ActiveInstAccessWarn.ShowDialog(Me) = Windows.Forms.DialogResult.Cancel Then Exit Sub
-            If ActiveInstAccessWarn.DialogResult = Windows.Forms.DialogResult.OK Then UnloadDTProj(False, True)
+            If ActiveInstAccessWarn.ShowDialog(Me) = DialogResult.Cancel Then Exit Sub
+            If ActiveInstAccessWarn.DialogResult = DialogResult.OK Then UnloadDTProj(False, True)
             If ImgBW.IsBusy Then Exit Sub
         End If
         ActiveInstAccessWarn.Label2.Visible = False
@@ -7782,7 +7782,7 @@ Public Class MainForm
 
     Private Sub ManageOfflineInstallationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ManageOfflineInstallationToolStripMenuItem.Click
         DynaLog.LogMessage("Beginning offline installation management...")
-        If OfflineInstDriveLister.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OfflineInstDriveLister.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Selected drive path: " & drivePath)
             DynaLog.LogMessage("User has accepted the disk chooser popup.")
             If drivePath = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) Then
@@ -8044,7 +8044,7 @@ Public Class MainForm
     End Sub
 
     Private Sub SaveImageInformationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveImageInformationToolStripMenuItem.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -8072,7 +8072,7 @@ Public Class MainForm
 
     Private Sub OfflineInstMgmt_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles OfflineInstMgmt.LinkClicked
         DynaLog.LogMessage("Beginning offline installation management...")
-        If OfflineInstDriveLister.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OfflineInstDriveLister.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Selected drive path: " & drivePath)
             DynaLog.LogMessage("User has accepted the disk chooser popup.")
             If drivePath = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) Then
@@ -8296,7 +8296,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button33_Click(sender As Object, e As EventArgs) Handles Button33.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -8350,7 +8350,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button38_Click(sender As Object, e As EventArgs) Handles Button38.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.PackageFiles.Count > 0 Then ImgInfoSaveDlg.PackageFiles.Clear()
@@ -8392,7 +8392,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button42_Click(sender As Object, e As EventArgs) Handles Button42.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving feature information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8439,7 +8439,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button46_Click(sender As Object, e As EventArgs) Handles Button46.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed AppX package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8487,7 +8487,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button50_Click(sender As Object, e As EventArgs) Handles Button50.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving capability information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8528,7 +8528,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button54_Click(sender As Object, e As EventArgs) Handles Button54.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed device driver information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.DriverPkgs.Count > 0 Then ImgInfoSaveDlg.DriverPkgs.Clear()
@@ -8554,7 +8554,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button56_Click(sender As Object, e As EventArgs) Handles Button56.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving Windows PE configuration information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8982,14 +8982,14 @@ Public Class MainForm
                 DynaLog.LogMessage("The image is in need of a servicing session reload.")
                 If Not OrphanedMountedImgDialog.IsDisposed Then OrphanedMountedImgDialog.Dispose()
                 OrphanedMountedImgDialog.ShowDialog(Me)
-                If OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                If OrphanedMountedImgDialog.DialogResult = DialogResult.OK Then
                     DynaLog.LogMessage("Ready to reload. Doing so...")
                     ProgressPanel.Validate()
                     ProgressPanel.MountDir = MountDir
                     ProgressPanel.OperationNum = 18
                     ProgressPanel.ShowDialog(Me)
                     If ProgressPanel.IsSuccessful Then ImageStatus = ImageWatcher.Status.OK
-                ElseIf OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf OrphanedMountedImgDialog.DialogResult = DialogResult.Cancel Then
                     DynaLog.LogMessage("Not ready to reload. The image needs to be reloading before using this project again. Unloading project...")
                     UnloadDTProj(False, False)
                     If ImgBW.IsBusy Then ImgBW.CancelAsync()
@@ -8999,10 +8999,10 @@ Public Class MainForm
                     DynaLog.LogMessage("The image is no longer mounted. The project needs to be reconfigured")
                     If Not ReloadProjectQuestionDialog.IsDisposed Then ReloadProjectQuestionDialog.Dispose()
                     ReloadProjectQuestionDialog.ShowDialog(Me)
-                    If ReloadProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                    If ReloadProjectQuestionDialog.DialogResult = DialogResult.OK Then
                         DynaLog.LogMessage("Ready to reconfigure. Doing so...")
                         UpdateProjProperties(False, False)
-                    ElseIf ReloadProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                    ElseIf ReloadProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                         DynaLog.LogMessage("Not ready to reconfigure. Unloading project...")
                         UnloadDTProj(False, False)
                         If ImgBW.IsBusy Then ImgBW.CancelAsync()
@@ -9464,7 +9464,7 @@ Public Class MainForm
     End Sub
 
     Private Sub SaveCompleteImageInformationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveCompleteImageInformationToolStripMenuItem.Click
-        If ImgInfoSFD.ShowDialog(MountedImgMgr) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(MountedImgMgr) = DialogResult.OK Then
             DynaLog.LogMessage("Saving complete image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -9523,7 +9523,7 @@ Public Class MainForm
                 Directory.CreateDirectory(Application.StartupPath & "\bin\utils\WIM-Explorer")
             End If
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
-                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Exit Sub
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Exit Sub
             End If
             DynaLog.LogMessage("Downloading WIM Explorer installer script from GitHub repository...")
             Using WIMExpClient As New WebClient()
@@ -9808,22 +9808,22 @@ Public Class MainForm
     End Sub
 
     Sub ToggleFullScreenMode()
-        If FormBorderStyle = Windows.Forms.FormBorderStyle.None Then
+        If FormBorderStyle = FormBorderStyle.None Then
             DynaLog.LogMessage("Exiting full-screen mode...")
             StatusStrip.SizingGrip = True
-            FormBorderStyle = Windows.Forms.FormBorderStyle.Sizable
+            FormBorderStyle = FormBorderStyle.Sizable
             Bounds = OriginalWindowBounds
             WindowState = OriginalWindowState
         Else
             DynaLog.LogMessage("Entering full-screen mode...")
             StatusStrip.SizingGrip = False
-            FormBorderStyle = Windows.Forms.FormBorderStyle.None
+            FormBorderStyle = FormBorderStyle.None
             OriginalWindowState = WindowState
             WindowState = FormWindowState.Normal
             OriginalWindowBounds = Bounds
             Bounds = Screen.FromControl(Me).Bounds
         End If
-        ExitFullScreenTSMI.Visible = (FormBorderStyle = Windows.Forms.FormBorderStyle.None)
+        ExitFullScreenTSMI.Visible = (FormBorderStyle = FormBorderStyle.None)
     End Sub
 
     Private Sub ExitFullScreenTSMI_Click(sender As Object, e As EventArgs) Handles ExitFullScreenTSMI.Click
@@ -9991,7 +9991,7 @@ Public Class MainForm
         Dim serverPort As Integer = PXEServerPort
         If File.Exists(wdshsPath) Then
             DynaLog.LogMessage("WDSHS Script exists. Launching...")
-            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = DialogResult.OK Then
                 serverPort = PxeServerPortSpecifier.ServerPort
             End If
             RunProcess(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "WindowsPowerShell", "v1.0", "powershell.exe"),
@@ -10006,7 +10006,7 @@ Public Class MainForm
         Dim serverPort As Integer = PXEServerPort
         If File.Exists(foghsPath) Then
             DynaLog.LogMessage("FOGHS Script exists. Launching...")
-            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = DialogResult.OK Then
                 serverPort = PxeServerPortSpecifier.ServerPort
             End If
             RunProcess(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "WindowsPowerShell", "v1.0", "powershell.exe"),
@@ -10434,7 +10434,7 @@ Public Class MainForm
             ThemedMessageBox.Show(Me, "No answer files have been found in the Windows image.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
-        If Not UnattendSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then Exit Sub
+        If Not UnattendSFD.ShowDialog(Me) = DialogResult.OK Then Exit Sub
 
         Dim TargetAnswerFileDirectoryPath As String = Path.GetDirectoryName(UnattendSFD.FileName),
             SysprepAnswerFilePath As String = Path.Combine(TargetAnswerFileDirectoryPath, String.Format("{0}_sysprep.xml", Path.GetFileNameWithoutExtension(UnattendSFD.FileName)))
@@ -10467,16 +10467,16 @@ Public Class MainForm
 
         Dim runtimeNames As String = String.Join(CrLf, missingRuntimes.Select(Function(runtime) "- " & runtime.DisplayName))
         If ThemedMessageBox.Show(Me, LocalizationService.ForSection("DotNetRuntime").Format("Install.Question", runtimeNames), "System Deployment Services",
-                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> Windows.Forms.DialogResult.Yes Then Return False
+                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then Return False
 
         If NetworkCostHelper.IsNetworkConnectionMetered() Then
             DynaLog.LogMessage("Network connection is METERED! You may be billed for this transfer.")
             MeteredConnectionWarningDialog.WarnOnMetered = WarnOnMetered
-            If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Return False
+            If MeteredConnectionWarningDialog.ShowDialog(Me) <> DialogResult.OK Then Return False
         End If
 
         Using installerDialog As New DotNetRuntimeInstallerDialog(missingRuntimes)
-            Return installerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK
+            Return installerDialog.ShowDialog(Me) = DialogResult.OK
         End Using
     End Function
 
@@ -10507,12 +10507,12 @@ Public Class MainForm
             Process.Start(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "README.txt"))
 
             Dim wimPath As String = ""
-            If ofdSdsWimChooser.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
+            If ofdSdsWimChooser.ShowDialog(Me) <> DialogResult.OK Then Exit Sub
             wimPath = ofdSdsWimChooser.FileName
 
             Dim selfSignedCertResponse As DialogResult = ThemedMessageBox.Show("In order to allow password-based authentication from other devices, you must configure a HTTPS endpoint. We can set it up for you. Do you want to set it up?",
                                                                          "System Deployment Services", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-            Dim createSSLCert As Boolean = selfSignedCertResponse = Windows.Forms.DialogResult.Yes
+            Dim createSSLCert As Boolean = selfSignedCertResponse = DialogResult.Yes
 
             ' Batch is stupid.
             Dim sdsPreparerProc As New Process() With {
@@ -10562,7 +10562,7 @@ Public Class MainForm
 
     Private Sub NewsFeedCustomizeBtn_Click(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.Click
         CustomizeNewsSourcesDialog.NewsSources = NewsFeedSourcesDocument.GetSources()
-        If CustomizeNewsSourcesDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If CustomizeNewsSourcesDialog.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving news feed sources...")
             Try
                 NewsFeedSourcesDocument.SaveSources(CustomizeNewsSourcesDialog.NewsSources)

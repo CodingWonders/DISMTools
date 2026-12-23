@@ -235,7 +235,7 @@ Public Class AddProvAppxPackage
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        If AppxFileOFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If AppxFileOFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Getting selected file names...")
             DynaLog.LogMessage("Selected files: " & AppxFileOFD.FileNames.Count)
             If AppxFileOFD.FileNames.Count > 0 Then
@@ -257,7 +257,7 @@ Public Class AddProvAppxPackage
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        If UnpackedAppxFolderFBD.ShowDialog = Windows.Forms.DialogResult.OK And UnpackedAppxFolderFBD.SelectedPath <> "" Then
+        If UnpackedAppxFolderFBD.ShowDialog = DialogResult.OK And UnpackedAppxFolderFBD.SelectedPath <> "" Then
             DynaLog.LogMessage("Selected folder for the scan operation: " & Quote & UnpackedAppxFolderFBD.SelectedPath & Quote)
             ScanAppxPackage(True, UnpackedAppxFolderFBD.SelectedPath)
         End If
@@ -980,7 +980,7 @@ Public Class AddProvAppxPackage
             .ShowIcon = False
             .ShowInTaskbar = False
             .ControlBox = False
-            .FormBorderStyle = Windows.Forms.FormBorderStyle.None
+            .FormBorderStyle = FormBorderStyle.None
             .Size = New Size(152, 152)
             Dim ctrlLoc As Point = PictureBox2.PointToScreen(Point.Empty)
             .StartPosition = FormStartPosition.Manual

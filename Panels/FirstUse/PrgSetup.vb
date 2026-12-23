@@ -62,7 +62,7 @@ Public Class PrgSetup
 
     Private Sub closeBox_Click(sender As Object, e As EventArgs) Handles closeBox.Click
         IncompleteSetupDlg.ShowDialog(Me)
-        If IncompleteSetupDlg.DialogResult = Windows.Forms.DialogResult.OK Then
+        If IncompleteSetupDlg.DialogResult = DialogResult.OK Then
             Close()
         End If
     End Sub
@@ -89,7 +89,7 @@ Public Class PrgSetup
     End Sub
 
     Private Sub wndControlPanel_MouseDown(sender As Object, e As MouseEventArgs) Handles wndControlPanel.MouseDown
-        If e.Button = Windows.Forms.MouseButtons.Left Then
+        If e.Button = MouseButtons.Left Then
             ' Get the new position
             mouseOffset = New Point(-e.X, -e.Y)
             ' Set that left button is pressed
@@ -107,7 +107,7 @@ Public Class PrgSetup
     End Sub
 
     Private Sub wndControlPanel_MouseUp(sender As Object, e As MouseEventArgs) Handles wndControlPanel.MouseUp
-        If e.Button = Windows.Forms.MouseButtons.Left Then
+        If e.Button = MouseButtons.Left Then
             isMouseDown = False
         End If
     End Sub
@@ -601,7 +601,7 @@ Public Class PrgSetup
 
     Private Sub Cancel_Button_Click(sender As Object, e As EventArgs) Handles Cancel_Button.Click
         IncompleteSetupDlg.ShowDialog(Me)
-        If IncompleteSetupDlg.DialogResult = Windows.Forms.DialogResult.OK Then
+        If IncompleteSetupDlg.DialogResult = DialogResult.OK Then
             Close()
         End If
     End Sub
@@ -636,7 +636,7 @@ Public Class PrgSetup
         End Try
         If NetworkCostHelper.IsNetworkConnectionMetered() Then
 
-            If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
+            If MeteredConnectionWarningDialog.ShowDialog(Me) <> DialogResult.OK Then Exit Sub
         End If
         Try
             DynaLog.LogMessage("Downloading " & Quote & "update.exe" & Quote & " from DISMTools repository...")

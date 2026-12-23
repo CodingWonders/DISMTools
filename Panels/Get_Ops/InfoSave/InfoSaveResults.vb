@@ -309,7 +309,7 @@ Public Class InfoSaveResults
     End Sub
 
     Private Sub ExcelTSMI_Click(sender As Object, e As EventArgs) Handles ExcelTSMI.Click
-        If sfdExcelSpreadsheet.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If sfdExcelSpreadsheet.ShowDialog(Me) = DialogResult.OK Then
             Dim finalSheetFormat As Excel.XlFileFormat = If(sfdExcelSpreadsheet.FilterIndex = 1, Excel.XlFileFormat.xlOpenXMLWorkbook, Excel.XlFileFormat.xlOpenDocumentSpreadsheet)
             Cursor = Cursors.WaitCursor
             Dim exported As Boolean = SaveReportToExcel(sfdExcelSpreadsheet.FileName, finalSheetFormat)
@@ -407,7 +407,7 @@ Public Class InfoSaveResults
                 Dim canExport As Boolean = False
                 Do Until canExport
                     ThemedMessageBox.Show(Me, "The Excel spreadsheet could not be saved to the specified file because it either is in use or you don't have permissions. Close the file and try again." & CrLf & CrLf & "You can also save it to another location.", Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                    If sfdExcelSpreadsheet.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                    If sfdExcelSpreadsheet.ShowDialog(Me) = DialogResult.OK Then
                         SpreadsheetPath = sfdExcelSpreadsheet.FileName
 
                         Try
@@ -1213,7 +1213,7 @@ Public Class InfoSaveResults
     End Function
 
     Private Sub HTMLFileToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles HTMLFileToolStripMenuItem.Click
-        If sfdHtmlReport.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If sfdHtmlReport.ShowDialog(Me) = DialogResult.OK Then
             Try
                 File.Copy(Path.Combine(Application.StartupPath, "report.html"), sfdHtmlReport.FileName, True)
             Catch ex As Exception

@@ -237,7 +237,7 @@ Public Class ChangeHistoryViewer
                 summary.AppendLine("    " & revertSection.Format("KeptItems.Label", String.Join(", ", revertPlan.KeptItems)))
             End If
         Next
-        If ThemedMessageBox.Show(Me, revertSection.Format("Confirm.Message", summary.ToString().TrimEnd()), title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> Windows.Forms.DialogResult.Yes Then
+        If ThemedMessageBox.Show(Me, revertSection.Format("Confirm.Message", summary.ToString().TrimEnd()), title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then
             DynaLog.LogMessage("The user chose not to revert the changes.")
             Exit Sub
         End If
@@ -309,7 +309,7 @@ Public Class ChangeHistoryViewer
         If inconclusive.Count > 0 Then
             DynaLog.LogMessage(inconclusive.Count & " AppX package(s) could not be matched. Asking the user...")
             Using mappingDialog As New AppxRevertMappingDialog(inconclusive, fullNames)
-                If mappingDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then
+                If mappingDialog.ShowDialog(Me) <> DialogResult.OK Then
                     DynaLog.LogMessage("The user cancelled the mapping of AppX packages.")
                     Return Nothing
                 End If
@@ -397,7 +397,7 @@ Public Class ChangeHistoryViewer
         Dim reportChanges As List(Of ChangeHistoryEntry) = GetReportChanges()
         If Not CheckReportChanges(reportChanges) Then Exit Sub
         sfdHtmlReport.FileName = GetReportFileName("html")
-        If sfdHtmlReport.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
+        If sfdHtmlReport.ShowDialog(Me) <> DialogResult.OK Then Exit Sub
         Dim reportPath As String = sfdHtmlReport.FileName
         DynaLog.LogMessage("Saving an HTML report of " & reportChanges.Count & " change(s) to " & reportPath & "...")
         UseWaitCursor = True
@@ -423,7 +423,7 @@ Public Class ChangeHistoryViewer
         Dim reportChanges As List(Of ChangeHistoryEntry) = GetReportChanges()
         If Not CheckReportChanges(reportChanges) Then Exit Sub
         sfdExcelReport.FileName = GetReportFileName("xlsx")
-        If sfdExcelReport.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
+        If sfdExcelReport.ShowDialog(Me) <> DialogResult.OK Then Exit Sub
         DynaLog.LogMessage("Saving an Excel report of " & reportChanges.Count & " change(s)...")
         Dim statistics As ChangeReportStatistics = ChangeReportStatistics.Create(reportChanges, GetShownImage())
 
@@ -441,7 +441,7 @@ Public Class ChangeHistoryViewer
                     ' The file is in use or cannot be written: let the user pick another one
                     Cursor = Cursors.Arrow
                     ThemedMessageBox.Show(Me, exportSection("Export.InUse"), Text, MessageBoxButtons.OK, MessageBoxIcon.Warning)
-                    If sfdExcelReport.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Do
+                    If sfdExcelReport.ShowDialog(Me) <> DialogResult.OK Then Exit Do
                     Cursor = Cursors.WaitCursor
                 End Try
             Loop
@@ -463,7 +463,7 @@ Public Class ChangeHistoryViewer
     Private Const MaxIssueLines As Integer = 15
 
     Private Async Sub btnExportChangesToPreset_Click(sender As Object, e As EventArgs) Handles btnExportChangesToPreset.Click
-        If ChangePresetExportDestinationDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ChangePresetExportDestinationDialog.ShowDialog(Me) = DialogResult.OK Then
             Try
                 Select Case ChangePresetExportDestinationDialog.SelectedFormat
                     Case ExportFormat.DISMTools
@@ -505,7 +505,7 @@ Public Class ChangeHistoryViewer
         If Not ConfirmPresetIssues(export.Issues, tasks.Count, LocalizationService.ForSection("PresetExport")("Export.DismTools")) Then Throw New OperationCanceledException()
 
         sfdDtPreset.FileName = GetPresetFileName("dtpreset")
-        If sfdDtPreset.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException()
+        If sfdDtPreset.ShowDialog(Me) <> DialogResult.OK Then Throw New OperationCanceledException()
         Dim presetPath As String = sfdDtPreset.FileName
         DynaLog.LogMessage("Saving the DISMTools preset to " & presetPath & " (" & export.Preset.Resources.Count & " resource(s), " & export.TotalSize & " bytes)...")
 
@@ -549,7 +549,7 @@ Public Class ChangeHistoryViewer
         If Not ConfirmPresetIssues(export.Issues, tasks.Count, LocalizationService.ForSection("PresetExport")("Export.NTLite")) Then Throw New OperationCanceledException()
 
         sfdNTLitePreset.FileName = GetPresetFileName("xml")
-        If sfdNTLitePreset.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException()
+        If sfdNTLitePreset.ShowDialog(Me) <> DialogResult.OK Then Throw New OperationCanceledException()
         Dim presetPath As String = sfdNTLitePreset.FileName
         Try
             NTLitePresetExporter.Save(export, presetPath)
@@ -599,7 +599,7 @@ Public Class ChangeHistoryViewer
         End If
         If Issues.Count = 0 Then Return True
         Dim message As String = presetSection.Format("Issues.Message", FormatName) & vbCrLf & vbCrLf & DescribePresetIssues(Issues) & vbCrLf & vbCrLf & presetSection("Issues.Question")
-        Return ThemedMessageBox.Show(Me, message, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = Windows.Forms.DialogResult.Yes
+        Return ThemedMessageBox.Show(Me, message, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = DialogResult.Yes
     End Function
 
     ''' <summary>

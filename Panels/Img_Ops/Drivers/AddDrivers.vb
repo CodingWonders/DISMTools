@@ -104,7 +104,7 @@ Public Class AddDrivers
         IsDriverPack = Path.GetExtension(OpenFileDialog1.FileName).EndsWith("dtdrvpak", StringComparison.OrdinalIgnoreCase)
         If IsDriverPack Then
             If DriverPackHelper.IsPackValid(OpenFileDialog1.FileName) Then
-                If ThemedMessageBox.Show(Me, LocalizationService.ForSection("AddDrivers")("DriverPackExtractionNotice"), ImageTaskHeader1.ItemText, MessageBoxButtons.YesNo, MessageBoxIcon.Information) = Windows.Forms.DialogResult.No Then
+                If ThemedMessageBox.Show(Me, LocalizationService.ForSection("AddDrivers")("DriverPackExtractionNotice"), ImageTaskHeader1.ItemText, MessageBoxButtons.YesNo, MessageBoxIcon.Information) = DialogResult.No Then
                     Exit Sub
                 End If
                 SourceDriverPackLocations.Add(OpenFileDialog1.FileName)
@@ -125,7 +125,7 @@ Public Class AddDrivers
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        If FolderBrowserDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If FolderBrowserDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Folder specified: " & Quote & FolderBrowserDialog1.SelectedPath & Quote)
             Cursor = Cursors.WaitCursor
             If My.Computer.FileSystem.GetFiles(FolderBrowserDialog1.SelectedPath, FileIO.SearchOption.SearchAllSubDirectories, "*.inf").Count > 0 Then
@@ -317,7 +317,7 @@ Public Class AddDrivers
             DynaLog.LogMessage(e.Error.Message)
         Else
             SelectDriversFromDriverPack.SourceDriverPackFolder = DriverPackExtractedFolders.Last()
-            If SelectDriversFromDriverPack.ShowDialog(Me) = Windows.Forms.DialogResult.Cancel Then
+            If SelectDriversFromDriverPack.ShowDialog(Me) = DialogResult.Cancel Then
                 DeleteDriverPackExtractedFiles(DriverPackExtractedFolders.Last())
             End If
 

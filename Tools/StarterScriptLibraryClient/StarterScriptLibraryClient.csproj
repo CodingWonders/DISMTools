@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>StarterScriptLibraryClient</RootNamespace>
+    <AssemblyName>StarterScriptLibraryClient</AssemblyName>
+    <AssemblyTitle>DISMTools Starter Script Library Client</AssemblyTitle>
+    <Description>Gets the index of the Starter Script Library and returns it as XML</Description>
+    <Company>CodingWonders Software</Company>
+    <Product>DISMTools</Product>
+    <Copyright>© 2026. CodingWonders Software</Copyright>
+    <Version>1.0.0</Version>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
+
+  <!-- DISMTools copies the contents of "out" in its post-build event. Refresh them on Release builds -->
+  <Target Name="RefreshOutFolder" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <OldOutFiles Include="$(MSBuildProjectDirectory)\out\*.*" />
+      <NewOutFiles Include="$(OutDir)*.exe;$(OutDir)*.dll;$(OutDir)*.config" />
+    </ItemGroup>
+    <Delete Files="@(OldOutFiles)" />
+    <Copy SourceFiles="@(NewOutFiles)" DestinationFolder="$(MSBuildProjectDirectory)\out" />
+  </Target>
+
+</Project>

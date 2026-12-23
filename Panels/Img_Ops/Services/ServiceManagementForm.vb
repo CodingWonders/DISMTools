@@ -393,7 +393,7 @@ Public Class ServiceManagementForm
     Private Async Sub btnRestoreServiceBackup_Click(sender As Object, e As EventArgs) Handles btnRestoreServiceBackup.Click
         If isBusy Then Exit Sub
 
-        If ServiceBackupOFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ServiceBackupOFD.ShowDialog(Me) = DialogResult.OK Then
             Cursor = Cursors.WaitCursor
             Dim mntPath As String = MainForm.MountDir
             isBusy = True
@@ -481,7 +481,7 @@ Public Class ServiceManagementForm
     End Sub
 
     Private Sub ReportServiceInfoBtn_Click(sender As Object, e As EventArgs) Handles ReportServiceInfoBtn.Click
-        If ServiceInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ServiceInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ServiceInfoSFD.FileName
@@ -513,7 +513,7 @@ Public Class ServiceManagementForm
             End If
 
             If ThemedMessageBox.Show(LocalizationService.ForSection("ServiceMgmt.Messages")("Continui.Removal.Svc.Message"),
-                               LocalizationService.ForSection("Services.Messages")("RemoveService.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = Windows.Forms.DialogResult.No Then Exit Sub
+                               LocalizationService.ForSection("Services.Messages")("RemoveService.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = DialogResult.No Then Exit Sub
 
             Dim selectedIndex As Integer = ListView1.FocusedItem.Index
 
@@ -615,7 +615,7 @@ Public Class ServiceManagementForm
 
                     ImpliedServicesInSafeBootEnablementDialog.ImpliedServices = ImpliedServices
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootEnablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox2.CheckedChanged, AddressOf CheckBox2_CheckedChanged
                         CheckBox2.Checked = False
@@ -623,7 +623,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         ' Add the additional services first
                         For Each ImpliedService In ImpliedServices
                             ImpliedService.SafeModeOptions.AvailableInMinimalSafeBoot = True
@@ -665,7 +665,7 @@ Public Class ServiceManagementForm
                     ImpliedServicesInSafeBootDisablementDialog.ImpliedServices = AdditionalServices
 
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootDisablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox2.CheckedChanged, AddressOf CheckBox2_CheckedChanged
                         CheckBox2.Checked = True
@@ -673,7 +673,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         If ImpliedServicesInSafeBootDisablementDialog.ImplyServiceDependencies Then
                             ' Add the additional services first
                             For Each ImpliedService In AdditionalServices("dependencies")
@@ -769,7 +769,7 @@ Public Class ServiceManagementForm
 
                     ImpliedServicesInSafeBootEnablementDialog.ImpliedServices = ImpliedServices
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootEnablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox3.CheckedChanged, AddressOf CheckBox3_CheckedChanged
                         CheckBox3.Checked = False
@@ -777,7 +777,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         ' Add the additional services first
                         For Each ImpliedService In ImpliedServices
                             ImpliedService.SafeModeOptions.AvailableInNetworkSafeBoot = True
@@ -819,7 +819,7 @@ Public Class ServiceManagementForm
                     ImpliedServicesInSafeBootDisablementDialog.ImpliedServices = AdditionalServices
 
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootDisablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox3.CheckedChanged, AddressOf CheckBox3_CheckedChanged
                         CheckBox3.Checked = True
@@ -827,7 +827,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         If ImpliedServicesInSafeBootDisablementDialog.ImplyServiceDependencies Then
                             ' Add the additional services first
                             For Each ImpliedService In AdditionalServices("dependencies")

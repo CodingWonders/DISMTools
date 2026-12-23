@@ -92,7 +92,7 @@ Public Class ADDSJoinDialog
     Private IsDomainController As Boolean
 
     Private Sub Cancel_Button_Click(sender As Object, e As EventArgs) Handles Cancel_Button.Click
-        DialogResult = Windows.Forms.DialogResult.Cancel
+        DialogResult = DialogResult.Cancel
         Close()
     End Sub
 
@@ -413,7 +413,7 @@ Public Class ADDSJoinDialog
                                 DynaLog.LogMessage("Directory Services connection error: " & finalEx.Message)
                                 errorMessage = LocalizationService.ForSection("DomainJoin.Messages").Format("ConnectionToDomainFailed", comboDomainsInForest.SelectedItem, String.Format("{0} - {1}", finalEx.Message.TrimEnd(Environment.NewLine), finalEx.ExtendedErrorMessage))
 
-                                If ThemedMessageBox.Show(Me, errorMessage, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = Windows.Forms.DialogResult.No Then
+                                If ThemedMessageBox.Show(Me, errorMessage, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = DialogResult.No Then
                                     DynaLog.LogMessage("User chose not to retry the domain controller connectivity test.")
                                     Return False
                                 End If
@@ -507,7 +507,7 @@ Public Class ADDSJoinDialog
     Private Sub Next_Button_Click(sender As Object, e As EventArgs) Handles Next_Button.Click
         If CurrentWizardPage = WizardPage.DsConfigPage Then
             If Not VerifyOptionsInPage(WizardPage.DsConfigPage) Then
-                DialogResult = Windows.Forms.DialogResult.None
+                DialogResult = DialogResult.None
                 Exit Sub
             Else
                 dsInfo = New DomainInformation(tbDomainName.Text, initialUserName, tbAccountPassword.Text)
@@ -521,7 +521,7 @@ Public Class ADDSJoinDialog
             End If
         Else
             ChangePage(CurrentWizardPage + 1)
-            DialogResult = Windows.Forms.DialogResult.None
+            DialogResult = DialogResult.None
         End If
     End Sub
 
@@ -782,7 +782,7 @@ Public Class ADDSJoinDialog
             .ShowAdvancedView = True
         }
         Using dsaPicker
-            If dsaPicker.ShowDialog() = Windows.Forms.DialogResult.OK Then
+            If dsaPicker.ShowDialog() = DialogResult.OK Then
                 tbSamNameInDomain.Text = DomainServicesModule.DSGetSamNameFromUserLdapPath(dsaPicker.SelectedObject.Path)
             End If
         End Using
@@ -832,7 +832,7 @@ Public Class ADDSJoinDialog
 
     Private Sub Help_Button_Click(sender As Object, e As EventArgs) Handles Help_Button.Click
         HelpDocsModule.DisplayHelpDocumentation("docs\img_tasks\unattend\unatt_create.html", "active-directory-domain-services-domain-join")
-        DialogResult = Windows.Forms.DialogResult.None
+        DialogResult = DialogResult.None
     End Sub
 
     Private Sub DnsResolutionTSMI_Click(sender As Object, e As EventArgs) Handles DnsResolutionTSMI.Click
@@ -871,7 +871,7 @@ Public Class ADDSJoinDialog
     End Sub
 
     Private Sub DnsZoneTSMI_Click(sender As Object, e As EventArgs) Handles DnsZoneTSMI.Click
-        If DnsZoneChooserDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If DnsZoneChooserDialog.ShowDialog(Me) = DialogResult.OK Then
             tbManualDomainName.Text = DnsZoneChooserDialog.SelectedDnsZone
         End If
     End Sub

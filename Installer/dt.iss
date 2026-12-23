@@ -98,6 +98,15 @@ Name: "pt"; MessagesFile: ".\Languages\Portuguese.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 Name: "autoreload"; Description: "Install automatic image reload service"; GroupDescription: "Services"; Flags: unchecked
 
+[InstallDelete]
+; Remove libraries that the program no longer uses
+Type: files; Name: "{#pfDir}\Microsoft.Bcl.AsyncInterfaces.dll"
+Type: files; Name: "{#pfDir}\System.IO.Pipelines.dll"
+Type: files; Name: "{#pfDir}\System.Text.Encodings.Web.dll"
+Type: files; Name: "{#pfDir}\System.Text.Json.dll"
+Type: files; Name: "{#pfDir}\System.Threading.Tasks.Extensions.dll"
+Type: files; Name: "{#pfDir}\System.ValueTuple.dll"
+
 [Files]
 Source: ".\files\{#MyAppExeName}"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\ActiveDirectoryObjectPicker.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
@@ -116,7 +125,6 @@ Source: ".\files\System.Co*.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Design.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Drawing.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.IO.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
-Source: ".\files\System.IO.Pipelines.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Management.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Memory.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Net.Http.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
@@ -126,9 +134,6 @@ Source: ".\files\System.Runtime.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Runtime.CompilerServices.Unsafe.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Security*.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.ServiceModel.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
-Source: ".\files\System.Text.*.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
-Source: ".\files\System.Threading.Tasks.Extensions.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
-Source: ".\files\System.ValueTuple.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Windows.Forms.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Xml.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Xml.Linq.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion

@@ -2,7 +2,6 @@
 Imports System.IO
 Imports System.Net
 Imports System.Threading.Tasks
-Imports System.Text.Json
 
 Public Class SampleScriptBrowser
 
@@ -106,27 +105,50 @@ Public Class SampleScriptBrowser
         End If
 
         ' We start grabbing scripts from the Library
+        Dim libraryError As String = ""
         Try
-            Dim StarterScriptLibraryIndexUri As String = "https://raw.githubusercontent.com/CodingWonders/StarterScriptLibrary/refs/heads/main/ScriptIndex.json"
-            Using client As New WebClient()
-                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12
-                Dim scriptIndexBytes As Task(Of Byte()) = Task.FromResult(Of Byte())(client.DownloadData(New Uri(StarterScriptLibraryIndexUri)))
-                Dim jsonOptions As New JsonSerializerOptions With {
-                    .PropertyNameCaseInsensitive = True
-                }
-
-                Using doc As JsonDocument = JsonDocument.Parse(scriptIndexBytes.Result)
-                    Dim scripts As StarterScriptIndex = JsonSerializer.Deserialize(Of StarterScriptIndex)(doc.RootElement.GetRawText(), jsonOptions)
-                    ScriptLibraryItems = scripts.scripts
-                End Using
-
-            End Using
+            ScriptLibraryItems = GetScriptLibraryItems()
         Catch ex As Exception
-
+            libraryError = ex.Message
         End Try
 
         If Not Debugger.IsAttached Then DynaLog.EnableLogging()
+        ' Logging is disabled while scripts are loaded, so this has to wait until now
+        If libraryError <> "" Then DynaLog.LogMessage("Could not get items from the Starter Script Library. Error message: " & libraryError)
         Return Task.FromResult(True)
+    End Function
+
+    ''' <summary>
+    ''' Gets the items in the Starter Script Library. The library client queries the index and returns it as XML
+    ''' </summary>
+    Private Function GetScriptLibraryItems() As List(Of StarterScriptLibraryItem)
+        Using clientProc As New Process() With {
+            .StartInfo = New ProcessStartInfo() With {
+                .FileName = Path.Combine(Application.StartupPath, "tools", "StarterScriptLibraryClient", "StarterScriptLibraryClient.exe"),
+                .CreateNoWindow = True,
+                .WindowStyle = ProcessWindowStyle.Hidden,
+                .UseShellExecute = False,
+                .RedirectStandardOutput = True,
+                .RedirectStandardError = True,
+                .StandardOutputEncoding = System.Text.Encoding.UTF8
+            }
+        }
+            clientProc.Start()
+            Dim output As String = clientProc.StandardOutput.ReadToEnd()
+            Dim errorOutput As String = clientProc.StandardError.ReadToEnd()
+            clientProc.WaitForExit()
+            If clientProc.ExitCode <> 0 Then
+                Throw New Exception(String.Format("The library client finished with exit code {0}. {1}", clientProc.ExitCode, errorOutput.Trim()))
+            End If
+
+            Return XDocument.Parse(output).Root.Elements("Script").Select(Function(script) New StarterScriptLibraryItem() With {
+                .Language = CStr(script.Attribute("language")),
+                .Name = CStr(script.Element("Name")),
+                .Description = CStr(script.Element("Description")),
+                .Customizable = CBool(script.Attribute("customizable")),
+                .FileName = CStr(script.Attribute("fileName"))
+            }).ToList()
+        End Using
     End Function
 
     Private Sub ShowScriptsInStage(StageContext As Integer)
@@ -226,7 +248,7 @@ Public Class SampleScriptBrowser
         If Not Await LoadAllStarterScripts() Then
             ' starter scripts could not be loaded. stop
             ThemedMessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("Loaded.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            DialogResult = Windows.Forms.DialogResult.Cancel
+            DialogResult = DialogResult.Cancel
             Close()
             Exit Sub
         End If
@@ -295,8 +317,8 @@ Public Class SampleScriptBrowser
     End Sub
 
     Private Sub CreateStarterScriptBtn_Click(sender As Object, e As EventArgs) Handles CreateStarterScriptBtn.Click
-        If File.Exists(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScript.exe")) Then
-            Process.Start(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScript.exe"),
+        If File.Exists(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScriptEditor.exe")) Then
+            Process.Start(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScriptEditor.exe"),
                           String.Format("/userdata={0} {1}", ControlChars.Quote & Path.Combine(Application.StartupPath, "userdata", "starter_scripts") & ControlChars.Quote, LocalizationService.GetLanguageCommandLineArgument()))
             TableLayoutPanel1.Enabled = False
             WindowHelper.DisableCloseCapability(Handle)
@@ -353,6 +375,7 @@ Public Class SampleScriptBrowser
             ScriptBrowserLocalizer("System.Config.Item"),
             ScriptBrowserLocalizer("First.User.Logs.Item"),
             ScriptBrowserLocalizer("Whenever.User.Logs.Item"),
+            ScriptBrowserLocalizer("Scripts.Uploaded.Library.Item"),
             ScriptBrowserLocalizer("Scripts.Defined.User.Item")
         })
 
