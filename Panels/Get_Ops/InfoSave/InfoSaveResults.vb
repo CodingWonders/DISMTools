@@ -26,6 +26,9 @@ Public Class InfoSaveResults
 
     Public StoredInformation As ObtainedImageInformation
 
+    ' Set by the information saver when it closes the previous report while it is loading. It must not be disposed then
+    Public ClosedByInfoSaver As Boolean = False
+
     Private currentOSCulture As CultureInfo = CultureInfo.CurrentCulture
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
@@ -287,7 +290,7 @@ Public Class InfoSaveResults
         ' The information saver is shown with ShowDialog, so closing it doesn't dispose it, and its default instance would
         ' stay alive until the next report. Dispose it now. Setting the default instance to Nothing disposes it without
         ' creating a new one, which reading it (even to check IsDisposed) would do if it were already gone
-        My.Forms.ImgInfoSaveDlg = Nothing
+        If Not ClosedByInfoSaver Then My.Forms.ImgInfoSaveDlg = Nothing
         ' Image reports can be large enough to land in the large object heap, so compact it on this collection
         GCSettings.LargeObjectHeapCompactionMode = Global.System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce
         GC.Collect()

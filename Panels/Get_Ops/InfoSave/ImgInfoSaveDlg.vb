@@ -1600,6 +1600,8 @@ Public Class ImgInfoSaveDlg
 
     Private Async Sub ImgInfoSaveDlg_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         If Not InfoSaveResults.IsDisposed Then
+            ' Closing a report disposes the default instance of this dialog, which is the one being loaded now
+            InfoSaveResults.ClosedByInfoSaver = True
             InfoSaveResults.Close()
             InfoSaveResults.Dispose()
         End If
