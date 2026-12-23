@@ -49,7 +49,7 @@ Public Class InfoSaveResults
                                                         Dim previousFont As Font = ReportFont
                                                         ReportFont = New Font(LogFont, LogFontSize, FontStyle.Regular)
                                                         TextBox1.Font = ReportFont
-                                                        previousFont?.Dispose()
+                                                        If previousFont IsNot Nothing Then previousFont.Dispose()
                                                     End Sub)
 
                                ' Convert Markdown report to HTML and add style tags to make the HTML report prettier.
