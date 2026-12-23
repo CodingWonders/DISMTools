@@ -268,7 +268,7 @@ Public Class WimScriptEditor
                         titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
                         Text = titleMsg
                     Else
-                        If WimScriptSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                        If WimScriptSFD.ShowDialog(Me) = DialogResult.OK Then
                             File.WriteAllText(WimScriptSFD.FileName, Scintilla1.Text, ASCII)
                             ConfigListFile = WimScriptSFD.FileName
                             titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
@@ -294,7 +294,7 @@ Public Class WimScriptEditor
                                 titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
                                 Text = titleMsg
                             Else
-                                If WimScriptSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                                If WimScriptSFD.ShowDialog(Me) = DialogResult.OK Then
                                     File.WriteAllText(WimScriptSFD.FileName, Scintilla1.Text, ASCII)
                                     ConfigListFile = WimScriptSFD.FileName
                                     titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
@@ -358,7 +358,7 @@ Public Class WimScriptEditor
                         titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
                         Text = titleMsg
                     Else
-                        If WimScriptSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                        If WimScriptSFD.ShowDialog(Me) = DialogResult.OK Then
                             File.WriteAllText(WimScriptSFD.FileName, Scintilla1.Text, ASCII)
                             ConfigListFile = WimScriptSFD.FileName
                             titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
@@ -384,7 +384,7 @@ Public Class WimScriptEditor
                                 titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
                                 Text = titleMsg
                             Else
-                                If WimScriptSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                                If WimScriptSFD.ShowDialog(Me) = DialogResult.OK Then
                                     File.WriteAllText(WimScriptSFD.FileName, Scintilla1.Text, ASCII)
                                     ConfigListFile = WimScriptSFD.FileName
                                     titleMsg = LocalizationService.ForSection("WimScriptEditor.Actions").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
@@ -408,7 +408,7 @@ Public Class WimScriptEditor
 
     Private Sub ToolStripButton4_Click(sender As Object, e As EventArgs) Handles ToolStripButton4.Click
         If ConfigListFile Is Nothing Or Not File.Exists(ConfigListFile) Then
-            If WimScriptSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If WimScriptSFD.ShowDialog(Me) = DialogResult.OK Then
                 DynaLog.LogMessage("Saving contents to file...")
                 DynaLog.LogMessage("Destination file: " & Quote & WimScriptSFD.FileName & Quote)
                 File.WriteAllText(WimScriptSFD.FileName, Scintilla1.Text, ASCII)
@@ -531,7 +531,7 @@ Public Class WimScriptEditor
         AddListEntryDlg.Left = Left + ((SplitContainer1.SplitterDistance + Scintilla1.Width) / 2)
         AddListEntryDlg.Top = Top + Panel2.Top + DarkToolStrip1.Height + SplitContainer1.Top + GroupBox1.Top + 8
         AddListEntryDlg.ShowDialog(Me)
-        If AddListEntryDlg.DialogResult = Windows.Forms.DialogResult.OK Then
+        If AddListEntryDlg.DialogResult = DialogResult.OK Then
             ListView1.Items.Add(AddListEntryDlg.TextBox1.Text)
             UpdateConfigListContents()
         End If
@@ -543,7 +543,7 @@ Public Class WimScriptEditor
         AddListEntryDlg.Left = Left + ((SplitContainer1.SplitterDistance + Scintilla1.Width) / 2)
         AddListEntryDlg.Top = Top + Panel2.Top + DarkToolStrip1.Height + SplitContainer1.Top + GroupBox2.Top + 8
         AddListEntryDlg.ShowDialog(Me)
-        If AddListEntryDlg.DialogResult = Windows.Forms.DialogResult.OK Then
+        If AddListEntryDlg.DialogResult = DialogResult.OK Then
             ListView2.Items.Add(AddListEntryDlg.TextBox1.Text)
             UpdateConfigListContents()
         End If
@@ -555,7 +555,7 @@ Public Class WimScriptEditor
         AddListEntryDlg.Left = Left + ((SplitContainer1.SplitterDistance + Scintilla1.Width) / 2)
         AddListEntryDlg.Top = Top + Panel2.Top + DarkToolStrip1.Height + SplitContainer1.Top + GroupBox3.Top + 8
         AddListEntryDlg.ShowDialog(Me)
-        If AddListEntryDlg.DialogResult = Windows.Forms.DialogResult.OK Then
+        If AddListEntryDlg.DialogResult = DialogResult.OK Then
             ListView3.Items.Add(AddListEntryDlg.TextBox1.Text)
             UpdateConfigListContents()
         End If
@@ -645,7 +645,7 @@ Public Class WimScriptEditor
                         titleMsg = LocalizationService.ForSection("WimScriptEditor.Close").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
                         Text = titleMsg
                     Else
-                        If WimScriptSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                        If WimScriptSFD.ShowDialog(Me) = DialogResult.OK Then
                             File.WriteAllText(WimScriptSFD.FileName, Scintilla1.Text, ASCII)
                             ConfigListFile = WimScriptSFD.FileName
                             titleMsg = LocalizationService.ForSection("WimScriptEditor.Close").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
@@ -671,7 +671,7 @@ Public Class WimScriptEditor
                                 titleMsg = LocalizationService.ForSection("WimScriptEditor.Close").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
                                 Text = titleMsg
                             Else
-                                If WimScriptSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+                                If WimScriptSFD.ShowDialog(Me) = DialogResult.OK Then
                                     File.WriteAllText(WimScriptSFD.FileName, Scintilla1.Text, ASCII)
                                     ConfigListFile = WimScriptSFD.FileName
                                     titleMsg = LocalizationService.ForSection("WimScriptEditor.Close").Format("ConfigList.Title", Path.GetFileName(ConfigListFile))
@@ -701,7 +701,7 @@ Public Class WimScriptEditor
     End Sub
 
     Private Sub NoOneDriveToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles NoOneDriveToolStripMenuItem.Click
-        If OneDriveExclusionDlg.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OneDriveExclusionDlg.ShowDialog(Me) = DialogResult.OK Then
             If OneDriveExclusionDlg.ExcludedFolders.Count > 0 Then
                 For Each ExcludedFolder In OneDriveExclusionDlg.ExcludedFolders
                     ListView1.Items.Add(If(ExcludedFolder.Contains(" "), Quote & ExcludedFolder & Quote, ExcludedFolder))

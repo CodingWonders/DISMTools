@@ -166,7 +166,7 @@ Public Class GetCapabilityInfoDlg
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        If MainForm.ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If MainForm.ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving capability information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = MainForm.SourceImg
@@ -286,7 +286,7 @@ Public Class GetCapabilityInfoDlg
     End Sub
 
     Private Sub WizardBtn_Click(sender As Object, e As EventArgs) Handles WizardBtn.Click
-        If CapabilityFilterAssistantDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If CapabilityFilterAssistantDialog.ShowDialog(Me) = DialogResult.OK Then
             SearchBox1.Text = CapabilityFilterAssistantDialog.AppliedQuery
         End If
     End Sub

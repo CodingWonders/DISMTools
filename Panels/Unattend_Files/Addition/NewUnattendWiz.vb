@@ -1087,7 +1087,7 @@ Public Class NewUnattendWiz
         If Not DotNetRuntimeSupported Then
             DynaLog.LogMessage("Detections have concluded with no recognized .NET Core-based installations. The included copy of UnattendGen cannot be used.")
             DynaLog.LogMessage("Asking user whether or not to download self-contained UnattendGen...")
-            If MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = Windows.Forms.DialogResult.Yes Then
+            If MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = DialogResult.Yes Then
                 DynaLog.LogMessage("Proceeding to download self-contained UnattendGen...")
                 ExpressPanelFooter.Enabled = False
                 UnattendGenBW.RunWorkerAsync()
@@ -2506,7 +2506,7 @@ Public Class NewUnattendWiz
             End If
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
 
-                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
             End If
             Using UnattClient As New WebClient()
                 DynaLog.LogMessage("Downloading UnattendGen installer from the UnattendGen repository...")
@@ -3050,7 +3050,7 @@ Public Class NewUnattendWiz
 
     Private Sub LinkLabel10_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel10.LinkClicked
         DynaLog.LogMessage("Preparing to copy non-Windows UnattendGen...")
-        If CPUnattendGenFBD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If CPUnattendGenFBD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("FBD accepted. Copying non-Windows UnattendGen...")
             For Each CrossPlatformZip In Directory.GetFiles(Path.Combine(Application.StartupPath, "Tools", "UnattendGen"), "*.zip", SearchOption.TopDirectoryOnly).
                 Where(Function(zip) Path.GetFileNameWithoutExtension(zip).ToLower().Contains("linux") OrElse
@@ -3200,7 +3200,7 @@ Public Class NewUnattendWiz
         ' Determining on the selected stage, we show a certain amount of items
         SampleScriptBrowser.FinalScriptStage = CurrentlyEditedStage
 
-        If SampleScriptBrowser.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If SampleScriptBrowser.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Opening the file for read access...")
             Dim StarterScriptContents As String = SampleScriptBrowser.FinalScriptCode
 
@@ -3298,7 +3298,7 @@ Public Class NewUnattendWiz
             Case 2
                 ScriptReorderDialog.ScriptSet = ConfiguredScripts(PostInstallScript.Stage.UserFirstLogon)
         End Select
-        If ScriptReorderDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ScriptReorderDialog.ShowDialog(Me) = DialogResult.OK Then
             CurrentlyConfiguredScripts = New List(Of PostInstallScript)(ScriptReorderDialog.ScriptSet)
             ' Saving the script set here causes the currently edited script to change its contents
             ' to the previous values; we'll force setting the new contents.
@@ -3329,7 +3329,7 @@ Public Class NewUnattendWiz
         If sourceControl.Text <> "" AndAlso targetControl.Text = "" Then
             DisplayNameFormatterDialog.SourceDisplayName = sourceControl.Text
 
-            If DisplayNameFormatterDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If DisplayNameFormatterDialog.ShowDialog(Me) = DialogResult.OK Then
                 targetControl.Text = DisplayNameFormatterDialog.FormattedAccountName
             End If
         End If

@@ -257,7 +257,7 @@ Public Class AddPackageDlg
             CheckedCount -= 1
             CountItems()
         Next
-        DialogResult = Windows.Forms.DialogResult.None
+        DialogResult = DialogResult.None
     End Sub
 
     Private Sub ScanBW_DoWork(sender As Object, e As System.ComponentModel.DoWorkEventArgs) Handles ScanBW.DoWork
@@ -270,7 +270,7 @@ Public Class AddPackageDlg
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If MUMAdditionDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If MUMAdditionDialog.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("A user may have specified an update manifest file.")
             Addition_MUMFile = MUMAdditionDialog.MUMFile
             If File.Exists(Addition_MUMFile) Then

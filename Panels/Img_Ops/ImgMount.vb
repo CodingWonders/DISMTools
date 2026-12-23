@@ -23,7 +23,7 @@ Public Class ImgMount
         If Not Directory.Exists(TextBox2.Text) Then
             DynaLog.LogMessage("The mount directory does not exist. Asking the user whether or not to create it...")
             MountOpDirCreationDialog.ShowDialog(Me)
-            If MountOpDirCreationDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+            If MountOpDirCreationDialog.DialogResult = DialogResult.Yes Then
                 Try
                     DynaLog.LogMessage("The user wants the mount directory to be created. Attempting to create it...")
                     Directory.CreateDirectory(TextBox2.Text)
@@ -32,7 +32,7 @@ Public Class ImgMount
                     MsgBox(LocalizationService.ForSection("ImgMount.Validation").Format("Create.Dir.Reason.Message", ex.ToString(), ex.Message), MsgBoxStyle.OkOnly + vbCritical, LocalizationService.ForSection("ImgMount.Validation")("MountImage.Title"))
                     Exit Sub
                 End Try
-            ElseIf MountOpDirCreationDialog.DialogResult = Windows.Forms.DialogResult.No Then
+            ElseIf MountOpDirCreationDialog.DialogResult = DialogResult.No Then
                 DynaLog.LogMessage("The user does not want the mount directory to be created.")
                 Exit Sub
             End If
@@ -166,11 +166,11 @@ Public Class ImgMount
                 Hide()
                 ImgWim2Esd.ShowDialog(MainForm)
                 Show()
-                If ImgWim2Esd.DialogResult = Windows.Forms.DialogResult.OK And File.Exists(ImgWim2Esd.TextBox2.Text) Then
+                If ImgWim2Esd.DialogResult = DialogResult.OK And File.Exists(ImgWim2Esd.TextBox2.Text) Then
                     TextBox1.Text = ImgWim2Esd.TextBox2.Text
                     Button3.Visible = False
                     Label4.Visible = False
-                ElseIf ImgWim2Esd.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf ImgWim2Esd.DialogResult = DialogResult.Cancel Then
                     MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Convert.Image.WIM.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
                 End If
             ElseIf Path.GetExtension(TextBox1.Text).EndsWith("swm", StringComparison.OrdinalIgnoreCase) Then
@@ -184,11 +184,11 @@ Public Class ImgMount
                 Hide()
                 ImgSwmToWim.ShowDialog(MainForm)
                 Show()
-                If ImgSwmToWim.DialogResult = Windows.Forms.DialogResult.OK And File.Exists(ImgSwmToWim.TextBox2.Text) Then
+                If ImgSwmToWim.DialogResult = DialogResult.OK And File.Exists(ImgSwmToWim.TextBox2.Text) Then
                     TextBox1.Text = ImgSwmToWim.TextBox2.Text
                     Button3.Visible = False
                     Label4.Visible = False
-                ElseIf ImgSwmToWim.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf ImgSwmToWim.DialogResult = DialogResult.Cancel Then
                     MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Merge.Swmfiles.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
                 End If
             ElseIf Path.GetExtension(TextBox1.Text).EndsWith(".iso", StringComparison.OrdinalIgnoreCase) Then
@@ -330,12 +330,12 @@ Public Class ImgMount
             Hide()
             ImgWim2Esd.ShowDialog(MainForm)
             Show()
-            If ImgWim2Esd.DialogResult = Windows.Forms.DialogResult.OK And File.Exists(ImgWim2Esd.TextBox2.Text) Then
+            If ImgWim2Esd.DialogResult = DialogResult.OK And File.Exists(ImgWim2Esd.TextBox2.Text) Then
                 DynaLog.LogMessage("Conversion has been carried over successfully. Using newly created WIM file...")
                 TextBox1.Text = ImgWim2Esd.TextBox2.Text
                 Button3.Visible = False
                 Label4.Visible = False
-            ElseIf ImgWim2Esd.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf ImgWim2Esd.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("No conversion has been made.")
                 MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Convert.Image.WIM.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             End If
@@ -347,12 +347,12 @@ Public Class ImgMount
             Hide()
             ImgSwmToWim.ShowDialog(MainForm)
             Show()
-            If ImgSwmToWim.DialogResult = Windows.Forms.DialogResult.OK And File.Exists(ImgSwmToWim.TextBox2.Text) Then
+            If ImgSwmToWim.DialogResult = DialogResult.OK And File.Exists(ImgSwmToWim.TextBox2.Text) Then
                 DynaLog.LogMessage("Merger has been carried over successfully. Using newly created WIM file...")
                 TextBox1.Text = ImgSwmToWim.TextBox2.Text
                 Button3.Visible = False
                 Label4.Visible = False
-            ElseIf ImgSwmToWim.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf ImgSwmToWim.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("No merger has been made.")
                 MsgBox(LocalizationService.ForSection("ImgMount.Actions")("Swm.Merge.Required.Message"), vbOKOnly + vbExclamation, ImageTaskHeader1.ItemText)
             End If
@@ -406,7 +406,7 @@ Public Class ImgMount
         If e.Error Is Nothing Then
             ' Try to find the install image
             ImageFilePickerDialog.SourceImageFileRepoPath = Path.Combine(projPath, "IsoFileContents")
-            If ImageFilePickerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If ImageFilePickerDialog.ShowDialog(Me) = DialogResult.OK Then
                 TextBox1.Text = ImageFilePickerDialog.SelectedImageFilePath
             Else
                 MessageBox.Show(LocalizationService.ForSection("ImageOps.Mount.Messages")("Copied.Image.Message"), LocalizationService.ForSection("ImageOps.Mount.Messages")("Extraction.Succeeded.Label"), MessageBoxButtons.OK, MessageBoxIcon.Information)

@@ -226,7 +226,7 @@ Public Class SampleScriptBrowser
         If Not Await LoadAllStarterScripts() Then
             ' starter scripts could not be loaded. stop
             MessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("Loaded.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            DialogResult = Windows.Forms.DialogResult.Cancel
+            DialogResult = DialogResult.Cancel
             Close()
             Exit Sub
         End If

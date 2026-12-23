@@ -87,12 +87,12 @@ Public Class AutoReloadForm
         imgMtPnt.Text = mntMsg
         ProgressBar1.Style = ProgressBarStyle.Blocks
         ProgressBar1.Value = e.ProgressPercentage
-        TaskbarHelper.SetIndicatorState(e.ProgressPercentage, Windows.Shell.TaskbarItemProgressState.Normal, Handle)
+        TaskbarHelper.SetIndicatorState(e.ProgressPercentage, System.Windows.Shell.TaskbarItemProgressState.Normal, Handle)
     End Sub
 
     Private Sub BackgroundWorker1_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles BackgroundWorker1.RunWorkerCompleted
         Refresh()
-        TaskbarHelper.SetIndicatorState(100, Windows.Shell.TaskbarItemProgressState.None, Handle)
+        TaskbarHelper.SetIndicatorState(100, System.Windows.Shell.TaskbarItemProgressState.None, Handle)
         Application.DoEvents()
         Thread.Sleep(1000)
         Close()
@@ -118,7 +118,7 @@ Public Class AutoReloadForm
         Label3.Text = LocalizationService.ForSection("AutoReload")("ImageFile.Label")
         Label4.Text = LocalizationService.ForSection("AutoReload")("Image.Mount.Point.Label")
         GroupBox1.Text = LocalizationService.ForSection("AutoReload")("ImageInfo.Group")
-        TaskbarHelper.SetIndicatorState(0, Windows.Shell.TaskbarItemProgressState.Indeterminate, Handle)
+        TaskbarHelper.SetIndicatorState(0, System.Windows.Shell.TaskbarItemProgressState.Indeterminate, Handle)
         Thread.Sleep(2000)
         ' Stop the mounted image detector here, on the UI thread. Doing it from the background worker would create a new MainForm there
         DynaLog.LogMessage("Mounted image detector might be busy. Stopping it if it is...")

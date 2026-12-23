@@ -5012,7 +5012,7 @@ Public Class ProgressPanel
                 DynaLog.LogMessage("Conversion succeeded.")
                 Visible = False
                 ImgConversionSuccessDialog.ShowDialog(MainForm)
-                If ImgConversionSuccessDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                If ImgConversionSuccessDialog.DialogResult = DialogResult.OK Then
                     DynaLog.LogMessage("Opening image file location in File Explorer...")
                     Process.Start(Environment.GetEnvironmentVariable("SYSTEMROOT") & "\explorer.exe", "/select," & Quote & imgDestFile & Quote)
                 End If

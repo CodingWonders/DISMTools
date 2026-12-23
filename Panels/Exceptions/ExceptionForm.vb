@@ -9,17 +9,17 @@ Public Class ExceptionForm
     Dim dvPath As String = Path.Combine(Application.StartupPath, "Tools", "DynaViewer", "DynaViewer.exe")
 
     Private Sub Issue_Btn_Click(sender As Object, e As EventArgs) Handles Issue_Btn.Click
-        DialogResult = Windows.Forms.DialogResult.None
+        DialogResult = DialogResult.None
         Process.Start("https://github.com/CodingWonders/DISMTools/issues/new?assignees=CodingWonders&labels=bug%2C+good+first+issue&projects=&template=program-exception.md&title=Program+exception")
     End Sub
 
     Private Sub LinkLabel1_Click(sender As Object, e As EventArgs) Handles LinkLabel1.Click
-        DialogResult = Windows.Forms.DialogResult.OK
+        DialogResult = DialogResult.OK
         Close()
     End Sub
 
     Private Sub LinkLabel2_Click(sender As Object, e As EventArgs) Handles LinkLabel2.Click
-        DialogResult = Windows.Forms.DialogResult.Cancel
+        DialogResult = DialogResult.Cancel
         Close()
     End Sub
 
@@ -58,7 +58,7 @@ Public Class ExceptionForm
     End Sub
 
     Private Sub DynaViewer_Button_Click(sender As Object, e As EventArgs) Handles DynaViewer_Button.Click
-        DialogResult = Windows.Forms.DialogResult.None
+        DialogResult = DialogResult.None
         If Not File.Exists(dvPath) Then
             Exit Sub
         End If
