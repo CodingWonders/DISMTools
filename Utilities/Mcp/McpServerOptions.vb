@@ -65,10 +65,15 @@ Namespace Utilities.Mcp
         Public Property HideUserName As Boolean
 
         ''' <summary>
+        ''' Whether clients can propose changes to the image of the project. The user has to accept each plan, whatever this value is
+        ''' </summary>
+        Public Property AllowChanges As Boolean
+
+        ''' <summary>
         ''' Gets the error for something that these options do not allow
         ''' </summary>
         Public Shared Function NotAllowed(What As String) As McpException
-            Return New McpException(McpErrorCodes.NotAllowed, "The user does not allow reading " & What & ". It can be allowed in the MCP options of DISMTools.")
+            Return New McpException(McpErrorCodes.NotAllowed, "The user does not allow " & What & ". It can be allowed in the MCP options of DISMTools.")
         End Function
 
         ''' <summary>

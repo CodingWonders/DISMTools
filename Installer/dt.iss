@@ -202,6 +202,7 @@ Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueNam
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "AllowImageFiles"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "AllowChangeHistory"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "HideUserName"; ValueData: 0; Flags: uninsdeletevalue createvalueifdoesntexist
+Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "AllowChanges"; ValueData: 0; Flags: uninsdeletevalue createvalueifdoesntexist
 
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Output"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Output"; ValueType: dword; ValueName: "EnglishOutput"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist

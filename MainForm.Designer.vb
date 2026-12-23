@@ -534,6 +534,7 @@ Partial Class MainForm
         Me.StatusStrip = New System.Windows.Forms.StatusStrip()
         Me.BackgroundProcessesButton = New System.Windows.Forms.ToolStripSplitButton()
         Me.McpStatusTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpReviewTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.McpDisconnectTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.McpTurnOffTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuDesc = New System.Windows.Forms.ToolStripStatusLabel()
@@ -1965,12 +1966,19 @@ Partial Class MainForm
         'McpStatusTSMI
         '
         Me.McpStatusTSMI.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right
-        Me.McpStatusTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.McpDisconnectTSMI, Me.McpTurnOffTSMI})
+        Me.McpStatusTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.McpReviewTSMI, Me.McpDisconnectTSMI, Me.McpTurnOffTSMI})
         Me.McpStatusTSMI.Name = "McpStatusTSMI"
         Me.McpStatusTSMI.Size = New System.Drawing.Size(94, 20)
         Me.McpStatusTSMI.Text = "MCP in use"
         Me.McpStatusTSMI.ToolTipText = "An AI assistant has read data from this window in the last minute"
         Me.McpStatusTSMI.Visible = False
+        '
+        'McpReviewTSMI
+        '
+        Me.McpReviewTSMI.Name = "McpReviewTSMI"
+        Me.McpReviewTSMI.Size = New System.Drawing.Size(271, 22)
+        Me.McpReviewTSMI.Text = "Review the changes"
+        Me.McpReviewTSMI.Visible = False
         '
         'McpDisconnectTSMI
         '
@@ -5300,6 +5308,7 @@ Partial Class MainForm
     Friend WithEvents StatusStrip As System.Windows.Forms.StatusStrip
     Friend WithEvents MenuDesc As System.Windows.Forms.ToolStripStatusLabel
     Friend WithEvents McpStatusTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents McpReviewTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents McpDisconnectTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents McpTurnOffTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator11 As System.Windows.Forms.ToolStripSeparator

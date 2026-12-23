@@ -43,14 +43,14 @@ Namespace Utilities.Mcp
                 Return CreateAppxPackage(package.PackageFullName, package.PackageName, package.PackageArchitecture, package.PackageResourceId, package.PackageVersion)
             ElseIf TypeOf Item Is DismDriverPackage Then
                 Dim driver As DismDriverPackage = DirectCast(Item, DismDriverPackage)
-                Return CreateDriver(driver.PublishedName, driver.OriginalFileName, driver.InBox, driver.ClassName, driver.ProviderName, driver.Date, driver.Version)
+                Return CreateDriver(driver.PublishedName, driver.OriginalFileName, driver.InBox, driver.ClassName, driver.ProviderName, driver.Date, driver.Version, driver.BootCritical)
             ElseIf TypeOf Item Is ImageDriver Then
                 Dim driver As ImageDriver = DirectCast(Item, ImageDriver)
                 Dim driverDate As Date
                 ' This is the text of the DISM executable, which is always run in English
                 If Not Date.TryParse(driver.DriverDate, CultureInfo.InvariantCulture, DateTimeStyles.None, driverDate) Then driverDate = Date.MinValue
                 Return CreateDriver(driver.DriverPublishedName, driver.DriverOriginalFileName, driver.DriverInbox, driver.DriverClassName, driver.DriverProviderName,
-                                    driverDate, driver.DriverVersion)
+                                    driverDate, driver.DriverVersion, Nothing)
             End If
             Throw New ArgumentException("This type of item is not supported.", "Item")
         End Function
@@ -95,7 +95,7 @@ Namespace Utilities.Mcp
         End Function
 
         Private Shared Function CreateDriver(PublishedName As String, OriginalFileName As String, Inbox As Boolean, ClassName As String, ProviderName As String,
-                                             DriverDate As Date, Version As Version) As McpItem
+                                             DriverDate As Date, Version As Version, BootCritical As Nullable(Of Boolean)) As McpItem
             ' DISM returns the full path of this file in the driver store
             Dim fileName As String = NullIfEmpty(OriginalFileName)
             If fileName IsNot Nothing Then fileName = fileName.Substring(fileName.LastIndexOf("\"c) + 1)
@@ -109,7 +109,8 @@ Namespace Utilities.Mcp
                     .ClassName = NullIfEmpty(ClassName),
                     .ProviderName = NullIfEmpty(ProviderName),
                     .Date = FormatDate(DriverDate, "yyyy-MM-dd"),
-                    .Version = If(Version Is Nothing, Nothing, Version.ToString())
+                    .Version = If(Version Is Nothing, Nothing, Version.ToString()),
+                    .BootCritical = BootCritical
                 }
             }
         End Function

@@ -171,6 +171,8 @@ Partial Class Options
         Me.lblMcpAllowChangeHistory = New DISMTools.ThemedLabel()
         Me.cbMcpHideUserName = New DISMTools.ThemedCheckBox()
         Me.lblMcpHideUserName = New DISMTools.ThemedLabel()
+        Me.cbMcpAllowChanges = New DISMTools.ThemedCheckBox()
+        Me.lblMcpAllowChanges = New DISMTools.ThemedLabel()
         Me.TabPage2 = New System.Windows.Forms.TabPage()
         Me.McpClientsTLP = New DISMTools.ThemedTableLayoutPanel()
         Me.McpLocalTitleLabel = New DISMTools.ThemedLabel()
@@ -1884,6 +1886,9 @@ Partial Class Options
         Me.TabPage1.Controls.Add(Me.lblMcpAllowChangeHistory)
         Me.TabPage1.Controls.Add(Me.cbMcpHideUserName)
         Me.TabPage1.Controls.Add(Me.lblMcpHideUserName)
+        Me.TabPage1.Controls.Add(Me.cbMcpAllowChanges)
+        Me.TabPage1.Controls.Add(Me.lblMcpAllowChanges)
+        Me.TabPage1.AutoScroll = True
         Me.TabPage1.Location = New System.Drawing.Point(4, 24)
         Me.TabPage1.Name = "TabPage1"
         Me.TabPage1.Padding = New System.Windows.Forms.Padding(3)
@@ -1898,7 +1903,7 @@ Partial Class Options
         Me.lblMcpServerIntro.Location = New System.Drawing.Point(12, 12)
         Me.lblMcpServerIntro.Name = "lblMcpServerIntro"
         Me.lblMcpServerIntro.TabIndex = 0
-        Me.lblMcpServerIntro.Text = "Choose what your AI agent should be able to read from DISMTools:"
+        Me.lblMcpServerIntro.Text = "Choose what your AI agent should be able to do with DISMTools:"
         '
         'cbMcpAllowInstallations
         '
@@ -1914,7 +1919,7 @@ Partial Class Options
         Me.lblMcpAllowInstallations.AutoEllipsis = True
         Me.lblMcpAllowInstallations.Location = New System.Drawing.Point(32, 58)
         Me.lblMcpAllowInstallations.Name = "lblMcpAllowInstallations"
-        Me.lblMcpAllowInstallations.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpAllowInstallations.Size = New System.Drawing.Size(650, 46)
         Me.lblMcpAllowInstallations.TabIndex = 2
         Me.lblMcpAllowInstallations.Text = "When this option is checked, your agent can get information about active and offline installations, like packages, features, or drivers. Agents can only read this information; they can't make changes to your installations."
         '
@@ -1932,7 +1937,7 @@ Partial Class Options
         Me.lblMcpAllowImageFiles.AutoEllipsis = True
         Me.lblMcpAllowImageFiles.Location = New System.Drawing.Point(32, 124)
         Me.lblMcpAllowImageFiles.Name = "lblMcpAllowImageFiles"
-        Me.lblMcpAllowImageFiles.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpAllowImageFiles.Size = New System.Drawing.Size(650, 46)
         Me.lblMcpAllowImageFiles.TabIndex = 4
         Me.lblMcpAllowImageFiles.Text = "When this option is checked, your agent can get the indexes, editions, and versions in the WIM, ESD, or SWM files you have access to, without mounting them. Files in network locations can't be read."
         '
@@ -1950,7 +1955,7 @@ Partial Class Options
         Me.lblMcpAllowChangeHistory.AutoEllipsis = True
         Me.lblMcpAllowChangeHistory.Location = New System.Drawing.Point(32, 190)
         Me.lblMcpAllowChangeHistory.Name = "lblMcpAllowChangeHistory"
-        Me.lblMcpAllowChangeHistory.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpAllowChangeHistory.Size = New System.Drawing.Size(650, 46)
         Me.lblMcpAllowChangeHistory.TabIndex = 6
         Me.lblMcpAllowChangeHistory.Text = "Your agent can use this to tell you what you have done to your Windows images, when you did it, and whether something went wrong. Product keys are never shown in full."
         '
@@ -1968,9 +1973,27 @@ Partial Class Options
         Me.lblMcpHideUserName.AutoEllipsis = True
         Me.lblMcpHideUserName.Location = New System.Drawing.Point(32, 256)
         Me.lblMcpHideUserName.Name = "lblMcpHideUserName"
-        Me.lblMcpHideUserName.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpHideUserName.Size = New System.Drawing.Size(650, 46)
         Me.lblMcpHideUserName.TabIndex = 8
         Me.lblMcpHideUserName.Text = "The program will replace your user folder with %USERPROFILE% in the paths it sends. While this helps you keep your name private, it may still appear in other places, like in project names."
+        '
+        'cbMcpAllowChanges
+        '
+        Me.cbMcpAllowChanges.AutoSize = True
+        Me.cbMcpAllowChanges.Location = New System.Drawing.Point(15, 302)
+        Me.cbMcpAllowChanges.Name = "cbMcpAllowChanges"
+        Me.cbMcpAllowChanges.TabIndex = 9
+        Me.cbMcpAllowChanges.Text = "Let agents propose changes to the images of my projects"
+        Me.cbMcpAllowChanges.UseVisualStyleBackColor = True
+        '
+        'lblMcpAllowChanges
+        '
+        Me.lblMcpAllowChanges.AutoEllipsis = True
+        Me.lblMcpAllowChanges.Location = New System.Drawing.Point(32, 322)
+        Me.lblMcpAllowChanges.Name = "lblMcpAllowChanges"
+        Me.lblMcpAllowChanges.Size = New System.Drawing.Size(650, 46)
+        Me.lblMcpAllowChanges.TabIndex = 10
+        Me.lblMcpAllowChanges.Text = "When this option is checked, your agent can ask the program to change the mounted image, like its services, features, or capabilities. Nothing will be changed until you review the changes and accept them. Active and offline installations can never be changed."
         '
         'TabPage2
         '
@@ -4163,6 +4186,8 @@ Partial Class Options
     Friend WithEvents lblMcpAllowChangeHistory As DISMTools.ThemedLabel
     Friend WithEvents cbMcpHideUserName As DISMTools.ThemedCheckBox
     Friend WithEvents lblMcpHideUserName As DISMTools.ThemedLabel
+    Friend WithEvents cbMcpAllowChanges As DISMTools.ThemedCheckBox
+    Friend WithEvents lblMcpAllowChanges As DISMTools.ThemedLabel
     Friend WithEvents TabPage2 As System.Windows.Forms.TabPage
     Friend WithEvents McpClientsTLP As DISMTools.ThemedTableLayoutPanel
     Friend WithEvents McpLocalTitleLabel As DISMTools.ThemedLabel

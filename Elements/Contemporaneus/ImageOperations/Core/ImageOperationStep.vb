@@ -27,6 +27,11 @@
         Public Property ContinueOnFailure As Boolean = True
 
         ''' <summary>
+        ''' Whether the remaining steps do not run when an item of this step fails, even if the step succeeds with the other ones
+        ''' </summary>
+        Public Property StopOnItemFailure As Boolean
+
+        ''' <summary>
         ''' The position of the requested step this step belongs to, set by ImageOperationPipeline.Expand. -1 if the step has not been planned
         ''' </summary>
         ''' <remarks>
@@ -50,6 +55,11 @@
         ''' </summary>
         ''' <remarks>Written to the change the step records, so the change history knows which change was reverted</remarks>
         Public Property RevertsChange As String
+
+        ''' <summary>
+        ''' Whether an MCP client (an AI agent) proposed this step, and the user accepted it. Written to the change the step records
+        ''' </summary>
+        Public Property ProposedByAgent As Boolean
 
         ''' <summary>
         ''' Creates a step for the specified operation

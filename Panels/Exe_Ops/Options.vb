@@ -569,6 +569,7 @@ Public Class Options
             MainForm.McpOptions.AllowImageFiles = cbMcpAllowImageFiles.Checked
             MainForm.McpOptions.AllowChangeHistory = cbMcpAllowChangeHistory.Checked
             MainForm.McpOptions.HideUserName = cbMcpHideUserName.Checked
+            MainForm.McpOptions.AllowChanges = cbMcpAllowChanges.Checked
             MainForm.SetMcpServerEnabled(cbEnableDTMCP.Checked)
             DynaLog.LogMessage("Saving program settings...")
             MainForm.SaveDTSettings()
@@ -873,6 +874,8 @@ Public Class Options
             lblMcpAllowChangeHistory.Text = mcpServerTexts("ChangeHistory.Message")
             cbMcpHideUserName.Text = mcpServerTexts("HideUserName.CheckBox")
             lblMcpHideUserName.Text = mcpServerTexts("HideUserName.Message")
+            cbMcpAllowChanges.Text = mcpServerTexts("Changes.CheckBox")
+            lblMcpAllowChanges.Text = mcpServerTexts("Changes.Message")
             ShowMcpClients()
         Finally
             isApplyingLocalizedText = False
@@ -1064,6 +1067,7 @@ Public Class Options
         cbMcpAllowImageFiles.Checked = MainForm.McpOptions.AllowImageFiles
         cbMcpAllowChangeHistory.Checked = MainForm.McpOptions.AllowChangeHistory
         cbMcpHideUserName.Checked = MainForm.McpOptions.HideUserName
+        cbMcpAllowChanges.Checked = MainForm.McpOptions.AllowChanges
         tcMcpSettings.Enabled = MainForm.EnableMcpServer
         RemoveHandler cbEnableDTMCP.CheckedChanged, AddressOf cbEnableDTMCP_CheckedChanged
         cbEnableDTMCP.Checked = MainForm.EnableMcpServer

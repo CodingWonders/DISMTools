@@ -605,7 +605,7 @@ Public Class ChangeHistoryViewer
     ''' <summary>
     ''' Describes issues as a list: one line per task and reason, with the items it affects
     ''' </summary>
-    Private Shared Function DescribePresetIssues(Issues As List(Of PresetExportIssue)) As String
+    Friend Shared Function DescribePresetIssues(Issues As List(Of PresetExportIssue)) As String
         Dim presetSection As SectionLocalizer = LocalizationService.ForSection("PresetExport")
         Dim lines As New List(Of String)
         Dim groups = Issues.GroupBy(Function(issue) New With {Key .Task = issue.Task, Key .Reason = issue.Reason, Key .Detail = If(issue.Reason = PresetExportIssueReason.OptionNotSupported, issue.Detail, "")}).ToList()

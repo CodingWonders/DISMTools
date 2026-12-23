@@ -45,7 +45,14 @@ namespace DISMTools.Mcp
         private const string PipeNamePrefix = "DISMTools.Mcp.";
         private const int ConnectTimeoutMs = 2000;
         private const int AnswerTimeoutMs = 15000;
+        /// <summary>
+        /// For methods that read the services, which DISMTools has to load from the registry of the image
+        /// </summary>
+        public const int LongAnswerTimeoutMs = 90000;
         private const int MaxAnswerBytes = 1024 * 1024 + 4096;
+
+        // DISMTools expects names such as startType, and refuses the ones that it does not know
+        private static readonly JsonSerializerOptions RequestJson = new JsonSerializerOptions(JsonSerializerDefaults.Web);
 
         private readonly string pipeName;
         private readonly int processId;
@@ -84,13 +91,13 @@ namespace DISMTools.Mcp
         /// <summary>
         /// Calls a method of the window
         /// </summary>
-        public async Task<JsonElement> CallAsync(string method, CancellationToken cancellationToken, object? parameters = null)
+        public async Task<JsonElement> CallAsync(string method, CancellationToken cancellationToken, object? parameters = null, int answerTimeoutMs = AnswerTimeoutMs)
         {
             using (var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
             using (var pipe = new NamedPipeClientStream(".", pipeName, PipeAccessRights.ReadWrite, PipeOptions.Asynchronous,
                                                         TokenImpersonationLevel.Impersonation, HandleInheritability.None))
             {
-                timeout.CancelAfter(AnswerTimeoutMs);
+                timeout.CancelAfter(answerTimeoutMs);
                 try
                 {
                     await pipe.ConnectAsync(ConnectTimeoutMs, timeout.Token).ConfigureAwait(false);
@@ -145,7 +152,7 @@ namespace DISMTools.Mcp
 
         private static async Task<JsonElement> RequestAsync(Stream pipe, int id, string method, object? parameters)
         {
-            byte[] request = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new { id, method, @params = parameters }) + "\n");
+            byte[] request = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new { id, method, @params = parameters }, RequestJson) + "\n");
             await pipe.WriteAsync(request, 0, request.Length).ConfigureAwait(false);
             string line = await ReadLineAsync(pipe).ConfigureAwait(false);
             JsonElement answer;

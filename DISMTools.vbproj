@@ -1341,6 +1341,12 @@
     <Compile Include="Utilities\Language\LocalizationService.vb" />
     <Compile Include="Utilities\ListViewColumnSorter.vb" />
     <Compile Include="Utilities\MarkdownHelper.vb" />
+    <Compile Include="Panels\Mcp\McpPlanDialog.Designer.vb">
+      <DependentUpon>McpPlanDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Panels\Mcp\McpPlanDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Utilities\Mcp\IMcpStateProvider.vb" />
     <Compile Include="Utilities\Mcp\McpClients.vb" />
     <Compile Include="Utilities\Mcp\McpCursor.vb" />
@@ -1352,9 +1358,14 @@
     <Compile Include="Utilities\Mcp\McpItemFactory.vb" />
     <Compile Include="Utilities\Mcp\McpItemQuery.vb" />
     <Compile Include="Utilities\Mcp\McpPipeServer.vb" />
+    <Compile Include="Utilities\Mcp\McpPlanBuilder.vb" />
+    <Compile Include="Utilities\Mcp\McpPlanFiles.vb" />
+    <Compile Include="Utilities\Mcp\McpPlanPreset.vb" />
+    <Compile Include="Utilities\Mcp\McpPlans.vb" />
     <Compile Include="Utilities\Mcp\McpRequestRouter.vb" />
     <Compile Include="Utilities\Mcp\McpServerOptions.vb" />
     <Compile Include="Utilities\Mcp\McpService.vb" />
+    <Compile Include="Utilities\Mcp\McpServices.vb" />
     <Compile Include="Utilities\Mcp\McpSnapshotProvider.vb" />
     <Compile Include="Utilities\NetworkUtilities\NetworkCostHelper.vb" />
     <Compile Include="Utilities\OfficeUtilities\CellStyle.vb" />

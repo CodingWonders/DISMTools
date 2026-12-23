@@ -1,8 +1,11 @@
 ﻿Option Strict On
 
 Imports System.Globalization
+Imports System.Runtime.InteropServices
 Imports System.Threading
+Imports DISMTools.Elements
 Imports DISMTools.Elements.Contemporaneus
+Imports DISMTools.Elements.Contemporaneus.ImageOperations
 Imports DISMTools.Utilities.ReportingUtilities
 
 Namespace Utilities.Mcp
@@ -17,6 +20,10 @@ Namespace Utilities.Mcp
         ''' How long to wait for the UI thread, in milliseconds
         ''' </summary>
         Private Const UiTimeoutMs As Integer = 5000
+
+        <DllImport("user32.dll")>
+        Private Shared Function IsWindowEnabled(hWnd As IntPtr) As <MarshalAs(UnmanagedType.Bool)> Boolean
+        End Function
 
         Public Function GetHello() As McpHello Implements IMcpStateProvider.GetHello
             Return New McpHello() With {
@@ -48,6 +55,7 @@ Namespace Utilities.Mcp
             CopyFromUi(Sub(uiForm As MainForm)
                            session.Mode = GetMode(uiForm)
                            session.Generation = uiForm.ItemStatus.Generation
+                           session.ChangesAllowed = uiForm.McpOptions.AllowChanges AndAlso (GetImageOfProject(uiForm) IsNot Nothing OrElse GetProjectWithoutImage(uiForm) IsNot Nothing)
                            If session.Mode = McpModes.Project Then session.Project = New McpProject() With {.Name = uiForm.prjName, .Path = uiForm.projPath}
                            session.Image = GetImage(uiForm, session.Mode)
                            session.Items.Add(McpItemKinds.Packages, GetItemStatus(uiForm, ImageItemKind.Packages))
@@ -163,8 +171,228 @@ Namespace Utilities.Mcp
         ''' </summary>
         ''' <param name="Mode">The mode that was copied along with the information, as it can change between two copies</param>
         Private Sub CheckMode(Mode As String)
-            If (Mode = McpModes.OnlineInstallation OrElse Mode = McpModes.OfflineInstallation) AndAlso Not GetOptions().AllowInstallations Then Throw McpServerOptions.NotAllowed("installations")
+            If (Mode = McpModes.OnlineInstallation OrElse Mode = McpModes.OfflineInstallation) AndAlso Not GetOptions().AllowInstallations Then Throw McpServerOptions.NotAllowed("reading installations")
         End Sub
+
+        Public Function GetServices() As McpServiceSnapshot Implements IMcpStateProvider.GetServices
+            Dim mode As String = Nothing
+            Dim mountDir As String = Nothing
+            Dim problem As McpException = Nothing
+            CopyFromUi(Sub(uiForm As MainForm)
+                           mode = GetMode(uiForm)
+                           mountDir = uiForm.MountDir
+                           problem = GetServiceProblem(uiForm, True)
+                       End Sub)
+            CheckMode(mode)
+            If problem IsNot Nothing Then Throw problem
+            Return McpServiceReader.Read(mode, mountDir, True)
+        End Function
+
+        Public Function ProposeChanges(Requests As List(Of McpChangeRequest), Reason As String) As McpPlanInfo Implements IMcpStateProvider.ProposeChanges
+            Dim context As McpPlanContext = ReadPlanContext(Requests)
+            If McpPlanStore.HasActivePlan() Then Throw AnotherPlan()
+            Dim plannedChanges As List(Of McpPlannedChange) = McpPlanBuilder.Build(Requests, ReadPlanData(Requests, context))
+            ' Reading the image takes a moment. Do not show a plan for one that is no longer there
+            If Not context.IsSameAs(ReadPlanContext(Requests)) Then Throw New McpException(McpErrorCodes.Busy, "The user changed the image while the changes were being checked.", True)
+            Dim plan As New McpPlan(context, Reason, Requests, plannedChanges)
+            If Not McpPlanStore.TryAdd(plan) Then Throw AnotherPlan()
+            Try
+                CopyFromUi(Sub(uiForm As MainForm) uiForm.ShowMcpPlan(plan))
+            Catch ex As Exception
+                McpPlanStore.Decide(plan, McpPlanStates.Cancelled, "It could not be shown to the user.")
+                Throw
+            End Try
+            Return McpPlanStore.Describe(plan.Id)
+        End Function
+
+        ''' <summary>
+        ''' Reads what is needed to check some changes. Must not run on the UI thread
+        ''' </summary>
+        Public Function ReadPlanData(Requests As List(Of McpChangeRequest), Context As McpPlanContext) As McpPlanData
+            Dim data As New McpPlanData() With {.Context = Context}
+            If Requests.Any(Function(request) request.Type = McpChangeTypes.MountImage) Then
+                If Not GetOptions().AllowImageFiles Then Throw McpServerOptions.NotAllowed("reading image files")
+                CopyFromUi(Sub(uiForm As MainForm) data.MountedFiles = uiForm.MountedImageList.Select(Function(image) image.ImageFile).Where(Function(imageFile) Not String.IsNullOrEmpty(imageFile)).ToList())
+                data.IsMountFolderInUse = System.IO.Directory.Exists(Context.MountDir) AndAlso System.IO.Directory.EnumerateFileSystemEntries(Context.MountDir).Any()
+            End If
+            Dim needsServices As Boolean = Requests.Any(Function(request) request.IsServiceChange)
+            Dim needsFeatures As Boolean = Requests.Any(Function(request) request.IsFeatureChange)
+            Dim needsCapabilities As Boolean = Requests.Any(Function(request) request.IsCapabilityChange)
+            Dim needsAppx As Boolean = Requests.Any(Function(request) request.IsAppxChange)
+            Dim addedAppx As New List(Of ChangeHistoryEntry)
+
+            Dim needsHistory As List(Of McpChangeRequest) = Requests.Where(Function(request) request.Type = McpChangeTypes.RevertChanges OrElse request.Type = McpChangeTypes.RestoreService).ToList()
+            If needsHistory.Count > 0 Then
+                If Not GetOptions().AllowChangeHistory Then Throw McpServerOptions.NotAllowed("reading the change history")
+                Dim source As McpHistorySource = GetChangeHistory(McpHistoryScopes.CurrentImage)
+                data.History = New List(Of ChangeHistoryEntry)
+                If source.ImageGuids.Count > 0 Then data.History = source.Reader.Query(New ChangeQuery() With {.ImageGuids = source.ImageGuids})
+                For Each request As McpChangeRequest In needsHistory.Where(Function(otherRequest) otherRequest.Type = McpChangeTypes.RevertChanges)
+                    For Each changeId As String In request.Names
+                        Dim entry As ChangeHistoryEntry = McpPlanBuilder.FindChange(data.History, changeId, request.Position)
+                        If ChangeReverter.IsServiceChange(entry) Then needsServices = True
+                        If entry.OperationNumber = 30 OrElse entry.OperationNumber = 31 Then needsFeatures = True
+                        If entry.OperationNumber = 64 Then needsCapabilities = True
+                        If entry.OperationNumber = 37 Then addedAppx.Add(entry)
+                    Next
+                Next
+            End If
+
+            If needsFeatures Then data.Features = ReadStates(McpItemKinds.Features)
+            If needsCapabilities Then data.Capabilities = ReadStates(McpItemKinds.Capabilities)
+            If Requests.Any(Function(request) request.Type = McpChangeTypes.RemovePackages) Then data.Packages = ReadStates(McpItemKinds.Packages)
+            If Requests.Any(Function(request) request.IsDriverChange) Then
+                data.Drivers = ReadContents(Of McpDriverItem)(McpItemKinds.Drivers)
+                CopyFromUi(Sub(uiForm As MainForm) data.IsWindows7 = uiForm.CurrentImage IsNot Nothing AndAlso uiForm.CurrentImage.ImageVersion IsNot Nothing AndAlso
+                                                                     uiForm.CurrentImage.ImageVersion.Major = 6 AndAlso uiForm.CurrentImage.ImageVersion.Minor = 1)
+            End If
+            If needsAppx OrElse addedAppx.Count > 0 Then
+                data.AppxPackages = ReadContents(Of McpAppxItem)(McpItemKinds.AppxPackages)
+                ReadIdentities(Requests)
+                If addedAppx.Count > 0 Then data.AddedAppxPackages = AppxRevertMatcher.Prepare(addedAppx, data.AppxPackages.Keys, GetWorkFolder())
+            End If
+            If needsServices Then data.Services = McpServiceReader.Read(McpModes.Project, Context.MountDir, False).Services
+            Return data
+        End Function
+
+        Private Function ReadStates(Kind As String) As Dictionary(Of String, String)
+            Dim states As New Dictionary(Of String, String)(StringComparer.OrdinalIgnoreCase)
+            For Each item As McpItem In GetItems(Kind).Items
+                states(item.SortKey) = item.State
+            Next
+            Return states
+        End Function
+
+        Private Function ReadContents(Of T)(Kind As String) As Dictionary(Of String, T)
+            Dim contents As New Dictionary(Of String, T)(StringComparer.OrdinalIgnoreCase)
+            For Each item As McpItem In GetItems(Kind).Items
+                contents(item.SortKey) = DirectCast(item.Content, T)
+            Next
+            Return contents
+        End Function
+
+        ''' <summary>
+        ''' Reads the identity of the AppX packages to add. It can't change later, as their files stay open
+        ''' </summary>
+        Private Shared Sub ReadIdentities(Requests As List(Of McpChangeRequest))
+            For Each packageFile As McpPlanFile In Requests.Where(Function(request) request.Type = McpChangeTypes.AddAppx).SelectMany(Function(request) request.Files).Where(Function(file) file.Identity Is Nothing)
+                Dim workFolder As String = GetWorkFolder()
+                Try
+                    packageFile.Identity = AppxManifestScanner.Scan(packageFile.Path, workFolder, False)
+                Finally
+                    Try
+                        If System.IO.Directory.Exists(workFolder) Then System.IO.Directory.Delete(workFolder, True)
+                    Catch ex As Exception
+                        DynaLog.LogMessage("Could not delete a temporary folder. Error message: " & ex.Message)
+                    End Try
+                End Try
+            Next
+        End Sub
+
+        ''' <summary>
+        ''' Gets a folder to extract manifests to. It is not in the temporary folder of the user, as other programs could change them there
+        ''' </summary>
+        Private Shared Function GetWorkFolder() As String
+            Return System.IO.Path.Combine(Application.StartupPath, "tempinfo", "mcp_" & Guid.NewGuid().ToString("N"))
+        End Function
+
+        Private Shared Function AnotherPlan() As McpException
+            Return New McpException(McpErrorCodes.Busy, "Another plan is waiting for the user or running.", True)
+        End Function
+
+        Private Shared Function ReadPlanContext(Requests As List(Of McpChangeRequest)) As McpPlanContext
+            Dim context As McpPlanContext = Nothing
+            Dim problem As McpException = Nothing
+            CopyFromUi(Sub(uiForm As MainForm)
+                           Try
+                               context = GetPlanContext(uiForm, Requests)
+                           Catch ex As McpException
+                               problem = ex
+                           End Try
+                       End Sub)
+            If problem IsNot Nothing Then Throw problem
+            Return context
+        End Function
+
+        ''' <summary>
+        ''' Gets the image that a plan can change. Call it on the UI thread
+        ''' </summary>
+        ''' <remarks>Throws an McpException when the image can't be changed now, or at all: read_only_mode, no_image, read_only_image, path_not_allowed, still_loading or busy</remarks>
+        Public Shared Function GetPlanContext(UiForm As MainForm, Requests As List(Of McpChangeRequest)) As McpPlanContext
+            Dim mode As String = GetMode(UiForm)
+            If mode = McpModes.OnlineInstallation OrElse mode = McpModes.OfflineInstallation Then Throw New McpException(McpErrorCodes.ReadOnlyMode, "Installations are read-only. Only the mounted image of a project can be changed.")
+            If Requests.Any(Function(request) request.Type = McpChangeTypes.MountImage) Then Return GetMountContext(UiForm, mode)
+            Dim context As McpPlanContext = GetImageOfProject(UiForm)
+            If context Is Nothing Then Throw New McpException(McpErrorCodes.NoImage, "There is no project with a mounted image open in DISMTools.")
+            If IsSystemFolder(context.MountDir) Then Throw New McpException(McpErrorCodes.PathNotAllowed, "The folder of the image belongs to an installation.")
+            Dim mountedImage As WindowsImage = UiForm.MountedImageList.FirstOrDefault(Function(image) IsSameFolder(image.ImageMountDirectory, context.MountDir))
+            If mountedImage Is Nothing Then Throw New McpException(McpErrorCodes.NoImage, "The image of the project is not mounted.")
+            If McpEnumNames.GetMountMode(mountedImage.ImageMountMode) <> "read_write" AndAlso Not Requests.All(Function(request) request.Type = McpChangeTypes.UnmountImage AndAlso Not request.SavesImage) Then Throw New McpException(McpErrorCodes.ReadOnlyImage, "The image is mounted as read-only.")
+            If McpEnumNames.GetMountStatus(mountedImage.ImageMountStatus) <> "ok" Then Throw New McpException(McpErrorCodes.ReadOnlyImage, "The image needs attention before it can be changed. The user has to reload or repair it.")
+            Dim problem As McpException = GetServiceProblem(UiForm, True)
+            If problem IsNot Nothing Then Throw problem
+            Return context
+        End Function
+
+        Private Shared Function GetMountContext(UiForm As MainForm, Mode As String) As McpPlanContext
+            If Mode <> McpModes.Project Then Throw New McpException(McpErrorCodes.NoImage, "There is no project open in DISMTools.")
+            Dim context As McpPlanContext = GetProjectWithoutImage(UiForm)
+            If context Is Nothing Then Throw New McpException(McpErrorCodes.InvalidChange, "The project already has a mounted image. It has to be unmounted first.")
+            If IsSystemFolder(context.MountDir) Then Throw New McpException(McpErrorCodes.PathNotAllowed, "The folder of the project belongs to an installation.")
+            Dim problem As McpException = GetServiceProblem(UiForm, False)
+            If problem IsNot Nothing Then Throw problem
+            Return context
+        End Function
+
+        ''' <summary>
+        ''' Gets the project when it has no mounted image. Call it on the UI thread
+        ''' </summary>
+        ''' <returns>The project, with the folder where its image is mounted, or Nothing when there is no project, or it has an image</returns>
+        Public Shared Function GetProjectWithoutImage(UiForm As MainForm) As McpPlanContext
+            If GetMode(UiForm) <> McpModes.Project OrElse UiForm.IsImageMounted OrElse String.IsNullOrEmpty(UiForm.projPath) Then Return Nothing
+            Return New McpPlanContext() With {.ProjectPath = UiForm.projPath, .ImageFile = "", .MountDir = System.IO.Path.Combine(UiForm.projPath, "mount")}
+        End Function
+
+        ''' <summary>
+        ''' Determines whether what a plan changes is still open. Call it on the UI thread
+        ''' </summary>
+        Public Shared Function IsStillOpen(UiForm As MainForm, Context As McpPlanContext) As Boolean
+            Return Context.IsSameAs(If(Context.ImageFile = "", GetProjectWithoutImage(UiForm), GetImageOfProject(UiForm)))
+        End Function
+
+        ''' <summary>
+        ''' Gets the mounted image of the project. Call it on the UI thread
+        ''' </summary>
+        ''' <returns>The image, or Nothing when there is no project, or it has no image</returns>
+        Public Shared Function GetImageOfProject(UiForm As MainForm) As McpPlanContext
+            If GetMode(UiForm) <> McpModes.Project OrElse Not UiForm.IsImageMounted OrElse Not ReportingServices.IsValidImageFile(UiForm.SourceImg) OrElse String.IsNullOrEmpty(UiForm.MountDir) Then Return Nothing
+            Return New McpPlanContext() With {.ProjectPath = UiForm.projPath, .ImageFile = UiForm.SourceImg, .ImageIndex = UiForm.ImgIndex, .MountDir = UiForm.MountDir}
+        End Function
+
+        ''' <summary>
+        ''' Gets why the services can't be read or changed now. Call it on the UI thread
+        ''' </summary>
+        ''' <returns>The reason, or Nothing when they can</returns>
+        Private Shared Function GetServiceProblem(UiForm As MainForm, NeedsImage As Boolean) As McpException
+            If NeedsImage AndAlso (GetMode(UiForm) = McpModes.None OrElse Not UiForm.IsImageMounted) Then Return New McpException(McpErrorCodes.NoImage, "No image or installation is open in DISMTools.")
+            If UiForm.ImgBW.IsBusy Then Return New McpException(McpErrorCodes.StillLoading, "DISMTools is still loading the information of the image.", True)
+            ' A dialog disables the window. The other windows work with the registry of the image without disabling it
+            If Not IsWindowEnabled(UiForm.Handle) OrElse Application.OpenForms.Cast(Of Form)().Any(Function(openForm) openForm.Visible AndAlso
+                    (TypeOf openForm Is ProgressPanel OrElse TypeOf openForm Is ServiceManagementForm OrElse TypeOf openForm Is RegistryControlPanel)) Then
+                Return New McpException(McpErrorCodes.Busy, "The user has a dialog open in DISMTools, or an operation is running. Ask them to finish first.", True)
+            End If
+            Return Nothing
+        End Function
+
+        ''' <summary>
+        ''' Determines whether a folder is the root of a drive, or part of the running system
+        ''' </summary>
+        Private Shared Function IsSystemFolder(Folder As String) As Boolean
+            Dim fullPath As String = System.IO.Path.GetFullPath(Folder).TrimEnd("\"c)
+            If fullPath.Length <= 2 OrElse IsSameFolder(fullPath, System.IO.Path.GetPathRoot(fullPath)) Then Return True
+            Dim windowsFolder As String = Environment.GetFolderPath(Environment.SpecialFolder.Windows).TrimEnd("\"c)
+            Return IsSameFolder(fullPath, windowsFolder) OrElse fullPath.StartsWith(windowsFolder & "\", StringComparison.OrdinalIgnoreCase)
+        End Function
 
         Private Shared Function GetItemKind(Kind As String) As ImageItemKind
             Select Case Kind

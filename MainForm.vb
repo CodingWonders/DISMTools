@@ -13,6 +13,7 @@ Imports DISMTools.Utilities
 Imports DISMTools.Utilities.DotNet
 Imports DISMTools.Utilities.NetworkUtilities
 Imports DISMTools.Utilities.ReportingUtilities
+Imports DISMTools.Elements.Contemporaneus.ImageOperations
 Imports DISMTools.Elements
 Imports DISMTools.Elements.Contemporaneus
 Imports DISMTools.Elements.IniParserConfigurators
@@ -1470,12 +1471,14 @@ Public Class MainForm
                 McpOptions.AllowImageFiles = True
                 McpOptions.AllowChangeHistory = True
                 McpOptions.HideUserName = False
+                McpOptions.AllowChanges = False
                 If McpKey IsNot Nothing Then
                     EnableMcpServer = (CInt(McpKey.GetValue("Enabled", 0)) = 1)
                     McpOptions.AllowInstallations = (CInt(McpKey.GetValue("AllowInstallations", 1)) = 1)
                     McpOptions.AllowImageFiles = (CInt(McpKey.GetValue("AllowImageFiles", 1)) = 1)
                     McpOptions.AllowChangeHistory = (CInt(McpKey.GetValue("AllowChangeHistory", 1)) = 1)
                     McpOptions.HideUserName = (CInt(McpKey.GetValue("HideUserName", 0)) = 1)
+                    McpOptions.AllowChanges = (CInt(McpKey.GetValue("AllowChanges", 0)) = 1)
                     McpKey.Close()
                 End If
                 Dim WndKey As RegistryKey = Key.OpenSubKey("WndParams")
@@ -1617,6 +1620,7 @@ Public Class MainForm
                     McpOptions.AllowImageFiles = CInt(GetIniSettingValue(settingData, "Mcp", "AllowImageFiles", "1")) = 1
                     McpOptions.AllowChangeHistory = CInt(GetIniSettingValue(settingData, "Mcp", "AllowChangeHistory", "1")) = 1
                     McpOptions.HideUserName = CInt(GetIniSettingValue(settingData, "Mcp", "HideUserName", "0")) = 1
+                    McpOptions.AllowChanges = CInt(GetIniSettingValue(settingData, "Mcp", "AllowChanges", "0")) = 1
                     Width = WindowHelper.ScaleLogical(CInt(GetIniSettingValue(settingData, "WndParams", "WndWidth", "1280")))
                     Height = WindowHelper.ScaleLogical(CInt(GetIniSettingValue(settingData, "WndParams", "WndHeight", "720")))
                     StartPosition = If(CInt(GetIniSettingValue(settingData, "WndParams", "WndCenter", "1")) = 1, FormStartPosition.CenterScreen, FormStartPosition.Manual)
@@ -3879,6 +3883,7 @@ Public Class MainForm
         settingsData("Mcp").AddKey("AllowImageFiles", 1)
         settingsData("Mcp").AddKey("AllowChangeHistory", 1)
         settingsData("Mcp").AddKey("HideUserName", 0)
+        settingsData("Mcp").AddKey("AllowChanges", 0)
         settingsData.Sections.AddSection("WndParams")
         settingsData("WndParams").AddKey("WndWidth", 1280)
         settingsData("WndParams").AddKey("WndHeight", 720)
@@ -4000,6 +4005,7 @@ Public Class MainForm
         McpKey.SetValue("AllowImageFiles", 1, RegistryValueKind.DWord)
         McpKey.SetValue("AllowChangeHistory", 1, RegistryValueKind.DWord)
         McpKey.SetValue("HideUserName", 0, RegistryValueKind.DWord)
+        McpKey.SetValue("AllowChanges", 0, RegistryValueKind.DWord)
         McpKey.Close()
         Dim WndKey As RegistryKey = Key.CreateSubKey("WndParams")
         WndKey.SetValue("WndWidth", 1280, RegistryValueKind.DWord)
@@ -4116,6 +4122,7 @@ Public Class MainForm
             settingsData("Mcp").AddKey("AllowImageFiles", If(McpOptions.AllowImageFiles, 1, 0))
             settingsData("Mcp").AddKey("AllowChangeHistory", If(McpOptions.AllowChangeHistory, 1, 0))
             settingsData("Mcp").AddKey("HideUserName", If(McpOptions.HideUserName, 1, 0))
+            settingsData("Mcp").AddKey("AllowChanges", If(McpOptions.AllowChanges, 1, 0))
             settingsData.Sections.AddSection("WndParams")
             settingsData("WndParams").AddKey("WndWidth", Math.Round(WndWidth / (WindowHelper.GetSystemDpi() / 100), 0))
             settingsData("WndParams").AddKey("WndHeight", Math.Round(WndHeight / (WindowHelper.GetSystemDpi() / 100), 0))
@@ -4248,6 +4255,7 @@ Public Class MainForm
                 McpKey.SetValue("AllowImageFiles", If(McpOptions.AllowImageFiles, 1, 0), RegistryValueKind.DWord)
                 McpKey.SetValue("AllowChangeHistory", If(McpOptions.AllowChangeHistory, 1, 0), RegistryValueKind.DWord)
                 McpKey.SetValue("HideUserName", If(McpOptions.HideUserName, 1, 0), RegistryValueKind.DWord)
+                McpKey.SetValue("AllowChanges", If(McpOptions.AllowChanges, 1, 0), RegistryValueKind.DWord)
                 McpKey.Close()
                 DynaLog.LogMessage("Configuring window parameters...")
                 Dim WndKey As RegistryKey = Key.CreateSubKey("WndParams")
@@ -4357,8 +4365,66 @@ Public Class MainForm
     End Sub
 
     Private Sub HideMcpIndicator()
+        ' Keep it while there is a plan to decide about. It is checked again after the same time
+        If McpPlanWindow IsNot Nothing AndAlso Utilities.Mcp.McpPlanStore.HasWaitingPlan() Then Exit Sub
         If McpIndicatorTimer IsNot Nothing Then McpIndicatorTimer.Stop()
         McpStatusTSMI.Visible = False
+    End Sub
+
+    Private McpPlanWindow As McpPlanDialog
+
+    ''' <summary>
+    ''' Shows a plan of an MCP client, so the user can accept or reject it
+    ''' </summary>
+    Public Sub ShowMcpPlan(Plan As Utilities.Mcp.McpPlan)
+        McpPlanWindow = New McpPlanDialog(Plan)
+        AddHandler McpPlanWindow.PlanAccepted, Sub() RunMcpPlan(Plan)
+        AddHandler McpPlanWindow.FormClosed, Sub()
+                                                 McpPlanWindow = Nothing
+                                                 UpdateMcpIndicatorText()
+                                             End Sub
+        UpdateMcpIndicatorText()
+        ShowMcpIndicator()
+        McpPlanWindow.Show(Me)
+    End Sub
+
+    ''' <summary>
+    ''' Runs a plan that the user has accepted, in the progress panel
+    ''' </summary>
+    Private Sub RunMcpPlan(Plan As Utilities.Mcp.McpPlan)
+        DynaLog.LogMessage("Running the plan that the user has accepted. Steps: " & Plan.Steps.Count)
+        Dim results As PipelineResult = Nothing
+        Try
+            If Plan.MountsImage Then Directory.CreateDirectory(Plan.Context.MountDir)
+            ' The panel can remember the directory of an image that was open before
+            ProgressPanel.MountDir = Plan.Context.MountDir
+            ProgressPanel.TaskSteps.Clear()
+            ProgressPanel.TaskSteps.AddRange(Plan.Steps)
+            ProgressPanel.OperationNum = Plan.Steps(0).OperationNumber
+            ProgressPanel.LastRunResult = Nothing
+            ProgressPanel.ShowDialog(Me)
+            results = ProgressPanel.LastRunResult
+        Finally
+            Utilities.Mcp.McpServiceReader.Forget()
+            Utilities.Mcp.McpPlanStore.Complete(Plan, results)
+        End Try
+        If Plan.SavesImage AndAlso (results Is Nothing OrElse results.Results.Count = 0 OrElse results.Results.Last().Status <> ImageOperationStatus.Succeeded) Then
+            ' The progress panel closes by itself when only some items fail
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("Mcp.Plan")("NotSaved.Message"), LocalizationService.ForSection("Mcp.Plan")("Title.Label"), MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End If
+    End Sub
+
+    Private Sub UpdateMcpIndicatorText()
+        Dim texts = LocalizationService.ForSection("Main.Mcp")
+        Dim isWaiting As Boolean = McpPlanWindow IsNot Nothing
+        McpStatusTSMI.Text = texts(If(isWaiting, "Waiting.Label", "InUse.Label"))
+        McpStatusTSMI.ToolTipText = texts(If(isWaiting, "Waiting.Tooltip", "InUse.Tooltip"))
+        McpReviewTSMI.Text = texts("Review.Button")
+        McpReviewTSMI.Visible = isWaiting
+    End Sub
+
+    Private Sub McpReviewTSMI_Click(sender As Object, e As EventArgs) Handles McpReviewTSMI.Click
+        If McpPlanWindow IsNot Nothing Then McpPlanWindow.Activate()
     End Sub
 
     Private Sub McpDisconnectTSMI_Click(sender As Object, e As EventArgs) Handles McpDisconnectTSMI.Click
@@ -4577,8 +4643,7 @@ Public Class MainForm
         LocalizationService.SetLanguageByCultureCode(LanguageCode)
         DynaLog.LogMessage("Changing program language... (culture code: " & LanguageCode & ")")
         DynaLog.LogMessage("Language culture is " & LanguageCode & ". Applying localization resources...")
-        McpStatusTSMI.Text = LocalizationService.ForSection("Main.Mcp")("InUse.Label")
-        McpStatusTSMI.ToolTipText = LocalizationService.ForSection("Main.Mcp")("InUse.Tooltip")
+        UpdateMcpIndicatorText()
         McpDisconnectTSMI.Text = LocalizationService.ForSection("Main.Mcp")("Disconnect.Button")
         McpTurnOffTSMI.Text = LocalizationService.ForSection("Main.Mcp")("TurnOff.Button")
         FileToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface").Upper("File.Label", AllCaps)

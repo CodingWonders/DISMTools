@@ -19,6 +19,11 @@ Partial Class ProgressPanel
     Public TaskSteps As New List(Of ImageOperationStep)
 
     ''' <summary>
+    ''' The results of the last run. Nothing when it did not get to run
+    ''' </summary>
+    Public LastRunResult As PipelineResult
+
+    ''' <summary>
     ''' The steps that will run, after adding the prerequisite and follow-up steps of each requested step
     ''' </summary>
     Private PlannedSteps As New List(Of ImageOperationStep)
@@ -672,6 +677,7 @@ Partial Class ProgressPanel
         OperationWasCancelled = False
         CompletedOperations.Clear()
         LastFailedOperation = Nothing
+        LastRunResult = Nothing
         LastStartedStepIndex = -1
         OfflineMgmt = MainForm.OfflineManagement
         QuietOperations = MainForm.QuietOperations
@@ -728,6 +734,7 @@ Partial Class ProgressPanel
         Dim pipelineToken As CancellationToken = CancellationToken.None
         If OperationCancellation IsNot Nothing Then pipelineToken = OperationCancellation.Token
         Dim runResult As PipelineResult = OperationPipeline.Run(PlannedSteps, pipelineToken)
+        LastRunResult = runResult
         OperationWasCancelled = runResult.WasCancelled
         IsSuccessful = runResult.IsSuccessful
         ' Show the explanation of the error that made the run fail, not the error level of the last step
@@ -1074,32 +1081,52 @@ Partial Class ProgressPanel
         End Property
 
         ''' <summary>
-        ''' Whether an operation of this run asked for all the background processes, with all the image information (as mounting an
-        ''' image does)
+        ''' What the operations of this run have asked the background processes to read so far, or -1 for nothing
         ''' </summary>
-        Private allBackgroundProcessesRequested As Boolean
+        Private requestedAction As Integer = -1
+        Private startBackgroundProcesses As Boolean
 
         ''' <remarks>
-        ''' The completion hooks run in order, so a later operation would replace what an earlier one asked for. When an image is
-        ''' mounted and changed in the same run (as when a preset is applied to an image that is mounted for it), the last change would
-        ''' leave only its own background processes to run, and the new image would never get the rest. Once an operation asks for all
-        ''' of them, the narrower requests of later operations are ignored, since all the background processes cover them
+        ''' The completion hooks run in order, and the background processes run once for all of them. When several operations ask for
+        ''' different things (as when features and capabilities are changed in the same run, or when an image is mounted and changed),
+        ''' everything is read, so that no list is left as it was before the changes
         ''' </remarks>
         Public Sub SetBackgroundProcesses(Action As Integer, GetImageInfo As Boolean, GetAdvancedImageInfo As Boolean) Implements IImageOperationCompletionHost.SetBackgroundProcesses
-            If allBackgroundProcessesRequested Then Exit Sub
-            Main.bwBackgroundProcessAction = Action
-            Main.bwGetImageInfo = GetImageInfo
-            Main.bwGetAdvImgInfo = GetAdvancedImageInfo
-            allBackgroundProcessesRequested = (Action = 0 AndAlso GetImageInfo AndAlso GetAdvancedImageInfo)
+            If requestedAction = -1 Then
+                requestedAction = Action
+                Main.bwGetImageInfo = GetImageInfo
+                Main.bwGetAdvImgInfo = GetAdvancedImageInfo
+            Else
+                If requestedAction <> Action Then requestedAction = 0
+                Main.bwGetImageInfo = Main.bwGetImageInfo Or GetImageInfo
+                Main.bwGetAdvImgInfo = Main.bwGetAdvImgInfo Or GetAdvancedImageInfo
+            End If
+            Main.bwBackgroundProcessAction = requestedAction
         End Sub
 
+        ''' <remarks>The progress panel asks for all the image information when it is opened, so that is what is read</remarks>
         Public Sub SetBackgroundProcessAction(Action As Integer) Implements IImageOperationCompletionHost.SetBackgroundProcessAction
-            If allBackgroundProcessesRequested Then Exit Sub
-            Main.bwBackgroundProcessAction = Action
+            SetBackgroundProcesses(Action, True, True)
         End Sub
 
+        ''' <remarks>The background processes are not started here, as later operations may have more for them to read. See FinishHooks</remarks>
         Public Sub UpdateProjectProperties(IsMounted As Boolean, IsReadOnly As Boolean) Implements IImageOperationCompletionHost.UpdateProjectProperties
-            Main.UpdateProjProperties(IsMounted, IsReadOnly)
+            Main.UpdateProjProperties(IsMounted, IsReadOnly, True)
+            startBackgroundProcesses = IsMounted
+        End Sub
+
+        ''' <summary>
+        ''' Starts the background processes if an operation needs them. Call this once all the completion hooks have run
+        ''' </summary>
+        Public Sub FinishHooks()
+            If Not startBackgroundProcesses Then Exit Sub
+            startBackgroundProcesses = False
+            If Main.ImgBW.IsBusy Then
+                DynaLog.LogMessage("Background processes are busy.")
+            Else
+                DynaLog.LogMessage("Starting background processes...")
+                Main.ImgBW.RunWorkerAsync()
+            End If
         End Sub
 
         Public Sub SaveProject() Implements IImageOperationCompletionHost.SaveProject
@@ -1149,7 +1176,7 @@ Partial Class ProgressPanel
     ''' Runs the completion hooks of the operations that succeeded, in order
     ''' </summary>
     ''' <param name="CompletionHost">The completion host to give the operations</param>
-    Private Async Function RunCompletionHooksAsync(CompletionHost As IImageOperationCompletionHost) As Task
+    Private Async Function RunCompletionHooksAsync(CompletionHost As ProgressPanelCompletionHost) As Task
         For Each completed As KeyValuePair(Of ImageOperation, ImageOperationResult) In CompletedOperations
             Dim hookException As Exception = Nothing
             Try
@@ -1163,6 +1190,7 @@ Partial Class ProgressPanel
             End If
         Next
         CompletedOperations.Clear()
+        CompletionHost.FinishHooks()
     End Function
 
     ''' <summary>
@@ -1248,6 +1276,8 @@ Partial Class ProgressPanel
         Dim main As MainForm = UiThread.MainUi
         If main Is Nothing Then main = MainForm
         Dim completionHost As New ProgressPanelCompletionHost(Me, main, IsSuccessful)
+        ' The operations may have changed the services, or the image that is mounted
+        Utilities.Mcp.McpServiceReader.Forget()
 
         If IsSuccessful Then
             DynaLog.LogMessage("Tasks have been successful.")

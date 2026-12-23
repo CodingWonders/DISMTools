@@ -80,7 +80,7 @@ Namespace Utilities.Mcp
         Public Property Mode As String
 
         ''' <summary>
-        ''' Whether MCP clients can change the image. Always False, as there are no methods that change anything
+        ''' Whether MCP clients can propose changes to the image. The user has to accept them
         ''' </summary>
         Public Property ChangesAllowed As Boolean
 
@@ -319,6 +319,11 @@ Namespace Utilities.Mcp
 
         Public Property Version As String
 
+        ''' <summary>
+        ''' Whether the computer needs it to start. Nothing when it is not known
+        ''' </summary>
+        Public Property BootCritical As Nullable(Of Boolean)
+
     End Class
 
     ''' <summary>
@@ -476,6 +481,11 @@ Namespace Utilities.Mcp
         ''' </summary>
         Public Property RevertsEnded As String
 
+        ''' <summary>
+        ''' Whether an agent proposed the change and the user accepted it
+        ''' </summary>
+        Public Property ProposedByAgent As Boolean
+
         Public Property ImageFile As String
 
         Public Property ImageIndex As Integer
@@ -551,6 +561,156 @@ Namespace Utilities.Mcp
 
         Private Sub New()
         End Sub
+
+    End Class
+
+    ''' <summary>
+    ''' A page of the services of an image or installation
+    ''' </summary>
+    Public Class McpServicePage
+
+        ''' <summary>
+        ''' When the services were read
+        ''' </summary>
+        Public Property ReadAt As String
+
+        Public Property Total As Integer
+
+        ''' <summary>
+        ''' The number of services that match the filters, in all the pages
+        ''' </summary>
+        Public Property Matched As Integer
+
+        Public Property Services As List(Of McpServiceItem)
+
+        ''' <summary>
+        ''' Gets the next page. Nothing in the last one
+        ''' </summary>
+        Public Property NextCursor As String
+
+    End Class
+
+    ''' <summary>
+    ''' A service or driver
+    ''' </summary>
+    Public Class McpServiceItem
+
+        Public Property Name As String
+
+        Public Property DisplayName As String
+
+        Public Property Type As String
+
+        Public Property StartType As String
+
+        Public Property DelayedStart As Boolean
+
+        ''' <summary>
+        ''' Whether it is available in Safe Mode. Nothing when it is not known
+        ''' </summary>
+        Public Property MinimalSafeBoot As Nullable(Of Boolean)
+
+        ''' <summary>
+        ''' Whether it is available in Safe Mode with Networking. Nothing when it is not known
+        ''' </summary>
+        Public Property NetworkSafeBoot As Nullable(Of Boolean)
+
+        ''' <summary>
+        ''' Whether Windows can't work without it, so it can't be changed
+        ''' </summary>
+        Public Property Critical As Boolean
+
+        Public Property DependsOn As List(Of String)
+
+    End Class
+
+    ''' <summary>
+    ''' A change of a plan
+    ''' </summary>
+    Public Class McpPlannedChangeInfo
+
+        ''' <summary>
+        ''' The kind of change (see McpChangeTypes)
+        ''' </summary>
+        Public Property Type As String
+
+        ''' <summary>
+        ''' The folder with the files that it uses
+        ''' </summary>
+        Public Property Source As String
+
+        Public Property Items As List(Of McpPlannedItemInfo)
+
+        Public Property Warnings As List(Of McpPlanWarningInfo)
+
+    End Class
+
+    ''' <summary>
+    ''' Something that a plan changes (see McpPlanRow)
+    ''' </summary>
+    Public Class McpPlannedItemInfo
+
+        Public Property Name As String
+
+        Public Property DisplayName As String
+
+        Public Property Setting As String
+
+        ''' <summary>
+        ''' The value when the plan was made
+        ''' </summary>
+        Public Property Current As String
+
+        Public Property Proposed As String
+
+        ''' <summary>
+        ''' The result (see McpEnumNames.OperationStatuses), or not_run. Nothing until the plan finishes
+        ''' </summary>
+        Public Property Status As String
+
+        Public Property ErrorCode As String
+
+    End Class
+
+    ''' <summary>
+    ''' Something that the user is told about a change (see McpPlanWarning)
+    ''' </summary>
+    Public Class McpPlanWarningInfo
+
+        Public Property Code As String
+
+        Public Property Name As String
+
+        Public Property Details As List(Of String)
+
+    End Class
+
+    ''' <summary>
+    ''' A plan, as clients see it
+    ''' </summary>
+    Public Class McpPlanInfo
+
+        Public Property PlanId As String
+
+        ''' <summary>
+        ''' See McpPlanStates
+        ''' </summary>
+        Public Property State As String
+
+        Public Property Message As String
+
+        Public Property Created As String
+
+        ''' <summary>
+        ''' When it expires, if the user has not decided yet
+        ''' </summary>
+        Public Property Expires As String
+
+        Public Property ImageFile As String
+
+        Public Property ImageIndex As Integer
+
+        Public Property Changes As List(Of McpPlannedChangeInfo)
 
     End Class
 

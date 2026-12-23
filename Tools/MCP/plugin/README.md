@@ -1,8 +1,8 @@
 # DISMTools plugin
 
-Lets your AI agent show what DISMTools knows about your Windows images. It is read-only: it can't change images, installations or projects.
+Lets your AI agent show what DISMTools knows about your Windows images, and propose changes to the mounted image of your project. Nothing is changed until you accept it in the DISMTools window, and installations can never be changed.
 
-| Skill | What it shows |
+| Skill | What it does |
 |---|---|
 | `status` | The open project, its image, and what is loaded |
 | `items` | Packages, features, AppX packages, capabilities or drivers of the image |
@@ -10,6 +10,9 @@ Lets your AI agent show what DISMTools knows about your Windows images. It is re
 | `mounted-images` | The images mounted on this computer |
 | `history` | The changes made to the images of the project |
 | `windows` | The open DISMTools windows |
+| `services` | The services of the image |
+| `change` | Proposes changes to the image, or saving, unmounting or mounting it |
+| `plan` | Whether you accepted those changes, and how they went |
 
 ## Before installing
 
@@ -17,6 +20,7 @@ The plugin only has the skills. Your agent connects to DISMTools with its MCP se
 
 1. In DISMTools, go to **Tools > Options > Model Context Protocol** and enable the MCP server.
 2. In **Agent Connectors**, add DISMTools to your app, or copy the configuration. Then restart the app.
+3. To use `change`, also allow your agent to propose changes in **Server Behavior**.
 
 The server is not part of the plugin because apps make a copy of their plugins, and the server only works from the folder of DISMTools.
 

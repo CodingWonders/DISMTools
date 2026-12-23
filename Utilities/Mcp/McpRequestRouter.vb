@@ -13,6 +13,10 @@ Namespace Utilities.Mcp
         ''' The method changes nothing, so it is available in every mode
         ''' </summary>
         ReadOnlyAccess = 1
+        ''' <summary>
+        ''' The method proposes changes, which the user has to accept. It needs the AllowChanges option
+        ''' </summary>
+        ProposeAccess = 2
     End Enum
 
     ''' <summary>
@@ -67,6 +71,10 @@ Namespace Utilities.Mcp
             Methods.Add("list_image_items", New MethodEntry() With {.Access = McpAccess.ReadOnlyAccess, .Handler = AddressOf ListImageItems})
             Methods.Add("get_image_file_info", New MethodEntry() With {.Access = McpAccess.ReadOnlyAccess, .Handler = AddressOf GetImageFileInfo})
             Methods.Add("get_change_history", New MethodEntry() With {.Access = McpAccess.ReadOnlyAccess, .Handler = AddressOf GetChangeHistory})
+            Methods.Add("list_services", New MethodEntry() With {.Access = McpAccess.ReadOnlyAccess, .Handler = AddressOf ListServices})
+            Methods.Add("propose_changes", New MethodEntry() With {.Access = McpAccess.ProposeAccess, .Handler = AddressOf ProposeChanges})
+            Methods.Add("get_plan", New MethodEntry() With {.Access = McpAccess.ReadOnlyAccess, .Handler = Function(parameters) McpPlanStore.Describe(GetPlanId(parameters))})
+            Methods.Add("cancel_plan", New MethodEntry() With {.Access = McpAccess.ReadOnlyAccess, .Handler = Function(parameters) McpPlanStore.Withdraw(GetPlanId(parameters))})
         End Sub
 
         ''' <summary>
@@ -107,6 +115,7 @@ Namespace Utilities.Mcp
                     If Not Methods.ContainsKey(methodName) OrElse Methods(methodName).Access = McpAccess.Unclassified Then
                         Throw New McpException(McpErrorCodes.UnknownMethod, "This version of DISMTools does not have that method.")
                     End If
+                    If Methods(methodName).Access = McpAccess.ProposeAccess AndAlso Not State.GetOptions().AllowChanges Then Throw McpServerOptions.NotAllowed("proposing changes")
                     Dim result As Object = Methods(methodName).Handler.Invoke(GetParameters(root))
                     DynaLog.LogMessage("MCP request " & methodName & " finished in " & timer.ElapsedMilliseconds & " ms.")
                     Return Succeed(requestId.Value, result)
@@ -134,12 +143,12 @@ Namespace Utilities.Mcp
         End Function
 
         Private Function GetImageFileInfo(Parameters As JsonElement) As Object
-            If Not State.GetOptions().AllowImageFiles Then Throw McpServerOptions.NotAllowed("image files")
+            If Not State.GetOptions().AllowImageFiles Then Throw McpServerOptions.NotAllowed("reading image files")
             Return McpImageFileReader.Read(McpServerOptions.ExpandUserProfile(GetTextArgument(Parameters, "path")), RunAsClient)
         End Function
 
         Private Function GetChangeHistory(Parameters As JsonElement) As Object
-            If Not State.GetOptions().AllowChangeHistory Then Throw McpServerOptions.NotAllowed("the change history")
+            If Not State.GetOptions().AllowChangeHistory Then Throw McpServerOptions.NotAllowed("reading the change history")
             Dim query As New McpHistoryQuery() With {
                 .Scope = GetTextArgument(Parameters, "scope"),
                 .Statuses = GetListArgument(Parameters, "statuses"),
@@ -153,6 +162,37 @@ Namespace Utilities.Mcp
             }
             query.Validate()
             Return query.Run(State.GetChangeHistory(query.Scope), State.GetInstanceId())
+        End Function
+
+        Private Function ListServices(Parameters As JsonElement) As Object
+            Dim query As New McpServiceQuery() With {
+                .NameContains = GetTextArgument(Parameters, "nameContains"),
+                .StartTypes = GetListArgument(Parameters, "startTypes"),
+                .Limit = GetIntegerArgument(Parameters, "limit"),
+                .Cursor = GetTextArgument(Parameters, "cursor")
+            }
+            query.Validate()
+            Return query.Run(State.GetServices(), State.GetInstanceId())
+        End Function
+
+        Private Function ProposeChanges(Parameters As JsonElement) As Object
+            Dim changes As JsonElement = Nothing
+            If Not TryGetArgument(Parameters, "changes", changes) Then Throw New McpException(McpErrorCodes.InvalidArgument, "changes is needed.")
+            Dim reason As String = McpPlanBuilder.ReadReason(GetTextArgument(Parameters, "reason"))
+            Dim requests As List(Of McpChangeRequest) = McpPlanBuilder.ReadChanges(changes, RunAsClient)
+            Try
+                Return State.ProposeChanges(requests, reason)
+            Catch ex As Exception
+                ' There is no plan that needs the files
+                McpChangeRequest.CloseFiles(requests)
+                Throw
+            End Try
+        End Function
+
+        Private Shared Function GetPlanId(Parameters As JsonElement) As String
+            Dim planId As String = GetTextArgument(Parameters, "planId")
+            If String.IsNullOrEmpty(planId) Then Throw New McpException(McpErrorCodes.InvalidArgument, "planId is needed.")
+            Return planId
         End Function
 
         ''' <summary>

@@ -117,6 +117,36 @@ Namespace Utilities.Mcp
             Return Nothing
         End Function
 
+        ''' <summary>
+        ''' The names GetServiceStartType can return
+        ''' </summary>
+        Public Shared ReadOnly ServiceStartTypes As String() = {"boot", "system", "automatic", "manual", "disabled", "unknown"}
+
+        Public Shared Function GetServiceStartType(StartType As WindowsService.ServiceStartType) As String
+            Select Case StartType
+                Case WindowsService.ServiceStartType.BootLoader : Return "boot"
+                Case WindowsService.ServiceStartType.IOSystem : Return "system"
+                Case WindowsService.ServiceStartType.Automatic : Return "automatic"
+                Case WindowsService.ServiceStartType.Manual : Return "manual"
+                Case WindowsService.ServiceStartType.Disabled : Return "disabled"
+            End Select
+            Return "unknown"
+        End Function
+
+        ''' <summary>
+        ''' Gets the name of the type of a service. The value can also have flags, such as those of user services
+        ''' </summary>
+        Public Shared Function GetServiceType(Type As WindowsService.ServiceType) As String
+            Dim value As Integer = CInt(Type)
+            If value <= 0 Then Return "unknown"
+            If (value And 1) <> 0 Then Return "kernel_driver"
+            If (value And 2) <> 0 Then Return "file_system_driver"
+            If (value And 4) <> 0 Then Return "adapter"
+            If (value And 16) <> 0 Then Return "own_process"
+            If (value And 32) <> 0 Then Return "shared_process"
+            Return "unknown"
+        End Function
+
         Public Shared Function GetItemSource(Source As ImageItemSource) As String
             Select Case Source
                 Case ImageItemSource.DismApi : Return "dism_api"

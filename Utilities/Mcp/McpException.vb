@@ -42,10 +42,12 @@ Namespace Utilities.Mcp
     ''' </summary>
     Public NotInheritable Class McpErrorCodes
 
+        Public Const Busy As String = "busy"
         Public Const FileUnreadable As String = "file_unreadable"
         Public Const IncompatibleVersion As String = "incompatible_version"
         Public Const InternalError As String = "internal_error"
         Public Const InvalidArgument As String = "invalid_argument"
+        Public Const InvalidChange As String = "invalid_change"
         Public Const InvalidRequest As String = "invalid_request"
         Public Const LoadFailed As String = "load_failed"
         Public Const NoImage As String = "no_image"
@@ -54,6 +56,9 @@ Namespace Utilities.Mcp
         Public Const NotAvailableInMode As String = "not_available_in_mode"
         Public Const NotLoaded As String = "not_loaded"
         Public Const PathNotAllowed As String = "path_not_allowed"
+        Public Const PlanNotFound As String = "plan_not_found"
+        Public Const ReadOnlyImage As String = "read_only_image"
+        Public Const ReadOnlyMode As String = "read_only_mode"
         Public Const StaleCursor As String = "stale_cursor"
         Public Const StillLoading As String = "still_loading"
         Public Const UiBusy As String = "ui_busy"

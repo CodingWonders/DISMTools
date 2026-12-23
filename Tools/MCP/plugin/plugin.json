@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dismtools",
-  "version": "1.4.0",
-  "description": "Shows what DISMTools knows about Windows images: the open project, what the image has (packages, features, apps, capabilities and drivers), the images in a file, the images mounted on this computer, and the changes made to a project. Read-only. Needs the DISMTools MCP server.",
+  "version": "1.5.0",
+  "description": "Shows what DISMTools knows about Windows images: the open project, what the image has (packages, features, apps, capabilities, drivers and services), the images in a file, the images mounted on this computer, and the changes made to a project. It can also propose changes to the mounted image, which the user accepts or rejects in DISMTools. Needs the DISMTools MCP server.",
   "author": {
     "name": "CodingWonders Software"
   },
@@ -19,12 +19,13 @@
     "com.openai": {
       "interface": {
         "displayName": "DISMTools",
-        "shortDescription": "Reads the Windows images open in DISMTools",
-        "longDescription": "Shows what DISMTools knows about Windows images: the open project, what the image has (packages, features, apps, capabilities and drivers), the images in a file, the images mounted on this computer, and the changes made to a project. Read-only. Needs the DISMTools MCP server.",
+        "shortDescription": "Reads and changes the Windows images open in DISMTools",
+        "longDescription": "Shows what DISMTools knows about Windows images: the open project, what the image has (packages, features, apps, capabilities, drivers and services), the images in a file, the images mounted on this computer, and the changes made to a project. It can also propose changes to the mounted image, which the user accepts or rejects in DISMTools. Needs the DISMTools MCP server.",
         "developerName": "CodingWonders Software",
         "category": "Productivity",
         "capabilities": [
-          "Read"
+          "Read",
+          "Write"
         ],
         "websiteURL": "https://github.com/CodingWonders/DISMTools",
         "defaultPrompt": [

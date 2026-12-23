@@ -52,6 +52,7 @@ Namespace Utilities.Mcp
                 If Server Is Nothing Then Exit Sub
                 Server.Stop()
                 Server = Nothing
+                McpPlanStore.CancelWaiting("The MCP server was turned off.")
             End SyncLock
         End Sub
 

@@ -149,6 +149,17 @@ Namespace Utilities.ReportingUtilities
         <XmlAttribute("Reverts")>
         Public Property Reverts As String
 
+        ''' <summary>
+        ''' The value of ProposedBy for changes that an MCP client proposed and the user accepted
+        ''' </summary>
+        Public Const ProposedByAgent As String = "Agent"
+
+        ''' <summary>
+        ''' Who proposed the change, when it was not the user (see ProposedByAgent). Nothing otherwise
+        ''' </summary>
+        <XmlAttribute("ProposedBy")>
+        Public Property ProposedBy As String
+
     End Class
 
     ''' <summary>

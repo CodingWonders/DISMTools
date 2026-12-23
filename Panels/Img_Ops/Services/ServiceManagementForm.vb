@@ -19,10 +19,6 @@ Public Class ServiceManagementForm
     ''' </summary>
     Private ServiceSnapshots As New Dictionary(Of String, ServiceSnapshot)(StringComparer.OrdinalIgnoreCase)
 
-    Private CriticalServiceNames As New List(Of String) From {"BFE", "CoreMessagingRegistrar", "CryptSvc", "DcomLaunch", "DeviceInstall", "Dhcp", "Dnscache", "EventLog",
-                                                              "gpsvc", "IKEEXT", "lmhosts", "LSM", "mpssvc", "nsi", "PlugPlay", "Power", "RpcSs", "RpcEptMapper", "SamSs", "SystemEventsBroker",
-                                                              "TcpIp", "UserManager", "ProfSvc", "LanmanWorkstation"}
-
     Private Sub OnServiceSaveReported(current As Integer, count As Integer) Handles Me.ServiceSaveReported
         progressMessage = LocalizationService.ForSection("ServiceManagement.Progress").Format("Saving.Label", current, count, Math.Round((current / count) * 100, 0))
     End Sub
@@ -293,7 +289,7 @@ Public Class ServiceManagementForm
             Dim selectedService As WindowsService = ServiceList(ListView1.FocusedItem.Index)
             If selectedService.DelayedStart = CheckBox1.Checked Then Exit Sub
 
-            If CriticalServiceNames.Contains(selectedService.Name) Then
+            If WindowsServiceHelper.IsCriticalService(selectedService.Name) Then
                 DisplayCriticalServiceWarning()
                 SetDelayedStartCheckBox(selectedService.DelayedStart)
                 Exit Sub
@@ -318,7 +314,7 @@ Public Class ServiceManagementForm
 
     Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox1.SelectedIndexChanged
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If
@@ -376,6 +372,7 @@ Public Class ServiceManagementForm
                                                                                                          backupFile = file
                                                                                                      End Sub)
                                               End Function)
+        Utilities.Mcp.McpServiceReader.Forget()
         If serviceResults.Count > 0 Then ServiceChangeRecorder.Record(ServiceSnapshots, savedServices, serviceResults, started, DateTimeOffset.Now, mntPath, backupFile)
         If saved Then
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("System.Done.Message"), vbOKOnly + vbInformation)
@@ -507,7 +504,7 @@ Public Class ServiceManagementForm
 
     Private Sub DeleteServiceBtn_Click(sender As Object, e As EventArgs) Handles DeleteServiceBtn.Click
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If
@@ -557,7 +554,7 @@ Public Class ServiceManagementForm
 
     Private Sub CheckBox2_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox2.CheckedChanged
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If
@@ -750,7 +747,7 @@ Public Class ServiceManagementForm
 
     Private Sub CheckBox3_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox3.CheckedChanged
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If

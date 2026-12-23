@@ -138,6 +138,11 @@ Namespace Elements.Contemporaneus.ImageOperations
                     MarkRemainingSteps(PlannedSteps, idx + 1, result, ImageOperationStatus.Skipped)
                     Exit For
                 End If
+                If currentStep.StopOnItemFailure AndAlso stepResult.ItemResults.Any(Function(item) item.Status = ImageOperationStatus.Failed OrElse item.Status = ImageOperationStatus.Cancelled) Then
+                    DynaLog.LogMessage("Some items of the step failed, and it does not allow the remaining steps to run then.")
+                    MarkRemainingSteps(PlannedSteps, idx + 1, result, ImageOperationStatus.Skipped)
+                    Exit For
+                End If
             Next
             DynaLog.LogMessage("Step summary: " & result.SucceededCount & " succeeded, " & result.FailedCount & " failed. Cancelled? " & If(result.WasCancelled, "Yes", "No"))
             Return result

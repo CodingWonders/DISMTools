@@ -52,20 +52,52 @@ Namespace Utilities.Mcp
         ''' </summary>
         ''' <remarks>Other paths can make Windows contact another computer, or open something that is not a file</remarks>
         Private Shared Function GetLocalPath(ImagePath As String) As String
-            If String.IsNullOrWhiteSpace(ImagePath) Then Throw New McpException(McpErrorCodes.InvalidArgument, "path is missing.")
+            Dim fullPath As String = GetFullLocalPath(ImagePath, "path")
+            If Not AllowedExtensions.Contains(Path.GetExtension(fullPath).ToLowerInvariant()) Then
+                Throw New McpException(McpErrorCodes.InvalidArgument, "path must be a file with one of these extensions: " & String.Join(", ", AllowedExtensions) & ".")
+            End If
+            Return fullPath
+        End Function
+
+        ''' <summary>
+        ''' Makes sure that a path is a full path in a local drive
+        ''' </summary>
+        Friend Shared Function GetFullLocalPath(ImagePath As String, ArgumentName As String) As String
+            If String.IsNullOrWhiteSpace(ImagePath) Then Throw New McpException(McpErrorCodes.InvalidArgument, ArgumentName & " is missing.")
             If Not HasDriveRoot(ImagePath) Then Throw PathNotAllowed("Only full paths in local drives are allowed, such as C:\images\install.wim.")
             Dim fullPath As String
             Try
                 fullPath = Path.GetFullPath(ImagePath)
             Catch ex As Exception
-                Throw New McpException(McpErrorCodes.InvalidArgument, "path is not valid.")
+                Throw New McpException(McpErrorCodes.InvalidArgument, ArgumentName & " is not valid.")
             End Try
             ' GetFullPath turns device names, such as CON, into device paths. A second colon opens an alternate stream
             If Not HasDriveRoot(fullPath) OrElse fullPath.IndexOf(":"c, 2) >= 0 Then Throw PathNotAllowed("Only full paths in local drives are allowed, such as C:\images\install.wim.")
-            If Not AllowedExtensions.Contains(Path.GetExtension(fullPath).ToLowerInvariant()) Then
-                Throw New McpException(McpErrorCodes.InvalidArgument, "path must be a file with one of these extensions: " & String.Join(", ", AllowedExtensions) & ".")
-            End If
             Return fullPath
+        End Function
+
+        ''' <summary>
+        ''' Gets the full path of a folder with the files of features or capabilities
+        ''' </summary>
+        ''' <remarks>
+        ''' The client must be able to read it, so it can't use DISMTools to read other folders. The files can still change before DISM reads them,
+        ''' but DISM checks their signatures. Throws an McpException with invalid_argument, path_not_allowed or file_unreadable
+        ''' </remarks>
+        Public Shared Function GetLocalFolder(FolderPath As String, RunAsClient As Action(Of Action)) As String
+            Dim fullPath As String = GetFullLocalPath(FolderPath, "source").TrimEnd("\"c)
+            Dim failure As Exception = Nothing
+            RunAsClient(Sub()
+                            Try
+                                CheckDrive(fullPath)
+                                ' Also fails when it is a file, or when the client can't list it
+                                Directory.GetFileSystemEntries(fullPath)
+                            Catch ex As Exception
+                                failure = ex
+                            End Try
+                        End Sub)
+            If failure Is Nothing Then Return fullPath
+            If TypeOf failure Is McpException Then Throw failure
+            Throw New McpException(McpErrorCodes.FileUnreadable, "source is not a folder that you can read.")
         End Function
 
         Private Shared Function HasDriveRoot(FilePath As String) As Boolean
@@ -74,7 +106,7 @@ Namespace Utilities.Mcp
             Return drive >= "A"c AndAlso drive <= "Z"c
         End Function
 
-        Private Shared Sub CheckDrive(FullPath As String)
+        Friend Shared Sub CheckDrive(FullPath As String)
             Dim driveType As DriveType = New DriveInfo(FullPath.Substring(0, 1)).DriveType
             If driveType = DriveType.Network Then Throw PathNotAllowed("Network drives are not allowed.")
         End Sub

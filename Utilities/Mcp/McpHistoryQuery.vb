@@ -169,6 +169,7 @@ Namespace Utilities.Mcp
                 .Ended = GetTimeText(Entry.Ended),
                 .RunId = If(Entry.RunId = Guid.Empty, Nothing, Entry.RunId.ToString()),
                 .Reverts = NullIfEmpty(record.Operation.Reverts),
+                .ProposedByAgent = (record.Operation.ProposedBy = ChangeOperationInfo.ProposedByAgent),
                 .ImageFile = NullIfEmpty(record.Image.ImageFile),
                 .ImageIndex = record.Image.Index,
                 .ImageName = NullIfEmpty(record.Image.Name)

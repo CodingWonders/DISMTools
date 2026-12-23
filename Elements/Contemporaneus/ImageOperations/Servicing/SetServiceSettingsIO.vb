@@ -40,11 +40,16 @@ Namespace Elements.Contemporaneus.ImageOperations
         Public Property RestoreFromBackup As String
 
         ''' <summary>
+        ''' Whether to delete the service. The other settings are ignored. It can be restored from the backup made before saving
+        ''' </summary>
+        Public Property Delete As Boolean
+
+        ''' <summary>
         ''' Whether the change sets any setting
         ''' </summary>
         Public ReadOnly Property HasSettings As Boolean
             Get
-                Return StartType.HasValue OrElse DelayedStart.HasValue OrElse MinimalSafeBoot.HasValue OrElse NetworkSafeBoot.HasValue OrElse IsRestore
+                Return Delete OrElse StartType.HasValue OrElse DelayedStart.HasValue OrElse MinimalSafeBoot.HasValue OrElse NetworkSafeBoot.HasValue OrElse IsRestore
             End Get
         End Property
 
@@ -64,7 +69,7 @@ Namespace Elements.Contemporaneus.ImageOperations
     End Class
 
     ''' <summary>
-    ''' Sets the start type, delayed start and Safe Mode settings of services in the image being serviced (operation 980)
+    ''' Sets the start type, delayed start and Safe Mode settings of services in the image, or deletes them, being serviced (operation 980)
     ''' </summary>
     ''' <remarks>
     ''' Used to revert service changes from the change history. The services are read from the image, the settings given for each one are
@@ -90,6 +95,17 @@ Namespace Elements.Contemporaneus.ImageOperations
         ''' The settings to give the services (List(Of ServiceSettingChange))
         ''' </summary>
         Public Const OptionServices As String = "Services"
+
+        ''' <summary>
+        ''' Whether to stop when the backup of the services can't be made, instead of asking the user (Boolean). It is not recorded in the change history
+        ''' </summary>
+        Public Const OptionRequireBackup As String = "RequireBackup"
+
+        Public Overrides Function GetChangeOptions() As Dictionary(Of String, Object)
+            Dim changeOptions As Dictionary(Of String, Object) = MyBase.GetChangeOptions()
+            changeOptions.Remove(OptionRequireBackup)
+            Return changeOptions
+        End Function
 
         ''' <summary>
         ''' The error code of services that do not exist in the image (ERROR_SERVICE_DOES_NOT_EXIST)
@@ -159,12 +175,15 @@ Namespace Elements.Contemporaneus.ImageOperations
                 If change.DelayedStart.HasValue Then service.DelayedStart = change.DelayedStart.Value
                 If change.MinimalSafeBoot.HasValue Then service.SafeModeOptions.AvailableInMinimalSafeBoot = change.MinimalSafeBoot.Value
                 If change.NetworkSafeBoot.HasValue Then service.SafeModeOptions.AvailableInNetworkSafeBoot = change.NetworkSafeBoot.Value
+                service.MarkedForDeletion = change.Delete
                 servicesToSave.Add(service)
             Next
             ThrowIfCancelled()
 
             If servicesToSave.Count > 0 Then
                 ReportLogCurrTask(UiText("Progress.ServiceSettings", "Saving.Button"))
+                ' Recorded with deleted services, so they can be restored from it
+                Dim backupFile As String = Nothing
                 Dim saved As Boolean = WindowsServiceHelper.SaveServiceInformation(mountDir, servicesToSave,
                     Sub(current, count) ReportProgress(current, count),
                     Sub(savedService, exitCode)
@@ -173,7 +192,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                         Dim before As ServiceSnapshot = Nothing
                         snapshots.TryGetValue(savedService.Name, before)
                         If Not String.IsNullOrEmpty(savedService.DisplayName) Then AddItemDetail("DisplayName", savedService.DisplayName)
-                        For Each detail As KeyValuePair(Of String, Object) In ServiceChangeRecorder.GetChangeDetails(before, savedService)
+                        For Each detail As KeyValuePair(Of String, Object) In ServiceChangeRecorder.GetChangeDetails(before, savedService, backupFile)
                             AddItemDetail(detail.Key, detail.Value)
                         Next
                         ReportLogActivity(CrLf & UiTextFormat("Progress.ServiceSettings", "Service.Log", savedService.Name, FormatItemErrorCode(exitCode)))
@@ -185,7 +204,7 @@ Namespace Elements.Contemporaneus.ImageOperations
                             result.FailedItems += 1
                             lastFailureCode = exitCode
                         End If
-                    End Sub)
+                    End Sub, Sub(file) backupFile = file, GetOption(Of Boolean)(OptionRequireBackup, False))
                 If Not saved AndAlso result.SuccessfulItems = 0 AndAlso lastFailureCode = 0 Then
                     ' The registry of the image could not be loaded, or the user chose not to continue without a backup
                     DynaLog.LogMessage("The service settings could not be saved.")

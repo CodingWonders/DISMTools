@@ -54,6 +54,20 @@ Namespace Utilities.Mcp
         Function GetChangeHistory(Scope As String) As McpHistorySource
 
         ''' <summary>
+        ''' Gets the services of the image or installation
+        ''' </summary>
+        ''' <remarks>Throws an McpException when they can't be read: no_image, still_loading, busy, not_allowed or load_failed</remarks>
+        Function GetServices() As McpServiceSnapshot
+
+        ''' <summary>
+        ''' Checks some changes and, if all of them can be done, shows them to the user, who has to accept them
+        ''' </summary>
+        ''' <param name="Requests">The changes that the client proposes</param>
+        ''' <param name="Reason">Why, in the words of the client</param>
+        ''' <returns>The plan, waiting for the user</returns>
+        Function ProposeChanges(Requests As List(Of McpChangeRequest), Reason As String) As McpPlanInfo
+
+        ''' <summary>
         ''' Gets what clients can read. Does not need the UI thread
         ''' </summary>
         Function GetOptions() As McpServerOptions
