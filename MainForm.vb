@@ -3071,6 +3071,8 @@ Public Class MainForm
     ''' </summary>
     Sub GetImagePackages(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting OS package information...")
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImagePackages_Backup.Clear()
         Try
             Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
                 Dim session As DismSession = lease.Session
@@ -3150,7 +3152,8 @@ Public Class MainForm
                         pkgInstallTimeString <> "" Then
 
                     Dim pkgInstallTime As DateTime
-                    If Not DateTime.TryParse(pkgInstallTimeString, CultureInfo.CurrentCulture, DateTimeStyles.None, pkgInstallTime) Then
+                    ' DISM is run in English, whatever the language of the system is
+                    If Not DateTime.TryParse(pkgInstallTimeString, CultureInfo.InvariantCulture, DateTimeStyles.None, pkgInstallTime) Then
                         pkgInstallTime = Date.MinValue
                     End If
 
@@ -3173,6 +3176,8 @@ Public Class MainForm
     ''' </summary>
     Sub GetImageFeatures(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting feature information...")
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageFeatures_Backup.Clear()
         Try
             Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
                 Dim session As DismSession = lease.Session
@@ -3262,6 +3267,9 @@ Public Class MainForm
         Dim imgAppxArchitectureList As New List(Of String)
         Dim imgAppxResourceIdList As New List(Of String)
 
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageAppxPackages_Backup.Clear()
+
         If Environment.OSVersion.Version.Major > 6 Then
             DynaLog.LogMessage("Host system is running Windows 10 or newer. We have the benefit of using the API")
             Try
@@ -3321,7 +3329,6 @@ Public Class MainForm
             PendingTasks(2) = True
             Exit Sub
         End If
-        CurrentImage.ImageAppxPackages_Backup.Clear()
         ' Run DISM and parse the output in one go.
         Dim args As String = String.Format("/English {0} /get-provisionedappxpackages", If(OnlineMode, "/online", String.Format("/image={0}", Quote & MountDir & Quote)))
         Using appxProc As New Process() With {
@@ -3442,6 +3449,8 @@ Public Class MainForm
     ''' <remarks>This is only for Windows 10 or newer</remarks>
     Sub GetImageCapabilities(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting capability information...")
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageCapabilities_Backup.Clear()
         Try
             Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
                 Dim session As DismSession = lease.Session
@@ -3503,6 +3512,16 @@ Public Class MainForm
                     capNameString = outputLine.Replace("Capability Identity : ", "")
                 ElseIf outputLine.StartsWith("State : ") Then
                     capStateString = outputLine.Replace("State : ", "")
+                End If
+
+                ' If we've grabbed everything at this point, we add it to our list,
+                ' then clear everything and move on.
+                If capNameString <> "" AndAlso
+                    capStateString <> "" Then
+                    CurrentImage.ImageCapabilities_Backup.Add(New ImageCapability(capNameString, Casters.CastDismPackageStateString(capStateString)))
+
+                    capNameString = ""
+                    capStateString = ""
                 End If
             Next
         End Using
