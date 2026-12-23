@@ -26,7 +26,7 @@ Namespace Utilities.Mcp
         ''' </summary>
         CodexToml = 2
         ''' <summary>
-        ''' A command that the user runs to add the server (Claude Code)
+        ''' A command that adds the server (Claude Code)
         ''' </summary>
         ClaudeCodeCommand = 3
     End Enum
@@ -76,12 +76,14 @@ Namespace Utilities.Mcp
         Private ReadOnly _format As McpConfigurationFormat
         Private ReadOnly _filePath As String
         Private ReadOnly _isInstalled As Boolean
+        Private ReadOnly _commandPath As String
 
-        Public Sub New(Name As String, Format As McpConfigurationFormat, FilePath As String, IsInstalled As Boolean)
+        Public Sub New(Name As String, Format As McpConfigurationFormat, FilePath As String, IsInstalled As Boolean, Optional CommandPath As String = Nothing)
             _name = Name
             _format = Format
             _filePath = FilePath
             _isInstalled = IsInstalled
+            _commandPath = CommandPath
         End Sub
 
         ''' <summary>
@@ -106,11 +108,20 @@ Namespace Utilities.Mcp
         End Property
 
         ''' <summary>
-        ''' Whether Add and Remove can be used. Claude Code changes its file all the time, so only its own command is safe
+        ''' Whether the client is changed with its own command, and not by writing to its file. Claude Code changes its file all the time, so only its command is safe
+        ''' </summary>
+        Public ReadOnly Property UsesCommand As Boolean
+            Get
+                Return _format = McpConfigurationFormat.ClaudeCodeCommand
+            End Get
+        End Property
+
+        ''' <summary>
+        ''' Whether Add and Remove can be used
         ''' </summary>
         Public ReadOnly Property CanEdit As Boolean
             Get
-                Return _format <> McpConfigurationFormat.ClaudeCodeCommand
+                Return Not UsesCommand OrElse _commandPath IsNot Nothing
             End Get
         End Property
 
@@ -124,7 +135,8 @@ Namespace Utilities.Mcp
 
         Public Shared Function GetAll(UserProfile As String, AppData As String, LocalAppData As String) As List(Of McpClient)
             Dim clients As New List(Of McpClient)
-            clients.Add(New McpClient("Claude Code", McpConfigurationFormat.ClaudeCodeCommand, Path.Combine(UserProfile, ".claude.json"), File.Exists(Path.Combine(UserProfile, ".claude.json"))))
+            clients.Add(New McpClient("Claude Code", McpConfigurationFormat.ClaudeCodeCommand, Path.Combine(UserProfile, ".claude.json"), File.Exists(Path.Combine(UserProfile, ".claude.json")),
+                                      McpClaudeCommand.Find(UserProfile, AppData)))
 
             ' The packaged version of Claude has its own copy of the AppData folder, and does not read the real one
             Dim claudeFolder As String = GetFolders(Path.Combine(LocalAppData, "Packages"), "Claude_*").Select(Function(package) Path.Combine(package, "LocalCache", "Roaming", "Claude")).FirstOrDefault(Function(folder) Directory.Exists(folder))
@@ -180,7 +192,7 @@ Namespace Utilities.Mcp
         Public Function GetState(HelperPath As String) As McpClientState
             If Not _isInstalled Then Return McpClientState.NotFound
             Try
-                If CanEdit AndAlso IsRedirected() Then Return McpClientState.NotEditable
+                If Not UsesCommand AndAlso IsRedirected() Then Return McpClientState.NotEditable
                 Dim command As String = Nothing
                 Dim text As String = ReadFile()
                 If _format = McpConfigurationFormat.CodexToml Then
@@ -207,6 +219,15 @@ Namespace Utilities.Mcp
         ''' <remarks>Throws an exception, and changes nothing, when it can't be done</remarks>
         Public Sub Add(HelperPath As String)
             If Not File.Exists(HelperPath) Then Throw New FileNotFoundException(Nothing, HelperPath)
+            If UsesCommand Then
+                ' The command does not replace servers
+                Dim state As McpClientState = GetState(HelperPath)
+                If state = McpClientState.Added Then Exit Sub
+                If state = McpClientState.OtherProgram Then Remove()
+                RunCommand("mcp add --scope user " & ServerName & " -- """ & HelperPath & """")
+                If GetState(HelperPath) <> McpClientState.Added Then Throw New IOException("Claude Code did not add the server")
+                Exit Sub
+            End If
             Edit(Function(text)
                      If _format = McpConfigurationFormat.CodexToml Then
                          Dim others As String = RemoveTomlServer(text)
@@ -224,6 +245,10 @@ Namespace Utilities.Mcp
         ''' </summary>
         ''' <remarks>Throws an exception, and changes nothing, when it can't be done</remarks>
         Public Sub Remove()
+            If UsesCommand Then
+                RunCommand("mcp remove --scope user " & ServerName)
+                Exit Sub
+            End If
             Edit(Function(text)
                      If _format = McpConfigurationFormat.CodexToml Then Return RemoveTomlServer(text)
                      Dim root As JsonObject = ParseJson(text)
@@ -233,13 +258,19 @@ Namespace Utilities.Mcp
                  End Function)
         End Sub
 
+        Private Sub RunCommand(Arguments As String)
+            If Not CanEdit Then Throw New InvalidOperationException("The command of " & _name & " could not be found")
+            Dim exitCode As Integer = McpClaudeCommand.Run(_commandPath, Arguments)
+            If exitCode <> 0 Then Throw New IOException("The command of " & _name & " failed with exit code " & exitCode)
+        End Sub
+
 #Region "Files"
 
         ''' <summary>
         ''' Changes the file. The previous one is kept next to it, with another extension
         ''' </summary>
         Private Sub Edit(Change As Func(Of String, String))
-            If Not CanEdit Then Throw New InvalidOperationException("The configuration of " & _name & " can't be edited")
+            If UsesCommand Then Throw New InvalidOperationException("The configuration of " & _name & " can't be edited")
             ' DISMTools is elevated, so it must not follow links to files that the user could not write to
             If IsRedirected() Then Throw New IOException("The configuration file, or its folder, is a link: " & _filePath)
             Dim oldText As String = ReadFile()

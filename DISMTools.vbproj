@@ -1348,6 +1348,7 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Utilities\Mcp\IMcpStateProvider.vb" />
+    <Compile Include="Utilities\Mcp\McpClaudeCommand.vb" />
     <Compile Include="Utilities\Mcp\McpClients.vb" />
     <Compile Include="Utilities\Mcp\McpCursor.vb" />
     <Compile Include="Utilities\Mcp\McpDtos.vb" />

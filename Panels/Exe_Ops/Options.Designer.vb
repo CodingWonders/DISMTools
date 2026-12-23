@@ -179,6 +179,7 @@ Partial Class Options
         Me.McpLocalCopyButton = New DISMTools.ThemedButton()
         Me.McpClaudeCodeLabel = New DISMTools.ThemedLabel()
         Me.McpClaudeCodeStatus = New DISMTools.ThemedLabel()
+        Me.McpClaudeCodeButton = New DISMTools.ThemedButton()
         Me.McpClaudeCodeCopyButton = New DISMTools.ThemedButton()
         Me.McpClaudeDesktopLabel = New DISMTools.ThemedLabel()
         Me.McpClaudeDesktopStatus = New DISMTools.ThemedLabel()
@@ -2018,6 +2019,7 @@ Partial Class Options
         Me.McpClientsTLP.Controls.Add(Me.McpLocalCopyButton, 3, 0)
         Me.McpClientsTLP.Controls.Add(Me.McpClaudeCodeLabel, 0, 2)
         Me.McpClientsTLP.Controls.Add(Me.McpClaudeCodeStatus, 1, 2)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeCodeButton, 2, 2)
         Me.McpClientsTLP.Controls.Add(Me.McpClaudeCodeCopyButton, 3, 2)
         Me.McpClientsTLP.Controls.Add(Me.McpClaudeDesktopLabel, 0, 3)
         Me.McpClientsTLP.Controls.Add(Me.McpClaudeDesktopStatus, 1, 3)
@@ -2114,6 +2116,20 @@ Partial Class Options
         Me.McpClaudeCodeStatus.TabIndex = 5
         Me.McpClaudeCodeStatus.Text = "Not added"
         '
+        'McpClaudeCodeButton
+        '
+        Me.McpClaudeCodeButton.AutoSize = True
+        Me.McpClaudeCodeButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpClaudeCodeButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpClaudeCodeButton.Location = New System.Drawing.Point(492, 27)
+        Me.McpClaudeCodeButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpClaudeCodeButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpClaudeCodeButton.Name = "McpClaudeCodeButton"
+        Me.McpClaudeCodeButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpClaudeCodeButton.TabIndex = 6
+        Me.McpClaudeCodeButton.Text = "Add"
+        Me.McpClaudeCodeButton.UseVisualStyleBackColor = True
+        '
         'McpClaudeCodeCopyButton
         '
         Me.McpClaudeCodeCopyButton.AutoSize = True
@@ -2124,7 +2140,7 @@ Partial Class Options
         Me.McpClaudeCodeCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpClaudeCodeCopyButton.Name = "McpClaudeCodeCopyButton"
         Me.McpClaudeCodeCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpClaudeCodeCopyButton.TabIndex = 6
+        Me.McpClaudeCodeCopyButton.TabIndex = 7
         Me.McpClaudeCodeCopyButton.Text = "Copy command"
         Me.McpClaudeCodeCopyButton.UseVisualStyleBackColor = True
         '
@@ -2136,7 +2152,7 @@ Partial Class Options
         Me.McpClaudeDesktopLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
         Me.McpClaudeDesktopLabel.Name = "McpClaudeDesktopLabel"
         Me.McpClaudeDesktopLabel.Size = New System.Drawing.Size(90, 15)
-        Me.McpClaudeDesktopLabel.TabIndex = 7
+        Me.McpClaudeDesktopLabel.TabIndex = 8
         Me.McpClaudeDesktopLabel.Text = "Claude Desktop"
         '
         'McpClaudeDesktopStatus
@@ -2146,7 +2162,7 @@ Partial Class Options
         Me.McpClaudeDesktopStatus.Location = New System.Drawing.Point(124, 57)
         Me.McpClaudeDesktopStatus.Name = "McpClaudeDesktopStatus"
         Me.McpClaudeDesktopStatus.Size = New System.Drawing.Size(63, 15)
-        Me.McpClaudeDesktopStatus.TabIndex = 8
+        Me.McpClaudeDesktopStatus.TabIndex = 9
         Me.McpClaudeDesktopStatus.Text = "Not added"
         '
         'McpClaudeDesktopButton
@@ -2159,7 +2175,7 @@ Partial Class Options
         Me.McpClaudeDesktopButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpClaudeDesktopButton.Name = "McpClaudeDesktopButton"
         Me.McpClaudeDesktopButton.Size = New System.Drawing.Size(75, 24)
-        Me.McpClaudeDesktopButton.TabIndex = 9
+        Me.McpClaudeDesktopButton.TabIndex = 10
         Me.McpClaudeDesktopButton.Text = "Add"
         Me.McpClaudeDesktopButton.UseVisualStyleBackColor = True
         '
@@ -2173,7 +2189,7 @@ Partial Class Options
         Me.McpClaudeDesktopCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpClaudeDesktopCopyButton.Name = "McpClaudeDesktopCopyButton"
         Me.McpClaudeDesktopCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpClaudeDesktopCopyButton.TabIndex = 10
+        Me.McpClaudeDesktopCopyButton.TabIndex = 11
         Me.McpClaudeDesktopCopyButton.Text = "Copy configuration"
         Me.McpClaudeDesktopCopyButton.UseVisualStyleBackColor = True
         '
@@ -2185,7 +2201,7 @@ Partial Class Options
         Me.McpCodexLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
         Me.McpCodexLabel.Name = "McpCodexLabel"
         Me.McpCodexLabel.Size = New System.Drawing.Size(40, 15)
-        Me.McpCodexLabel.TabIndex = 11
+        Me.McpCodexLabel.TabIndex = 12
         Me.McpCodexLabel.Text = "Codex"
         '
         'McpCodexStatus
@@ -2195,7 +2211,7 @@ Partial Class Options
         Me.McpCodexStatus.Location = New System.Drawing.Point(124, 83)
         Me.McpCodexStatus.Name = "McpCodexStatus"
         Me.McpCodexStatus.Size = New System.Drawing.Size(63, 15)
-        Me.McpCodexStatus.TabIndex = 12
+        Me.McpCodexStatus.TabIndex = 13
         Me.McpCodexStatus.Text = "Not added"
         '
         'McpCodexButton
@@ -2208,7 +2224,7 @@ Partial Class Options
         Me.McpCodexButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpCodexButton.Name = "McpCodexButton"
         Me.McpCodexButton.Size = New System.Drawing.Size(75, 24)
-        Me.McpCodexButton.TabIndex = 13
+        Me.McpCodexButton.TabIndex = 14
         Me.McpCodexButton.Text = "Add"
         Me.McpCodexButton.UseVisualStyleBackColor = True
         '
@@ -2222,7 +2238,7 @@ Partial Class Options
         Me.McpCodexCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpCodexCopyButton.Name = "McpCodexCopyButton"
         Me.McpCodexCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpCodexCopyButton.TabIndex = 14
+        Me.McpCodexCopyButton.TabIndex = 15
         Me.McpCodexCopyButton.Text = "Copy configuration"
         Me.McpCodexCopyButton.UseVisualStyleBackColor = True
         '
@@ -2234,7 +2250,7 @@ Partial Class Options
         Me.McpCursorLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
         Me.McpCursorLabel.Name = "McpCursorLabel"
         Me.McpCursorLabel.Size = New System.Drawing.Size(42, 15)
-        Me.McpCursorLabel.TabIndex = 15
+        Me.McpCursorLabel.TabIndex = 16
         Me.McpCursorLabel.Text = "Cursor"
         '
         'McpCursorStatus
@@ -2244,7 +2260,7 @@ Partial Class Options
         Me.McpCursorStatus.Location = New System.Drawing.Point(124, 109)
         Me.McpCursorStatus.Name = "McpCursorStatus"
         Me.McpCursorStatus.Size = New System.Drawing.Size(63, 15)
-        Me.McpCursorStatus.TabIndex = 16
+        Me.McpCursorStatus.TabIndex = 17
         Me.McpCursorStatus.Text = "Not added"
         '
         'McpCursorButton
@@ -2257,7 +2273,7 @@ Partial Class Options
         Me.McpCursorButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpCursorButton.Name = "McpCursorButton"
         Me.McpCursorButton.Size = New System.Drawing.Size(75, 24)
-        Me.McpCursorButton.TabIndex = 17
+        Me.McpCursorButton.TabIndex = 18
         Me.McpCursorButton.Text = "Add"
         Me.McpCursorButton.UseVisualStyleBackColor = True
         '
@@ -2271,7 +2287,7 @@ Partial Class Options
         Me.McpCursorCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpCursorCopyButton.Name = "McpCursorCopyButton"
         Me.McpCursorCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpCursorCopyButton.TabIndex = 18
+        Me.McpCursorCopyButton.TabIndex = 19
         Me.McpCursorCopyButton.Text = "Copy configuration"
         Me.McpCursorCopyButton.UseVisualStyleBackColor = True
         '
@@ -2283,7 +2299,7 @@ Partial Class Options
         Me.McpGeminiLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
         Me.McpGeminiLabel.Name = "McpGeminiLabel"
         Me.McpGeminiLabel.Size = New System.Drawing.Size(65, 15)
-        Me.McpGeminiLabel.TabIndex = 19
+        Me.McpGeminiLabel.TabIndex = 20
         Me.McpGeminiLabel.Text = "Gemini CLI"
         '
         'McpGeminiStatus
@@ -2293,7 +2309,7 @@ Partial Class Options
         Me.McpGeminiStatus.Location = New System.Drawing.Point(124, 135)
         Me.McpGeminiStatus.Name = "McpGeminiStatus"
         Me.McpGeminiStatus.Size = New System.Drawing.Size(63, 15)
-        Me.McpGeminiStatus.TabIndex = 20
+        Me.McpGeminiStatus.TabIndex = 21
         Me.McpGeminiStatus.Text = "Not added"
         '
         'McpGeminiButton
@@ -2306,7 +2322,7 @@ Partial Class Options
         Me.McpGeminiButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpGeminiButton.Name = "McpGeminiButton"
         Me.McpGeminiButton.Size = New System.Drawing.Size(75, 24)
-        Me.McpGeminiButton.TabIndex = 21
+        Me.McpGeminiButton.TabIndex = 22
         Me.McpGeminiButton.Text = "Add"
         Me.McpGeminiButton.UseVisualStyleBackColor = True
         '
@@ -2320,7 +2336,7 @@ Partial Class Options
         Me.McpGeminiCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpGeminiCopyButton.Name = "McpGeminiCopyButton"
         Me.McpGeminiCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpGeminiCopyButton.TabIndex = 22
+        Me.McpGeminiCopyButton.TabIndex = 23
         Me.McpGeminiCopyButton.Text = "Copy configuration"
         Me.McpGeminiCopyButton.UseVisualStyleBackColor = True
         '
@@ -2332,7 +2348,7 @@ Partial Class Options
         Me.McpVisualStudioLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
         Me.McpVisualStudioLabel.Name = "McpVisualStudioLabel"
         Me.McpVisualStudioLabel.Size = New System.Drawing.Size(75, 15)
-        Me.McpVisualStudioLabel.TabIndex = 23
+        Me.McpVisualStudioLabel.TabIndex = 24
         Me.McpVisualStudioLabel.Text = "Visual Studio"
         '
         'McpVisualStudioStatus
@@ -2342,7 +2358,7 @@ Partial Class Options
         Me.McpVisualStudioStatus.Location = New System.Drawing.Point(124, 161)
         Me.McpVisualStudioStatus.Name = "McpVisualStudioStatus"
         Me.McpVisualStudioStatus.Size = New System.Drawing.Size(63, 15)
-        Me.McpVisualStudioStatus.TabIndex = 24
+        Me.McpVisualStudioStatus.TabIndex = 25
         Me.McpVisualStudioStatus.Text = "Not added"
         '
         'McpVisualStudioButton
@@ -2355,7 +2371,7 @@ Partial Class Options
         Me.McpVisualStudioButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpVisualStudioButton.Name = "McpVisualStudioButton"
         Me.McpVisualStudioButton.Size = New System.Drawing.Size(75, 24)
-        Me.McpVisualStudioButton.TabIndex = 25
+        Me.McpVisualStudioButton.TabIndex = 26
         Me.McpVisualStudioButton.Text = "Add"
         Me.McpVisualStudioButton.UseVisualStyleBackColor = True
         '
@@ -2369,7 +2385,7 @@ Partial Class Options
         Me.McpVisualStudioCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpVisualStudioCopyButton.Name = "McpVisualStudioCopyButton"
         Me.McpVisualStudioCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpVisualStudioCopyButton.TabIndex = 26
+        Me.McpVisualStudioCopyButton.TabIndex = 27
         Me.McpVisualStudioCopyButton.Text = "Copy configuration"
         Me.McpVisualStudioCopyButton.UseVisualStyleBackColor = True
         '
@@ -2381,7 +2397,7 @@ Partial Class Options
         Me.McpVSCodeLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
         Me.McpVSCodeLabel.Name = "McpVSCodeLabel"
         Me.McpVSCodeLabel.Size = New System.Drawing.Size(106, 15)
-        Me.McpVSCodeLabel.TabIndex = 27
+        Me.McpVSCodeLabel.TabIndex = 28
         Me.McpVSCodeLabel.Text = "Visual Studio Code"
         '
         'McpVSCodeStatus
@@ -2391,7 +2407,7 @@ Partial Class Options
         Me.McpVSCodeStatus.Location = New System.Drawing.Point(124, 187)
         Me.McpVSCodeStatus.Name = "McpVSCodeStatus"
         Me.McpVSCodeStatus.Size = New System.Drawing.Size(63, 15)
-        Me.McpVSCodeStatus.TabIndex = 28
+        Me.McpVSCodeStatus.TabIndex = 29
         Me.McpVSCodeStatus.Text = "Not added"
         '
         'McpVSCodeButton
@@ -2404,7 +2420,7 @@ Partial Class Options
         Me.McpVSCodeButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpVSCodeButton.Name = "McpVSCodeButton"
         Me.McpVSCodeButton.Size = New System.Drawing.Size(75, 24)
-        Me.McpVSCodeButton.TabIndex = 29
+        Me.McpVSCodeButton.TabIndex = 30
         Me.McpVSCodeButton.Text = "Add"
         Me.McpVSCodeButton.UseVisualStyleBackColor = True
         '
@@ -2418,7 +2434,7 @@ Partial Class Options
         Me.McpVSCodeCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpVSCodeCopyButton.Name = "McpVSCodeCopyButton"
         Me.McpVSCodeCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpVSCodeCopyButton.TabIndex = 30
+        Me.McpVSCodeCopyButton.TabIndex = 31
         Me.McpVSCodeCopyButton.Text = "Copy configuration"
         Me.McpVSCodeCopyButton.UseVisualStyleBackColor = True
         '
@@ -2430,7 +2446,7 @@ Partial Class Options
         Me.McpWindsurfLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
         Me.McpWindsurfLabel.Name = "McpWindsurfLabel"
         Me.McpWindsurfLabel.Size = New System.Drawing.Size(55, 15)
-        Me.McpWindsurfLabel.TabIndex = 31
+        Me.McpWindsurfLabel.TabIndex = 32
         Me.McpWindsurfLabel.Text = "Windsurf"
         '
         'McpWindsurfStatus
@@ -2440,7 +2456,7 @@ Partial Class Options
         Me.McpWindsurfStatus.Location = New System.Drawing.Point(124, 213)
         Me.McpWindsurfStatus.Name = "McpWindsurfStatus"
         Me.McpWindsurfStatus.Size = New System.Drawing.Size(63, 15)
-        Me.McpWindsurfStatus.TabIndex = 32
+        Me.McpWindsurfStatus.TabIndex = 33
         Me.McpWindsurfStatus.Text = "Not added"
         '
         'McpWindsurfButton
@@ -2453,7 +2469,7 @@ Partial Class Options
         Me.McpWindsurfButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpWindsurfButton.Name = "McpWindsurfButton"
         Me.McpWindsurfButton.Size = New System.Drawing.Size(75, 24)
-        Me.McpWindsurfButton.TabIndex = 33
+        Me.McpWindsurfButton.TabIndex = 34
         Me.McpWindsurfButton.Text = "Add"
         Me.McpWindsurfButton.UseVisualStyleBackColor = True
         '
@@ -2467,7 +2483,7 @@ Partial Class Options
         Me.McpWindsurfCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
         Me.McpWindsurfCopyButton.Name = "McpWindsurfCopyButton"
         Me.McpWindsurfCopyButton.Size = New System.Drawing.Size(124, 24)
-        Me.McpWindsurfCopyButton.TabIndex = 34
+        Me.McpWindsurfCopyButton.TabIndex = 35
         Me.McpWindsurfCopyButton.Text = "Copy configuration"
         Me.McpWindsurfCopyButton.UseVisualStyleBackColor = True
         '
@@ -4194,6 +4210,7 @@ Partial Class Options
     Friend WithEvents McpLocalCopyButton As DISMTools.ThemedButton
     Friend WithEvents McpClaudeCodeLabel As DISMTools.ThemedLabel
     Friend WithEvents McpClaudeCodeStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpClaudeCodeButton As DISMTools.ThemedButton
     Friend WithEvents McpClaudeCodeCopyButton As DISMTools.ThemedButton
     Friend WithEvents McpClaudeDesktopLabel As DISMTools.ThemedLabel
     Friend WithEvents McpClaudeDesktopStatus As DISMTools.ThemedLabel

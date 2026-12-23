@@ -2,6 +2,7 @@ Imports System.Windows.Forms
 Imports System.IO
 Imports Microsoft.VisualBasic.ControlChars
 Imports System.Globalization
+Imports System.Threading.Tasks
 Imports Microsoft.Win32
 Imports DISMTools.Utilities.Mcp
 Imports DISMTools.Utilities.NetworkUtilities
@@ -1680,7 +1681,7 @@ Public Class Options
         Public Client As McpClient
         Public StatusLabel As ThemedLabel
         ''' <summary>
-        ''' Adds or removes the server. Nothing for clients whose configuration DISMTools does not change
+        ''' Adds or removes the server
         ''' </summary>
         Public ChangeButton As ThemedButton
         Public CopyButton As ThemedButton
@@ -1699,7 +1700,7 @@ Public Class Options
             AddHandler Disposed, Sub() McpClientToolTip.Dispose()
             Dim clients As List(Of McpClient) = McpClient.GetAll()
             McpClientRows = New List(Of McpClientRow) From {
-                CreateMcpRow(clients, "Claude Code", McpClaudeCodeStatus, Nothing, McpClaudeCodeCopyButton),
+                CreateMcpRow(clients, "Claude Code", McpClaudeCodeStatus, McpClaudeCodeButton, McpClaudeCodeCopyButton),
                 CreateMcpRow(clients, "Claude Desktop", McpClaudeDesktopStatus, McpClaudeDesktopButton, McpClaudeDesktopCopyButton),
                 CreateMcpRow(clients, "Codex", McpCodexStatus, McpCodexButton, McpCodexCopyButton),
                 CreateMcpRow(clients, "Cursor", McpCursorStatus, McpCursorButton, McpCursorCopyButton),
@@ -1713,7 +1714,7 @@ Public Class Options
         McpLocalTitleLabel.Text = texts("Local.Title.Label")
         McpLocalCopyButton.Text = texts("Local.Copy.Button")
         For Each row As McpClientRow In McpClientRows
-            row.CopyButton.Text = texts(If(row.Client.CanEdit, "Copy.Button", "CopyCommand.Button"))
+            row.CopyButton.Text = texts(If(row.Client.UsesCommand, "CopyCommand.Button", "Copy.Button"))
             UpdateMcpClient(row)
         Next
     End Sub
@@ -1726,10 +1727,8 @@ Public Class Options
             .CopyButton = copyButton
         }
         AddHandler copyButton.Click, Sub() CopyMcpConfiguration(row)
-        If changeButton IsNot Nothing Then
-            AddHandler changeButton.Click, Sub() ChangeMcpClient(row)
-            McpClientToolTip.SetToolTip(changeButton, row.Client.FilePath)
-        End If
+        AddHandler changeButton.Click, Sub() ChangeMcpClient(row)
+        McpClientToolTip.SetToolTip(changeButton, row.Client.FilePath)
         Return row
     End Function
 
@@ -1743,23 +1742,29 @@ Public Class Options
             Case McpClientState.OtherProgram : row.StatusLabel.Text = texts("OtherProgram.Label")
             Case McpClientState.NotEditable : row.StatusLabel.Text = texts("NotEditable.Label")
         End Select
-        If row.ChangeButton Is Nothing Then Exit Sub
         row.ChangeButton.Text = texts(If(state = McpClientState.Added, "Remove.Button", If(state = McpClientState.OtherProgram, "Replace.Button", "Add.Button")))
-        row.ChangeButton.Enabled = (state <> McpClientState.NotFound AndAlso state <> McpClientState.NotEditable)
+        row.ChangeButton.Enabled = (row.Client.CanEdit AndAlso state <> McpClientState.NotFound AndAlso state <> McpClientState.NotEditable)
     End Sub
 
-    Private Sub ChangeMcpClient(row As McpClientRow)
+    Private Async Sub ChangeMcpClient(row As McpClientRow)
         Dim texts = LocalizationService.ForSection("Options.McpClients")
+        Dim helperPath As String = McpService.HelperPath
+        row.ChangeButton.Enabled = False
         Try
-            If row.Client.GetState(McpService.HelperPath) = McpClientState.Added Then
-                row.Client.Remove()
-            Else
-                row.Client.Add(McpService.HelperPath)
-            End If
+            ' The command of Claude Code can take a few seconds
+            Await Task.Run(Sub()
+                               If row.Client.GetState(helperPath) = McpClientState.Added Then
+                                   row.Client.Remove()
+                               Else
+                                   row.Client.Add(helperPath)
+                               End If
+                           End Sub)
+            If IsDisposed Then Exit Sub
             UpdateMcpClient(row)
             row.StatusLabel.Text &= ". " & texts("Restart.Label")
         Catch ex As Exception
             DynaLog.LogMessage("Could not change the MCP configuration of " & row.Client.Name & ". Error message: " & ex.Message)
+            If IsDisposed Then Exit Sub
             UpdateMcpClient(row)
             ThemedMessageBox.Show(texts.Format("Change.Error.Message", row.Client.Name, ex.Message), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
