@@ -167,6 +167,9 @@ Package 1 of 128</value>
   <metadata name="LogSFD.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>233, 17</value>
   </metadata>
+  <data name="ThemedLabel1.Text" xml:space="preserve">
+    <value>MCP integration allows your AI agent to interact with the Windows images and installations you manage to help you make more informed decisions. From this screen, you can configure MCP server behavior and integrate the server with your agent.</value>
+  </data>
   <data name="Label35.Text" xml:space="preserve">
     <value>Note that, the more ISO files you create at the same time, the more CPU-intensive the task will get. Consider your machine's specifications before setting the slider. You must close and reopen the ISO creation task for your changes to be carried over.
 

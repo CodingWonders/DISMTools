@@ -533,6 +533,9 @@ Partial Class MainForm
         Me.ToolStripProgressBar1 = New System.Windows.Forms.ToolStripProgressBar()
         Me.StatusStrip = New System.Windows.Forms.StatusStrip()
         Me.BackgroundProcessesButton = New System.Windows.Forms.ToolStripSplitButton()
+        Me.McpStatusTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpDisconnectTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpTurnOffTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuDesc = New System.Windows.Forms.ToolStripStatusLabel()
         Me.ImgBW = New DISMTools.AsyncBackgroundWorker(Me.components)
         Me.ToolStripSeparator51 = New System.Windows.Forms.ToolStripSeparator()
@@ -618,10 +621,11 @@ Partial Class MainForm
         '
         'MenuStrip1
         '
-        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FileToolStripMenuItem, Me.ProjectToolStripMenuItem, Me.CommandsToolStripMenuItem, Me.ToolsToolStripMenuItem, Me.HelpToolStripMenuItem, Me.BranchTSMI, Me.VersionTSMI, Me.ExitFullScreenTSMI, Me.InvalidSettingsTSMI, Me.TourActionsTSMI})
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FileToolStripMenuItem, Me.ProjectToolStripMenuItem, Me.CommandsToolStripMenuItem, Me.ToolsToolStripMenuItem, Me.HelpToolStripMenuItem, Me.BranchTSMI, Me.VersionTSMI, Me.ExitFullScreenTSMI, Me.InvalidSettingsTSMI, Me.TourActionsTSMI, Me.McpStatusTSMI})
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.HorizontalStackWithOverflow
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
+        Me.MenuStrip1.ShowItemToolTips = True
         Me.MenuStrip1.Size = New System.Drawing.Size(1264, 24)
         Me.MenuStrip1.TabIndex = 1
         Me.MenuStrip1.Text = "MenuStrip1"
@@ -1957,6 +1961,28 @@ Partial Class MainForm
         Me.TourActionsTSMI.Size = New System.Drawing.Size(161, 20)
         Me.TourActionsTSMI.Text = "DISMTools Tour Actions"
         Me.TourActionsTSMI.Visible = False
+        '
+        'McpStatusTSMI
+        '
+        Me.McpStatusTSMI.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right
+        Me.McpStatusTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.McpDisconnectTSMI, Me.McpTurnOffTSMI})
+        Me.McpStatusTSMI.Name = "McpStatusTSMI"
+        Me.McpStatusTSMI.Size = New System.Drawing.Size(94, 20)
+        Me.McpStatusTSMI.Text = "MCP in use"
+        Me.McpStatusTSMI.ToolTipText = "An AI assistant has read data from this window in the last minute"
+        Me.McpStatusTSMI.Visible = False
+        '
+        'McpDisconnectTSMI
+        '
+        Me.McpDisconnectTSMI.Name = "McpDisconnectTSMI"
+        Me.McpDisconnectTSMI.Size = New System.Drawing.Size(271, 22)
+        Me.McpDisconnectTSMI.Text = "Disconnect until DISMTools is reopened"
+        '
+        'McpTurnOffTSMI
+        '
+        Me.McpTurnOffTSMI.Name = "McpTurnOffTSMI"
+        Me.McpTurnOffTSMI.Size = New System.Drawing.Size(271, 22)
+        Me.McpTurnOffTSMI.Text = "Turn off MCP"
         '
         'ServerStatusTSMI
         '
@@ -5273,6 +5299,9 @@ Partial Class MainForm
     Friend WithEvents ToolStripButton1 As System.Windows.Forms.ToolStripButton
     Friend WithEvents StatusStrip As System.Windows.Forms.StatusStrip
     Friend WithEvents MenuDesc As System.Windows.Forms.ToolStripStatusLabel
+    Friend WithEvents McpStatusTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents McpDisconnectTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents McpTurnOffTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator11 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents ImagePropertiesToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents prjTreeStatus As System.Windows.Forms.StatusStrip

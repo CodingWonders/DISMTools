@@ -1,0 +1,5 @@
+{
+  "name": "dismtools",
+  "version": "1.4.0",
+  "description": "Shows what DISMTools knows about Windows images: the open project, what the image has (packages, features, apps, capabilities and drivers), the images in a file, the images mounted on this computer, and the changes made to a project. Read-only. Needs the DISMTools MCP server."
+}

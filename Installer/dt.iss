@@ -98,15 +98,6 @@ Name: "pt"; MessagesFile: ".\Languages\Portuguese.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 Name: "autoreload"; Description: "Install automatic image reload service"; GroupDescription: "Services"; Flags: unchecked
 
-[InstallDelete]
-; Remove libraries that the program no longer uses
-Type: files; Name: "{#pfDir}\Microsoft.Bcl.AsyncInterfaces.dll"
-Type: files; Name: "{#pfDir}\System.IO.Pipelines.dll"
-Type: files; Name: "{#pfDir}\System.Text.Encodings.Web.dll"
-Type: files; Name: "{#pfDir}\System.Text.Json.dll"
-Type: files; Name: "{#pfDir}\System.Threading.Tasks.Extensions.dll"
-Type: files; Name: "{#pfDir}\System.ValueTuple.dll"
-
 [Files]
 Source: ".\files\{#MyAppExeName}"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\ActiveDirectoryObjectPicker.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
@@ -125,6 +116,7 @@ Source: ".\files\System.Co*.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Design.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Drawing.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.IO.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
+Source: ".\files\System.IO.Pipelines.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Management.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Memory.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Net.Http.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
@@ -134,6 +126,9 @@ Source: ".\files\System.Runtime.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Runtime.CompilerServices.Unsafe.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Security*.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.ServiceModel.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
+Source: ".\files\System.Text.*.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
+Source: ".\files\System.Threading.Tasks.Extensions.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
+Source: ".\files\System.ValueTuple.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Windows.Forms.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Xml.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
 Source: ".\files\System.Xml.Linq.dll"; DestDir: "{#pfDir}"; Flags: ignoreversion
@@ -200,6 +195,13 @@ Root: HKCU; Subkey: "Software\DISMTools\Preview\Logs"; ValueType: expandsz; Valu
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Logs"; ValueType: dword; ValueName: "LogLevel"; ValueData: 3; Flags: uninsdeletevalue createvalueifdoesntexist
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Logs"; ValueType: expandsz; ValueName: "SystemEditor"; ValueData: "{win}\system32\notepad.exe"; Flags: uninsdeletevalue createvalueifdoesntexist
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Logs"; ValueType: dword; ValueName: "EnableDynaLog"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist
+
+Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "Enabled"; ValueData: 0; Flags: uninsdeletevalue createvalueifdoesntexist
+Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "AllowInstallations"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist
+Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "AllowImageFiles"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist
+Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "AllowChangeHistory"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist
+Root: HKCU; Subkey: "Software\DISMTools\Preview\Mcp"; ValueType: dword; ValueName: "HideUserName"; ValueData: 0; Flags: uninsdeletevalue createvalueifdoesntexist
 
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Output"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\DISMTools\Preview\Output"; ValueType: dword; ValueName: "EnglishOutput"; ValueData: 1; Flags: uninsdeletevalue createvalueifdoesntexist
@@ -284,6 +286,8 @@ Filename: "{cmd}"; Tasks: "autoreload"; Parameters: "/C sc create DT_AutoReload 
 Filename: "{cmd}"; Tasks: "autoreload"; Parameters: "/C sc description DT_AutoReload ""This service automatically reloads the servicing sessions of all mounted images on this computer. Feel free to disable this service if you don't need it."""; Flags: waituntilterminated shellexec runhidden
 
 [UninstallRun]
+; Ends the MCP helper. MCP clients keep it running, so its files could not be deleted
+RunOnceId: "EndMcpHelper"; Filename: "{sys}\taskkill.exe"; Parameters: "/f /im DISMTools.Mcp.exe"; Flags: waituntilterminated runhidden
 ; Ends wimserv, as it causes log files to not be deleted
 RunOnceId: "EndWimServ"; Filename: "{cmd}"; Parameters: "/C qprocess wimserv.exe && if %ERRORLEVEL% equ 0 (taskkill /f /im wimserv.exe /t) else (exit 0)"; Flags: waituntilterminated runhidden
 ; Stop service
@@ -294,3 +298,13 @@ Type: filesandordirs; Name: "{#pfDir}\logs"
 Type: filesandordirs; Name: "{#pfDir}\tempinfo"
 Type: files; Name: "{#pfDir}\settings.ini"
 Type: filesandordirs; Name: "{#pfDir}"
+
+[Code]
+// Ends the MCP helper before copying files. MCP clients (such as Claude) keep it running, so its files could not be replaced. They start it again when they need it
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  ResultCode: Integer;
+begin
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/f /im DISMTools.Mcp.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Result := '';
+end;

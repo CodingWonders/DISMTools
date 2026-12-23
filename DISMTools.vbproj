@@ -86,6 +86,9 @@
     <Reference Include="Markdig, Version=1.8.0.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>packages\Markdig.1.8.0\lib\net462\Markdig.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.16\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Dism, Version=1.0.0.0, Culture=neutral, PublicKeyToken=5bba90053b345501, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Dism.6.1.0\lib\net472\Microsoft.Dism.dll</HintPath>
     </Reference>
@@ -148,6 +151,9 @@
       <Private>True</Private>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.IO.Pipelines.10.0.16\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
     <Reference Include="System.Management">
       <Private>True</Private>
     </Reference>
@@ -197,6 +203,20 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Encodings.Web.10.0.16\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.16, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Json.10.0.16\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.ValueTuple.4.6.2\lib\net462\System.ValueTuple.dll</HintPath>
+      <SpecificVersion>True</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Windows.Forms">
       <Private>True</Private>
     </Reference>
@@ -286,6 +306,7 @@
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImageDriverEX.vb" />
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImageFeatureEX.vb" />
     <Compile Include="Elements\Contemporaneus\ImageEXProperties\ImagePackageEX.vb" />
+    <Compile Include="Elements\Contemporaneus\ImageItemStatusTracker.vb" />
     <Compile Include="Elements\Contemporaneus\ImageOperations\Appx\AddProvisionedAppxPackagesIO.vb" />
     <Compile Include="Elements\Contemporaneus\ImageOperations\Appx\RemoveProvisionedAppxPackagesIO.vb" />
     <Compile Include="Elements\Contemporaneus\ImageOperations\Capabilities\AddCapabilitiesIO.vb" />
@@ -1320,6 +1341,21 @@
     <Compile Include="Utilities\Language\LocalizationService.vb" />
     <Compile Include="Utilities\ListViewColumnSorter.vb" />
     <Compile Include="Utilities\MarkdownHelper.vb" />
+    <Compile Include="Utilities\Mcp\IMcpStateProvider.vb" />
+    <Compile Include="Utilities\Mcp\McpClients.vb" />
+    <Compile Include="Utilities\Mcp\McpCursor.vb" />
+    <Compile Include="Utilities\Mcp\McpDtos.vb" />
+    <Compile Include="Utilities\Mcp\McpEnumNames.vb" />
+    <Compile Include="Utilities\Mcp\McpException.vb" />
+    <Compile Include="Utilities\Mcp\McpHistoryQuery.vb" />
+    <Compile Include="Utilities\Mcp\McpImageFileReader.vb" />
+    <Compile Include="Utilities\Mcp\McpItemFactory.vb" />
+    <Compile Include="Utilities\Mcp\McpItemQuery.vb" />
+    <Compile Include="Utilities\Mcp\McpPipeServer.vb" />
+    <Compile Include="Utilities\Mcp\McpRequestRouter.vb" />
+    <Compile Include="Utilities\Mcp\McpServerOptions.vb" />
+    <Compile Include="Utilities\Mcp\McpService.vb" />
+    <Compile Include="Utilities\Mcp\McpSnapshotProvider.vb" />
     <Compile Include="Utilities\NetworkUtilities\NetworkCostHelper.vb" />
     <Compile Include="Utilities\OfficeUtilities\CellStyle.vb" />
     <Compile Include="Utilities\OfficeUtilities\ChartOptions.vb" />
@@ -4715,6 +4751,12 @@
     <None Include="Resources\setting_migration.ico" />
     <None Include="Resources\secprogress_classic.png" />
     <None Include="Resources\secprogress_modern.png" />
+    <None Include="Resources\menus\mcp_connected_dark.png" />
+    <None Include="Resources\menus\mcp_connected_light.png" />
+    <None Include="Resources\menus\mcp_disconnect_dark.png" />
+    <None Include="Resources\menus\mcp_disconnect_light.png" />
+    <None Include="Resources\menus\mcp_turn_off_dark.png" />
+    <None Include="Resources\menus\mcp_turn_off_light.png" />
     <None Include="Resources\menus\menu_light.png" />
     <None Include="Resources\menus\menu_dark.png" />
     <None Include="portable">
@@ -4749,6 +4791,8 @@
     <None Include="Resources\settings\options_imgdetect_light.png" />
     <None Include="Resources\settings\options_logs_dark.png" />
     <None Include="Resources\settings\options_logs_light.png" />
+    <None Include="Resources\settings\options_mcp_dark.png" />
+    <None Include="Resources\settings\options_mcp_light.png" />
     <None Include="Resources\settings\options_output_dark.png" />
     <None Include="Resources\settings\options_output_light.png" />
     <None Include="Resources\settings\options_personalization_dark.png" />
@@ -5179,6 +5223,17 @@ IF EXIST "$(SolutionDir)Tools\StarterScriptLibraryClient\out\*.exe" (
 IF EXIST "$(SolutionDir)Tools\DrvPakCreator\out\*.exe" (
 	xcopy "$(SolutionDir)Tools\DrvPakCreator\out\*.*" "Tools\DrvPakCreator" /cehyi
 	del "Tools\DrvPakCreator\*.zip" /F /S /Q
+)
+
+:: Copy MCP helper
+IF EXIST "$(SolutionDir)Tools\MCP\out\*.exe" (
+	xcopy "$(SolutionDir)Tools\MCP\out\*.*" "Tools\MCP" /cehyi
+)
+
+:: Copy the plugin for AI apps, and the file that Codex needs to find it
+IF EXIST "$(SolutionDir)Tools\MCP\plugin\plugin.json" (
+	xcopy "$(SolutionDir)Tools\MCP\plugin\*.*" "Tools\MCP\plugin" /cehyi
+	xcopy "$(SolutionDir)Tools\MCP\.agents\*.*" "Tools\MCP\.agents" /cehyi
 )
 
 :: Copy PE Helper Main Menu

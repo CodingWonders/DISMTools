@@ -1207,4 +1207,28 @@ New features:
   <data name="rocket_32px" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\rocket_32px.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="mcp_connected_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menus\mcp_connected_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mcp_connected_light" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menus\mcp_connected_light.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mcp_disconnect_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menus\mcp_disconnect_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mcp_disconnect_light" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menus\mcp_disconnect_light.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mcp_turn_off_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menus\mcp_turn_off_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="mcp_turn_off_light" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\menus\mcp_turn_off_light.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="options_mcp_dark" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\settings\options_mcp_dark.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="options_mcp_light" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\settings\options_mcp_light.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

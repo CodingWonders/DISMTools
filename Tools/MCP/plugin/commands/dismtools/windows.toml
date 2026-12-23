@@ -1,0 +1,6 @@
+description = "Show the open DISMTools windows"
+prompt = """
+Activate the `windows` skill of the dismtools extension and follow its instructions.
+
+What the user wrote after the command, which may be empty: {{args}}
+"""

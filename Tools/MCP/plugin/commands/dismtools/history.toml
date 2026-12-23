@@ -1,0 +1,6 @@
+description = "Show the changes made to the images of the open project"
+prompt = """
+Activate the `history` skill of the dismtools extension and follow its instructions.
+
+What the user wrote after the command, which may be empty: {{args}}
+"""

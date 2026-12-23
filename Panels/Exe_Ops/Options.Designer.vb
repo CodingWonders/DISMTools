@@ -154,7 +154,59 @@ Partial Class Options
         Me.ShutdownSectionBtn = New DISMTools.ThemedPanel()
         Me.PictureBox20 = New DISMTools.ThemedPictureBox()
         Me.Label34 = New DISMTools.ThemedLabel()
+        Me.McpSectionBtn = New DISMTools.ThemedPanel()
+        Me.McpSectionPic = New DISMTools.ThemedPictureBox()
+        Me.McpSectionLabel = New DISMTools.ThemedLabel()
         Me.ValueContainer = New DISMTools.ThemedPanel()
+        Me.Options_Mcp = New DISMTools.ThemedPanel()
+        Me.cbEnableDTMCP = New DISMTools.ThemedCheckBox()
+        Me.tcMcpSettings = New DISMTools.ThemedTabControl()
+        Me.TabPage1 = New System.Windows.Forms.TabPage()
+        Me.lblMcpServerIntro = New DISMTools.ThemedLabel()
+        Me.cbMcpAllowInstallations = New DISMTools.ThemedCheckBox()
+        Me.lblMcpAllowInstallations = New DISMTools.ThemedLabel()
+        Me.cbMcpAllowImageFiles = New DISMTools.ThemedCheckBox()
+        Me.lblMcpAllowImageFiles = New DISMTools.ThemedLabel()
+        Me.cbMcpAllowChangeHistory = New DISMTools.ThemedCheckBox()
+        Me.lblMcpAllowChangeHistory = New DISMTools.ThemedLabel()
+        Me.cbMcpHideUserName = New DISMTools.ThemedCheckBox()
+        Me.lblMcpHideUserName = New DISMTools.ThemedLabel()
+        Me.TabPage2 = New System.Windows.Forms.TabPage()
+        Me.McpClientsTLP = New DISMTools.ThemedTableLayoutPanel()
+        Me.McpLocalTitleLabel = New DISMTools.ThemedLabel()
+        Me.McpLocalCopyButton = New DISMTools.ThemedButton()
+        Me.McpClaudeCodeLabel = New DISMTools.ThemedLabel()
+        Me.McpClaudeCodeStatus = New DISMTools.ThemedLabel()
+        Me.McpClaudeCodeCopyButton = New DISMTools.ThemedButton()
+        Me.McpClaudeDesktopLabel = New DISMTools.ThemedLabel()
+        Me.McpClaudeDesktopStatus = New DISMTools.ThemedLabel()
+        Me.McpClaudeDesktopButton = New DISMTools.ThemedButton()
+        Me.McpClaudeDesktopCopyButton = New DISMTools.ThemedButton()
+        Me.McpCodexLabel = New DISMTools.ThemedLabel()
+        Me.McpCodexStatus = New DISMTools.ThemedLabel()
+        Me.McpCodexButton = New DISMTools.ThemedButton()
+        Me.McpCodexCopyButton = New DISMTools.ThemedButton()
+        Me.McpCursorLabel = New DISMTools.ThemedLabel()
+        Me.McpCursorStatus = New DISMTools.ThemedLabel()
+        Me.McpCursorButton = New DISMTools.ThemedButton()
+        Me.McpCursorCopyButton = New DISMTools.ThemedButton()
+        Me.McpGeminiLabel = New DISMTools.ThemedLabel()
+        Me.McpGeminiStatus = New DISMTools.ThemedLabel()
+        Me.McpGeminiButton = New DISMTools.ThemedButton()
+        Me.McpGeminiCopyButton = New DISMTools.ThemedButton()
+        Me.McpVisualStudioLabel = New DISMTools.ThemedLabel()
+        Me.McpVisualStudioStatus = New DISMTools.ThemedLabel()
+        Me.McpVisualStudioButton = New DISMTools.ThemedButton()
+        Me.McpVisualStudioCopyButton = New DISMTools.ThemedButton()
+        Me.McpVSCodeLabel = New DISMTools.ThemedLabel()
+        Me.McpVSCodeStatus = New DISMTools.ThemedLabel()
+        Me.McpVSCodeButton = New DISMTools.ThemedButton()
+        Me.McpVSCodeCopyButton = New DISMTools.ThemedButton()
+        Me.McpWindsurfLabel = New DISMTools.ThemedLabel()
+        Me.McpWindsurfStatus = New DISMTools.ThemedLabel()
+        Me.McpWindsurfButton = New DISMTools.ThemedButton()
+        Me.McpWindsurfCopyButton = New DISMTools.ThemedButton()
+        Me.ThemedLabel1 = New DISMTools.ThemedLabel()
         Me.Options_ImgOps = New DISMTools.ThemedPanel()
         Me.FlowLayoutPanel5 = New DISMTools.ThemedFlowLayoutPanel()
         Me.Panel6 = New DISMTools.ThemedPanel()
@@ -174,6 +226,7 @@ Partial Class Options
         Me.Label70 = New DISMTools.ThemedLabel()
         Me.Label32 = New DISMTools.ThemedLabel()
         Me.CheckBox23 = New DISMTools.ThemedCheckBox()
+        Me.CheckBox28 = New DISMTools.ThemedCheckBox()
         Me.CheckBox25 = New DISMTools.ThemedCheckBox()
         Me.CheckBox1 = New DISMTools.ThemedCheckBox()
         Me.CheckBox8 = New DISMTools.ThemedCheckBox()
@@ -268,7 +321,6 @@ Partial Class Options
         Me.Panel12 = New DISMTools.ThemedPanel()
         Me.EditorOFD = New System.Windows.Forms.OpenFileDialog()
         Me.ImageTaskHeader1 = New DISMTools.ImageTaskHeader()
-        Me.CheckBox28 = New DISMTools.ThemedCheckBox()
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel3.SuspendLayout()
         CType(Me.PictureBox8, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -312,7 +364,14 @@ Partial Class Options
         CType(Me.PictureBox19, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.ShutdownSectionBtn.SuspendLayout()
         CType(Me.PictureBox20, System.ComponentModel.ISupportInitialize).BeginInit()
+        Me.McpSectionBtn.SuspendLayout()
+        CType(Me.McpSectionPic, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.ValueContainer.SuspendLayout()
+        Me.Options_Mcp.SuspendLayout()
+        Me.tcMcpSettings.SuspendLayout()
+        Me.TabPage1.SuspendLayout()
+        Me.TabPage2.SuspendLayout()
+        Me.McpClientsTLP.SuspendLayout()
         Me.Options_ImgOps.SuspendLayout()
         Me.FlowLayoutPanel5.SuspendLayout()
         Me.Panel6.SuspendLayout()
@@ -1438,6 +1497,7 @@ Partial Class Options
         Me.FlowLayoutPanel1.Controls.Add(Me.AssocsSectionBtn)
         Me.FlowLayoutPanel1.Controls.Add(Me.StartupSectionBtn)
         Me.FlowLayoutPanel1.Controls.Add(Me.ShutdownSectionBtn)
+        Me.FlowLayoutPanel1.Controls.Add(Me.McpSectionBtn)
         Me.FlowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill
         Me.FlowLayoutPanel1.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.FlowLayoutPanel1.Location = New System.Drawing.Point(0, 0)
@@ -1733,8 +1793,37 @@ Partial Class Options
         Me.Label34.TabIndex = 0
         Me.Label34.Text = "Shutdown options"
         '
+        'McpSectionBtn
+        '
+        Me.McpSectionBtn.Controls.Add(Me.McpSectionPic)
+        Me.McpSectionBtn.Controls.Add(Me.McpSectionLabel)
+        Me.McpSectionBtn.Location = New System.Drawing.Point(0, 320)
+        Me.McpSectionBtn.Margin = New System.Windows.Forms.Padding(0)
+        Me.McpSectionBtn.Name = "McpSectionBtn"
+        Me.McpSectionBtn.Size = New System.Drawing.Size(256, 32)
+        Me.McpSectionBtn.TabIndex = 11
+        '
+        'McpSectionPic
+        '
+        Me.McpSectionPic.Location = New System.Drawing.Point(9, 6)
+        Me.McpSectionPic.Name = "McpSectionPic"
+        Me.McpSectionPic.Size = New System.Drawing.Size(20, 20)
+        Me.McpSectionPic.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
+        Me.McpSectionPic.TabIndex = 2
+        Me.McpSectionPic.TabStop = False
+        '
+        'McpSectionLabel
+        '
+        Me.McpSectionLabel.AutoSize = True
+        Me.McpSectionLabel.Location = New System.Drawing.Point(37, 9)
+        Me.McpSectionLabel.Name = "McpSectionLabel"
+        Me.McpSectionLabel.Size = New System.Drawing.Size(133, 15)
+        Me.McpSectionLabel.TabIndex = 0
+        Me.McpSectionLabel.Text = "Model Context Protocol"
+        '
         'ValueContainer
         '
+        Me.ValueContainer.Controls.Add(Me.Options_Mcp)
         Me.ValueContainer.Controls.Add(Me.Options_ImgOps)
         Me.ValueContainer.Controls.Add(Me.Options_Program)
         Me.ValueContainer.Controls.Add(Me.Options_FileAssocs)
@@ -1751,6 +1840,621 @@ Partial Class Options
         Me.ValueContainer.Name = "ValueContainer"
         Me.ValueContainer.Size = New System.Drawing.Size(748, 465)
         Me.ValueContainer.TabIndex = 4
+        '
+        'Options_Mcp
+        '
+        Me.Options_Mcp.Controls.Add(Me.cbEnableDTMCP)
+        Me.Options_Mcp.Controls.Add(Me.tcMcpSettings)
+        Me.Options_Mcp.Controls.Add(Me.ThemedLabel1)
+        Me.Options_Mcp.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.Options_Mcp.Location = New System.Drawing.Point(0, 0)
+        Me.Options_Mcp.Name = "Options_Mcp"
+        Me.Options_Mcp.Size = New System.Drawing.Size(748, 465)
+        Me.Options_Mcp.TabIndex = 11
+        Me.Options_Mcp.Visible = False
+        '
+        'cbEnableDTMCP
+        '
+        Me.cbEnableDTMCP.AutoSize = True
+        Me.cbEnableDTMCP.Location = New System.Drawing.Point(19, 70)
+        Me.cbEnableDTMCP.Name = "cbEnableDTMCP"
+        Me.cbEnableDTMCP.Size = New System.Drawing.Size(204, 19)
+        Me.cbEnableDTMCP.TabIndex = 2
+        Me.cbEnableDTMCP.Text = "Enable the DISMTools MCP Server"
+        Me.cbEnableDTMCP.UseVisualStyleBackColor = True
+        '
+        'tcMcpSettings
+        '
+        Me.tcMcpSettings.Controls.Add(Me.TabPage1)
+        Me.tcMcpSettings.Controls.Add(Me.TabPage2)
+        Me.tcMcpSettings.Location = New System.Drawing.Point(18, 109)
+        Me.tcMcpSettings.Name = "tcMcpSettings"
+        Me.tcMcpSettings.SelectedIndex = 0
+        Me.tcMcpSettings.Size = New System.Drawing.Size(714, 339)
+        Me.tcMcpSettings.TabIndex = 1
+        '
+        'TabPage1
+        '
+        Me.TabPage1.Controls.Add(Me.lblMcpServerIntro)
+        Me.TabPage1.Controls.Add(Me.cbMcpAllowInstallations)
+        Me.TabPage1.Controls.Add(Me.lblMcpAllowInstallations)
+        Me.TabPage1.Controls.Add(Me.cbMcpAllowImageFiles)
+        Me.TabPage1.Controls.Add(Me.lblMcpAllowImageFiles)
+        Me.TabPage1.Controls.Add(Me.cbMcpAllowChangeHistory)
+        Me.TabPage1.Controls.Add(Me.lblMcpAllowChangeHistory)
+        Me.TabPage1.Controls.Add(Me.cbMcpHideUserName)
+        Me.TabPage1.Controls.Add(Me.lblMcpHideUserName)
+        Me.TabPage1.Location = New System.Drawing.Point(4, 24)
+        Me.TabPage1.Name = "TabPage1"
+        Me.TabPage1.Padding = New System.Windows.Forms.Padding(3)
+        Me.TabPage1.Size = New System.Drawing.Size(706, 311)
+        Me.TabPage1.TabIndex = 0
+        Me.TabPage1.Text = "Server Behavior"
+        Me.TabPage1.UseVisualStyleBackColor = True
+        '
+        'lblMcpServerIntro
+        '
+        Me.lblMcpServerIntro.AutoSize = True
+        Me.lblMcpServerIntro.Location = New System.Drawing.Point(12, 12)
+        Me.lblMcpServerIntro.Name = "lblMcpServerIntro"
+        Me.lblMcpServerIntro.TabIndex = 0
+        Me.lblMcpServerIntro.Text = "Choose what your AI agent should be able to read from DISMTools:"
+        '
+        'cbMcpAllowInstallations
+        '
+        Me.cbMcpAllowInstallations.AutoSize = True
+        Me.cbMcpAllowInstallations.Location = New System.Drawing.Point(15, 38)
+        Me.cbMcpAllowInstallations.Name = "cbMcpAllowInstallations"
+        Me.cbMcpAllowInstallations.TabIndex = 1
+        Me.cbMcpAllowInstallations.Text = "Let agents read the installations I manage"
+        Me.cbMcpAllowInstallations.UseVisualStyleBackColor = True
+        '
+        'lblMcpAllowInstallations
+        '
+        Me.lblMcpAllowInstallations.AutoEllipsis = True
+        Me.lblMcpAllowInstallations.Location = New System.Drawing.Point(32, 58)
+        Me.lblMcpAllowInstallations.Name = "lblMcpAllowInstallations"
+        Me.lblMcpAllowInstallations.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpAllowInstallations.TabIndex = 2
+        Me.lblMcpAllowInstallations.Text = "When this option is checked, your agent can get information about active and offline installations, like packages, features, or drivers. Agents can only read this information; they can't make changes to your installations."
+        '
+        'cbMcpAllowImageFiles
+        '
+        Me.cbMcpAllowImageFiles.AutoSize = True
+        Me.cbMcpAllowImageFiles.Location = New System.Drawing.Point(15, 104)
+        Me.cbMcpAllowImageFiles.Name = "cbMcpAllowImageFiles"
+        Me.cbMcpAllowImageFiles.TabIndex = 3
+        Me.cbMcpAllowImageFiles.Text = "Let agents look inside image files"
+        Me.cbMcpAllowImageFiles.UseVisualStyleBackColor = True
+        '
+        'lblMcpAllowImageFiles
+        '
+        Me.lblMcpAllowImageFiles.AutoEllipsis = True
+        Me.lblMcpAllowImageFiles.Location = New System.Drawing.Point(32, 124)
+        Me.lblMcpAllowImageFiles.Name = "lblMcpAllowImageFiles"
+        Me.lblMcpAllowImageFiles.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpAllowImageFiles.TabIndex = 4
+        Me.lblMcpAllowImageFiles.Text = "When this option is checked, your agent can get the indexes, editions, and versions in the WIM, ESD, or SWM files you have access to, without mounting them. Files in network locations can't be read."
+        '
+        'cbMcpAllowChangeHistory
+        '
+        Me.cbMcpAllowChangeHistory.AutoSize = True
+        Me.cbMcpAllowChangeHistory.Location = New System.Drawing.Point(15, 170)
+        Me.cbMcpAllowChangeHistory.Name = "cbMcpAllowChangeHistory"
+        Me.cbMcpAllowChangeHistory.TabIndex = 5
+        Me.cbMcpAllowChangeHistory.Text = "Let agents see the image changes of my projects"
+        Me.cbMcpAllowChangeHistory.UseVisualStyleBackColor = True
+        '
+        'lblMcpAllowChangeHistory
+        '
+        Me.lblMcpAllowChangeHistory.AutoEllipsis = True
+        Me.lblMcpAllowChangeHistory.Location = New System.Drawing.Point(32, 190)
+        Me.lblMcpAllowChangeHistory.Name = "lblMcpAllowChangeHistory"
+        Me.lblMcpAllowChangeHistory.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpAllowChangeHistory.TabIndex = 6
+        Me.lblMcpAllowChangeHistory.Text = "Your agent can use this to tell you what you have done to your Windows images, when you did it, and whether something went wrong. Product keys are never shown in full."
+        '
+        'cbMcpHideUserName
+        '
+        Me.cbMcpHideUserName.AutoSize = True
+        Me.cbMcpHideUserName.Location = New System.Drawing.Point(15, 236)
+        Me.cbMcpHideUserName.Name = "cbMcpHideUserName"
+        Me.cbMcpHideUserName.TabIndex = 7
+        Me.cbMcpHideUserName.Text = "Hide my user name from agents"
+        Me.cbMcpHideUserName.UseVisualStyleBackColor = True
+        '
+        'lblMcpHideUserName
+        '
+        Me.lblMcpHideUserName.AutoEllipsis = True
+        Me.lblMcpHideUserName.Location = New System.Drawing.Point(32, 256)
+        Me.lblMcpHideUserName.Name = "lblMcpHideUserName"
+        Me.lblMcpHideUserName.Size = New System.Drawing.Size(660, 46)
+        Me.lblMcpHideUserName.TabIndex = 8
+        Me.lblMcpHideUserName.Text = "The program will replace your user folder with %USERPROFILE% in the paths it sends. While this helps you keep your name private, it may still appear in other places, like in project names."
+        '
+        'TabPage2
+        '
+        Me.TabPage2.Controls.Add(Me.McpClientsTLP)
+        Me.TabPage2.Location = New System.Drawing.Point(4, 24)
+        Me.TabPage2.Name = "TabPage2"
+        Me.TabPage2.Padding = New System.Windows.Forms.Padding(3)
+        Me.TabPage2.Size = New System.Drawing.Size(706, 311)
+        Me.TabPage2.TabIndex = 1
+        Me.TabPage2.Text = "Agent Connectors"
+        Me.TabPage2.UseVisualStyleBackColor = True
+        '
+        'McpClientsTLP
+        '
+        Me.McpClientsTLP.AutoScroll = True
+        Me.McpClientsTLP.ColumnCount = 4
+        Me.McpClientsTLP.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle())
+        Me.McpClientsTLP.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+        Me.McpClientsTLP.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle())
+        Me.McpClientsTLP.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle())
+        Me.McpClientsTLP.Controls.Add(Me.McpLocalTitleLabel, 0, 0)
+        Me.McpClientsTLP.Controls.Add(Me.McpLocalCopyButton, 3, 0)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeCodeLabel, 0, 2)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeCodeStatus, 1, 2)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeCodeCopyButton, 3, 2)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeDesktopLabel, 0, 3)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeDesktopStatus, 1, 3)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeDesktopButton, 2, 3)
+        Me.McpClientsTLP.Controls.Add(Me.McpClaudeDesktopCopyButton, 3, 3)
+        Me.McpClientsTLP.Controls.Add(Me.McpCodexLabel, 0, 4)
+        Me.McpClientsTLP.Controls.Add(Me.McpCodexStatus, 1, 4)
+        Me.McpClientsTLP.Controls.Add(Me.McpCodexButton, 2, 4)
+        Me.McpClientsTLP.Controls.Add(Me.McpCodexCopyButton, 3, 4)
+        Me.McpClientsTLP.Controls.Add(Me.McpCursorLabel, 0, 5)
+        Me.McpClientsTLP.Controls.Add(Me.McpCursorStatus, 1, 5)
+        Me.McpClientsTLP.Controls.Add(Me.McpCursorButton, 2, 5)
+        Me.McpClientsTLP.Controls.Add(Me.McpCursorCopyButton, 3, 5)
+        Me.McpClientsTLP.Controls.Add(Me.McpGeminiLabel, 0, 6)
+        Me.McpClientsTLP.Controls.Add(Me.McpGeminiStatus, 1, 6)
+        Me.McpClientsTLP.Controls.Add(Me.McpGeminiButton, 2, 6)
+        Me.McpClientsTLP.Controls.Add(Me.McpGeminiCopyButton, 3, 6)
+        Me.McpClientsTLP.Controls.Add(Me.McpVisualStudioLabel, 0, 7)
+        Me.McpClientsTLP.Controls.Add(Me.McpVisualStudioStatus, 1, 7)
+        Me.McpClientsTLP.Controls.Add(Me.McpVisualStudioButton, 2, 7)
+        Me.McpClientsTLP.Controls.Add(Me.McpVisualStudioCopyButton, 3, 7)
+        Me.McpClientsTLP.Controls.Add(Me.McpVSCodeLabel, 0, 8)
+        Me.McpClientsTLP.Controls.Add(Me.McpVSCodeStatus, 1, 8)
+        Me.McpClientsTLP.Controls.Add(Me.McpVSCodeButton, 2, 8)
+        Me.McpClientsTLP.Controls.Add(Me.McpVSCodeCopyButton, 3, 8)
+        Me.McpClientsTLP.Controls.Add(Me.McpWindsurfLabel, 0, 9)
+        Me.McpClientsTLP.Controls.Add(Me.McpWindsurfStatus, 1, 9)
+        Me.McpClientsTLP.Controls.Add(Me.McpWindsurfButton, 2, 9)
+        Me.McpClientsTLP.Controls.Add(Me.McpWindsurfCopyButton, 3, 9)
+        Me.McpClientsTLP.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpClientsTLP.Location = New System.Drawing.Point(3, 3)
+        Me.McpClientsTLP.Name = "McpClientsTLP"
+        Me.McpClientsTLP.RowCount = 11
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle())
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
+        Me.McpClientsTLP.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20.0!))
+        Me.McpClientsTLP.Size = New System.Drawing.Size(700, 305)
+        Me.McpClientsTLP.TabIndex = 0
+        '
+        'McpLocalTitleLabel
+        '
+        Me.McpLocalTitleLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpLocalTitleLabel.AutoSize = True
+        Me.McpClientsTLP.SetColumnSpan(Me.McpLocalTitleLabel, 3)
+        Me.McpLocalTitleLabel.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.McpLocalTitleLabel.Location = New System.Drawing.Point(3, 5)
+        Me.McpLocalTitleLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpLocalTitleLabel.Name = "McpLocalTitleLabel"
+        Me.McpLocalTitleLabel.Size = New System.Drawing.Size(91, 15)
+        Me.McpLocalTitleLabel.TabIndex = 0
+        Me.McpLocalTitleLabel.Text = "Local AI models"
+        '
+        'McpLocalCopyButton
+        '
+        Me.McpLocalCopyButton.AutoSize = True
+        Me.McpLocalCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpLocalCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpLocalCopyButton.Location = New System.Drawing.Point(573, 1)
+        Me.McpLocalCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpLocalCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpLocalCopyButton.Name = "McpLocalCopyButton"
+        Me.McpLocalCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpLocalCopyButton.TabIndex = 1
+        Me.McpLocalCopyButton.Text = "Copy mcp.json"
+        Me.McpLocalCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpClaudeCodeLabel
+        '
+        Me.McpClaudeCodeLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpClaudeCodeLabel.AutoSize = True
+        Me.McpClaudeCodeLabel.Location = New System.Drawing.Point(3, 31)
+        Me.McpClaudeCodeLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpClaudeCodeLabel.Name = "McpClaudeCodeLabel"
+        Me.McpClaudeCodeLabel.Size = New System.Drawing.Size(75, 15)
+        Me.McpClaudeCodeLabel.TabIndex = 4
+        Me.McpClaudeCodeLabel.Text = "Claude Code"
+        '
+        'McpClaudeCodeStatus
+        '
+        Me.McpClaudeCodeStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpClaudeCodeStatus.AutoSize = True
+        Me.McpClaudeCodeStatus.Location = New System.Drawing.Point(124, 31)
+        Me.McpClaudeCodeStatus.Name = "McpClaudeCodeStatus"
+        Me.McpClaudeCodeStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpClaudeCodeStatus.TabIndex = 5
+        Me.McpClaudeCodeStatus.Text = "Not added"
+        '
+        'McpClaudeCodeCopyButton
+        '
+        Me.McpClaudeCodeCopyButton.AutoSize = True
+        Me.McpClaudeCodeCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpClaudeCodeCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpClaudeCodeCopyButton.Location = New System.Drawing.Point(573, 27)
+        Me.McpClaudeCodeCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpClaudeCodeCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpClaudeCodeCopyButton.Name = "McpClaudeCodeCopyButton"
+        Me.McpClaudeCodeCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpClaudeCodeCopyButton.TabIndex = 6
+        Me.McpClaudeCodeCopyButton.Text = "Copy command"
+        Me.McpClaudeCodeCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpClaudeDesktopLabel
+        '
+        Me.McpClaudeDesktopLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpClaudeDesktopLabel.AutoSize = True
+        Me.McpClaudeDesktopLabel.Location = New System.Drawing.Point(3, 57)
+        Me.McpClaudeDesktopLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpClaudeDesktopLabel.Name = "McpClaudeDesktopLabel"
+        Me.McpClaudeDesktopLabel.Size = New System.Drawing.Size(90, 15)
+        Me.McpClaudeDesktopLabel.TabIndex = 7
+        Me.McpClaudeDesktopLabel.Text = "Claude Desktop"
+        '
+        'McpClaudeDesktopStatus
+        '
+        Me.McpClaudeDesktopStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpClaudeDesktopStatus.AutoSize = True
+        Me.McpClaudeDesktopStatus.Location = New System.Drawing.Point(124, 57)
+        Me.McpClaudeDesktopStatus.Name = "McpClaudeDesktopStatus"
+        Me.McpClaudeDesktopStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpClaudeDesktopStatus.TabIndex = 8
+        Me.McpClaudeDesktopStatus.Text = "Not added"
+        '
+        'McpClaudeDesktopButton
+        '
+        Me.McpClaudeDesktopButton.AutoSize = True
+        Me.McpClaudeDesktopButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpClaudeDesktopButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpClaudeDesktopButton.Location = New System.Drawing.Point(492, 53)
+        Me.McpClaudeDesktopButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpClaudeDesktopButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpClaudeDesktopButton.Name = "McpClaudeDesktopButton"
+        Me.McpClaudeDesktopButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpClaudeDesktopButton.TabIndex = 9
+        Me.McpClaudeDesktopButton.Text = "Add"
+        Me.McpClaudeDesktopButton.UseVisualStyleBackColor = True
+        '
+        'McpClaudeDesktopCopyButton
+        '
+        Me.McpClaudeDesktopCopyButton.AutoSize = True
+        Me.McpClaudeDesktopCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpClaudeDesktopCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpClaudeDesktopCopyButton.Location = New System.Drawing.Point(573, 53)
+        Me.McpClaudeDesktopCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpClaudeDesktopCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpClaudeDesktopCopyButton.Name = "McpClaudeDesktopCopyButton"
+        Me.McpClaudeDesktopCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpClaudeDesktopCopyButton.TabIndex = 10
+        Me.McpClaudeDesktopCopyButton.Text = "Copy configuration"
+        Me.McpClaudeDesktopCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpCodexLabel
+        '
+        Me.McpCodexLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpCodexLabel.AutoSize = True
+        Me.McpCodexLabel.Location = New System.Drawing.Point(3, 83)
+        Me.McpCodexLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpCodexLabel.Name = "McpCodexLabel"
+        Me.McpCodexLabel.Size = New System.Drawing.Size(40, 15)
+        Me.McpCodexLabel.TabIndex = 11
+        Me.McpCodexLabel.Text = "Codex"
+        '
+        'McpCodexStatus
+        '
+        Me.McpCodexStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpCodexStatus.AutoSize = True
+        Me.McpCodexStatus.Location = New System.Drawing.Point(124, 83)
+        Me.McpCodexStatus.Name = "McpCodexStatus"
+        Me.McpCodexStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpCodexStatus.TabIndex = 12
+        Me.McpCodexStatus.Text = "Not added"
+        '
+        'McpCodexButton
+        '
+        Me.McpCodexButton.AutoSize = True
+        Me.McpCodexButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpCodexButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpCodexButton.Location = New System.Drawing.Point(492, 79)
+        Me.McpCodexButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpCodexButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpCodexButton.Name = "McpCodexButton"
+        Me.McpCodexButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpCodexButton.TabIndex = 13
+        Me.McpCodexButton.Text = "Add"
+        Me.McpCodexButton.UseVisualStyleBackColor = True
+        '
+        'McpCodexCopyButton
+        '
+        Me.McpCodexCopyButton.AutoSize = True
+        Me.McpCodexCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpCodexCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpCodexCopyButton.Location = New System.Drawing.Point(573, 79)
+        Me.McpCodexCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpCodexCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpCodexCopyButton.Name = "McpCodexCopyButton"
+        Me.McpCodexCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpCodexCopyButton.TabIndex = 14
+        Me.McpCodexCopyButton.Text = "Copy configuration"
+        Me.McpCodexCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpCursorLabel
+        '
+        Me.McpCursorLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpCursorLabel.AutoSize = True
+        Me.McpCursorLabel.Location = New System.Drawing.Point(3, 109)
+        Me.McpCursorLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpCursorLabel.Name = "McpCursorLabel"
+        Me.McpCursorLabel.Size = New System.Drawing.Size(42, 15)
+        Me.McpCursorLabel.TabIndex = 15
+        Me.McpCursorLabel.Text = "Cursor"
+        '
+        'McpCursorStatus
+        '
+        Me.McpCursorStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpCursorStatus.AutoSize = True
+        Me.McpCursorStatus.Location = New System.Drawing.Point(124, 109)
+        Me.McpCursorStatus.Name = "McpCursorStatus"
+        Me.McpCursorStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpCursorStatus.TabIndex = 16
+        Me.McpCursorStatus.Text = "Not added"
+        '
+        'McpCursorButton
+        '
+        Me.McpCursorButton.AutoSize = True
+        Me.McpCursorButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpCursorButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpCursorButton.Location = New System.Drawing.Point(492, 105)
+        Me.McpCursorButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpCursorButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpCursorButton.Name = "McpCursorButton"
+        Me.McpCursorButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpCursorButton.TabIndex = 17
+        Me.McpCursorButton.Text = "Add"
+        Me.McpCursorButton.UseVisualStyleBackColor = True
+        '
+        'McpCursorCopyButton
+        '
+        Me.McpCursorCopyButton.AutoSize = True
+        Me.McpCursorCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpCursorCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpCursorCopyButton.Location = New System.Drawing.Point(573, 105)
+        Me.McpCursorCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpCursorCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpCursorCopyButton.Name = "McpCursorCopyButton"
+        Me.McpCursorCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpCursorCopyButton.TabIndex = 18
+        Me.McpCursorCopyButton.Text = "Copy configuration"
+        Me.McpCursorCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpGeminiLabel
+        '
+        Me.McpGeminiLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpGeminiLabel.AutoSize = True
+        Me.McpGeminiLabel.Location = New System.Drawing.Point(3, 135)
+        Me.McpGeminiLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpGeminiLabel.Name = "McpGeminiLabel"
+        Me.McpGeminiLabel.Size = New System.Drawing.Size(65, 15)
+        Me.McpGeminiLabel.TabIndex = 19
+        Me.McpGeminiLabel.Text = "Gemini CLI"
+        '
+        'McpGeminiStatus
+        '
+        Me.McpGeminiStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpGeminiStatus.AutoSize = True
+        Me.McpGeminiStatus.Location = New System.Drawing.Point(124, 135)
+        Me.McpGeminiStatus.Name = "McpGeminiStatus"
+        Me.McpGeminiStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpGeminiStatus.TabIndex = 20
+        Me.McpGeminiStatus.Text = "Not added"
+        '
+        'McpGeminiButton
+        '
+        Me.McpGeminiButton.AutoSize = True
+        Me.McpGeminiButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpGeminiButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpGeminiButton.Location = New System.Drawing.Point(492, 131)
+        Me.McpGeminiButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpGeminiButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpGeminiButton.Name = "McpGeminiButton"
+        Me.McpGeminiButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpGeminiButton.TabIndex = 21
+        Me.McpGeminiButton.Text = "Add"
+        Me.McpGeminiButton.UseVisualStyleBackColor = True
+        '
+        'McpGeminiCopyButton
+        '
+        Me.McpGeminiCopyButton.AutoSize = True
+        Me.McpGeminiCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpGeminiCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpGeminiCopyButton.Location = New System.Drawing.Point(573, 131)
+        Me.McpGeminiCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpGeminiCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpGeminiCopyButton.Name = "McpGeminiCopyButton"
+        Me.McpGeminiCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpGeminiCopyButton.TabIndex = 22
+        Me.McpGeminiCopyButton.Text = "Copy configuration"
+        Me.McpGeminiCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpVisualStudioLabel
+        '
+        Me.McpVisualStudioLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpVisualStudioLabel.AutoSize = True
+        Me.McpVisualStudioLabel.Location = New System.Drawing.Point(3, 161)
+        Me.McpVisualStudioLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpVisualStudioLabel.Name = "McpVisualStudioLabel"
+        Me.McpVisualStudioLabel.Size = New System.Drawing.Size(75, 15)
+        Me.McpVisualStudioLabel.TabIndex = 23
+        Me.McpVisualStudioLabel.Text = "Visual Studio"
+        '
+        'McpVisualStudioStatus
+        '
+        Me.McpVisualStudioStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpVisualStudioStatus.AutoSize = True
+        Me.McpVisualStudioStatus.Location = New System.Drawing.Point(124, 161)
+        Me.McpVisualStudioStatus.Name = "McpVisualStudioStatus"
+        Me.McpVisualStudioStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpVisualStudioStatus.TabIndex = 24
+        Me.McpVisualStudioStatus.Text = "Not added"
+        '
+        'McpVisualStudioButton
+        '
+        Me.McpVisualStudioButton.AutoSize = True
+        Me.McpVisualStudioButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpVisualStudioButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpVisualStudioButton.Location = New System.Drawing.Point(492, 157)
+        Me.McpVisualStudioButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpVisualStudioButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpVisualStudioButton.Name = "McpVisualStudioButton"
+        Me.McpVisualStudioButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpVisualStudioButton.TabIndex = 25
+        Me.McpVisualStudioButton.Text = "Add"
+        Me.McpVisualStudioButton.UseVisualStyleBackColor = True
+        '
+        'McpVisualStudioCopyButton
+        '
+        Me.McpVisualStudioCopyButton.AutoSize = True
+        Me.McpVisualStudioCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpVisualStudioCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpVisualStudioCopyButton.Location = New System.Drawing.Point(573, 157)
+        Me.McpVisualStudioCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpVisualStudioCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpVisualStudioCopyButton.Name = "McpVisualStudioCopyButton"
+        Me.McpVisualStudioCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpVisualStudioCopyButton.TabIndex = 26
+        Me.McpVisualStudioCopyButton.Text = "Copy configuration"
+        Me.McpVisualStudioCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpVSCodeLabel
+        '
+        Me.McpVSCodeLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpVSCodeLabel.AutoSize = True
+        Me.McpVSCodeLabel.Location = New System.Drawing.Point(3, 187)
+        Me.McpVSCodeLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpVSCodeLabel.Name = "McpVSCodeLabel"
+        Me.McpVSCodeLabel.Size = New System.Drawing.Size(106, 15)
+        Me.McpVSCodeLabel.TabIndex = 27
+        Me.McpVSCodeLabel.Text = "Visual Studio Code"
+        '
+        'McpVSCodeStatus
+        '
+        Me.McpVSCodeStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpVSCodeStatus.AutoSize = True
+        Me.McpVSCodeStatus.Location = New System.Drawing.Point(124, 187)
+        Me.McpVSCodeStatus.Name = "McpVSCodeStatus"
+        Me.McpVSCodeStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpVSCodeStatus.TabIndex = 28
+        Me.McpVSCodeStatus.Text = "Not added"
+        '
+        'McpVSCodeButton
+        '
+        Me.McpVSCodeButton.AutoSize = True
+        Me.McpVSCodeButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpVSCodeButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpVSCodeButton.Location = New System.Drawing.Point(492, 183)
+        Me.McpVSCodeButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpVSCodeButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpVSCodeButton.Name = "McpVSCodeButton"
+        Me.McpVSCodeButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpVSCodeButton.TabIndex = 29
+        Me.McpVSCodeButton.Text = "Add"
+        Me.McpVSCodeButton.UseVisualStyleBackColor = True
+        '
+        'McpVSCodeCopyButton
+        '
+        Me.McpVSCodeCopyButton.AutoSize = True
+        Me.McpVSCodeCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpVSCodeCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpVSCodeCopyButton.Location = New System.Drawing.Point(573, 183)
+        Me.McpVSCodeCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpVSCodeCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpVSCodeCopyButton.Name = "McpVSCodeCopyButton"
+        Me.McpVSCodeCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpVSCodeCopyButton.TabIndex = 30
+        Me.McpVSCodeCopyButton.Text = "Copy configuration"
+        Me.McpVSCodeCopyButton.UseVisualStyleBackColor = True
+        '
+        'McpWindsurfLabel
+        '
+        Me.McpWindsurfLabel.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpWindsurfLabel.AutoSize = True
+        Me.McpWindsurfLabel.Location = New System.Drawing.Point(3, 213)
+        Me.McpWindsurfLabel.Margin = New System.Windows.Forms.Padding(3, 0, 12, 0)
+        Me.McpWindsurfLabel.Name = "McpWindsurfLabel"
+        Me.McpWindsurfLabel.Size = New System.Drawing.Size(55, 15)
+        Me.McpWindsurfLabel.TabIndex = 31
+        Me.McpWindsurfLabel.Text = "Windsurf"
+        '
+        'McpWindsurfStatus
+        '
+        Me.McpWindsurfStatus.Anchor = System.Windows.Forms.AnchorStyles.Left
+        Me.McpWindsurfStatus.AutoSize = True
+        Me.McpWindsurfStatus.Location = New System.Drawing.Point(124, 213)
+        Me.McpWindsurfStatus.Name = "McpWindsurfStatus"
+        Me.McpWindsurfStatus.Size = New System.Drawing.Size(63, 15)
+        Me.McpWindsurfStatus.TabIndex = 32
+        Me.McpWindsurfStatus.Text = "Not added"
+        '
+        'McpWindsurfButton
+        '
+        Me.McpWindsurfButton.AutoSize = True
+        Me.McpWindsurfButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpWindsurfButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpWindsurfButton.Location = New System.Drawing.Point(492, 209)
+        Me.McpWindsurfButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpWindsurfButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpWindsurfButton.Name = "McpWindsurfButton"
+        Me.McpWindsurfButton.Size = New System.Drawing.Size(75, 24)
+        Me.McpWindsurfButton.TabIndex = 33
+        Me.McpWindsurfButton.Text = "Add"
+        Me.McpWindsurfButton.UseVisualStyleBackColor = True
+        '
+        'McpWindsurfCopyButton
+        '
+        Me.McpWindsurfCopyButton.AutoSize = True
+        Me.McpWindsurfCopyButton.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.McpWindsurfCopyButton.FlatStyle = System.Windows.Forms.FlatStyle.System
+        Me.McpWindsurfCopyButton.Location = New System.Drawing.Point(573, 209)
+        Me.McpWindsurfCopyButton.Margin = New System.Windows.Forms.Padding(3, 1, 3, 1)
+        Me.McpWindsurfCopyButton.MinimumSize = New System.Drawing.Size(75, 23)
+        Me.McpWindsurfCopyButton.Name = "McpWindsurfCopyButton"
+        Me.McpWindsurfCopyButton.Size = New System.Drawing.Size(124, 24)
+        Me.McpWindsurfCopyButton.TabIndex = 34
+        Me.McpWindsurfCopyButton.Text = "Copy configuration"
+        Me.McpWindsurfCopyButton.UseVisualStyleBackColor = True
+        '
+        'ThemedLabel1
+        '
+        Me.ThemedLabel1.Location = New System.Drawing.Point(16, 16)
+        Me.ThemedLabel1.Name = "ThemedLabel1"
+        Me.ThemedLabel1.Size = New System.Drawing.Size(716, 48)
+        Me.ThemedLabel1.TabIndex = 0
+        Me.ThemedLabel1.Text = resources.GetString("ThemedLabel1.Text")
         '
         'Options_ImgOps
         '
@@ -1968,6 +2672,16 @@ Partial Class Options
         Me.CheckBox23.TabIndex = 6
         Me.CheckBox23.Text = "Map system accounts to application registration information"
         Me.CheckBox23.UseVisualStyleBackColor = True
+        '
+        'CheckBox28
+        '
+        Me.CheckBox28.AutoSize = True
+        Me.CheckBox28.Location = New System.Drawing.Point(21, 630)
+        Me.CheckBox28.Name = "CheckBox28"
+        Me.CheckBox28.Size = New System.Drawing.Size(275, 19)
+        Me.CheckBox28.TabIndex = 13
+        Me.CheckBox28.Text = "Show Quick Start task group in the project view"
+        Me.CheckBox28.UseVisualStyleBackColor = True
         '
         'CheckBox25
         '
@@ -3026,16 +3740,6 @@ Partial Class Options
         Me.ImageTaskHeader1.Size = New System.Drawing.Size(1008, 48)
         Me.ImageTaskHeader1.TabIndex = 6
         '
-        'CheckBox28
-        '
-        Me.CheckBox28.AutoSize = True
-        Me.CheckBox28.Location = New System.Drawing.Point(21, 630)
-        Me.CheckBox28.Name = "CheckBox28"
-        Me.CheckBox28.Size = New System.Drawing.Size(275, 19)
-        Me.CheckBox28.TabIndex = 13
-        Me.CheckBox28.Text = "Show Quick Start task group in the project view"
-        Me.CheckBox28.UseVisualStyleBackColor = True
-        '
         'Options
         '
         Me.AcceptButton = Me.OK_Button
@@ -3112,7 +3816,18 @@ Partial Class Options
         Me.ShutdownSectionBtn.ResumeLayout(False)
         Me.ShutdownSectionBtn.PerformLayout()
         CType(Me.PictureBox20, System.ComponentModel.ISupportInitialize).EndInit()
+        Me.McpSectionBtn.ResumeLayout(False)
+        Me.McpSectionBtn.PerformLayout()
+        CType(Me.McpSectionPic, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ValueContainer.ResumeLayout(False)
+        Me.Options_Mcp.ResumeLayout(False)
+        Me.Options_Mcp.PerformLayout()
+        Me.tcMcpSettings.ResumeLayout(False)
+        Me.TabPage1.ResumeLayout(False)
+        Me.TabPage1.PerformLayout()
+        Me.TabPage2.ResumeLayout(False)
+        Me.McpClientsTLP.ResumeLayout(False)
+        Me.McpClientsTLP.PerformLayout()
         Me.Options_ImgOps.ResumeLayout(False)
         Me.FlowLayoutPanel5.ResumeLayout(False)
         Me.Panel6.ResumeLayout(False)
@@ -3351,6 +4066,10 @@ Partial Class Options
     Friend WithEvents PictureBox20 As DISMTools.ThemedPictureBox
     Friend WithEvents Label34 As DISMTools.ThemedLabel
     Friend WithEvents Options_Shutdown As DISMTools.ThemedPanel
+    Friend WithEvents McpSectionBtn As DISMTools.ThemedPanel
+    Friend WithEvents McpSectionPic As DISMTools.ThemedPictureBox
+    Friend WithEvents McpSectionLabel As DISMTools.ThemedLabel
+    Friend WithEvents Options_Mcp As DISMTools.ThemedPanel
     Friend WithEvents FlowLayoutPanel12 As DISMTools.ThemedFlowLayoutPanel
     Friend WithEvents Panel23 As DISMTools.ThemedPanel
     Friend WithEvents Label60 As DISMTools.ThemedLabel
@@ -3432,5 +4151,53 @@ Partial Class Options
     Friend WithEvents CheckBox26 As DISMTools.ThemedCheckBox
     Friend WithEvents CheckBox27 As DISMTools.ThemedCheckBox
     Friend WithEvents CheckBox28 As DISMTools.ThemedCheckBox
+    Friend WithEvents cbEnableDTMCP As DISMTools.ThemedCheckBox
+    Friend WithEvents tcMcpSettings As DISMTools.ThemedTabControl
+    Friend WithEvents TabPage1 As System.Windows.Forms.TabPage
+    Friend WithEvents lblMcpServerIntro As DISMTools.ThemedLabel
+    Friend WithEvents cbMcpAllowInstallations As DISMTools.ThemedCheckBox
+    Friend WithEvents lblMcpAllowInstallations As DISMTools.ThemedLabel
+    Friend WithEvents cbMcpAllowImageFiles As DISMTools.ThemedCheckBox
+    Friend WithEvents lblMcpAllowImageFiles As DISMTools.ThemedLabel
+    Friend WithEvents cbMcpAllowChangeHistory As DISMTools.ThemedCheckBox
+    Friend WithEvents lblMcpAllowChangeHistory As DISMTools.ThemedLabel
+    Friend WithEvents cbMcpHideUserName As DISMTools.ThemedCheckBox
+    Friend WithEvents lblMcpHideUserName As DISMTools.ThemedLabel
+    Friend WithEvents TabPage2 As System.Windows.Forms.TabPage
+    Friend WithEvents McpClientsTLP As DISMTools.ThemedTableLayoutPanel
+    Friend WithEvents McpLocalTitleLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpLocalCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpClaudeCodeLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpClaudeCodeStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpClaudeCodeCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpClaudeDesktopLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpClaudeDesktopStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpClaudeDesktopButton As DISMTools.ThemedButton
+    Friend WithEvents McpClaudeDesktopCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpCodexLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpCodexStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpCodexButton As DISMTools.ThemedButton
+    Friend WithEvents McpCodexCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpCursorLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpCursorStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpCursorButton As DISMTools.ThemedButton
+    Friend WithEvents McpCursorCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpGeminiLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpGeminiStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpGeminiButton As DISMTools.ThemedButton
+    Friend WithEvents McpGeminiCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpVisualStudioLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpVisualStudioStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpVisualStudioButton As DISMTools.ThemedButton
+    Friend WithEvents McpVisualStudioCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpVSCodeLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpVSCodeStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpVSCodeButton As DISMTools.ThemedButton
+    Friend WithEvents McpVSCodeCopyButton As DISMTools.ThemedButton
+    Friend WithEvents McpWindsurfLabel As DISMTools.ThemedLabel
+    Friend WithEvents McpWindsurfStatus As DISMTools.ThemedLabel
+    Friend WithEvents McpWindsurfButton As DISMTools.ThemedButton
+    Friend WithEvents McpWindsurfCopyButton As DISMTools.ThemedButton
+    Friend WithEvents ThemedLabel1 As DISMTools.ThemedLabel
 
 End Class

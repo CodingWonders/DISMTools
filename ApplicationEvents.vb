@@ -32,6 +32,7 @@ Namespace My
         End Sub
 
         Private Sub ShutdownApp(sender As Object, e As EventArgs) Handles Me.Shutdown
+            DISMTools.Utilities.Mcp.McpService.Stop()
             ' SystemEvents handlers are static. Remove them so that nothing is called on forms that no longer exist
             RemoveHandler Microsoft.Win32.SystemEvents.UserPreferenceChanged, AddressOf SysEvts_UserPreferenceChanged
             RemoveHandler Microsoft.Win32.SystemEvents.DisplaySettingsChanging, AddressOf SysEvts_DisplaySettingsChanging

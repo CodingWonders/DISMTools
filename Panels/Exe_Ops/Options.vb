@@ -3,6 +3,7 @@ Imports System.IO
 Imports Microsoft.VisualBasic.ControlChars
 Imports System.Globalization
 Imports Microsoft.Win32
+Imports DISMTools.Utilities.Mcp
 Imports DISMTools.Utilities.NetworkUtilities
 
 Public Class Options
@@ -563,6 +564,12 @@ Public Class Options
         DynaLog.LogMessage("Applying program settings...")
         ApplyProgSettings()
         If CanExit Then
+            ' Only here, so MCP clients can't connect because of a change that is cancelled
+            MainForm.McpOptions.AllowInstallations = cbMcpAllowInstallations.Checked
+            MainForm.McpOptions.AllowImageFiles = cbMcpAllowImageFiles.Checked
+            MainForm.McpOptions.AllowChangeHistory = cbMcpAllowChangeHistory.Checked
+            MainForm.McpOptions.HideUserName = cbMcpHideUserName.Checked
+            MainForm.SetMcpServerEnabled(cbEnableDTMCP.Checked)
             DynaLog.LogMessage("Saving program settings...")
             MainForm.SaveDTSettings()
             DynaLog.LogMessage("We can close the Options dialog.")
@@ -675,154 +682,155 @@ Public Class Options
 
         isApplyingLocalizedText = True
         Try
-        DynaLog.LogMessage("Resetting values to add translated resources...")
-        ComboBox1.Items.Clear()
-        ComboBox2.Items.Clear()
-        ComboBox3.Items.Clear()
-        ComboBox5.Items.Clear()
-        ComboBox6.Items.Clear()
-        ComboBox7.Items.Clear()
-        ComboBox1.SelectedText = ""
-        ComboBox2.SelectedText = ""
-        ComboBox3.SelectedText = ""
-        ComboBox5.SelectedText = ""
-        ComboBox6.SelectedText = ""
-        Text = LocalizationService.ForSection("Options")("Title.Label")
-        ImageTaskHeader1.ItemText = Text
-        Label49.Text = LocalizationService.ForSection("Options")("Program.Label")
-        Label50.Text = LocalizationService.ForSection("Options")("Personalization.Label")
-        Label51.Text = LocalizationService.ForSection("Options")("Logs.Label")
-        Label52.Text = LocalizationService.ForSection("Options")("ImageOperations.Label")
-        Label53.Text = LocalizationService.ForSection("Options")("ScratchDirectory.Label")
-        Label54.Text = LocalizationService.ForSection("Options")("ProgramOutput.Label")
-        Label55.Text = LocalizationService.ForSection("Options")("BgProcesses.Label")
-        Label57.Text = LocalizationService.ForSection("Options")("FileAssociations.Label")
-        Label58.Text = LocalizationService.ForSection("Options")("StartupOptions.Label")
-        Label34.Text = LocalizationService.ForSection("Options")("ShutdownOptions.Label")
-        Label2.Text = LocalizationService.ForSection("Options")("Dismexecutable.Path.Label")
-        Label3.Text = LocalizationService.ForSection("Options")("Version.Label")
-        Label5.Text = LocalizationService.ForSection("Options")("SaveSettings.Label")
-        Label7.Text = LocalizationService.ForSection("Options")("ColorMode.Label")
-        Label8.Text = LocalizationService.ForSection("Options")("Language.Label")
-        Label9.Text = LocalizationService.ForSection("Options")("Settings.Log.Required.Label")
-        Label10.Text = LocalizationService.ForSection("Options")("Log.Window.Font.Label")
-        Label11.Text = LocalizationService.ForSection("Options")("Preview.Label")
-        Label12.Text = LocalizationService.ForSection("Options")("Operation.Log.File.Label")
-        Label13.Text = LocalizationService.ForSection("Options")("Image.Ops.Message")
-        Label14.Text = LocalizationService.ForSection("Options")("Log.File.Level.Label")
-        Label18.Text = LocalizationService.ForSection("Options")("QuietOperations.Message")
-        Label19.Text = LocalizationService.ForSection("Options")("Checked.Computer.Message")
-        Label20.Text = LocalizationService.ForSection("Options")("Scratch.Dir.Required.Label")
-        Label21.Text = LocalizationService.ForSection("Options")("ScratchDirectory.Input.Label")
-        Label22.Text = LocalizationService.ForSection("Options")("Space.Left.Selected.Label")
-        Label25.Text = LocalizationService.ForSection("Options")("LogView.Label")
-        Label26.Text = LocalizationService.ForSection("Options")("ExampleReport.Label")
-        Label27.Text = LocalizationService.ForSection("Options")("Reports.Allow.Shown.Label")
-        Label28.Text = LocalizationService.ForSection("Options")("Notify.Label")
-        Label29.Text = LocalizationService.ForSection("Options")("Uses.Bg.Procs.Message")
-        Label40.Text = LocalizationService.ForSection("Options")("Manage.File.Assoc.Label")
-        Label43.Text = LocalizationService.ForSection("Options")("Behavior.OnStartup.Label")
-        Label44.Text = LocalizationService.ForSection("Options")("Scratch.Dir.Message")
-        Label45.Text = LocalizationService.ForSection("Options")("Secondary.Progress.Label")
-        Label46.Text = LocalizationService.ForSection("Options")("Settings.Aren.Label")
-        Label47.Text = LocalizationService.ForSection("Options")("Font.Readable.Log.Message")
-        Label48.Text = LocalizationService.ForSection("Options")("SettingsConsider.Label")
-        Button1.Text = LocalizationService.ForSection("Options")("Browse.Button")
-        Button2.Text = LocalizationService.ForSection("Options")("View.DISM.Button")
-        Button3.Text = LocalizationService.ForSection("Options")("Browse.Button")
-        Button4.Text = LocalizationService.ForSection("Options")("Browse.Button")
-        Button9.Text = LocalizationService.ForSection("Options")("Set.File.Assoc.Button")
-        Button10.Text = LocalizationService.ForSection("Options")("AdvancedSettings.Button")
-        Cancel_Button.Text = LocalizationService.ForSection("Options")("Cancel.Button")
-        OK_Button.Text = LocalizationService.ForSection("Options")("Ok.Button")
-        PrefReset.Text = LocalizationService.ForSection("Options")("ResetPreferences.Label")
-        CheckBox2.Text = LocalizationService.ForSection("Options")("Quietly.Image.Ops.CheckBox")
-        CheckBox3.Text = LocalizationService.ForSection("Options")("Skip.System.Restart.CheckBox")
-        CheckBox4.Text = LocalizationService.ForSection("Options")("Scratch.Dir.CheckBox")
-        CheckBox5.Text = LocalizationService.ForSection("Options")("Show.Command.Output.CheckBox")
-        CheckBox6.Text = LocalizationService.ForSection("Options")("Notify.Me.CheckBox")
-        CheckBox7.Text = LocalizationService.ForSection("Options")("Show.Log.View.CheckBox")
-        CheckBox9.Text = LocalizationService.ForSection("Options")("Uppercase.Menus.CheckBox")
-        CheckBox10.Text = LocalizationService.ForSection("Options")("Auto.Create.Logs.CheckBox")
-        CheckBox11.Text = LocalizationService.ForSection("Options")("Set.Custom.File.CheckBox")
-        CheckBox12.Text = LocalizationService.ForSection("Options")("Remount.Mounted.CheckBox")
-        CheckBox13.Text = LocalizationService.ForSection("Options")("CheckUpdates.CheckBox")
-        CheckBox14.Text = LocalizationService.ForSection("Options")("Always.Save.CheckBox")
-        CheckBox15.Text = LocalizationService.ForSection("Options")("Installed.Packages.CheckBox")
-        CheckBox16.Text = LocalizationService.ForSection("Options")("Features.CheckBox")
-        CheckBox17.Text = LocalizationService.ForSection("Options")("Installed.AppX.CheckBox")
-        CheckBox18.Text = LocalizationService.ForSection("Options")("Capabilities.CheckBox")
-        CheckBox19.Text = LocalizationService.ForSection("Options")("InstalledDrivers.CheckBox")
-        CheckBox22.Text = LocalizationService.ForSection("Options")("Automatically.Clean.CheckBox")
-        DismOFD.Title = LocalizationService.ForSection("Options")("Dismexecutable.Title")
-        Label59.Text = LocalizationService.ForSection("Options")("LogCustomization.Label")
-        Label60.Text = LocalizationService.ForSection("Options")("Behavior.OnClose.Label")
-        Label61.Text = LocalizationService.ForSection("Options")("Preview.Label")
-        Label9.Text = LocalizationService.ForSection("Options")("Saving.Image.Item")
-        LinkLabel1.Text = LocalizationService.ForSection("Options")("Enable.Disable.Message")
-        LinkLabel1.LinkArea = LocalizationService.GetLinkArea(LinkLabel1.Text, LocalizationService.ForSection("Options")("Going.Affect.My"))
-        LinkLabel2.Text = LocalizationService.ForSection("Options")("Learn.Background.Link")
-        LogSFD.Title = LocalizationService.ForSection("Options")("Location.Log.File.Title")
-        RadioButton3.Text = LocalizationService.ForSection("Options")("Project.Scratch.RadioButton")
-        RadioButton4.Text = LocalizationService.ForSection("Options")("Custom.Scratch.RadioButton")
-        RadioButton5.Text = LocalizationService.ForSection("Options")("Modern.RadioButton")
-        RadioButton6.Text = LocalizationService.ForSection("Options")("Classic.RadioButton")
-        ScratchFBD.Description = LocalizationService.ForSection("Options")("ScratchDir.Description")
-        Label62.Text = LocalizationService.ForSection("Options")("Dyna.Log.Logging.Message") & LocalizationService.ForSection("Options")("Disable.Logging.Only.Message")
-        Label63.Text = LocalizationService.ForSection("Options")("Default.Op.Logs.Message")
-        Label64.Text = LocalizationService.ForSection("Options")("Dyna.Log.Logging.Label")
-        Label65.Text = LocalizationService.ForSection("Options")("Editor.Open.Log.Label")
-        Label66.Text = LocalizationService.ForSection("Options")("SystemEditor.Label")
-        Button5.Text = LocalizationService.ForSection("Options")("Browse.Button")
-        EditorOFD.Title = LocalizationService.ForSection("Options")("Editor.Title")
-        LinkLabel3.Text = LocalizationService.ForSection("Options")("Show.Me.Logs.Link")
-        LogPreview.Text = LocalizationService.ForSection("Options.LogPreview")("Packages.Add.Message")
-        ApplySecondaryProgressPreview()
-        CheckBox20.Text = LocalizationService.ForSection("Options")("Disable.Dyna.Log.CheckBox")
+            DynaLog.LogMessage("Resetting values to add translated resources...")
+            ComboBox1.Items.Clear()
+            ComboBox2.Items.Clear()
+            ComboBox3.Items.Clear()
+            ComboBox5.Items.Clear()
+            ComboBox6.Items.Clear()
+            ComboBox7.Items.Clear()
+            ComboBox1.SelectedText = ""
+            ComboBox2.SelectedText = ""
+            ComboBox3.SelectedText = ""
+            ComboBox5.SelectedText = ""
+            ComboBox6.SelectedText = ""
+            Text = LocalizationService.ForSection("Options")("Title.Label")
+            ImageTaskHeader1.ItemText = Text
+            Label49.Text = LocalizationService.ForSection("Options")("Program.Label")
+            Label50.Text = LocalizationService.ForSection("Options")("Personalization.Label")
+            Label51.Text = LocalizationService.ForSection("Options")("Logs.Label")
+            Label52.Text = LocalizationService.ForSection("Options")("ImageOperations.Label")
+            Label53.Text = LocalizationService.ForSection("Options")("ScratchDirectory.Label")
+            Label54.Text = LocalizationService.ForSection("Options")("ProgramOutput.Label")
+            Label55.Text = LocalizationService.ForSection("Options")("BgProcesses.Label")
+            Label57.Text = LocalizationService.ForSection("Options")("FileAssociations.Label")
+            Label58.Text = LocalizationService.ForSection("Options")("StartupOptions.Label")
+            Label34.Text = LocalizationService.ForSection("Options")("ShutdownOptions.Label")
+            McpSectionLabel.Text = LocalizationService.ForSection("Options")("McpServer.Label")
+            Label2.Text = LocalizationService.ForSection("Options")("Dismexecutable.Path.Label")
+            Label3.Text = LocalizationService.ForSection("Options")("Version.Label")
+            Label5.Text = LocalizationService.ForSection("Options")("SaveSettings.Label")
+            Label7.Text = LocalizationService.ForSection("Options")("ColorMode.Label")
+            Label8.Text = LocalizationService.ForSection("Options")("Language.Label")
+            Label9.Text = LocalizationService.ForSection("Options")("Settings.Log.Required.Label")
+            Label10.Text = LocalizationService.ForSection("Options")("Log.Window.Font.Label")
+            Label11.Text = LocalizationService.ForSection("Options")("Preview.Label")
+            Label12.Text = LocalizationService.ForSection("Options")("Operation.Log.File.Label")
+            Label13.Text = LocalizationService.ForSection("Options")("Image.Ops.Message")
+            Label14.Text = LocalizationService.ForSection("Options")("Log.File.Level.Label")
+            Label18.Text = LocalizationService.ForSection("Options")("QuietOperations.Message")
+            Label19.Text = LocalizationService.ForSection("Options")("Checked.Computer.Message")
+            Label20.Text = LocalizationService.ForSection("Options")("Scratch.Dir.Required.Label")
+            Label21.Text = LocalizationService.ForSection("Options")("ScratchDirectory.Input.Label")
+            Label22.Text = LocalizationService.ForSection("Options")("Space.Left.Selected.Label")
+            Label25.Text = LocalizationService.ForSection("Options")("LogView.Label")
+            Label26.Text = LocalizationService.ForSection("Options")("ExampleReport.Label")
+            Label27.Text = LocalizationService.ForSection("Options")("Reports.Allow.Shown.Label")
+            Label28.Text = LocalizationService.ForSection("Options")("Notify.Label")
+            Label29.Text = LocalizationService.ForSection("Options")("Uses.Bg.Procs.Message")
+            Label40.Text = LocalizationService.ForSection("Options")("Manage.File.Assoc.Label")
+            Label43.Text = LocalizationService.ForSection("Options")("Behavior.OnStartup.Label")
+            Label44.Text = LocalizationService.ForSection("Options")("Scratch.Dir.Message")
+            Label45.Text = LocalizationService.ForSection("Options")("Secondary.Progress.Label")
+            Label46.Text = LocalizationService.ForSection("Options")("Settings.Aren.Label")
+            Label47.Text = LocalizationService.ForSection("Options")("Font.Readable.Log.Message")
+            Label48.Text = LocalizationService.ForSection("Options")("SettingsConsider.Label")
+            Button1.Text = LocalizationService.ForSection("Options")("Browse.Button")
+            Button2.Text = LocalizationService.ForSection("Options")("View.DISM.Button")
+            Button3.Text = LocalizationService.ForSection("Options")("Browse.Button")
+            Button4.Text = LocalizationService.ForSection("Options")("Browse.Button")
+            Button9.Text = LocalizationService.ForSection("Options")("Set.File.Assoc.Button")
+            Button10.Text = LocalizationService.ForSection("Options")("AdvancedSettings.Button")
+            Cancel_Button.Text = LocalizationService.ForSection("Options")("Cancel.Button")
+            OK_Button.Text = LocalizationService.ForSection("Options")("Ok.Button")
+            PrefReset.Text = LocalizationService.ForSection("Options")("ResetPreferences.Label")
+            CheckBox2.Text = LocalizationService.ForSection("Options")("Quietly.Image.Ops.CheckBox")
+            CheckBox3.Text = LocalizationService.ForSection("Options")("Skip.System.Restart.CheckBox")
+            CheckBox4.Text = LocalizationService.ForSection("Options")("Scratch.Dir.CheckBox")
+            CheckBox5.Text = LocalizationService.ForSection("Options")("Show.Command.Output.CheckBox")
+            CheckBox6.Text = LocalizationService.ForSection("Options")("Notify.Me.CheckBox")
+            CheckBox7.Text = LocalizationService.ForSection("Options")("Show.Log.View.CheckBox")
+            CheckBox9.Text = LocalizationService.ForSection("Options")("Uppercase.Menus.CheckBox")
+            CheckBox10.Text = LocalizationService.ForSection("Options")("Auto.Create.Logs.CheckBox")
+            CheckBox11.Text = LocalizationService.ForSection("Options")("Set.Custom.File.CheckBox")
+            CheckBox12.Text = LocalizationService.ForSection("Options")("Remount.Mounted.CheckBox")
+            CheckBox13.Text = LocalizationService.ForSection("Options")("CheckUpdates.CheckBox")
+            CheckBox14.Text = LocalizationService.ForSection("Options")("Always.Save.CheckBox")
+            CheckBox15.Text = LocalizationService.ForSection("Options")("Installed.Packages.CheckBox")
+            CheckBox16.Text = LocalizationService.ForSection("Options")("Features.CheckBox")
+            CheckBox17.Text = LocalizationService.ForSection("Options")("Installed.AppX.CheckBox")
+            CheckBox18.Text = LocalizationService.ForSection("Options")("Capabilities.CheckBox")
+            CheckBox19.Text = LocalizationService.ForSection("Options")("InstalledDrivers.CheckBox")
+            CheckBox22.Text = LocalizationService.ForSection("Options")("Automatically.Clean.CheckBox")
+            DismOFD.Title = LocalizationService.ForSection("Options")("Dismexecutable.Title")
+            Label59.Text = LocalizationService.ForSection("Options")("LogCustomization.Label")
+            Label60.Text = LocalizationService.ForSection("Options")("Behavior.OnClose.Label")
+            Label61.Text = LocalizationService.ForSection("Options")("Preview.Label")
+            Label9.Text = LocalizationService.ForSection("Options")("Saving.Image.Item")
+            LinkLabel1.Text = LocalizationService.ForSection("Options")("Enable.Disable.Message")
+            LinkLabel1.LinkArea = LocalizationService.GetLinkArea(LinkLabel1.Text, LocalizationService.ForSection("Options")("Going.Affect.My"))
+            LinkLabel2.Text = LocalizationService.ForSection("Options")("Learn.Background.Link")
+            LogSFD.Title = LocalizationService.ForSection("Options")("Location.Log.File.Title")
+            RadioButton3.Text = LocalizationService.ForSection("Options")("Project.Scratch.RadioButton")
+            RadioButton4.Text = LocalizationService.ForSection("Options")("Custom.Scratch.RadioButton")
+            RadioButton5.Text = LocalizationService.ForSection("Options")("Modern.RadioButton")
+            RadioButton6.Text = LocalizationService.ForSection("Options")("Classic.RadioButton")
+            ScratchFBD.Description = LocalizationService.ForSection("Options")("ScratchDir.Description")
+            Label62.Text = LocalizationService.ForSection("Options")("Dyna.Log.Logging.Message") & LocalizationService.ForSection("Options")("Disable.Logging.Only.Message")
+            Label63.Text = LocalizationService.ForSection("Options")("Default.Op.Logs.Message")
+            Label64.Text = LocalizationService.ForSection("Options")("Dyna.Log.Logging.Label")
+            Label65.Text = LocalizationService.ForSection("Options")("Editor.Open.Log.Label")
+            Label66.Text = LocalizationService.ForSection("Options")("SystemEditor.Label")
+            Button5.Text = LocalizationService.ForSection("Options")("Browse.Button")
+            EditorOFD.Title = LocalizationService.ForSection("Options")("Editor.Title")
+            LinkLabel3.Text = LocalizationService.ForSection("Options")("Show.Me.Logs.Link")
+            LogPreview.Text = LocalizationService.ForSection("Options.LogPreview")("Packages.Add.Message")
+            ApplySecondaryProgressPreview()
+            CheckBox20.Text = LocalizationService.ForSection("Options")("Disable.Dyna.Log.CheckBox")
 
-        Dim DesignerOptions = LocalizationService.ForSection("Designer.Options")
-        DismOFD.Filter = DesignerOptions("DISM.Executable.Filter")
-        LogSFD.Filter = DesignerOptions("LogSFD.Filter")
-        EditorOFD.Filter = DesignerOptions("ProgramsEXE.Filter")
-        DTSSEditAssocCB.Text = DesignerOptions("Open.Starter.Scripts.Label")
-        DTProjAssocCB.Text = DesignerOptions("Open.My.Projects.Label")
-        LinkLabel4.Text = DesignerOptions("Difference.Between.Link")
-        Label72.Text = DesignerOptions("PackageName.Label")
-        Label73.Text = DesignerOptions("RaymanJungle.Label")
-        Label74.Text = DesignerOptions("DisplayName.Label")
-        Label71.Text = DesignerOptions("Example.Label")
-        Label70.Text = DesignerOptions("Remove.AppX.Label")
-        Label32.Text = DesignerOptions("Only.Available.Message")
-        CheckBox23.Text = DesignerOptions("Map.System.Accounts.CheckBox")
-        CheckBox1.Text = DesignerOptions("Show.Dates.Human.CheckBox")
-        CheckBox8.Text = DesignerOptions("PreventSleep.CheckBox")
-        LinkLabel5.Text = DesignerOptions("Help.Me.Understand.Link")
-        Label76.Text = DesignerOptions("AIFeature.Label")
-        Label69.Text = DesignerOptions("Search.Engine.Web.Label")
-        Label67.Text = DesignerOptions("Searching.Image.Online.Label")
-        Label68.Text = DesignerOptions("Learn.Message")
-        Button14.Text = DesignerOptions("RunNow.Button")
-        Button7.Text = DesignerOptions("InstallService.Button")
-        Button11.Text = DesignerOptions("EnableService.Button")
-        Button12.Text = DesignerOptions("DisableService.Button")
-        Button13.Text = DesignerOptions("DeleteService.Button")
-        GroupBox2.Text = DesignerOptions("ServiceStatus.Group")
-        Label79.Text = DesignerOptions("Installed.Label")
-        Label81.Text = DesignerOptions("InstallationPath.Label")
-        Label77.Text = DesignerOptions("Automatic.Image.Reload.Label")
-        Label83.Text = DesignerOptions("Still.See.Standard.Message")
-        Label78.Text = DesignerOptions("Automatic.Image.Message")
-        GroupBox1.Text = DesignerOptions("ColorThemes.Group")
-        Button6.Text = DesignerOptions("DesignThemes.Button")
-        Label30.Text = DesignerOptions("LightMode.Label")
-        Label33.Text = DesignerOptions("Own.Themes.Label")
-        Label31.Text = DesignerOptions("Change.Color.Theme.Label")
-        Label17.Text = DesignerOptions("DarkMode.Label")
-        CheckBox21.Text = DesignerOptions("Show.Date.Time.CheckBox")
-        CheckBox24.Text = DesignerOptions("Set.Custom.CheckBox")
-        Button8.Text = DesignerOptions("Determine.Button")
-        CheckBox25.Text = DesignerOptions("Lock.BitLocker.Volumes.CheckBox")
-        CheckBox27.Text = LocalizationService.ForSection("Options")("Dont.Ask.Save.CheckBox")
+            Dim DesignerOptions = LocalizationService.ForSection("Designer.Options")
+            DismOFD.Filter = DesignerOptions("DISM.Executable.Filter")
+            LogSFD.Filter = DesignerOptions("LogSFD.Filter")
+            EditorOFD.Filter = DesignerOptions("ProgramsEXE.Filter")
+            DTSSEditAssocCB.Text = DesignerOptions("Open.Starter.Scripts.Label")
+            DTProjAssocCB.Text = DesignerOptions("Open.My.Projects.Label")
+            LinkLabel4.Text = DesignerOptions("Difference.Between.Link")
+            Label72.Text = DesignerOptions("PackageName.Label")
+            Label73.Text = DesignerOptions("RaymanJungle.Label")
+            Label74.Text = DesignerOptions("DisplayName.Label")
+            Label71.Text = DesignerOptions("Example.Label")
+            Label70.Text = DesignerOptions("Remove.AppX.Label")
+            Label32.Text = DesignerOptions("Only.Available.Message")
+            CheckBox23.Text = DesignerOptions("Map.System.Accounts.CheckBox")
+            CheckBox1.Text = DesignerOptions("Show.Dates.Human.CheckBox")
+            CheckBox8.Text = DesignerOptions("PreventSleep.CheckBox")
+            LinkLabel5.Text = DesignerOptions("Help.Me.Understand.Link")
+            Label76.Text = DesignerOptions("AIFeature.Label")
+            Label69.Text = DesignerOptions("Search.Engine.Web.Label")
+            Label67.Text = DesignerOptions("Searching.Image.Online.Label")
+            Label68.Text = DesignerOptions("Learn.Message")
+            Button14.Text = DesignerOptions("RunNow.Button")
+            Button7.Text = DesignerOptions("InstallService.Button")
+            Button11.Text = DesignerOptions("EnableService.Button")
+            Button12.Text = DesignerOptions("DisableService.Button")
+            Button13.Text = DesignerOptions("DeleteService.Button")
+            GroupBox2.Text = DesignerOptions("ServiceStatus.Group")
+            Label79.Text = DesignerOptions("Installed.Label")
+            Label81.Text = DesignerOptions("InstallationPath.Label")
+            Label77.Text = DesignerOptions("Automatic.Image.Reload.Label")
+            Label83.Text = DesignerOptions("Still.See.Standard.Message")
+            Label78.Text = DesignerOptions("Automatic.Image.Message")
+            GroupBox1.Text = DesignerOptions("ColorThemes.Group")
+            Button6.Text = DesignerOptions("DesignThemes.Button")
+            Label30.Text = DesignerOptions("LightMode.Label")
+            Label33.Text = DesignerOptions("Own.Themes.Label")
+            Label31.Text = DesignerOptions("Change.Color.Theme.Label")
+            Label17.Text = DesignerOptions("DarkMode.Label")
+            CheckBox21.Text = DesignerOptions("Show.Date.Time.CheckBox")
+            CheckBox24.Text = DesignerOptions("Set.Custom.CheckBox")
+            Button8.Text = DesignerOptions("Determine.Button")
+            CheckBox25.Text = DesignerOptions("Lock.BitLocker.Volumes.CheckBox")
+            CheckBox27.Text = LocalizationService.ForSection("Options")("Dont.Ask.Save.CheckBox")
             CheckBox26.Text = DesignerOptions("Warn.Metered.CheckBox")
             CheckBox28.Text = DesignerOptions("Show.QuickStart.CheckBox")
 
@@ -851,6 +859,21 @@ Public Class Options
             If selectedSearchEngine IsNot Nothing AndAlso ComboBox7.Items.Contains(selectedSearchEngine) Then
                 ComboBox7.SelectedItem = selectedSearchEngine
             End If
+            Dim mcpServerTexts = LocalizationService.ForSection("Options.McpServer")
+            ThemedLabel1.Text = mcpServerTexts("Description.Message")
+            cbEnableDTMCP.Text = mcpServerTexts("Enable.CheckBox")
+            TabPage1.Text = mcpServerTexts("Behavior.Tab")
+            TabPage2.Text = mcpServerTexts("Connectors.Tab")
+            lblMcpServerIntro.Text = mcpServerTexts("Intro.Label")
+            cbMcpAllowInstallations.Text = mcpServerTexts("Installations.CheckBox")
+            lblMcpAllowInstallations.Text = mcpServerTexts("Installations.Message")
+            cbMcpAllowImageFiles.Text = mcpServerTexts("ImageFiles.CheckBox")
+            lblMcpAllowImageFiles.Text = mcpServerTexts("ImageFiles.Message")
+            cbMcpAllowChangeHistory.Text = mcpServerTexts("ChangeHistory.CheckBox")
+            lblMcpAllowChangeHistory.Text = mcpServerTexts("ChangeHistory.Message")
+            cbMcpHideUserName.Text = mcpServerTexts("HideUserName.CheckBox")
+            lblMcpHideUserName.Text = mcpServerTexts("HideUserName.Message")
+            ShowMcpClients()
         Finally
             isApplyingLocalizedText = False
         End Try
@@ -914,6 +937,10 @@ Public Class Options
         NumericUpDown2.ForeColor = CurrentTheme.ForegroundColor
         GroupBox1.ForeColor = CurrentTheme.ForegroundColor
         GroupBox2.ForeColor = CurrentTheme.ForegroundColor
+        TabPage1.BackColor = CurrentTheme.SectionBackgroundColor
+        TabPage1.ForeColor = CurrentTheme.ForegroundColor
+        TabPage2.BackColor = CurrentTheme.SectionBackgroundColor
+        TabPage2.ForeColor = CurrentTheme.ForegroundColor
         TrackBar1.BackColor = CurrentTheme.SectionBackgroundColor
         PictureBox10.Image = GetGlyphResource("options_program")
         PictureBox11.Image = GetGlyphResource("options_personalization")
@@ -922,6 +949,7 @@ Public Class Options
         PictureBox14.Image = GetGlyphResource("options_scratch")
         PictureBox15.Image = GetGlyphResource("options_output")
         PictureBox16.Image = GetGlyphResource("options_bgprocs")
+        McpSectionPic.Image = GetGlyphResource("options_mcp")
         DarkThemesCB.Items.Clear()
         LightThemesCB.Items.Clear()
         For Each LoadedTheme In ThemeHelper.GetThemes()
@@ -1031,6 +1059,15 @@ Public Class Options
         NumericUpDown2.Value = MainForm.PEHelper_MaxConcurrentISO
 
         CheckBox28.Checked = MainForm.ShowQuickStart
+
+        cbMcpAllowInstallations.Checked = MainForm.McpOptions.AllowInstallations
+        cbMcpAllowImageFiles.Checked = MainForm.McpOptions.AllowImageFiles
+        cbMcpAllowChangeHistory.Checked = MainForm.McpOptions.AllowChangeHistory
+        cbMcpHideUserName.Checked = MainForm.McpOptions.HideUserName
+        tcMcpSettings.Enabled = MainForm.EnableMcpServer
+        RemoveHandler cbEnableDTMCP.CheckedChanged, AddressOf cbEnableDTMCP_CheckedChanged
+        cbEnableDTMCP.Checked = MainForm.EnableMcpServer
+        AddHandler cbEnableDTMCP.CheckedChanged, AddressOf cbEnableDTMCP_CheckedChanged
     End Sub
 
     Private Sub ComboBox3_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox3.SelectedIndexChanged
@@ -1402,6 +1439,7 @@ Public Class Options
         Options_FileAssocs.Visible = Number = 7
         Options_Startup.Visible = Number = 8
         Options_Shutdown.Visible = Number = 9
+        Options_Mcp.Visible = Number = 10
         Label49.Font = New Font("Segoe UI", 9, If(Number = 0, FontStyle.Bold, FontStyle.Regular))
         Label50.Font = New Font("Segoe UI", 9, If(Number = 1, FontStyle.Bold, FontStyle.Regular))
         Label51.Font = New Font("Segoe UI", 9, If(Number = 2, FontStyle.Bold, FontStyle.Regular))
@@ -1412,6 +1450,7 @@ Public Class Options
         Label57.Font = New Font("Segoe UI", 9, If(Number = 7, FontStyle.Bold, FontStyle.Regular))
         Label58.Font = New Font("Segoe UI", 9, If(Number = 8, FontStyle.Bold, FontStyle.Regular))
         Label34.Font = New Font("Segoe UI", 9, If(Number = 9, FontStyle.Bold, FontStyle.Regular))
+        McpSectionLabel.Font = New Font("Segoe UI", 9, If(Number = 10, FontStyle.Bold, FontStyle.Regular))
         ProgramSectionBtn.BackColor = If(Number = 0, BackColor, ImageTaskHeader1.BackColor)
         PersonalizationSectionBtn.BackColor = If(Number = 1, BackColor, ImageTaskHeader1.BackColor)
         LogSectionBtn.BackColor = If(Number = 2, BackColor, ImageTaskHeader1.BackColor)
@@ -1422,6 +1461,7 @@ Public Class Options
         AssocsSectionBtn.BackColor = If(Number = 7, BackColor, ImageTaskHeader1.BackColor)
         StartupSectionBtn.BackColor = If(Number = 8, BackColor, ImageTaskHeader1.BackColor)
         ShutdownSectionBtn.BackColor = If(Number = 9, BackColor, ImageTaskHeader1.BackColor)
+        McpSectionBtn.BackColor = If(Number = 10, BackColor, ImageTaskHeader1.BackColor)
         SectionNum = Number
     End Sub
 
@@ -1463,6 +1503,10 @@ Public Class Options
 
     Private Sub ShutdownSectionBtn_Click(sender As Object, e As EventArgs) Handles ShutdownSectionBtn.Click, Label34.Click, PictureBox20.Click
         ChangeSections(9)
+    End Sub
+
+    Private Sub McpSectionBtn_Click(sender As Object, e As EventArgs) Handles McpSectionBtn.Click, McpSectionLabel.Click, McpSectionPic.Click
+        ChangeSections(10)
     End Sub
 
 #End Region
@@ -1622,5 +1666,125 @@ Public Class Options
         Catch ex As Exception
 
         End Try
+    End Sub
+
+    ''' <summary>
+    ''' The controls of an MCP client in the table
+    ''' </summary>
+    Private Class McpClientRow
+
+        Public Client As McpClient
+        Public StatusLabel As ThemedLabel
+        ''' <summary>
+        ''' Adds or removes the server. Nothing for clients whose configuration DISMTools does not change
+        ''' </summary>
+        Public ChangeButton As ThemedButton
+        Public CopyButton As ThemedButton
+
+    End Class
+
+    Private McpClientRows As List(Of McpClientRow)
+    Private McpClientToolTip As ToolTip
+
+    ''' <summary>
+    ''' Shows the MCP clients (AI apps) and their state. Their changes are made at once, not when the dialog is accepted
+    ''' </summary>
+    Private Sub ShowMcpClients()
+        If McpClientRows Is Nothing Then
+            McpClientToolTip = New ToolTip()
+            AddHandler Disposed, Sub() McpClientToolTip.Dispose()
+            Dim clients As List(Of McpClient) = McpClient.GetAll()
+            McpClientRows = New List(Of McpClientRow) From {
+                CreateMcpRow(clients, "Claude Code", McpClaudeCodeStatus, Nothing, McpClaudeCodeCopyButton),
+                CreateMcpRow(clients, "Claude Desktop", McpClaudeDesktopStatus, McpClaudeDesktopButton, McpClaudeDesktopCopyButton),
+                CreateMcpRow(clients, "Codex", McpCodexStatus, McpCodexButton, McpCodexCopyButton),
+                CreateMcpRow(clients, "Cursor", McpCursorStatus, McpCursorButton, McpCursorCopyButton),
+                CreateMcpRow(clients, "Gemini CLI", McpGeminiStatus, McpGeminiButton, McpGeminiCopyButton),
+                CreateMcpRow(clients, "Visual Studio", McpVisualStudioStatus, McpVisualStudioButton, McpVisualStudioCopyButton),
+                CreateMcpRow(clients, "Visual Studio Code", McpVSCodeStatus, McpVSCodeButton, McpVSCodeCopyButton),
+                CreateMcpRow(clients, "Windsurf", McpWindsurfStatus, McpWindsurfButton, McpWindsurfCopyButton)
+            }
+        End If
+        Dim texts = LocalizationService.ForSection("Options.McpClients")
+        McpLocalTitleLabel.Text = texts("Local.Title.Label")
+        McpLocalCopyButton.Text = texts("Local.Copy.Button")
+        For Each row As McpClientRow In McpClientRows
+            row.CopyButton.Text = texts(If(row.Client.CanEdit, "Copy.Button", "CopyCommand.Button"))
+            UpdateMcpClient(row)
+        Next
+    End Sub
+
+    Private Function CreateMcpRow(clients As List(Of McpClient), clientName As String, statusLabel As ThemedLabel, changeButton As ThemedButton, copyButton As ThemedButton) As McpClientRow
+        Dim row As New McpClientRow() With {
+            .Client = clients.First(Function(client) client.Name = clientName),
+            .StatusLabel = statusLabel,
+            .ChangeButton = changeButton,
+            .CopyButton = copyButton
+        }
+        AddHandler copyButton.Click, Sub() CopyMcpConfiguration(row)
+        If changeButton IsNot Nothing Then
+            AddHandler changeButton.Click, Sub() ChangeMcpClient(row)
+            McpClientToolTip.SetToolTip(changeButton, row.Client.FilePath)
+        End If
+        Return row
+    End Function
+
+    Private Sub UpdateMcpClient(row As McpClientRow)
+        Dim texts = LocalizationService.ForSection("Options.McpClients")
+        Dim state As McpClientState = row.Client.GetState(McpService.HelperPath)
+        Select Case state
+            Case McpClientState.NotFound : row.StatusLabel.Text = texts("NotFound.Label")
+            Case McpClientState.NotAdded : row.StatusLabel.Text = texts("NotAdded.Label")
+            Case McpClientState.Added : row.StatusLabel.Text = texts("Added.Label")
+            Case McpClientState.OtherProgram : row.StatusLabel.Text = texts("OtherProgram.Label")
+            Case McpClientState.NotEditable : row.StatusLabel.Text = texts("NotEditable.Label")
+        End Select
+        If row.ChangeButton Is Nothing Then Exit Sub
+        row.ChangeButton.Text = texts(If(state = McpClientState.Added, "Remove.Button", If(state = McpClientState.OtherProgram, "Replace.Button", "Add.Button")))
+        row.ChangeButton.Enabled = (state <> McpClientState.NotFound AndAlso state <> McpClientState.NotEditable)
+    End Sub
+
+    Private Sub ChangeMcpClient(row As McpClientRow)
+        Dim texts = LocalizationService.ForSection("Options.McpClients")
+        Try
+            If row.Client.GetState(McpService.HelperPath) = McpClientState.Added Then
+                row.Client.Remove()
+            Else
+                row.Client.Add(McpService.HelperPath)
+            End If
+            UpdateMcpClient(row)
+            row.StatusLabel.Text &= ". " & texts("Restart.Label")
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not change the MCP configuration of " & row.Client.Name & ". Error message: " & ex.Message)
+            UpdateMcpClient(row)
+            ThemedMessageBox.Show(texts.Format("Change.Error.Message", row.Client.Name, ex.Message), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub CopyMcpConfiguration(row As McpClientRow)
+        If CopyMcpText(McpService.GetClientConfiguration(row.Client.Format)) Then row.StatusLabel.Text = LocalizationService.ForSection("Options.McpClients")("Copied.Label")
+    End Sub
+
+    ''' <summary>
+    ''' Copies the contents of an mcp.json file. Apps for local models use the same format as most of the other ones
+    ''' </summary>
+    Private Sub McpLocalCopyButton_Click(sender As Object, e As EventArgs) Handles McpLocalCopyButton.Click
+        If CopyMcpText(McpService.GetClientConfiguration(McpConfigurationFormat.McpServersJson)) Then McpLocalCopyButton.Text = LocalizationService.ForSection("Options.McpClients")("Copied.Label")
+    End Sub
+
+    Private Function CopyMcpText(configuration As String) As Boolean
+        Try
+            Clipboard.SetText(configuration)
+            Return True
+        Catch ex As System.Runtime.InteropServices.ExternalException
+            ' Another program is using the clipboard
+            ThemedMessageBox.Show(ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Return False
+        End Try
+    End Function
+
+    Private Sub cbEnableDTMCP_CheckedChanged(sender As Object, e As EventArgs) Handles cbEnableDTMCP.CheckedChanged
+        ' The server starts or stops when the dialog is accepted
+        tcMcpSettings.Enabled = cbEnableDTMCP.Checked
     End Sub
 End Class
