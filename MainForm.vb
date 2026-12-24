@@ -1477,7 +1477,7 @@ Public Class MainForm
                     McpOptions.AllowInstallations = (CInt(McpKey.GetValue("AllowInstallations", 1)) = 1)
                     McpOptions.AllowImageFiles = (CInt(McpKey.GetValue("AllowImageFiles", 1)) = 1)
                     McpOptions.AllowChangeHistory = (CInt(McpKey.GetValue("AllowChangeHistory", 1)) = 1)
-                    McpOptions.HideUserName = (CInt(McpKey.GetValue("HideUserName", 0)) = 1)
+                    McpOptions.HideUserName = (CInt(McpKey.GetValue("HideUserName", 1)) = 1)
                     McpOptions.AllowChanges = (CInt(McpKey.GetValue("AllowChanges", 0)) = 1)
                     McpKey.Close()
                 End If
@@ -1619,7 +1619,7 @@ Public Class MainForm
                     McpOptions.AllowInstallations = CInt(GetIniSettingValue(settingData, "Mcp", "AllowInstallations", "1")) = 1
                     McpOptions.AllowImageFiles = CInt(GetIniSettingValue(settingData, "Mcp", "AllowImageFiles", "1")) = 1
                     McpOptions.AllowChangeHistory = CInt(GetIniSettingValue(settingData, "Mcp", "AllowChangeHistory", "1")) = 1
-                    McpOptions.HideUserName = CInt(GetIniSettingValue(settingData, "Mcp", "HideUserName", "0")) = 1
+                    McpOptions.HideUserName = CInt(GetIniSettingValue(settingData, "Mcp", "HideUserName", "1")) = 1
                     McpOptions.AllowChanges = CInt(GetIniSettingValue(settingData, "Mcp", "AllowChanges", "0")) = 1
                     Width = WindowHelper.ScaleLogical(CInt(GetIniSettingValue(settingData, "WndParams", "WndWidth", "1280")))
                     Height = WindowHelper.ScaleLogical(CInt(GetIniSettingValue(settingData, "WndParams", "WndHeight", "720")))
@@ -3882,7 +3882,7 @@ Public Class MainForm
         settingsData("Mcp").AddKey("AllowInstallations", 1)
         settingsData("Mcp").AddKey("AllowImageFiles", 1)
         settingsData("Mcp").AddKey("AllowChangeHistory", 1)
-        settingsData("Mcp").AddKey("HideUserName", 0)
+        settingsData("Mcp").AddKey("HideUserName", 1)
         settingsData("Mcp").AddKey("AllowChanges", 0)
         settingsData.Sections.AddSection("WndParams")
         settingsData("WndParams").AddKey("WndWidth", 1280)
@@ -3996,7 +3996,7 @@ Public Class MainForm
         StartupKey.SetValue("RemountImages", 1, RegistryValueKind.DWord)
         StartupKey.SetValue("CheckForUpdates", 1, RegistryValueKind.DWord)
         StartupKey.Close()
-        Dim ShutdownKey As RegistryKey = Key.CreateSubKey("Startup")
+        Dim ShutdownKey As RegistryKey = Key.CreateSubKey("Shutdown")
         ShutdownKey.SetValue("AutoCleanMounts", 0, RegistryValueKind.DWord)
         ShutdownKey.Close()
         Dim McpKey As RegistryKey = Key.CreateSubKey("Mcp")
@@ -4004,7 +4004,7 @@ Public Class MainForm
         McpKey.SetValue("AllowInstallations", 1, RegistryValueKind.DWord)
         McpKey.SetValue("AllowImageFiles", 1, RegistryValueKind.DWord)
         McpKey.SetValue("AllowChangeHistory", 1, RegistryValueKind.DWord)
-        McpKey.SetValue("HideUserName", 0, RegistryValueKind.DWord)
+        McpKey.SetValue("HideUserName", 1, RegistryValueKind.DWord)
         McpKey.SetValue("AllowChanges", 0, RegistryValueKind.DWord)
         McpKey.Close()
         Dim WndKey As RegistryKey = Key.CreateSubKey("WndParams")
