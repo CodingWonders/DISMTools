@@ -83,7 +83,7 @@ Public Class ADDSJoinDialog
     Private initialUserName As String = ""
 
     Private Sub Cancel_Button_Click(sender As Object, e As EventArgs) Handles Cancel_Button.Click
-        DialogResult = Windows.Forms.DialogResult.Cancel
+        DialogResult = DialogResult.Cancel
         Close()
     End Sub
 
@@ -370,7 +370,7 @@ Public Class ADDSJoinDialog
     Private Sub Next_Button_Click(sender As Object, e As EventArgs) Handles Next_Button.Click
         If CurrentWizardPage = WizardPage.DsConfigPage Then
             If Not VerifyOptionsInPage(WizardPage.DsConfigPage) Then
-                DialogResult = Windows.Forms.DialogResult.None
+                DialogResult = DialogResult.None
                 Exit Sub
             Else
                 dsInfo = New DomainInformation(TextBox4.Text, initialUserName, TextBox6.Text)
@@ -384,7 +384,7 @@ Public Class ADDSJoinDialog
             End If
         Else
             ChangePage(CurrentWizardPage + 1)
-            DialogResult = Windows.Forms.DialogResult.None
+            DialogResult = DialogResult.None
         End If
     End Sub
 
@@ -619,7 +619,7 @@ Public Class ADDSJoinDialog
             .ShowAdvancedView = True
         }
         Using dsaPicker
-            If dsaPicker.ShowDialog() = Windows.Forms.DialogResult.OK Then
+            If dsaPicker.ShowDialog() = DialogResult.OK Then
                 TextBox7.Text = DomainServicesModule.DSGetSamNameFromUserLdapPath(dsaPicker.SelectedObject.Path)
             End If
         End Using
@@ -663,7 +663,7 @@ Public Class ADDSJoinDialog
 
     Private Sub Help_Button_Click(sender As Object, e As EventArgs) Handles Help_Button.Click
         HelpDocsModule.DisplayHelpDocumentation("docs\img_tasks\unattend\unatt_create.html", "active-directory-domain-services-domain-join")
-        DialogResult = Windows.Forms.DialogResult.None
+        DialogResult = DialogResult.None
     End Sub
 
     Private Sub DnsResolutionTSMI_Click(sender As Object, e As EventArgs) Handles DnsResolutionTSMI.Click
@@ -702,7 +702,7 @@ Public Class ADDSJoinDialog
     End Sub
 
     Private Sub DnsZoneTSMI_Click(sender As Object, e As EventArgs) Handles DnsZoneTSMI.Click
-        If DnsZoneChooserDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If DnsZoneChooserDialog.ShowDialog(Me) = DialogResult.OK Then
             TextBox1.Text = DnsZoneChooserDialog.SelectedDnsZone
         End If
     End Sub

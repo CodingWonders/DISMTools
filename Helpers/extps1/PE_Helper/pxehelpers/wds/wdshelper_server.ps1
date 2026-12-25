@@ -126,6 +126,29 @@ Write-LogMessage -message " - Web API Host: $webHost"
 Write-LogMessage -message " - Web API Port to listen to: $port"
 Write-LogMessage -message " - Temporary directory for deployment operations: $tmpImageFolderPath"
 Write-LogMessage -message " - Name for SMB network share: $shareName"
+# Claim the port before changing anything else on the system. If it is taken there is nothing to clean up
+$listener = [System.Net.HttpListener]::new()
+$listener.Prefixes.Add("http://$($webHost):$port/api/")
+try {
+    $listener.Start()
+} catch {
+    $startError = $_.Exception.GetBaseException()
+    Write-LogMessage -message "The server could not be started on port ${port}: $($startError.Message)"
+    # 32: port taken by another program. 183: URL already registered, most likely by another helper server
+    if (($startError -is [System.Net.HttpListenerException]) -and ($startError.ErrorCode -in @(32, 183))) {
+        $portOwners = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
+        foreach ($portOwner in $portOwners) {
+            $ownerName = (Get-Process -Id $portOwner -ErrorAction SilentlyContinue).ProcessName
+            Write-LogMessage -message " - Port $port is in use by: $ownerName (PID $portOwner)"
+        }
+        Write-LogMessage -message "Close the program that is using the port, or start this server on a different port. To choose one, hold SHIFT while launching the server from DISMTools, or use the -sPort parameter."
+    }
+    Stop-Transcript | Out-Null
+    Write-Host "Press ENTER to exit..."
+    Read-Host | Out-Null
+    return $false
+}
+
 Write-LogMessage -message "Creating firewall rules..."
 $fwRule = $null
 try {
@@ -138,9 +161,6 @@ try {
 
 $fwRule = Get-NetFirewallRule -Name "AllowListener"
 
-$listener = [System.Net.HttpListener]::new()
-$listener.Prefixes.Add("http://$($webHost):$port/api/")
-$listener.Start()
 Write-LogMessage -message "WDS REST API Listener running on http://$($webHost):$port/api/"
 Write-LogMessage -message "To shut down, click the `"Stop Server`" button in the Control Panel, which you can access at any time while the server is running at http://localhost:$port/api/wdshome."
 

@@ -616,7 +616,7 @@ Public Class GetPkgInfoDlg
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             ListBox1.Items.AddRange(OpenFileDialog1.FileNames)
             Button3.Enabled = True
             Button4.Enabled = True
@@ -666,7 +666,7 @@ Public Class GetPkgInfoDlg
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If MainForm.ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If MainForm.ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.PackageFiles.Count > 0 Then ImgInfoSaveDlg.PackageFiles.Clear()

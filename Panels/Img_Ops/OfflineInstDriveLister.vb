@@ -18,7 +18,7 @@ Public Class OfflineInstDriveLister
             ' If it is encrypted with BitLocker then we ask for the key
             If IsEncryptedWithBitLocker Then
                 UnlockVolumeDialog.DriveLetter = SelectedDrive.Name
-                If UnlockVolumeDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
+                If UnlockVolumeDialog.ShowDialog(Me) <> DialogResult.OK Then Exit Sub
 
                 ' We were able to unlock it; now to see if there's Windows in there.
                 If Not File.Exists(String.Format("{0}Windows\system32\ntoskrnl.exe", SelectedDrive.Name)) Then

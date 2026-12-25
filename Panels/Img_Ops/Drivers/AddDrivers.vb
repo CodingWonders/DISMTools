@@ -79,7 +79,7 @@ Public Class AddDrivers
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        If FolderBrowserDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If FolderBrowserDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Folder specified: " & Quote & FolderBrowserDialog1.SelectedPath & Quote)
             Cursor = Cursors.WaitCursor
             If My.Computer.FileSystem.GetFiles(FolderBrowserDialog1.SelectedPath, FileIO.SearchOption.SearchAllSubDirectories, "*.inf").Count > 0 Then

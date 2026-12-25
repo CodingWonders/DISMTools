@@ -139,7 +139,7 @@ Public Class GetDriverInfo
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             ListBox1.Items.AddRange(OpenFileDialog1.FileNames)
             Button3.Enabled = True
             Button8.Enabled = True
@@ -555,11 +555,11 @@ Public Class GetDriverInfo
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
         Visible = False
         BGProcsAdvSettings.ShowDialog(MainForm)
-        If BGProcsAdvSettings.DialogResult = Windows.Forms.DialogResult.OK And BGProcsAdvSettings.NeedsDriverChecks Then Close() Else Visible = True
+        If BGProcsAdvSettings.DialogResult = DialogResult.OK And BGProcsAdvSettings.NeedsDriverChecks Then Close() Else Visible = True
     End Sub
 
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
-        If MainForm.ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If MainForm.ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed device driver information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.DriverPkgs.Count > 0 Then ImgInfoSaveDlg.DriverPkgs.Clear()
@@ -721,7 +721,7 @@ Public Class GetDriverInfo
         Catch ex As Exception
             ' ignore
         End Try
-        If DriverFilterAssistantDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If DriverFilterAssistantDialog.ShowDialog(Me) = DialogResult.OK Then
             SearchBox1.Text = DriverFilterAssistantDialog.AppliedQuery
         End If
     End Sub

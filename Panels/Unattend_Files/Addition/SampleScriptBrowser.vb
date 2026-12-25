@@ -226,7 +226,7 @@ Public Class SampleScriptBrowser
         If Not Await LoadAllStarterScripts() Then
             ' starter scripts could not be loaded. stop
             MessageBox.Show(LocalizationService.ForSection("Unattend.Scripts")("Loaded.Message"), Text, MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
-            DialogResult = Windows.Forms.DialogResult.Cancel
+            DialogResult = DialogResult.Cancel
             Close()
             Exit Sub
         End If
@@ -295,8 +295,8 @@ Public Class SampleScriptBrowser
     End Sub
 
     Private Sub CreateStarterScriptBtn_Click(sender As Object, e As EventArgs) Handles CreateStarterScriptBtn.Click
-        If File.Exists(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScript.exe")) Then
-            Process.Start(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScript.exe"),
+        If File.Exists(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScriptEditor.exe")) Then
+            Process.Start(Path.Combine(Application.StartupPath, "tools", "StarterScriptEditor", "StarterScriptEditor.exe"),
                           String.Format("/userdata={0} {1}", ControlChars.Quote & Path.Combine(Application.StartupPath, "userdata", "starter_scripts") & ControlChars.Quote, LocalizationService.GetLanguageCommandLineArgument()))
             TableLayoutPanel1.Enabled = False
             WindowHelper.DisableCloseCapability(Handle)
@@ -353,6 +353,7 @@ Public Class SampleScriptBrowser
             ScriptBrowserLocalizer("System.Config.Item"),
             ScriptBrowserLocalizer("First.User.Logs.Item"),
             ScriptBrowserLocalizer("Whenever.User.Logs.Item"),
+            ScriptBrowserLocalizer("Scripts.Uploaded.Library.Item"),
             ScriptBrowserLocalizer("Scripts.Defined.User.Item")
         })
 

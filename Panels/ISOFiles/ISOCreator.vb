@@ -186,7 +186,7 @@ Public Class ISOCreator
         Try
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
 
-                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled")
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled")
             End If
             ProgressReporter.SetMessage(LocalizationService.ForSection("ISOCreator")("Preparing.ADK.Download.Message"))
             ADKDownloaderBW.ReportProgress(0)
@@ -317,7 +317,7 @@ Public Class ISOCreator
             Exit Sub
         End If
         If TextBox3.Text = "" Then
-            If SaveFileDialog1.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then
+            If SaveFileDialog1.ShowDialog(Me) <> DialogResult.OK Then
                 ISOMsg = LocalizationService.ForSection("ISOCreator.Validation")("TargetISO.Required.Message")
                 MsgBox(ISOMsg, vbOKOnly + vbCritical, ImageTaskHeader1.ItemText)
                 Exit Sub

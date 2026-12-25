@@ -296,7 +296,7 @@ Public Class MainForm
     ' Contemporaneus Preview
     Public MountedImageList As New List(Of WindowsImage)
     Public CurrentImage As New WindowsImage()
-    Private WithEvents MountedImageDetectorTimer As New Windows.Forms.Timer()
+    Private WithEvents MountedImageDetectorTimer As New System.Windows.Forms.Timer()
     Private MountedImageDetectionTask As Task
     Private MountedImageDetectionInProgress As Boolean
 
@@ -1813,6 +1813,15 @@ Public Class MainForm
     ''' <param name="OnlineMode">(Optional) Detects properties of an active Windows installation if this value is True. Otherwise, if it is False or is not set, it won't pass this option</param>
     ''' <remarks>Depending on the parameter of bgProcOptn, and on the power of the system, the background processes may take a longer time to finish</remarks>
     Sub RunBackgroundProcesses(bgProcOptn As Integer, GatherBasicInfo As Boolean, GatherAdvancedInfo As Boolean, Optional OnlineMode As Boolean = False, Optional OfflineMode As Boolean = False)
+        ' The DISM API scope opened in RunBackgroundProcessesCore stays open for every getter, and is closed here whichever way the processes end
+        Try
+            RunBackgroundProcessesCore(bgProcOptn, GatherBasicInfo, GatherAdvancedInfo, OnlineMode, OfflineMode)
+        Finally
+            EndBgDismScope()
+        End Try
+    End Sub
+
+    Private Sub RunBackgroundProcessesCore(bgProcOptn As Integer, GatherBasicInfo As Boolean, GatherAdvancedInfo As Boolean, OnlineMode As Boolean, OfflineMode As Boolean)
         ImgBW.CancellationToken.ThrowIfCancellationRequested()
         IsCompatible = True
         DynaLog.LogMessage("Preparing to run background processes...")
@@ -1867,12 +1876,11 @@ Public Class MainForm
                                  BackgroundProcessesButton.Image = GetGlyphResource("bg_ops")
                                  BackgroundProcessesButton.Visible = True
                              End Sub)
-        DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+        BeginBgDismScope()
         areBackgroundProcessesDone = False
         regJumps = False
         irregVal = 0
         pbOpNums = 0
-        Dim session As DismSession = Nothing
         If Not OnlineMode And Not OfflineMode Then
             ' Fix up paths, which, in some cases, may begin with <letter>:\\. The filters then fail and return nothing
             SourceImg = SourceImg.Replace("\\", "\")
@@ -1923,12 +1931,10 @@ Public Class MainForm
             ImgBW.ReportProgress(progressMin + progressDivs)
             GetBasicImageInfo(OnlineMode, OfflineMode)
             If isOrphaned Then
-                'If session IsNot Nothing Then DismApi.CloseSession(session)
                 DynaLog.LogMessage("The image we tried to get info about is orphaned. Exiting...")
                 Exit Sub
             End If
             If ImgBW.CancellationPending Then
-                'If session IsNot Nothing Then DismApi.CloseSession(session)
                 DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
                 Throw New OperationCanceledException(ImgBW.CancellationToken)
             End If
@@ -2010,7 +2016,6 @@ Public Class MainForm
                 GetImagePackages(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
                 progressLabel = LocalizationService.ForSection("Main.Run.BgProcesses")("Getting.Image.Features.Label")
@@ -2018,7 +2023,6 @@ Public Class MainForm
                 GetImageFeatures(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
                 If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
@@ -2030,7 +2034,6 @@ Public Class MainForm
                         GetImageAppxPackages(OnlineMode)
                         If ImgBW.CancellationPending Then
                             DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                            If session IsNot Nothing Then DismApi.CloseSession(session)
                             Throw New OperationCanceledException(ImgBW.CancellationToken)
                         End If
                     Else
@@ -2048,7 +2051,6 @@ Public Class MainForm
                         GetImageCapabilities(OnlineMode)
                         If ImgBW.CancellationPending Then
                             DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                            If session IsNot Nothing Then DismApi.CloseSession(session)
                             Throw New OperationCanceledException(ImgBW.CancellationToken)
                         End If
                     Else
@@ -2062,7 +2064,6 @@ Public Class MainForm
                 GetImageDrivers(OnlineMode)
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
             Case 1
@@ -2139,10 +2140,6 @@ Public Class MainForm
             ImgBW.CancellationToken.ThrowIfCancellationRequested()
             DynaLog.LogMessage("Deleting temporary files...")
             DeleteTempFiles()
-            If session IsNot Nothing Then
-                DynaLog.LogMessage("Closing sessions...")
-                DismApi.CloseSession(session)
-            End If
         End If
     End Sub
 
@@ -2962,16 +2959,123 @@ Public Class MainForm
         RaiseEvent APIExceptionThrown(errorEx, ProcessTitle)
     End Sub
 
+    ' Background processes share one DISM API initialization and one image session instead of each getter (packages,
+    ' features, AppX packages, capabilities, drivers) initializing the API and opening its own session. Opening a
+    ' session is the slowest part of a query, especially for offline images, so this saves one session per getter
+    Private bgDismScopeActive As Boolean = False
+    Private bgSharedSession As DismSession = Nothing
+    Private bgSharedSessionOnline As Boolean = False
+
+    Private NotInheritable Class BgDismSessionLease
+        Implements IDisposable
+
+        Public ReadOnly Session As DismSession
+        Private ReadOnly OwnsSession As Boolean
+        Private ReadOnly OwnsApi As Boolean
+
+        Public Sub New(session As DismSession, ownsSession As Boolean, ownsApi As Boolean)
+            Me.Session = session
+            Me.OwnsSession = ownsSession
+            Me.OwnsApi = ownsApi
+        End Sub
+
+        Public Sub Dispose() Implements IDisposable.Dispose
+            If OwnsSession AndAlso Session IsNot Nothing Then Session.Dispose()
+            If OwnsApi Then
+                Try
+                    DismApi.Shutdown()
+                Catch ex As Exception
+                    DynaLog.LogMessage("Could not shut down the DISM API: " & ex.Message)
+                End Try
+            End If
+        End Sub
+    End Class
+
+    Private Function OpenBgImageSession(OnlineMode As Boolean) As DismSession
+        Return If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+    End Function
+
+    ''' <summary>
+    ''' Gets an image session for a background process. Inside the shared DISM scope of RunBackgroundProcesses, this is the
+    ''' shared session (opened on first use), and disposing the lease leaves it open. Otherwise, the API is initialized and a
+    ''' new session is opened, and disposing the lease closes both
+    ''' </summary>
+    Private Function AcquireBgDismSession(OnlineMode As Boolean) As BgDismSessionLease
+        If Not bgDismScopeActive Then
+            DynaLog.LogMessage("Initializing API...")
+            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+            Try
+                DynaLog.LogMessage("Creating session...")
+                Return New BgDismSessionLease(OpenBgImageSession(OnlineMode), True, True)
+            Catch
+                Try
+                    DismApi.Shutdown()
+                Catch
+                End Try
+                Throw
+            End Try
+        End If
+        If bgSharedSession IsNot Nothing AndAlso bgSharedSessionOnline <> OnlineMode Then DiscardBgSharedSession()
+        If bgSharedSession Is Nothing Then
+            DynaLog.LogMessage("Creating shared session for background processes...")
+            bgSharedSession = OpenBgImageSession(OnlineMode)
+            bgSharedSessionOnline = OnlineMode
+        Else
+            DynaLog.LogMessage("Reusing shared session for background processes...")
+        End If
+        Return New BgDismSessionLease(bgSharedSession, False, False)
+    End Function
+
+    Private Sub BeginBgDismScope()
+        If bgDismScopeActive Then Exit Sub
+        Try
+            DynaLog.LogMessage("Initializing API for background processes...")
+            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
+            bgDismScopeActive = True
+        Catch ex As Exception
+            ' Let every getter initialize the API on its own, as it did before, so each one reports its own error
+            DynaLog.LogMessage("Could not initialize the DISM API for background processes: " & ex.Message)
+            bgDismScopeActive = False
+        End Try
+    End Sub
+
+    Private Sub EndBgDismScope()
+        If Not bgDismScopeActive Then Exit Sub
+        DiscardBgSharedSession()
+        bgDismScopeActive = False
+        Try
+            DynaLog.LogMessage("Shutting down API for background processes...")
+            DismApi.Shutdown()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not shut down the DISM API: " & ex.Message)
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' Closes the shared session. The next getter opens a new one. Call this after a getter fails, so a session that may be in
+    ''' a bad state is not handed to the next getter
+    ''' </summary>
+    Private Sub DiscardBgSharedSession()
+        If bgSharedSession Is Nothing Then Exit Sub
+        Try
+            DynaLog.LogMessage("Closing shared session for background processes...")
+            bgSharedSession.Dispose()
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not close the shared session: " & ex.Message)
+        End Try
+        bgSharedSession = Nothing
+    End Sub
+
     ''' <summary>
     ''' Gets installed packages in an image and puts them in separate arrays
     ''' </summary>
     Sub GetImagePackages(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting OS package information...")
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImagePackages_Backup.Clear()
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgPackageNameList As New List(Of String)
                 Dim imgPackageStateList As New List(Of String)
                 Dim imgPackageRelTypeList As New List(Of String)
@@ -2982,7 +3086,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImagePackages = PackageCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(0) = False
                     PendingTasks(0) = True
                     Exit Sub
@@ -2990,14 +3093,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get package information with DISM API. Error: " & ex.Message)
+            DiscardBgSharedSession()
             ThrowAPIException("Package Information", ex)
             DynaLog.LogMessage("Getting package information with DISM executable...")
             If Not GetImagePackagesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Package information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(0) = True
@@ -3051,7 +3152,8 @@ Public Class MainForm
                         pkgInstallTimeString <> "" Then
 
                     Dim pkgInstallTime As DateTime
-                    If Not DateTime.TryParse(pkgInstallTimeString, CultureInfo.CurrentCulture, DateTimeStyles.None, pkgInstallTime) Then
+                    ' DISM is run in English, whatever the language of the system is
+                    If Not DateTime.TryParse(pkgInstallTimeString, CultureInfo.InvariantCulture, DateTimeStyles.None, pkgInstallTime) Then
                         pkgInstallTime = Date.MinValue
                     End If
 
@@ -3074,11 +3176,11 @@ Public Class MainForm
     ''' </summary>
     Sub GetImageFeatures(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting feature information...")
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageFeatures_Backup.Clear()
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgFeatureNameList As New List(Of String)
                 Dim imgFeatureStateList As New List(Of String)
                 Dim FeatureCollection As DismFeatureCollection = DismApi.GetFeatures(session)
@@ -3086,7 +3188,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImageFeatures = FeatureCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(1) = False
                     PendingTasks(1) = True
                     Exit Sub
@@ -3094,14 +3195,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get feature information. Error: " & ex.Message)
+            DiscardBgSharedSession()
             DynaLog.LogMessage("Getting feature information with DISM executable...")
             ThrowAPIException("Feature Information", ex)
             If Not GetImageFeaturesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Feature information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(1) = True
@@ -3168,20 +3267,20 @@ Public Class MainForm
         Dim imgAppxArchitectureList As New List(Of String)
         Dim imgAppxResourceIdList As New List(Of String)
 
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageAppxPackages_Backup.Clear()
+
         If Environment.OSVersion.Version.Major > 6 Then
             DynaLog.LogMessage("Host system is running Windows 10 or newer. We have the benefit of using the API")
             Try
-                DynaLog.LogMessage("Initializing API...")
-                DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-                DynaLog.LogMessage("Creating session...")
-                Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+                Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                    Dim session As DismSession = lease.Session
                     Dim imgAppxRegionList As New List(Of String)
                     Dim AppxPackageCollection As DismAppxPackageCollection = DismApi.GetProvisionedAppxPackages(session)
                     DynaLog.LogMessage("Total amount of AppX packages obtained: " & AppxPackageCollection.Count & ". Architectures will be parsed without logging.")
                     If CurrentImage IsNot Nothing Then CurrentImage.ImageAppxPackages = AppxPackageCollection
                     If ImgBW.CancellationPending Then
                         DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                        If session IsNot Nothing Then DismApi.CloseSession(session)
                         CompletedTasks(2) = False
                         PendingTasks(2) = True
                         Exit Sub
@@ -3212,10 +3311,8 @@ Public Class MainForm
                 End Using
             Catch ex As DismException
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
+                DiscardBgSharedSession()
                 ThrowAPIException("AppX Package Information", ex)
-            Finally
-                DynaLog.LogMessage("Shutting down API...")
-                DismApi.Shutdown()
             End Try
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(2) = True
@@ -3232,7 +3329,6 @@ Public Class MainForm
             PendingTasks(2) = True
             Exit Sub
         End If
-        CurrentImage.ImageAppxPackages_Backup.Clear()
         ' Run DISM and parse the output in one go.
         Dim args As String = String.Format("/English {0} /get-provisionedappxpackages", If(OnlineMode, "/online", String.Format("/image={0}", Quote & MountDir & Quote)))
         Using appxProc As New Process() With {
@@ -3353,11 +3449,11 @@ Public Class MainForm
     ''' <remarks>This is only for Windows 10 or newer</remarks>
     Sub GetImageCapabilities(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting capability information...")
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageCapabilities_Backup.Clear()
         Try
-            DynaLog.LogMessage("Initializing API...")
-            DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-            DynaLog.LogMessage("Creating session...")
-            Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+            Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                Dim session As DismSession = lease.Session
                 Dim imgCapabilityNameList As New List(Of String)
                 Dim imgCapabilityStateList As New List(Of String)
                 Dim CapabilityCollection As DismCapabilityCollection = DismApi.GetCapabilities(session)
@@ -3365,7 +3461,6 @@ Public Class MainForm
                 If CurrentImage IsNot Nothing Then CurrentImage.ImageCapabilities = CapabilityCollection
                 If ImgBW.CancellationPending Then
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                    If session IsNot Nothing Then DismApi.CloseSession(session)
                     CompletedTasks(3) = False
                     PendingTasks(3) = True
                     Exit Sub
@@ -3373,14 +3468,12 @@ Public Class MainForm
             End Using
         Catch ex As Exception
             DynaLog.LogMessage("Could not get capability information. Error: " & ex.Message)
+            DiscardBgSharedSession()
             DynaLog.LogMessage("Getting capability information with DISM executable...")
             ThrowAPIException("Capability Information", ex)
             If Not GetImageCapabilitiesWithExecutable(OnlineMode) Then
                 DynaLog.LogMessage("Capability information could not be obtained with DISM executable.")
             End If
-        Finally
-            DynaLog.LogMessage("Shutting down API...")
-            DismApi.Shutdown()
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
         CompletedTasks(3) = True
@@ -3420,6 +3513,16 @@ Public Class MainForm
                 ElseIf outputLine.StartsWith("State : ") Then
                     capStateString = outputLine.Replace("State : ", "")
                 End If
+
+                ' If we've grabbed everything at this point, we add it to our list,
+                ' then clear everything and move on.
+                If capNameString <> "" AndAlso
+                    capStateString <> "" Then
+                    CurrentImage.ImageCapabilities_Backup.Add(New ImageCapability(capNameString, Casters.CastDismPackageStateString(capStateString)))
+
+                    capNameString = ""
+                    capStateString = ""
+                End If
             Next
         End Using
         Return True
@@ -3434,17 +3537,14 @@ Public Class MainForm
         If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("Image contains Windows 8 or later. Driver information can be obtained with the DISM API")
             Try
-                DynaLog.LogMessage("Initializing API...")
-                DismApi.Initialize(DismLogLevel.LogErrors, Application.StartupPath & "\logs\dism.log")
-                DynaLog.LogMessage("Creating session...")
-                Using session As DismSession = If(OnlineMode, DismApi.OpenOnlineSession(), DismApi.OpenOfflineSession(sessionMntDir))
+                Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
+                    Dim session As DismSession = lease.Session
                     If Not AllDrivers Then DynaLog.LogMessage("Not all drivers will be obtained because of a setting in background processes")
                     Dim DriverCollection As DismDriverPackageCollection = DismApi.GetDrivers(session, AllDrivers)
                     DynaLog.LogMessage("Total amount of drivers obtained: " & DriverCollection.Count)
                     If CurrentImage IsNot Nothing Then CurrentImage.ImageDrivers = DriverCollection
                     If ImgBW.CancellationPending Then
                         DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
-                        If session IsNot Nothing Then DismApi.CloseSession(session)
                         CompletedTasks(4) = False
                         PendingTasks(4) = True
                         Exit Sub
@@ -3452,10 +3552,8 @@ Public Class MainForm
                 End Using
             Catch ex As DismException
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
+                DiscardBgSharedSession()
                 ThrowAPIException("Driver Information", ex)
-            Finally
-                DynaLog.LogMessage("Shutting down API...")
-                DismApi.Shutdown()
             End Try
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(4) = True
@@ -5225,7 +5323,7 @@ Public Class MainForm
     Sub BeginOnlineManagement(ShowDialog As Boolean)
         DynaLog.LogMessage("Beginning active installation management. Show warning? " & If(ShowDialog, "Yes", "No"))
         If ShowDialog Then
-            If ActiveInstAccessWarn.ShowDialog(Me) = Windows.Forms.DialogResult.Cancel Then Exit Sub
+            If ActiveInstAccessWarn.ShowDialog(Me) = DialogResult.Cancel Then Exit Sub
         End If
         IsImageMounted = True
         isProjectLoaded = True
@@ -6226,7 +6324,7 @@ Public Class MainForm
     Private Sub ExistingProjLink_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles ExistingProjLink.LinkClicked
         If Not HomePanel.Visible Then Exit Sub
         DynaLog.LogMessage("Opening project OFD...")
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("File specified in OFD: " & OpenFileDialog1.FileName)
             If File.Exists(OpenFileDialog1.FileName) Then
                 DynaLog.LogMessage("Project file exists")
@@ -6328,13 +6426,13 @@ Public Class MainForm
     Private Sub UnloadProjectToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UnloadProjectToolStripMenuItem.Click
         DynaLog.LogMessage("Showing save question...")
         SaveProjectQuestionDialog.ShowDialog(Me)
-        If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+        If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
             DynaLog.LogMessage("Saving project...")
             UnloadDTProj(False, True)
-        ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+        ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
             DynaLog.LogMessage("Discarding project changes...")
             UnloadDTProj(False, False)
-        ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+        ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
             DynaLog.LogMessage("Nothing happened here")
             Exit Sub
         End If
@@ -6356,13 +6454,13 @@ Public Class MainForm
             If isModified Then
                 DynaLog.LogMessage("The image this project contains has been modified")
                 SaveProjectQuestionDialog.ShowDialog(Me)
-                If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+                If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
                     DynaLog.LogMessage("Saving project...")
                     UnloadDTProj(True, True)
-                ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+                ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
                     DynaLog.LogMessage("Discarding project changes...")
                     UnloadDTProj(True, False)
-                ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                     DynaLog.LogMessage("Nothing happened here. Cancelling closure...")
                     e.Cancel = True
                 End If
@@ -6410,7 +6508,7 @@ Public Class MainForm
                 Exit Sub
             End If
         End If
-        If FormBorderStyle = Windows.Forms.FormBorderStyle.None Then
+        If FormBorderStyle = FormBorderStyle.None Then
             ToggleFullScreenMode()
         End If
         SaveDTSettings()
@@ -6477,13 +6575,13 @@ Public Class MainForm
         If isModified Then
             DynaLog.LogMessage("The image this project contains has been modified")
             SaveProjectQuestionDialog.ShowDialog(Me)
-            If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+            If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
                 DynaLog.LogMessage("Saving project...")
                 UnloadDTProj(False, True)
-            ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+            ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
                 DynaLog.LogMessage("Discarding project changes...")
                 UnloadDTProj(False, False)
-            ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("Nothing happened here.")
                 Exit Sub
             End If
@@ -6714,13 +6812,13 @@ Public Class MainForm
             End While
             If Not OrphanedMountedImgDialog.IsDisposed Then OrphanedMountedImgDialog.Dispose()
             OrphanedMountedImgDialog.ShowDialog(Me)
-            If OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+            If OrphanedMountedImgDialog.DialogResult = DialogResult.OK Then
                 DynaLog.LogMessage("User agreed to reload the servicing session")
                 ProgressPanel.Validate()
                 ProgressPanel.MountDir = MountDir
                 ProgressPanel.OperationNum = 18
                 ProgressPanel.ShowDialog(Me)
-            ElseIf OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf OrphanedMountedImgDialog.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("User decided not to reload the servicing session. Unloading project...")
                 UnloadDTProj(False, False)
             End If
@@ -6736,7 +6834,7 @@ Public Class MainForm
                         ProgressPanel.Close()
                     End If
                     ImgWinVistaIncompatibilityDialog.ShowDialog(Me)
-                    If ImgWinVistaIncompatibilityDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                    If ImgWinVistaIncompatibilityDialog.DialogResult = DialogResult.OK Then
                         DynaLog.LogMessage("User decided not to unmount the image")
                         ' Disable every option
                         ' Update the buttons in the new design accordingly
@@ -6780,7 +6878,7 @@ Public Class MainForm
                             WatcherTimer.Enabled = True
                         End If
                         Exit Sub
-                    ElseIf ImgWinVistaIncompatibilityDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                    ElseIf ImgWinVistaIncompatibilityDialog.DialogResult = DialogResult.Cancel Then
                         DynaLog.LogMessage("User decided to unmount the image")
                         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
                         ' Unmount the image
@@ -6942,7 +7040,7 @@ Public Class MainForm
 
     Private Sub OpenExistingProjectToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles OpenExistingProjectToolStripMenuItem.Click
         DynaLog.LogMessage("Opening project OFD...")
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("File specified in OFD: " & OpenFileDialog1.FileName)
             If File.Exists(OpenFileDialog1.FileName) Then
                 DynaLog.LogMessage("Project file exists")
@@ -7237,7 +7335,7 @@ Public Class MainForm
             Exit Sub
         End Try
         If NetworkCostHelper.IsNetworkConnectionMetered() Then
-            If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Exit Sub
+            If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Exit Sub
         End If
         Try
             DynaLog.LogMessage("Downloading " & Quote & "update.exe" & Quote & " from DISMTools repository...")
@@ -7257,8 +7355,8 @@ Public Class MainForm
     End Sub
 
     Private Sub prjTreeView_NodeMouseClick(sender As Object, e As TreeNodeMouseClickEventArgs) Handles prjTreeView.NodeMouseClick
-        DynaLog.LogMessage("Has the end-user right-clicked? " & If(e.Button = Windows.Forms.MouseButtons.Right, "Yes", "No"))
-        If e.Button = Windows.Forms.MouseButtons.Right Then
+        DynaLog.LogMessage("Has the end-user right-clicked? " & If(e.Button = MouseButtons.Right, "Yes", "No"))
+        If e.Button = MouseButtons.Right Then
             DynaLog.LogMessage("Name of clicked node: " & e.Node.Name)
             prjTreeView.SelectedNode = e.Node
             If e.Node.Name.StartsWith("dandi") Then
@@ -7568,8 +7666,8 @@ Public Class MainForm
         If isProjectLoaded Then
             DynaLog.LogMessage("Showing warning and proceeding to unload project...")
             ActiveInstAccessWarn.Label2.Visible = True
-            If ActiveInstAccessWarn.ShowDialog(Me) = Windows.Forms.DialogResult.Cancel Then Exit Sub
-            If ActiveInstAccessWarn.DialogResult = Windows.Forms.DialogResult.OK Then UnloadDTProj(False, True)
+            If ActiveInstAccessWarn.ShowDialog(Me) = DialogResult.Cancel Then Exit Sub
+            If ActiveInstAccessWarn.DialogResult = DialogResult.OK Then UnloadDTProj(False, True)
             If ImgBW.IsBusy Then Exit Sub
         End If
         ActiveInstAccessWarn.Label2.Visible = False
@@ -7578,7 +7676,7 @@ Public Class MainForm
 
     Private Sub ManageOfflineInstallationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ManageOfflineInstallationToolStripMenuItem.Click
         DynaLog.LogMessage("Beginning offline installation management...")
-        If OfflineInstDriveLister.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OfflineInstDriveLister.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Selected drive path: " & drivePath)
             DynaLog.LogMessage("User has accepted the disk chooser popup.")
             If drivePath = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) Then
@@ -7840,7 +7938,7 @@ Public Class MainForm
     End Sub
 
     Private Sub SaveImageInformationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveImageInformationToolStripMenuItem.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -7868,7 +7966,7 @@ Public Class MainForm
 
     Private Sub OfflineInstMgmt_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles OfflineInstMgmt.LinkClicked
         DynaLog.LogMessage("Beginning offline installation management...")
-        If OfflineInstDriveLister.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OfflineInstDriveLister.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Selected drive path: " & drivePath)
             DynaLog.LogMessage("User has accepted the disk chooser popup.")
             If drivePath = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) Then
@@ -8092,7 +8190,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button33_Click(sender As Object, e As EventArgs) Handles Button33.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -8146,7 +8244,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button38_Click(sender As Object, e As EventArgs) Handles Button38.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.PackageFiles.Count > 0 Then ImgInfoSaveDlg.PackageFiles.Clear()
@@ -8188,7 +8286,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button42_Click(sender As Object, e As EventArgs) Handles Button42.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving feature information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8235,7 +8333,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button46_Click(sender As Object, e As EventArgs) Handles Button46.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed AppX package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8283,7 +8381,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button50_Click(sender As Object, e As EventArgs) Handles Button50.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving capability information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8324,7 +8422,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button54_Click(sender As Object, e As EventArgs) Handles Button54.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed device driver information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.DriverPkgs.Count > 0 Then ImgInfoSaveDlg.DriverPkgs.Clear()
@@ -8350,7 +8448,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button56_Click(sender As Object, e As EventArgs) Handles Button56.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving Windows PE configuration information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8618,14 +8716,14 @@ Public Class MainForm
                 DynaLog.LogMessage("The image is in need of a servicing session reload.")
                 If Not OrphanedMountedImgDialog.IsDisposed Then OrphanedMountedImgDialog.Dispose()
                 OrphanedMountedImgDialog.ShowDialog(Me)
-                If OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                If OrphanedMountedImgDialog.DialogResult = DialogResult.OK Then
                     DynaLog.LogMessage("Ready to reload. Doing so...")
                     ProgressPanel.Validate()
                     ProgressPanel.MountDir = MountDir
                     ProgressPanel.OperationNum = 18
                     ProgressPanel.ShowDialog(Me)
                     If ProgressPanel.IsSuccessful Then ImageStatus = ImageWatcher.Status.OK
-                ElseIf OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf OrphanedMountedImgDialog.DialogResult = DialogResult.Cancel Then
                     DynaLog.LogMessage("Not ready to reload. The image needs to be reloading before using this project again. Unloading project...")
                     UnloadDTProj(False, False)
                     If ImgBW.IsBusy Then ImgBW.CancelAsync()
@@ -8635,10 +8733,10 @@ Public Class MainForm
                     DynaLog.LogMessage("The image is no longer mounted. The project needs to be reconfigured")
                     If Not ReloadProjectQuestionDialog.IsDisposed Then ReloadProjectQuestionDialog.Dispose()
                     ReloadProjectQuestionDialog.ShowDialog(Me)
-                    If ReloadProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                    If ReloadProjectQuestionDialog.DialogResult = DialogResult.OK Then
                         DynaLog.LogMessage("Ready to reconfigure. Doing so...")
                         UpdateProjProperties(False, False)
-                    ElseIf ReloadProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                    ElseIf ReloadProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                         DynaLog.LogMessage("Not ready to reconfigure. Unloading project...")
                         UnloadDTProj(False, False)
                         If ImgBW.IsBusy Then ImgBW.CancelAsync()
@@ -9100,7 +9198,7 @@ Public Class MainForm
     End Sub
 
     Private Sub SaveCompleteImageInformationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveCompleteImageInformationToolStripMenuItem.Click
-        If ImgInfoSFD.ShowDialog(MountedImgMgr) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(MountedImgMgr) = DialogResult.OK Then
             DynaLog.LogMessage("Saving complete image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -9154,7 +9252,7 @@ Public Class MainForm
                 Directory.CreateDirectory(Application.StartupPath & "\bin\utils\WIM-Explorer")
             End If
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
-                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Exit Sub
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Exit Sub
             End If
             DynaLog.LogMessage("Downloading WIM Explorer installer script from GitHub repository...")
             Using WIMExpClient As New WebClient()
@@ -9439,22 +9537,22 @@ Public Class MainForm
     End Sub
 
     Sub ToggleFullScreenMode()
-        If FormBorderStyle = Windows.Forms.FormBorderStyle.None Then
+        If FormBorderStyle = FormBorderStyle.None Then
             DynaLog.LogMessage("Exiting full-screen mode...")
             StatusStrip.SizingGrip = True
-            FormBorderStyle = Windows.Forms.FormBorderStyle.Sizable
+            FormBorderStyle = FormBorderStyle.Sizable
             Bounds = OriginalWindowBounds
             WindowState = OriginalWindowState
         Else
             DynaLog.LogMessage("Entering full-screen mode...")
             StatusStrip.SizingGrip = False
-            FormBorderStyle = Windows.Forms.FormBorderStyle.None
+            FormBorderStyle = FormBorderStyle.None
             OriginalWindowState = WindowState
             WindowState = FormWindowState.Normal
             OriginalWindowBounds = Bounds
             Bounds = Screen.FromControl(Me).Bounds
         End If
-        ExitFullScreenTSMI.Visible = (FormBorderStyle = Windows.Forms.FormBorderStyle.None)
+        ExitFullScreenTSMI.Visible = (FormBorderStyle = FormBorderStyle.None)
     End Sub
 
     Private Sub ExitFullScreenTSMI_Click(sender As Object, e As EventArgs) Handles ExitFullScreenTSMI.Click
@@ -9622,7 +9720,7 @@ Public Class MainForm
         Dim serverPort As Integer = PXEServerPort
         If File.Exists(wdshsPath) Then
             DynaLog.LogMessage("WDSHS Script exists. Launching...")
-            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = DialogResult.OK Then
                 serverPort = PxeServerPortSpecifier.ServerPort
             End If
             RunProcess(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "WindowsPowerShell", "v1.0", "powershell.exe"),
@@ -9637,7 +9735,7 @@ Public Class MainForm
         Dim serverPort As Integer = PXEServerPort
         If File.Exists(foghsPath) Then
             DynaLog.LogMessage("FOGHS Script exists. Launching...")
-            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = DialogResult.OK Then
                 serverPort = PxeServerPortSpecifier.ServerPort
             End If
             RunProcess(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "WindowsPowerShell", "v1.0", "powershell.exe"),
@@ -10066,7 +10164,7 @@ Public Class MainForm
             MessageBox.Show(Me, "No answer files have been found in the Windows image.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
-        If Not UnattendSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then Exit Sub
+        If Not UnattendSFD.ShowDialog(Me) = DialogResult.OK Then Exit Sub
 
         Dim TargetAnswerFileDirectoryPath As String = Path.GetDirectoryName(UnattendSFD.FileName),
             SysprepAnswerFilePath As String = Path.Combine(TargetAnswerFileDirectoryPath, String.Format("{0}_sysprep.xml", Path.GetFileNameWithoutExtension(UnattendSFD.FileName)))

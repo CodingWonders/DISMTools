@@ -196,11 +196,11 @@ Public Class AddCapabilities
         For i As Integer = 0 To ListView1.Items.Count - 1
             ListView1.Items(i).Checked = False
         Next
-        DialogResult = Windows.Forms.DialogResult.None
+        DialogResult = DialogResult.None
     End Sub
 
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click
-        If FolderBrowserDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If FolderBrowserDialog1.ShowDialog(Me) = DialogResult.OK Then
             RichTextBox1.Text = FolderBrowserDialog1.SelectedPath
         End If
     End Sub
