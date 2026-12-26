@@ -109,60 +109,6 @@ Partial Class CopyBootDataDialog
         Me.ImageTaskHeader1.Size = New System.Drawing.Size(784, 48)
         Me.ImageTaskHeader1.TabIndex = 13
         '
-        'ThemedLabel2
-        '
-        Me.ThemedLabel2.AutoSize = True
-        Me.ThemedLabel2.Location = New System.Drawing.Point(15, 63)
-        Me.ThemedLabel2.Name = "ThemedLabel2"
-        Me.ThemedLabel2.Size = New System.Drawing.Size(66, 13)
-        Me.ThemedLabel2.TabIndex = 0
-        Me.ThemedLabel2.Text = "Source disk:"
-        '
-        'ThemedComboBox1
-        '
-        Me.ThemedComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.ThemedComboBox1.FormattingEnabled = True
-        Me.ThemedComboBox1.Location = New System.Drawing.Point(180, 60)
-        Me.ThemedComboBox1.Name = "ThemedComboBox1"
-        Me.ThemedComboBox1.Size = New System.Drawing.Size(592, 21)
-        Me.ThemedComboBox1.TabIndex = 1
-        '
-        'SourcePartitionLabel
-        '
-        Me.SourcePartitionLabel.AutoSize = True
-        Me.SourcePartitionLabel.Location = New System.Drawing.Point(15, 90)
-        Me.SourcePartitionLabel.Name = "SourcePartitionLabel"
-        Me.SourcePartitionLabel.Size = New System.Drawing.Size(115, 13)
-        Me.SourcePartitionLabel.TabIndex = 2
-        Me.SourcePartitionLabel.Text = "Installation partition:"
-        '
-        'SourcePartitionComboBox
-        '
-        Me.SourcePartitionComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.SourcePartitionComboBox.FormattingEnabled = True
-        Me.SourcePartitionComboBox.Location = New System.Drawing.Point(180, 87)
-        Me.SourcePartitionComboBox.Name = "SourcePartitionComboBox"
-        Me.SourcePartitionComboBox.Size = New System.Drawing.Size(592, 21)
-        Me.SourcePartitionComboBox.TabIndex = 3
-        '
-        'TargetPartitionLabel
-        '
-        Me.TargetPartitionLabel.AutoSize = True
-        Me.TargetPartitionLabel.Location = New System.Drawing.Point(15, 117)
-        Me.TargetPartitionLabel.Name = "TargetPartitionLabel"
-        Me.TargetPartitionLabel.Size = New System.Drawing.Size(80, 13)
-        Me.TargetPartitionLabel.TabIndex = 4
-        Me.TargetPartitionLabel.Text = "Boot partition:"
-        '
-        'TargetPartitionComboBox
-        '
-        Me.TargetPartitionComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.TargetPartitionComboBox.FormattingEnabled = True
-        Me.TargetPartitionComboBox.Location = New System.Drawing.Point(180, 114)
-        Me.TargetPartitionComboBox.Name = "TargetPartitionComboBox"
-        Me.TargetPartitionComboBox.Size = New System.Drawing.Size(592, 21)
-        Me.TargetPartitionComboBox.TabIndex = 5
-        '
         'ThemedTabControl1
         '
         Me.ThemedTabControl1.Controls.Add(Me.TabPage1)
@@ -187,14 +133,27 @@ Partial Class CopyBootDataDialog
         Me.TabPage1.Text = "BOOTMGR"
         Me.TabPage1.UseVisualStyleBackColor = True
         '
-        'ThemedLabel1
+        'Ca2023NoteLabel
         '
-        Me.ThemedLabel1.Location = New System.Drawing.Point(12, 12)
-        Me.ThemedLabel1.Name = "ThemedLabel1"
-        Me.ThemedLabel1.Size = New System.Drawing.Size(728, 28)
-        Me.ThemedLabel1.TabIndex = 0
-        Me.ThemedLabel1.Text = "Use this tab to create boot configuration for installations of Windows Vista and " & _
-    "later."
+        Me.Ca2023NoteLabel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Ca2023NoteLabel.Location = New System.Drawing.Point(30, 145)
+        Me.Ca2023NoteLabel.Name = "Ca2023NoteLabel"
+        Me.Ca2023NoteLabel.Size = New System.Drawing.Size(710, 32)
+        Me.Ca2023NoteLabel.TabIndex = 3
+        Me.Ca2023NoteLabel.Text = "The installation must contain these boot binaries. Computers whose Secure Boot da" & _
+    "tabase does not trust this certificate will not start from them."
+        '
+        'UseCa2023CheckBox
+        '
+        Me.UseCa2023CheckBox.AutoSize = True
+        Me.UseCa2023CheckBox.Enabled = False
+        Me.UseCa2023CheckBox.Location = New System.Drawing.Point(12, 124)
+        Me.UseCa2023CheckBox.Name = "UseCa2023CheckBox"
+        Me.UseCa2023CheckBox.Size = New System.Drawing.Size(352, 17)
+        Me.UseCa2023CheckBox.TabIndex = 2
+        Me.UseCa2023CheckBox.Text = "Use boot binaries signed with the Windows UEFI CA 2023 certificate"
+        Me.UseCa2023CheckBox.UseVisualStyleBackColor = True
         '
         'PartitionStyleGroup
         '
@@ -207,47 +166,38 @@ Partial Class CopyBootDataDialog
         Me.PartitionStyleGroup.TabStop = False
         Me.PartitionStyleGroup.Text = "Partition style"
         '
+        'GptRadioButton
+        '
+        Me.GptRadioButton.AutoSize = True
+        Me.GptRadioButton.Location = New System.Drawing.Point(14, 43)
+        Me.GptRadioButton.Name = "GptRadioButton"
+        Me.GptRadioButton.Size = New System.Drawing.Size(78, 17)
+        Me.GptRadioButton.TabIndex = 1
+        Me.GptRadioButton.Text = "GPT (UEFI)"
+        Me.GptRadioButton.UseVisualStyleBackColor = True
+        '
         'MbrRadioButton
         '
         Me.MbrRadioButton.AutoSize = True
         Me.MbrRadioButton.Checked = True
         Me.MbrRadioButton.Location = New System.Drawing.Point(14, 20)
         Me.MbrRadioButton.Name = "MbrRadioButton"
-        Me.MbrRadioButton.Size = New System.Drawing.Size(80, 17)
+        Me.MbrRadioButton.Size = New System.Drawing.Size(81, 17)
         Me.MbrRadioButton.TabIndex = 0
         Me.MbrRadioButton.TabStop = True
         Me.MbrRadioButton.Text = "MBR (BIOS)"
         Me.MbrRadioButton.UseVisualStyleBackColor = True
         '
-        'GptRadioButton
+        'ThemedLabel1
         '
-        Me.GptRadioButton.AutoSize = True
-        Me.GptRadioButton.Location = New System.Drawing.Point(14, 43)
-        Me.GptRadioButton.Name = "GptRadioButton"
-        Me.GptRadioButton.Size = New System.Drawing.Size(80, 17)
-        Me.GptRadioButton.TabIndex = 1
-        Me.GptRadioButton.Text = "GPT (UEFI)"
-        Me.GptRadioButton.UseVisualStyleBackColor = True
-        '
-        'UseCa2023CheckBox
-        '
-        Me.UseCa2023CheckBox.AutoSize = True
-        Me.UseCa2023CheckBox.Enabled = False
-        Me.UseCa2023CheckBox.Location = New System.Drawing.Point(12, 124)
-        Me.UseCa2023CheckBox.Name = "UseCa2023CheckBox"
-        Me.UseCa2023CheckBox.Size = New System.Drawing.Size(380, 17)
-        Me.UseCa2023CheckBox.TabIndex = 2
-        Me.UseCa2023CheckBox.Text = "Use boot binaries signed with the Windows UEFI CA 2023 certificate"
-        Me.UseCa2023CheckBox.UseVisualStyleBackColor = True
-        '
-        'Ca2023NoteLabel
-        '
-        Me.Ca2023NoteLabel.Location = New System.Drawing.Point(30, 145)
-        Me.Ca2023NoteLabel.Name = "Ca2023NoteLabel"
-        Me.Ca2023NoteLabel.Size = New System.Drawing.Size(710, 32)
-        Me.Ca2023NoteLabel.TabIndex = 3
-        Me.Ca2023NoteLabel.Text = "The installation must contain these boot binaries. Computers whose Secure Boot da" & _
-    "tabase does not trust this certificate will not start from them."
+        Me.ThemedLabel1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ThemedLabel1.Location = New System.Drawing.Point(12, 12)
+        Me.ThemedLabel1.Name = "ThemedLabel1"
+        Me.ThemedLabel1.Size = New System.Drawing.Size(728, 28)
+        Me.ThemedLabel1.TabIndex = 0
+        Me.ThemedLabel1.Text = "Use this tab to create boot configuration for installations of Windows Vista and " & _
+    "later."
         '
         'TabPage2
         '
@@ -264,30 +214,26 @@ Partial Class CopyBootDataDialog
         Me.TabPage2.Text = "NTLDR"
         Me.TabPage2.UseVisualStyleBackColor = True
         '
-        'NtldrDescLabel
+        'NtldrMbrNoteLabel
         '
-        Me.NtldrDescLabel.Location = New System.Drawing.Point(12, 12)
-        Me.NtldrDescLabel.Name = "NtldrDescLabel"
-        Me.NtldrDescLabel.Size = New System.Drawing.Size(728, 28)
-        Me.NtldrDescLabel.TabIndex = 0
-        Me.NtldrDescLabel.Text = "Use this tab to create boot configuration for installations of Windows 2000, Wind" & _
-    "ows XP and Windows Server 2003."
+        Me.NtldrMbrNoteLabel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.NtldrMbrNoteLabel.Location = New System.Drawing.Point(12, 143)
+        Me.NtldrMbrNoteLabel.Name = "NtldrMbrNoteLabel"
+        Me.NtldrMbrNoteLabel.Size = New System.Drawing.Size(728, 32)
+        Me.NtldrMbrNoteLabel.TabIndex = 5
+        Me.NtldrMbrNoteLabel.Text = "NTLDR can only start from disks with the MBR partition style."
         '
-        'NtldrFilesLabel
+        'NtldrFilesNoteLabel
         '
-        Me.NtldrFilesLabel.AutoSize = True
-        Me.NtldrFilesLabel.Location = New System.Drawing.Point(12, 48)
-        Me.NtldrFilesLabel.Name = "NtldrFilesLabel"
-        Me.NtldrFilesLabel.Size = New System.Drawing.Size(170, 13)
-        Me.NtldrFilesLabel.TabIndex = 1
-        Me.NtldrFilesLabel.Text = "NT5 boot files folder (optional):"
-        '
-        'NtldrFilesTextBox
-        '
-        Me.NtldrFilesTextBox.Location = New System.Drawing.Point(12, 66)
-        Me.NtldrFilesTextBox.Name = "NtldrFilesTextBox"
-        Me.NtldrFilesTextBox.Size = New System.Drawing.Size(622, 21)
-        Me.NtldrFilesTextBox.TabIndex = 2
+        Me.NtldrFilesNoteLabel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.NtldrFilesNoteLabel.Location = New System.Drawing.Point(12, 95)
+        Me.NtldrFilesNoteLabel.Name = "NtldrFilesNoteLabel"
+        Me.NtldrFilesNoteLabel.Size = New System.Drawing.Size(728, 44)
+        Me.NtldrFilesNoteLabel.TabIndex = 4
+        Me.NtldrFilesNoteLabel.Text = "If NTLDR and NTDETECT.COM are not in the installation partition, they are copied " & _
+    "from this folder (for example, the I386 folder of the installation media)."
         '
         'NtldrFilesBrowseButton
         '
@@ -299,22 +245,88 @@ Partial Class CopyBootDataDialog
         Me.NtldrFilesBrowseButton.Text = "Browse..."
         Me.NtldrFilesBrowseButton.UseVisualStyleBackColor = True
         '
-        'NtldrFilesNoteLabel
+        'NtldrFilesTextBox
         '
-        Me.NtldrFilesNoteLabel.Location = New System.Drawing.Point(12, 95)
-        Me.NtldrFilesNoteLabel.Name = "NtldrFilesNoteLabel"
-        Me.NtldrFilesNoteLabel.Size = New System.Drawing.Size(728, 44)
-        Me.NtldrFilesNoteLabel.TabIndex = 4
-        Me.NtldrFilesNoteLabel.Text = "If NTLDR and NTDETECT.COM are not in the installation partition, they are copied" & _
-    " from this folder (for example, the I386 folder of the installation media)."
+        Me.NtldrFilesTextBox.Location = New System.Drawing.Point(12, 66)
+        Me.NtldrFilesTextBox.Name = "NtldrFilesTextBox"
+        Me.NtldrFilesTextBox.Size = New System.Drawing.Size(622, 21)
+        Me.NtldrFilesTextBox.TabIndex = 2
         '
-        'NtldrMbrNoteLabel
+        'NtldrFilesLabel
         '
-        Me.NtldrMbrNoteLabel.Location = New System.Drawing.Point(12, 143)
-        Me.NtldrMbrNoteLabel.Name = "NtldrMbrNoteLabel"
-        Me.NtldrMbrNoteLabel.Size = New System.Drawing.Size(728, 32)
-        Me.NtldrMbrNoteLabel.TabIndex = 5
-        Me.NtldrMbrNoteLabel.Text = "NTLDR can only start from disks with the MBR partition style."
+        Me.NtldrFilesLabel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.NtldrFilesLabel.AutoSize = True
+        Me.NtldrFilesLabel.Location = New System.Drawing.Point(12, 48)
+        Me.NtldrFilesLabel.Name = "NtldrFilesLabel"
+        Me.NtldrFilesLabel.Size = New System.Drawing.Size(157, 13)
+        Me.NtldrFilesLabel.TabIndex = 1
+        Me.NtldrFilesLabel.Text = "NT5 boot files folder (optional):"
+        '
+        'NtldrDescLabel
+        '
+        Me.NtldrDescLabel.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.NtldrDescLabel.Location = New System.Drawing.Point(12, 12)
+        Me.NtldrDescLabel.Name = "NtldrDescLabel"
+        Me.NtldrDescLabel.Size = New System.Drawing.Size(728, 28)
+        Me.NtldrDescLabel.TabIndex = 0
+        Me.NtldrDescLabel.Text = "Use this tab to create boot configuration for installations of Windows 2000, Wind" & _
+    "ows XP and Windows Server 2003."
+        '
+        'ThemedLabel2
+        '
+        Me.ThemedLabel2.AutoSize = True
+        Me.ThemedLabel2.Location = New System.Drawing.Point(15, 63)
+        Me.ThemedLabel2.Name = "ThemedLabel2"
+        Me.ThemedLabel2.Size = New System.Drawing.Size(65, 13)
+        Me.ThemedLabel2.TabIndex = 0
+        Me.ThemedLabel2.Text = "Source disk:"
+        '
+        'ThemedComboBox1
+        '
+        Me.ThemedComboBox1.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ThemedComboBox1.FormattingEnabled = True
+        Me.ThemedComboBox1.Location = New System.Drawing.Point(180, 60)
+        Me.ThemedComboBox1.Name = "ThemedComboBox1"
+        Me.ThemedComboBox1.Size = New System.Drawing.Size(592, 21)
+        Me.ThemedComboBox1.TabIndex = 1
+        '
+        'SourcePartitionLabel
+        '
+        Me.SourcePartitionLabel.AutoSize = True
+        Me.SourcePartitionLabel.Location = New System.Drawing.Point(15, 90)
+        Me.SourcePartitionLabel.Name = "SourcePartitionLabel"
+        Me.SourcePartitionLabel.Size = New System.Drawing.Size(107, 13)
+        Me.SourcePartitionLabel.TabIndex = 2
+        Me.SourcePartitionLabel.Text = "Installation partition:"
+        '
+        'SourcePartitionComboBox
+        '
+        Me.SourcePartitionComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.SourcePartitionComboBox.FormattingEnabled = True
+        Me.SourcePartitionComboBox.Location = New System.Drawing.Point(180, 87)
+        Me.SourcePartitionComboBox.Name = "SourcePartitionComboBox"
+        Me.SourcePartitionComboBox.Size = New System.Drawing.Size(592, 21)
+        Me.SourcePartitionComboBox.TabIndex = 3
+        '
+        'TargetPartitionLabel
+        '
+        Me.TargetPartitionLabel.AutoSize = True
+        Me.TargetPartitionLabel.Location = New System.Drawing.Point(15, 117)
+        Me.TargetPartitionLabel.Name = "TargetPartitionLabel"
+        Me.TargetPartitionLabel.Size = New System.Drawing.Size(76, 13)
+        Me.TargetPartitionLabel.TabIndex = 4
+        Me.TargetPartitionLabel.Text = "Boot partition:"
+        '
+        'TargetPartitionComboBox
+        '
+        Me.TargetPartitionComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.TargetPartitionComboBox.FormattingEnabled = True
+        Me.TargetPartitionComboBox.Location = New System.Drawing.Point(180, 114)
+        Me.TargetPartitionComboBox.Name = "TargetPartitionComboBox"
+        Me.TargetPartitionComboBox.Size = New System.Drawing.Size(592, 21)
+        Me.TargetPartitionComboBox.TabIndex = 5
         '
         'StatusLabel
         '

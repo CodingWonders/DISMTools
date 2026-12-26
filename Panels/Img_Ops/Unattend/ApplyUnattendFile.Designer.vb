@@ -127,10 +127,11 @@ Partial Class ApplyUnattendFile
         '
         'Label1
         '
-        Me.Label1.AutoSize = True
+        Me.Label1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.Label1.Location = New System.Drawing.Point(32, 122)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(565, 13)
+        Me.Label1.Size = New System.Drawing.Size(577, 35)
         Me.Label1.TabIndex = 14
         Me.Label1.Text = "Leave this option unchecked if you specify an answer file that causes conflicts w" & _
     "ith Sysprep if you enter audit mode."
