@@ -62,9 +62,7 @@ Public Class ProjProperties
             imgPSuite.Text = MainForm.CurrentImage.ImageProductSuite
             imgSysRoot.Text = MainForm.CurrentImage.ImageSystemRoot
             DynaLog.LogMessage("Language count: " & MainForm.CurrentImage.ImageLanguages.Count)
-            For Each language In MainForm.CurrentImage.ImageLanguages
-                LanguageList.Items.Add(language.Name & LocalizationService.ForSection("ProjectProps.Image")("OpenParenthesis.Label") & language.DisplayName & If(MainForm.CurrentImage.ImageDefaultLanguage.Name = language.Name, LocalizationService.ForSection("ProjectProps.Image")("Default.Label"), "") & LocalizationService.ForSection("ProjectProps.Image")("CloseParenthesis.Label"))
-            Next
+            LanguageList.Items.AddRange(MainForm.CurrentImage.ImageLanguages.Select(Function(lang) String.Format("{0} ({1}{2})", lang.Name, lang.DisplayName, If(lang.Name.Equals(MainForm.CurrentImage.ImageDefaultLanguage.Name, StringComparison.OrdinalIgnoreCase), LocalizationService.ForSection("ProjectProps.Image")("Default.Label"), ""))).ToArray())
             imgFormat.Text = LocalizationService.ForSection("ProjectProps.Image").Format("File.Label", Path.GetExtension(MainForm.CurrentImage.ImageFile).Replace(".", "").Trim().ToUpper())
             imgRW.Text = MainForm.CurrentImage.MountModeToString()
             RWRemountBtn.Visible = MainForm.CurrentImage.ImageMountMode = DismMountMode.ReadOnly
