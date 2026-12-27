@@ -1677,6 +1677,25 @@ Public Class NewUnattendWiz
 
     Private Sub ComboBox2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox2.SelectedIndexChanged
         SelectedLocale = UserLocales(ComboBox2.SelectedIndex)
+        ApplyLocaleDefaults(SelectedLocale)
+    End Sub
+
+    ''' <summary>
+    ''' Selects the default keyboard layout and home location of a locale
+    ''' </summary>
+    ''' <param name="locale">The locale to get the defaults from</param>
+    ''' <remarks>Not all locales specify these defaults. When one is missing, its current selection is kept</remarks>
+    Private Sub ApplyLocaleDefaults(locale As UserLocale)
+        ' The locale is first selected before keyboards and home locations are loaded
+        If KeyboardIdentifiers IsNot Nothing AndAlso Not String.IsNullOrEmpty(locale.KeybId) Then
+            Dim keybIndex As Integer = KeyboardIdentifiers.FindIndex(Function(keyb) String.Equals(keyb.Id, locale.KeybId, StringComparison.OrdinalIgnoreCase))
+            If keybIndex > -1 Then ComboBox3.SelectedIndex = keybIndex
+        End If
+        Dim localeGeoId As Integer
+        If GeoIds IsNot Nothing AndAlso Integer.TryParse(locale.GeoLoc, localeGeoId) Then
+            Dim geoIndex As Integer = GeoIds.FindIndex(Function(geo) geo.Id = localeGeoId)
+            If geoIndex > -1 Then ComboBox4.SelectedIndex = geoIndex
+        End If
     End Sub
 
     Private Sub ComboBox3_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox3.SelectedIndexChanged
