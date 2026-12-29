@@ -73,6 +73,8 @@ Partial Class PECustomizerDialog
         Me.ColumnHeader4 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ColumnHeader5 = CType(New System.Windows.Forms.ColumnHeader(), System.Windows.Forms.ColumnHeader)
         Me.ComboBox4 = New DISMTools.ThemedComboBox()
+        Me.ComboBox5 = New DISMTools.ThemedComboBox()
+        Me.Label17 = New DISMTools.ThemedLabel()
         Me.Label16 = New DISMTools.ThemedLabel()
         Me.Label15 = New DISMTools.ThemedLabel()
         Me.CheckBox7 = New DISMTools.ThemedCheckBox()
@@ -457,6 +459,27 @@ Partial Class PECustomizerDialog
         Me.TabPage1.Text = "General"
         Me.TabPage1.UseVisualStyleBackColor = True
         '
+        'Label17
+        '
+        Me.Label17.AutoSize = True
+        Me.Label17.Location = New System.Drawing.Point(9, 142)
+        Me.Label17.Name = "Label17"
+        Me.Label17.Size = New System.Drawing.Size(400, 13)
+        Me.Label17.TabIndex = 7
+        Me.Label17.Text = "When an SDS server has drivers for the computer:"
+        '
+        'ComboBox5
+        '
+        Me.ComboBox5.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.ComboBox5.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.ComboBox5.FormattingEnabled = True
+        Me.ComboBox5.Items.AddRange(New Object() {"Ask me which drivers to include", "Always include all of them", "Never include them"})
+        Me.ComboBox5.Location = New System.Drawing.Point(12, 162)
+        Me.ComboBox5.Name = "ComboBox5"
+        Me.ComboBox5.Size = New System.Drawing.Size(511, 21)
+        Me.ComboBox5.TabIndex = 8
+        '
         'TabPage2
         '
         Me.TabPage2.AutoScroll = True
@@ -466,6 +489,8 @@ Partial Class PECustomizerDialog
         Me.TabPage2.Controls.Add(Me.NumericUpDown1)
         Me.TabPage2.Controls.Add(Me.NumericUpDown2)
         Me.TabPage2.Controls.Add(Me.Label8)
+        Me.TabPage2.Controls.Add(Me.ComboBox5)
+        Me.TabPage2.Controls.Add(Me.Label17)
         Me.TabPage2.Location = New System.Drawing.Point(4, 22)
         Me.TabPage2.Name = "TabPage2"
         Me.TabPage2.Padding = New System.Windows.Forms.Padding(3)
@@ -782,6 +807,8 @@ Partial Class PECustomizerDialog
     Friend WithEvents ColumnHeader4 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ColumnHeader5 As System.Windows.Forms.ColumnHeader
     Friend WithEvents ComboBox4 As DISMTools.ThemedComboBox
+    Friend WithEvents ComboBox5 As DISMTools.ThemedComboBox
+    Friend WithEvents Label17 As DISMTools.ThemedLabel
     Friend WithEvents Label16 As DISMTools.ThemedLabel
     Friend WithEvents Label15 As DISMTools.ThemedLabel
     Friend WithEvents CheckBox7 As DISMTools.ThemedCheckBox

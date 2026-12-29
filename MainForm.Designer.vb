@@ -198,6 +198,7 @@ Partial Class MainForm
         Me.StartWdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.StartFogHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.StartSdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SdsManagerTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator46 = New System.Windows.Forms.ToolStripSeparator()
         Me.UnixFogInstructionTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.CopyImageToWdsServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
@@ -325,7 +326,6 @@ Partial Class MainForm
         Me.SSETimer = New System.Windows.Forms.Timer(Me.components)
         Me.ThemeDesignerTimer = New System.Windows.Forms.Timer(Me.components)
         Me.UnattendSFD = New System.Windows.Forms.SaveFileDialog()
-        Me.ofdSdsWimChooser = New System.Windows.Forms.OpenFileDialog()
         Me.HomePanel = New DISMTools.ThemedPanel()
         Me.WelcomePanel = New DISMTools.ThemedPanel()
         Me.InfinityStartPanel = New DISMTools.ThemedPanel()
@@ -1695,7 +1695,7 @@ Partial Class MainForm
         '
         'PxeHelperServersTSMI
         '
-        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
+        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.SdsManagerTSMI, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
         Me.PxeHelperServersTSMI.Name = "PxeHelperServersTSMI"
         Me.PxeHelperServersTSMI.Size = New System.Drawing.Size(373, 22)
         Me.PxeHelperServersTSMI.Text = "Start PXE Helper Server for..."
@@ -1717,6 +1717,12 @@ Partial Class MainForm
         Me.StartSdsHelperTSMI.Name = "StartSdsHelperTSMI"
         Me.StartSdsHelperTSMI.Size = New System.Drawing.Size(377, 22)
         Me.StartSdsHelperTSMI.Text = "DISMTools System Deployment Services"
+        '
+        'SdsManagerTSMI
+        '
+        Me.SdsManagerTSMI.Name = "SdsManagerTSMI"
+        Me.SdsManagerTSMI.Size = New System.Drawing.Size(377, 22)
+        Me.SdsManagerTSMI.Text = "Open System Deployment Services Manager"
         '
         'ToolStripSeparator46
         '
@@ -2494,10 +2500,6 @@ Partial Class MainForm
         'UnattendSFD
         '
         Me.UnattendSFD.Filter = "Unattended answer files|*.xml"
-        '
-        'ofdSdsWimChooser
-        '
-        Me.ofdSdsWimChooser.Filter = "Boot images|boot*.wim"
         '
         'HomePanel
         '
@@ -5681,7 +5683,7 @@ Partial Class MainForm
     Friend WithEvents VisitNewsItemSiteBtn As DISMTools.ThemedButton
     Friend WithEvents DrvPakCreator_TSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents StartSdsHelperTSMI As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents ofdSdsWimChooser As System.Windows.Forms.OpenFileDialog
+    Friend WithEvents SdsManagerTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents groupQuickStart As DISMTools.ThemedGroupBox
     Friend WithEvents btnImportNTLitePreset As DISMTools.ThemedButton
     Friend WithEvents btnImportDTPreset As DISMTools.ThemedButton

@@ -42,6 +42,12 @@ Friend NotInheritable Class ThemedNativeHelper
     ''' <summary>The theme class for dark list view headers</summary>
     Public Const DarkItemsViewTheme As String = "DarkMode_ItemsView"
 
+    ''' <summary>
+    ''' Whether Windows has the dark visual styles (Windows 10 1809, Windows Server 2019 and later). Older versions
+    ''' ignore them, and draw list view headers in their light colors
+    ''' </summary>
+    Public Shared ReadOnly HasDarkStyles As Boolean = ThemedControlHelper.IsWindowsBuildOrLater(17763)
+
 #End Region
 
 #Region "Structures"

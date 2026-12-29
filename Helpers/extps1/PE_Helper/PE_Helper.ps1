@@ -30,17 +30,22 @@ using namespace System.Collections.Generic
 
 [CmdletBinding(DefaultParameterSetName='Default')]
 param (
-    [Parameter(Mandatory = $true, Position = 0)] [ValidateSet('StartPEGen', 'StartApply', 'StartDevelopment', 'Help')] [string]$cmd,
+    [Parameter(Mandatory = $true, Position = 0)] [ValidateSet('StartPEGen', 'StartSDSGen', 'StartApply', 'StartDevelopment', 'Help')] [string]$cmd,
     [Parameter(ParameterSetName = 'StartPEGen', Mandatory = $true, Position = 1)] [string]$arch,
     [Parameter(ParameterSetName = 'StartPEGen', Mandatory = $true, Position = 2)] [string]$imgFiles,
     [Parameter(ParameterSetName = 'StartPEGen', Mandatory = $true, Position = 3)] [string]$isoPath,
     [Parameter(ParameterSetName = 'StartPEGen', Position = 4)] [string]$unattendFile,
     [Parameter(ParameterSetName = 'StartPEGen', Position = 5)] [switch]$copyToVentoy,
     [Parameter(ParameterSetName = 'StartPEGen', Position = 6)] [switch]$bootex,
-    [Parameter(ParameterSetName = 'StartPEGen', Position = 7)] [switch]$includeSysDrivers,
+    [Parameter(ParameterSetName = 'StartPEGen', Position = 7)]
+    [Parameter(ParameterSetName = 'StartSDSGen')] [switch]$includeSysDrivers,
     [Parameter(ParameterSetName = 'StartPEGen', Position = 8)] [string]$scratchPath = "",
     [Parameter(ParameterSetName = 'StartPEGen', Position = 9)] [string]$isoLabel = "DISMTools_PE",
     [Parameter(ParameterSetName = 'StartPEGen', Position = 10)] [switch]$onlyUEFI,
+    [Parameter(ParameterSetName = 'StartSDSGen', Mandatory = $true, Position = 1)] [string]$wimPath,
+    [Parameter(ParameterSetName = 'StartSDSGen')] [ValidateSet('x86', 'amd64', 'arm64')] [string]$sdsArch = "amd64",
+    [Parameter(ParameterSetName = 'StartSDSGen')] [string]$cancelFile = "",
+    [Parameter(ParameterSetName = 'StartSDSGen')] [string]$bootFilesPath = "",
     [Parameter(ParameterSetName = 'StartDevelopment', Mandatory = $true, Position = 1)] [string]$testArch,
     [Parameter(ParameterSetName = 'StartDevelopment', Mandatory = $true, Position = 2)] [string]$targetPath
 )
@@ -478,6 +483,148 @@ icon=autorun.ico
 
 }
 
+function Write-SDSProgress {
+    param (
+        [Parameter(Mandatory, Position = 0)] [string]$step,
+        [Parameter(Mandatory, Position = 1)] [int]$percent
+    )
+    # SDS Manager reads these lines
+    Write-Host "@SDS|$percent|$step"
+    if (($cancelFile -ne "") -and (Test-Path -Path "$cancelFile")) { throw "CANCELLED" }
+}
+
+function Start-SDSImageGeneration
+{
+    <#
+        .SYNOPSIS
+            Generates a Preinstallation Environment (PE) boot image for a System Deployment Services (SDS) server
+        .DESCRIPTION
+            The image is the same one that Start-PEGeneration puts in ISO files, plus the SDS marker. Clients get it from the
+            network, so there are no installation images, disc tools or ISO file here. SDS Manager starts this without a
+            window: it never waits for a key, and it always unmounts the image and removes its files.
+    #>
+    $architecture = [PE_Arch]::($sdsArch)
+    # The customization phase uses this variable
+    $version = "0.9"
+    $taskRoot = ""
+    $mountDirectory = ""
+    $mounted = $false
+    $exitCode = 1
+    Write-Host "DISMTools $version - Preinstallation Environment Helper"
+    Write-Host "(c) 2024-2027. CodingWonders Software. Portions (c) CT Tech Group LLC; (c) JJ Fullmer"
+    Write-Host "-----------------------------------------------------------"
+    Write-Host "Starting PE generation for System Deployment Services..."
+    try
+    {
+        $peToolsPath = ""
+        foreach ($kitsRoot in @((Get-KitsRoot -wow64environment $false), (Get-KitsRoot -wow64environment $true))) {
+            if (($peToolsPath -eq "") -and ("$kitsRoot" -ne "") -and (Test-Path "$($kitsRoot)Assessment and Deployment Kit\Windows Preinstallation Environment\copype.cmd" -PathType Leaf)) {
+                $peToolsPath = "$($kitsRoot)Assessment and Deployment Kit"
+            }
+        }
+        if ($peToolsPath -eq "") { throw "The Windows Assessment and Deployment Kit (ADK) and its Windows PE add-on could not be found on your system." }
+        Write-Host "Using $peToolsPath as the Preinstallation Environment tools path..."
+
+        $taskRootDir = "$($env:SYSTEMDRIVE)\ISOTASKS"
+        if (-not (Test-Path "$taskRootDir")) { New-Item -Path "$taskRootDir" -ItemType Directory | Out-Null }
+        $taskRoot = "$taskRootDir\PEHelperRun_$([Random]::new().Next([int]::MaxValue))"
+        $mountDirectory = "$taskRoot\mount"
+        $bootImage = "$taskRoot\media\sources\boot.wim"
+
+        Write-SDSProgress FILES 2
+        if ((Copy-PEFiles -peToolsPath "$peToolsPath\Windows Preinstallation Environment" -architecture $architecture -targetDir "$taskRoot") -eq $false) {
+            throw "The Windows PE files could not be copied. Make sure that the Deployment Tools and the Windows PE add-on of the ADK are installed."
+        }
+        foreach ($policyFile in @("DefaultPolicy.reg", "CustomPolicy.reg")) {
+            if (Test-Path -Path "$((Get-Location).Path)\files\$policyFile" -PathType Leaf) {
+                Copy-Item -Path "$((Get-Location).Path)\files\$policyFile" -Destination "$taskRoot\$policyFile" -Force
+                # There is one setting for the connection attempts of the network helpers, and it is written for the WDS
+                # helper. The SDS helper has a policy of its own: it gets the same value.
+                $policyLines = [List[string]](Get-Content -Path "$taskRoot\$policyFile")
+                $attempts = $policyLines | Where-Object { $_ -match '^"WDSHCConnAttempts"=(.+)$' } | Select-Object -Last 1
+                if (($null -ne $attempts) -and (-not ($policyLines -match '^"SDSHCConnAttempts"='))) {
+                    $policyLines.Insert($policyLines.IndexOf($attempts) + 1, $attempts.Replace("WDSHCConnAttempts", "SDSHCConnAttempts"))
+                    [IO.File]::WriteAllLines("$taskRoot\$policyFile", $policyLines, (New-Object System.Text.UTF8Encoding $false))
+                }
+            }
+        }
+
+        Write-SDSProgress MOUNT 10
+        Mount-WindowsImage -ImagePath "$bootImage" -Index 1 -Path "$mountDirectory" -ErrorAction Stop | Out-Null
+        $mounted = $true
+
+        if (Test-Path "$((Get-Location).Path)\peUpdates") {
+            foreach ($update in @(Get-ChildItem "$((Get-Location).Path)\peUpdates" -File)) {
+                Write-SDSProgress UPDATES 15
+                if ((Start-DismCommand -Verb Add-Package -ImagePath "$mountDirectory" -PackagePath "$($update.FullName)") -eq $false) {
+                    Write-Host "Could not add the update $($update.Name)."
+                }
+            }
+        }
+
+        Write-SDSProgress COMPONENTS 18
+        # The function also outputs the folders it creates; its result comes last
+        if (@(Copy-PEComponents -peToolsPath "$peToolsPath\Windows Preinstallation Environment" -architecture $architecture -targetDir "$taskRoot")[-1] -eq $false) {
+            throw "The Windows PE optional components could not be copied."
+        }
+        $packageProgress = { param($index, $count) Write-SDSProgress PACKAGES (22 + [int](40 * $index / $count)) }
+        $packagesAdded = Add-PEPackages -taskRoot "$taskRoot" -mountDirectory "$mountDirectory" -architecture $architecture -onPackage $packageProgress
+        if (($cancelFile -ne "") -and (Test-Path -Path "$cancelFile")) { throw "CANCELLED" }
+        if ($packagesAdded -eq $false) { throw "The Windows PE optional components could not be added." }
+
+        Write-SDSProgress CUSTOMIZE 64
+        Start-PECustomization -taskRoot "$taskRoot" -imagePath "$mountDirectory" -arch $architecture -testStartNet $false -includeSysDrivers $includeSysDrivers | Out-Host
+        # The customization phase goes on after errors. Without these the image is of no use to SDS.
+        foreach ($required in @("Windows\System32\startnet.cmd", "Windows\System32\WindowsPowerShell\v1.0\powershell.exe", "pxehelpers\PXEHelpers.Startup.ps1", "pxehelpers\sds\sdshelper.ps1", "pxehelpers\sds\SDSClient.Common.ps1", "DTPE.PolicyHelper.ps1")) {
+            if (-not (Test-Path -Path "$mountDirectory\$required" -PathType Leaf)) { throw "The image could not be customized: $required is missing." }
+        }
+
+        Write-SDSProgress MARKER 80
+        # startnet.cmd and the SDS helper look for this file to know that the computer started from an SDS server.
+        # It must not be in the images of ISO files: they would not start local installations.
+        [IO.File]::WriteAllText("$mountDirectory\Windows\System32\__SDS__", "DISMTools System Deployment Services boot image`r`n")
+
+        if ($bootFilesPath -ne "") {
+            # wimboot needs these next to the image. They are taken now, while it is mounted.
+            New-Item -Path "$taskRoot\bootfiles" -ItemType Directory -Force | Out-Null
+            foreach ($bootFile in @("BCD", "boot.sdi")) {
+                Copy-Item -Path "$mountDirectory\Windows\Boot\DVD\EFI\$bootFile" -Destination "$taskRoot\bootfiles" -Force -ErrorAction Stop
+            }
+        }
+
+        Write-SDSProgress UNMOUNT 82
+        Dismount-WindowsImage -Path "$mountDirectory" -Save -ErrorAction Stop | Out-Null
+        $mounted = $false
+
+        Write-SDSProgress COPY 94
+        Copy-Item -Path "$bootImage" -Destination "$wimPath.partial" -Force -ErrorAction Stop
+        if ($bootFilesPath -ne "") { Copy-Item -Path "$taskRoot\bootfiles\*" -Destination "$bootFilesPath" -Force -ErrorAction Stop }
+        Move-Item -Path "$wimPath.partial" -Destination "$wimPath" -Force -ErrorAction Stop
+        Write-Host "The boot image has been created successfully."
+        Write-Host "@SDS|100|DONE"
+        $exitCode = 0
+    }
+    catch
+    {
+        if ("$_" -eq "CANCELLED") {
+            Write-Host "@SDS|0|CANCELLED"
+        } else {
+            Write-Host "This process is unsuccessful as the following error occurred: $_"
+            Write-Host "@SDS|0|ERROR|$(("$_" -replace '\s+', ' ').Trim())"
+        }
+    }
+    finally
+    {
+        if ($mounted) {
+            Write-Host "Discarding the mounted image..."
+            Dismount-WindowsImage -Path "$mountDirectory" -Discard -ErrorAction SilentlyContinue | Out-Null
+        }
+        Remove-Item -Path "$wimPath.partial" -Force -ErrorAction SilentlyContinue
+        if ("$taskRoot" -ne "") { Remove-Item -Path "$taskRoot" -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+    exit $exitCode
+}
+
 function Copy-PEFiles
 {
     <#
@@ -599,7 +746,9 @@ function Add-PEPackages {
     param (
         [Parameter(Mandatory, Position = 0)] [string]$taskRoot,
         [Parameter(Mandatory, Position = 1)] [string]$mountDirectory,
-        [Parameter(Mandatory, Position = 2)] [PE_Arch]$architecture
+        [Parameter(Mandatory, Position = 2)] [PE_Arch]$architecture,
+        # Called before each package with its position and the number of packages
+        [Parameter(Position = 3)] [scriptblock]$onPackage = $null
     )
 
     try
@@ -633,6 +782,7 @@ function Add-PEPackages {
         {
             $curPkgIndex = $pkgs.IndexOf($pkg)
             Write-Progress -Activity "Adding OS packages..." -Status "Adding OS package $($curPkgIndex + 1) of $($pkgCount): `"$([IO.Path]::GetFileNameWithoutExtension($pkg))`"..." -PercentComplete (($curPkgIndex / $pkgCount) * 100)
+            if ($null -ne $onPackage) { & $onPackage $curPkgIndex $pkgCount }
             if (Test-Path $pkg -PathType Leaf)
             {
                 Start-DismCommand -Verb Add-Package -ImagePath "$mountDirectory" -PackagePath $pkg | Out-Null
@@ -883,7 +1033,7 @@ function Start-PECustomization
         }
         try
         {
-            $policyVersion = "0.9.0.26112"
+            $policyVersion = "0.9.0.27011"
 
             Write-Host "CUSTOMIZATION STEP - Initialize Policy System" -BackgroundColor DarkGreen
             Write-Host "Initializing default Preinstallation Environment policy..."
@@ -895,6 +1045,7 @@ function Start-PECustomization
             reg add "HKLM\WINPESOFT_$imageID\DISMTools\Preinstallation Environment\Policies" /f /v PartTableOverridePreference /t REG_SZ /d "NoOverride"
             reg add "HKLM\WINPESOFT_$imageID\DISMTools\Preinstallation Environment\Policies" /f /v WDSHCConnAttempts /t REG_DWORD /d 5
             reg add "HKLM\WINPESOFT_$imageID\DISMTools\Preinstallation Environment\Policies" /f /v WDSHCGraphoView /t REG_DWORD /d 1
+            reg add "HKLM\WINPESOFT_$imageID\DISMTools\Preinstallation Environment\Policies" /f /v SDSHCDriverInclusion /t REG_SZ /d "AskUser"
             reg add "HKLM\WINPESOFT_$imageID\DISMTools\Preinstallation Environment\Policies" /f /v DTDimShowPnputilOut /t REG_DWORD /d 1
             reg add "HKLM\WINPESOFT_$imageID\DISMTools\Preinstallation Environment\Policies" /f /v AutoUnattendCopytoSysprep /t REG_DWORD /d 0
             reg add "HKLM\WINPESOFT_$imageID\DISMTools\Preinstallation Environment\Policies" /f /v PXEServerPort /t REG_DWORD /d 8080
@@ -1101,13 +1252,19 @@ function Open-PERegistry
     )
     try
     {
+        # The output goes to the host: if it were returned too, callers would take a failure for a success
         if ($regLoad)
         {
-            reg load "HKLM\$regName" "$regFile"
+            reg load "HKLM\$regName" "$regFile" | Out-Host
         }
         else
         {
-            reg unload "HKLM\$regName"
+            reg unload "HKLM\$regName" | Out-Host
+        }
+        if ($LASTEXITCODE -ne 0)
+        {
+            Write-Host "Registry action could not be performed"
+            return $false
         }
         Write-Host "Registry action performed successfully"
         return $true
@@ -3116,6 +3273,10 @@ elseif ($cmd -eq "StartPEGen")
 {
     Start-PEGeneration
 }
+elseif ($cmd -eq "StartSDSGen")
+{
+    Start-SDSImageGeneration
+}
 elseif ($cmd -eq "StartDevelopment")
 {
     Start-ProjectDevelopment
@@ -3140,6 +3301,12 @@ elseif ($cmd -eq "Help")
     Write-Host "      -scratchPath: (Experimental) Specifies a custom location to which the script should mount the image"
     Write-Host "      You need the Windows ADK and the PE plugin, which you can download here:"
     Write-Host "        https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install"
+    Write-Host "    StartSDSGen: creates a boot image (WIM file) for a System Deployment Services server. No ISO file is created. Parameters:"
+    Write-Host "      -wimPath: (Mandatory) Specifies the target path of the boot image"
+    Write-Host "      -sdsArch: Specifies the architecture of the boot image. Valid options: x86, amd64 (default), arm64"
+    Write-Host "      -includeSysDrivers: Includes the storage controllers and network adapters of this computer"
+    Write-Host "      -bootFilesPath: Specifies a folder to which the script should copy the BCD and boot.sdi files of the image"
+    Write-Host "      -cancelFile: Specifies a file that, once it exists, stops the process after the current step"
     Write-Host "    StartApply: starts the Windows image application process from the Preinstallation Environment (PE). Parameters: none"
     Write-Host "      This can only be run on Windows PE. Starting this action on other environments will fail."
     Write-Host "    StartDevelopment: starts the PE project creation phase. Parameters:"
@@ -3156,6 +3323,6 @@ elseif ($cmd -eq "Help")
 }
 else
 {
-    Write-Host "Invalid command. Available commands: StartApply (begins OS application), StartPEGen (begins custom PE generation), StartDevelopment, Help"
+    Write-Host "Invalid command. Available commands: StartApply (begins OS application), StartPEGen (begins custom PE generation), StartSDSGen (creates a boot image for SDS), StartDevelopment, Help"
     exit 1
 }

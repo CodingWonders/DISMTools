@@ -29,6 +29,7 @@
 
 . "$PSScriptRoot\..\Common\PXEHelpers.Common.ps1"
 . "$env:SYSTEMDRIVE\DTPE.PolicyHelper.ps1"
+. "$PSScriptRoot\SDSClient.Common.ps1"
 
 class ServerAuthentication {
     [string]$serverIP
@@ -84,25 +85,32 @@ $global:override = [PartitionTableOverride]::NoOverride
 
 $global:destShareLetter = ""
 
-function Invoke-ServerAuthentication {    
-    $validAddress = $false
-    $validPort = $false
-    
-    $ip = ""
-    $port = 0
-    
-    $ipMessage = "Please enter the IP address of the server"
-    
-    do {
-        $ip = Read-Host -Prompt "$ipMessage"
-        
-        if ((Test-IPAddressSyntax -ipAddr $ip) -ne [IPAddress]::Unknown) {
-            $validAddress = $true
-        }
-    } until ($validAddress -eq $true)
-    
+function Get-ServerAddress {
+    <#
+        .SYNOPSIS
+            Gets the address and the port of the server. The one this computer started from is used unless the user wants another
+        .OUTPUTS
+            A ServerAuthentication without credentials
+    #>
     $defaultPort = Get-PolicyValue -PolicyName "SDSServerPort" -DefaultPolicyValue 8350 -ValidOptions @(80..65535)
+    $bootServer = Get-SdsBootServer
+    if ($null -ne $bootServer) {
+        Write-Host "This computer started from the SDS server $bootServer.`n"
+        if (-not (Wait-SdsKey "This server will be used. To use another one, press a key now..." 5)) {
+            return [ServerAuthentication]::new($bootServer, [string]$defaultPort, $null)
+        }
+        Write-Host ""
+    }
 
+    $ip = ""
+    do {
+        $ip = Read-Host -Prompt "Please enter the IP address of the server"
+        # Windows also takes incomplete addresses such as 10.1, which are nearly always a mistake
+    } until (((Test-IPAddressSyntax -ipAddr $ip) -ne [IPAddress]::Unknown) -and ($ip -match '^\s*\d+(\.\d+){3}\s*$|:'))
+    $ip = $ip.Trim()
+
+    $port = 0
+    $validPort = $false
     do {
         $portStr = Read-Host -Prompt "Please enter the port of the SDS server REST API, or press ENTER to use the default port [$($defaultPort)]"
 
@@ -111,31 +119,31 @@ function Invoke-ServerAuthentication {
             Write-Host "Using default port..."
             $portStr = [string]$defaultPort
         }
-        
+
         try {
             $port = [int]$portStr
-            $validPort = $true
+            $validPort = ($port -ge 1) -and ($port -le 65535)
         } catch {
-            Write-Host "The port needs to be numeric. Try again."
             $validPort = $false
         }
+        if (-not $validPort) { Write-Host "The port needs to be a number from 1 to 65535. Try again." }
     } until ($validPort -eq $true)
 
-    $credential = $null
-    
+    return [ServerAuthentication]::new($ip, $port, $null)
+}
+
+function Invoke-ServerAuthentication {
+    <#
+        .SYNOPSIS
+            Asks for the account to sign in to the server with
+    #>
     do {
-        $credential = Get-Credential -Message "Enter the credentials to log on to the SDS server. The account must be a member of Administrators or SDS Administrators on the server."
-    } until ($null -ne $credential)
-
-    $auth = [ServerAuthentication]::new($ip, $port, $credential)
-
-    # Offer a screen for credential validation
-    $confirmed = Confirm-ServerConnectionCredentials -auth $auth
-    if (-not $confirmed) {
-        $auth = Invoke-ServerAuthentication
-    }
-
-    return $auth
+        $credential = $null
+        do {
+            $credential = Get-Credential -Message "Enter the credentials to log on to the SDS server. The account must be a member of Administrators or SDS Administrators on the server."
+        } until ($null -ne $credential)
+        $authInfo.credential = $credential
+    } until (Confirm-ServerConnectionCredentials -auth $authInfo)
 }
 
 function Confirm-ServerConnectionCredentials {
@@ -717,12 +725,12 @@ function Write-DiskConfiguration
     }
     else
     {
-        $formatter = @'
+        $formatter = @"
         sel dis #DISKID#
         sel par #PARTID#
         $formatCommand label="Windows"
         exit
-'@
+"@
         $formatter = $formatter.Replace("#DISKID#", $diskId).Trim()
         $formatter = $formatter.Replace("#PARTID#", $partId).Trim()
         $formatter | Out-File "$env:SYSTEMDRIVE\files\diskpart\dp_format.dp" -Force -Encoding utf8
@@ -743,6 +751,8 @@ function Get-WimIndexes
     Import-Module Dism
     $wimPath = ""
     $wimPath = "$($driveLetter):\NetInstall\install.wim"
+    # The server exports the chosen image alone, so there is nothing to choose
+    if (@(Get-WindowsImage -ImagePath "$wimPath").Count -eq 1) { return [TargetImage]::new(1, $wimPath) }
     (Get-WindowsImage -ImagePath "$wimPath" | Format-Table ImageIndex, ImageName) | Out-Host
     Write-Host "To get more complete information about the Windows image, type `"INFO`"`n"
     $idx = Read-Host -Prompt "Specify the image index to apply"
@@ -819,116 +829,128 @@ function Start-OSApplication {
     }
     $fullFormat = (Get-PolicyValue -PolicyName "FullyFormatOSVolume" -DefaultPolicyValue 0 -ValidOptions @(0, 1)) -eq 1
     $diskGetterOpScript | Out-File "$env:SYSTEMDRIVE\files\diskpart\dp_listdisk.dp" -Force -Encoding utf8
-    $drive = Get-Disks
-    if ($drive -eq "ERROR")
-    {
-        Write-Host "Script has failed."
-        return
-    }
-    Write-Host "Selected disk: disk $($drive)"
-    $partitionOptions = Get-Partitions $drive $override $fullFormat
-    if ($partitionOptions["partitionNumber"] -eq "B")
-    {
-        do {
-            $drive = Get-Disks
-            if ($drive -eq "ERROR")
-            {
-                Write-Host "Script has failed."
-                return
-            }
-            Write-Host "Selected disk: disk $($drive)"
-            $partitionOptions = Get-Partitions $drive $override $fullFormat
-        } until ($partitionOptions["partitionNumber"] -ne "B")
-    }
-    if ($partitionOptions["partitionNumber"] -eq 0)
-    {
-        $msg = "This will perform disk configuration changes on disk $drive. THIS WILL DELETE ALL PARTITIONS IN IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE."
-    }
-    else
-    {
-        $msg = "This will perform disk configuration changes on partition $($partitionOptions["partitionNumber"]). THIS WILL FORMAT IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE."
-    }
-    if (Test-Path "$env:SYSTEMDRIVE\HotInstall") {
-        $msg = "$msg`n`nIf you reboot your computer right after disk configuration is written, you will need to boot to installation media in order to install an operating system."
-    }
-    Write-Host $msg -BackgroundColor Black -ForegroundColor Yellow
-    $choice = Read-Host "Are you sure you want to continue (Y/N)"
-    if ($choice -ne "Y")
-    {
-        do
+    $automaticDisk = Invoke-SdsDiskConfiguration
+    if ($null -ne $automaticDisk) {
+        # The client unattend file of the server has already said everything about the disk
+        $drive = $automaticDisk.DiskId
+        $partNumber = 0
+        $driveLetter = $automaticDisk.WindowsLetter
+        $bootLetter = $automaticDisk.SystemLetter
+    } else {
+        $drive = Get-Disks
+        if ($drive -eq "ERROR")
         {
-            $partitionOptions = Get-Partitions $drive $override $fullFormat
-            if ($partitionOptions["partitionNumber"] -eq "B")
-            {
-                do {
-                    $drive = Get-Disks
-                    if ($drive -eq "ERROR")
-                    {
-                        Write-Host "Script has failed."
-                        return
-                    }
-                    Write-Host "Selected disk: disk $($drive)"
-                    $partitionOptions = Get-Partitions $drive $override $fullFormat
-                } until ($partitionOptions["partitionNumber"] -ne "B")
-            }
-            if ($partitionOptions["partitionNumber"] -eq 0)
-            {
-                $msg = "This will perform disk configuration changes on disk $drive. THIS WILL DELETE ALL PARTITIONS IN IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE.`n"
-            }
-            else
-            {
-                $msg = "This will perform disk configuration changes on partition $partition. THIS WILL FORMAT IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE.`n"
-            }
-            if (Test-Path "$env:SYSTEMDRIVE\HotInstall") {
-                $msg = "$msg`n`nIf you reboot your computer right after disk configuration is written, you will need to boot to installation media in order to install an operating system."
-            }
-            Write-Host $msg -BackgroundColor Black -ForegroundColor Yellow
-            $choice = Read-Host "Are you sure you want to continue (Y/N)"
-        } until ($choice -eq "Y")
-    }
-    $driveLetter = ""
-    $bootLetter = ""
-
-    # Get-Partitions returns a hashtable. First item is the number, second item is the override.
-    $partNumber = $partitionOptions["partitionNumber"]
-    $global:override = $partitionOptions["selectedOverride"]
-    $sysPartFullFormat = $partitionOptions["fullClean"]
-    $useRefs = $partitionOptions["fstype"] -eq [BootPartitionFileSystem]::ReFS
-    
-    if ($partNumber -eq 0)
-    {
-        # Proceed with default disk configuration
-        $diskLayout = Write-DiskConfiguration $drive $true $partNumber $global:override $sysPartFullFormat $useRefs
-        if ($diskLayout -ne $null) {
-            # Get the volume letter that was stored in the function
-            $driveLetter = $diskLayout.bootVolume
-            $bootLetter = $diskLayout.espVolume
-        } else {
-            # Assume boot drive is C and ESP is W
-            $driveLetter = "C"
-            $bootLetter = "W"
+            Write-Host "Script has failed."
+            return
         }
-    }
-    else
-    {
-        # Proceed with custom disk configuration
-        Write-DiskConfiguration $drive $false $partNumber [PartitionTableOverride]::NoOverride $sysPartFullFormat $useRefs
-        $volLister = @'
-        lis vol
-        exit
-'@
-        $volLister | Out-File "$env:SYSTEMDRIVE\files\diskpart\dp_vols.dp" -Force -Encoding utf8
-        diskpart /s "$env:SYSTEMDRIVE\files\diskpart\dp_vols.dp" | Out-Host
-        $driveLetter = Read-Host "Specify a drive letter"
-        if ($driveLetter -eq "")
+        Write-Host "Selected disk: disk $($drive)"
+        $partitionOptions = Get-Partitions $drive $override $fullFormat
+        if ($partitionOptions["partitionNumber"] -eq "B")
+        {
+            do {
+                $drive = Get-Disks
+                if ($drive -eq "ERROR")
+                {
+                    Write-Host "Script has failed."
+                    return
+                }
+                Write-Host "Selected disk: disk $($drive)"
+                $partitionOptions = Get-Partitions $drive $override $fullFormat
+            } until ($partitionOptions["partitionNumber"] -ne "B")
+        }
+        if ($partitionOptions["partitionNumber"] -eq 0)
+        {
+            $msg = "This will perform disk configuration changes on disk $drive. THIS WILL DELETE ALL PARTITIONS IN IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE."
+        }
+        else
+        {
+            $msg = "This will perform disk configuration changes on partition $($partitionOptions["partitionNumber"]). THIS WILL FORMAT IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE."
+        }
+        if (Test-Path "$env:SYSTEMDRIVE\HotInstall") {
+            $msg = "$msg`n`nIf you reboot your computer right after disk configuration is written, you will need to boot to installation media in order to install an operating system."
+        }
+        Write-Host $msg -BackgroundColor Black -ForegroundColor Yellow
+        $choice = Read-Host "Are you sure you want to continue (Y/N)"
+        if ($choice -ne "Y")
         {
             do
             {
-                Write-Host "No drive letter has been specified."
-                $driveLetter = Read-Host "Specify a drive letter"
-            } until ($driveLetter -ne "")
+                $partitionOptions = Get-Partitions $drive $override $fullFormat
+                if ($partitionOptions["partitionNumber"] -eq "B")
+                {
+                    do {
+                        $drive = Get-Disks
+                        if ($drive -eq "ERROR")
+                        {
+                            Write-Host "Script has failed."
+                            return
+                        }
+                        Write-Host "Selected disk: disk $($drive)"
+                        $partitionOptions = Get-Partitions $drive $override $fullFormat
+                    } until ($partitionOptions["partitionNumber"] -ne "B")
+                }
+                if ($partitionOptions["partitionNumber"] -eq 0)
+                {
+                    $msg = "This will perform disk configuration changes on disk $drive. THIS WILL DELETE ALL PARTITIONS IN IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE.`n"
+                }
+                else
+                {
+                    $msg = "This will perform disk configuration changes on partition $partition. THIS WILL FORMAT IT. IF YOU ARE NOT WILLING TO LOSE DATA, DO NOT CONTINUE.`n"
+                }
+                if (Test-Path "$env:SYSTEMDRIVE\HotInstall") {
+                    $msg = "$msg`n`nIf you reboot your computer right after disk configuration is written, you will need to boot to installation media in order to install an operating system."
+                }
+                Write-Host $msg -BackgroundColor Black -ForegroundColor Yellow
+                $choice = Read-Host "Are you sure you want to continue (Y/N)"
+            } until ($choice -eq "Y")
+        }
+        $driveLetter = ""
+        $bootLetter = ""
+
+        # Get-Partitions returns a hashtable. First item is the number, second item is the override.
+        $partNumber = $partitionOptions["partitionNumber"]
+        $global:override = $partitionOptions["selectedOverride"]
+        $sysPartFullFormat = $partitionOptions["fullClean"]
+        $useRefs = $partitionOptions["fstype"] -eq [BootPartitionFileSystem]::ReFS
+
+        if ($partNumber -eq 0)
+        {
+            # Proceed with default disk configuration
+            $diskLayout = Write-DiskConfiguration $drive $true $partNumber $global:override $sysPartFullFormat $useRefs
+            if ($diskLayout -ne $null) {
+                # Get the volume letter that was stored in the function
+                $driveLetter = $diskLayout.bootVolume
+                $bootLetter = $diskLayout.espVolume
+            } else {
+                # Assume boot drive is C and ESP is W
+                $driveLetter = "C"
+                $bootLetter = "W"
+            }
+        }
+        else
+        {
+            # Proceed with custom disk configuration
+            Write-DiskConfiguration $drive $false $partNumber ([PartitionTableOverride]::NoOverride) $sysPartFullFormat $useRefs
+            # The letter that New-BootFiles gives to the system partition of the disk
+            $bootLetter = "W"
+            $volLister = @'
+            lis vol
+            exit
+'@
+            $volLister | Out-File "$env:SYSTEMDRIVE\files\diskpart\dp_vols.dp" -Force -Encoding utf8
+            diskpart /s "$env:SYSTEMDRIVE\files\diskpart\dp_vols.dp" | Out-Host
+            $driveLetter = Read-Host "Specify a drive letter"
+            if ($driveLetter -eq "")
+            {
+                do
+                {
+                    Write-Host "No drive letter has been specified."
+                    $driveLetter = Read-Host "Specify a drive letter"
+                } until ($driveLetter -ne "")
+            }
         }
     }
+    Send-SdsLog -Level Info -Phase "Disk" -Message "Disk $drive is ready. Windows goes to $($driveLetter):"
 
     wpeutil createpagefile /path="$($driveLetter):\WinPEpge.sys" /size=256 | Out-Null
 
@@ -937,15 +959,30 @@ function Start-OSApplication {
     Show-SectionMessage -sectionTitle "Downloading files" -sectionDescription "Setup is downloading required installation files from the server."
     Write-Host "`n`n"
 
-    try {
-        Save-SdsFile -Path "/api/jobs/$($global:sdsDeployment.jobId)/file" -Destination "$($driveLetter):\NetInstall\install.wim" -Activity "Setup is downloading the installation image..."
-    } catch {
-        Show-CenteredTextBox -Text "Could not prepare the deployment of this image file. $($_.Exception.Message)" -MaxWidth 100 -CenterOfAll -ForegroundColor DarkRed
-        Send-SdsLog -Level Errors -Phase "Download" -Message "Image download failed: $($_.Exception.Message)"
-        Start-Sleep -Seconds 5
-        wpeutil reboot
+    $imageReady = $false
+    if ($null -ne $global:sdsDeployment.transmission) {
+        $received = Receive-SdsMulticast -ImageId $global:sdsDeployment.imageId -Destination "$($driveLetter):\NetInstall\install.wim"
+        if ($received -eq "Failed") {
+            Stop-SdsDeployment "The multicast transmission of this image was interrupted, and the server does not let this computer download the image instead."
+        }
+        $imageReady = $received -eq "Done"
+        if (-not $imageReady) {
+            Show-CenteredTextBox -Text "The image could not be received by multicast. Setup will download it instead . . ." -MaxWidth 100 -CenterOfAll -ForegroundColor DarkYellow
+            Start-Sleep -Seconds 3
+            if (-not (Export-SdsImage)) { Stop-SdsDeployment "Could not prepare the deployment of this image file. $($global:sdsDeployment.error)" }
+            Show-SectionMessage -sectionTitle "Downloading files" -sectionDescription "Setup is downloading required installation files from the server."
+            Write-Host "`n`n"
+        }
     }
-    Send-SdsLog -Level Info -Phase "Download" -Message "Image downloaded to $($driveLetter):\NetInstall"
+    if (-not $imageReady) {
+        try {
+            Save-SdsFile -Path "/api/jobs/$($global:sdsDeployment.jobId)/file" -Destination "$($driveLetter):\NetInstall\install.wim" -Activity "Setup is downloading the installation image..." -LogPhase "Download"
+        } catch {
+            Send-SdsLog -Level Errors -Phase "Download" -Message "Image download failed: $($_.Exception.Message)"
+            Stop-SdsDeployment "Could not prepare the deployment of this image file. $($_.Exception.Message)"
+        }
+        Send-SdsLog -Level Info -Phase "Download" -Message "Image downloaded to $($driveLetter):\NetInstall"
+    }
 
     if ($global:sdsDeployment.hasUnattend) {
         Show-SectionMessage -sectionTitle "Downloading files" -sectionDescription "Setup is downloading required installation files from the server."
@@ -953,6 +990,7 @@ function Start-OSApplication {
         try {
             Save-SdsFile -Path "/api/images/$($global:sdsDeployment.imageId)/unattend" -Destination "$($driveLetter):\NetInstall\unattend.xml" -Activity "Setup is downloading the unattended answer file..."
         } catch {
+            Send-SdsLog -Level Warnings -Phase "Download" -Message "The answer file of the image could not be downloaded: $($_.Exception.Message)"
             Show-CenteredTextBox -Text "An unattended answer file was detected, but could not be downloaded. The target installation will not be unattended." -MaxWidth 75 -CenterOfAll -ForegroundColor DarkYellow
             Write-Host "`n`nPress ENTER to continue..."
             Read-Host | Out-Null
@@ -986,6 +1024,15 @@ function Start-OSApplication {
         "UseNever" { $usebootex = $false }
         "UseAlways" { $usebootex = $true }
     }
+    if (($bootexPolicyUsed -ne $true) -and $global:sdsUnattended) {
+        # Nobody is there to answer: the new boot files are used when the firmware trusts them. New-BootFiles checks that the image has them.
+        $bootexPolicyUsed = $true
+        try {
+            $usebootex = ($env:FIRMWARE_TYPE -eq "UEFI") -and ((bcdboot /? | Select-String "/bootex") -ne $null) -and ([System.Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI DB -ErrorAction Stop).Bytes) -match 'Windows UEFI CA 2023')
+        } catch {
+            $usebootex = $false
+        }
+    }
     if (($bootexPolicyUsed -ne $true) -and ($global:override -eq [PartitionTableOverride]::NoOverride) -and ((Get-Command Confirm-SecureBootUEFI -ErrorAction SilentlyContinue) -ne $null) -and ($env:FIRMWARE_TYPE -eq "UEFI") -and (Confirm-SecureBootUEFI) -and ((bcdboot /? | Select-String "/bootex") -ne $null)) {
         Show-SectionMessage -sectionTitle "Select UEFI boot binary" -sectionDescription "Setup has detected that UEFI and Secure Boot are enabled on your computer. You can pick from 2 versions of the EFI boot binary that will later be used when creating boot files:"
         # Quick run-down: we only ask for EFI boot binary when we find Secure Boot on the system, AND
@@ -1015,114 +1062,27 @@ function Start-OSApplication {
     if ((Start-DismCommand -Verb Apply -ImagePath "$($driveLetter):\" -WimFile "$($wimFile.wimPath)" -WimIndex $wimFile.index) -eq $true)
     {
         Write-Host "The Windows image has been applied successfully."
+        Send-SdsLog -Level Info -Phase "ApplyImage" -Message "Image applied to $($driveLetter):"
     }
     else
     {
+        Send-SdsLog -Level Errors -Phase "ApplyImage" -Message "The image could not be applied"
         Write-Host "Failed to apply the Windows image."
-        return
+        Write-Host "`nPress ENTER to restart your computer..."
+        if (-not $global:sdsUnattended) { Read-Host | Out-Null } else { Start-Sleep -Seconds 30 }
+        wpeutil reboot
+        exit 1
     }
     Show-SectionMessage -sectionTitle "Initializing the Windows image" -sectionDescription "Please wait while Setup initializes your installation configuration."
     if ($serviceableArchitecture) { Set-Serviceability -ImagePath "$($driveLetter):\" } else { Write-Host "Serviceability tests will not be run: the image architecture and the PE architecture are different." }
     try {
-        $finalAnswerPath = "$($driveLetter):\NetInstall\unattend.xml"
-
-        if (Test-Path -Path "$finalAnswerPath" -PathType Leaf)
-        {
-            # Check if the image already has an answer file in its panther directory. If it does, then that counts
-            # as a conflict that must be resolved.
-            if (Test-Path -Path "$($driveLetter):\Windows\Panther\unattend.xml" -PathType Leaf) {
-                # CONFLICT! The only way we are sure that the files are the same is by hash. If hashes are the same,
-                # "throw".
-                $netUnattendInfo = Get-Item -Path "$finalAnswerPath"
-                $wimUnattendInfo = Get-Item -Path "$($driveLetter):\Windows\Panther\unattend.xml"
-                
-                $netUnattendHash = (Get-FileHash -Path "$finalAnswerPath").Hash
-                $wimUnattendHash = (Get-FileHash -Path "$($driveLetter):\Windows\Panther\unattend.xml").Hash
-                
-                if ($netUnattendHash -eq $wimUnattendHash) {
-                    throw
-                }
-                
-                Show-SectionMessage -sectionTitle "Select answer file to deploy" -sectionDescription "Setup has detected answer files in both your network and the Windows image you are deploying."
-                # The user may have used a policy to handle this conflict automatically. Guess it and use it.
-                $policyDecision = Get-PolicyValue -PolicyName "AnswerFileConflictResponse" -DefaultPolicyValue "AskUser" -ValidOptions @("AskUser", "PreferISO", "PreferWIM")
-                Write-Host "Unattended answer files have been found in both the network and the Windows image that you are deploying. Specify "
-                Write-Host "how you want to proceed, but you may encounter unexpected results if you choose the wrong file.`n"
-                Write-Host "    Answer file in the network:`n"
-                Write-Host "      - Creation date: $($netUnattendInfo.CreationTime)"
-                Write-Host "      - Modification date: $($netUnattendInfo.LastWriteTime)"
-                Write-Host "      - Size: $([Math]::Round(($netUnattendInfo.Length / 1KB), 2)) KB"
-                Write-Host ""
-                Write-Host "    Answer file in the Windows image file:`n"
-                Write-Host "      - Creation date: $($wimUnattendInfo.CreationTime)"
-                Write-Host "      - Modification date: $($wimUnattendInfo.LastWriteTime)"
-                Write-Host "      - Size: $([Math]::Round(($wimUnattendInfo.Length / 1KB), 2)) KB"
-                Write-Host ""
-                switch ($policyDecision) {
-                    "PreferISO" {
-                        Write-Host "Handling conflict with answer file from the network..."
-                    }
-                    "PreferWIM" {
-                        Write-Host "Handling conflict with answer file from Windows image..."
-                        throw
-                    }
-                    "AskUser" {
-                        Write-Host "Type NET if you want to use the answer file from the network, or WIM if you want to use the one from the Windows"
-                        Write-Host "image file. To manually review the answer files to see which one is ideal in this situation, press R.`n"
-                        $decided = $false
-                        $decision = ""
-                        do {
-                            $decision = Read-Host -Prompt "Specify an option (NET, WIM, or R), and press ENTER"
-                            if ($decision -eq "") {
-                                # Blank options are not allowed
-                                continue
-                            }
-
-                            if (-not (@("net", "wim", "r").Contains($decision.ToLower()))) {
-                                # So are options that are not part of the set
-                                continue
-                            }
-
-                            if ($decision -eq "R") {
-                                # Manually review the files
-                                $isoUnattendFile = "$env:TEMP\Unattended file from network.xml"
-                                $wimUnattendFile = "$env:TEMP\Unattended file from Windows image file.xml"
-
-                                Copy-Item -Path "$finalAnswerPath" -Destination "$isoUnattendFile" -Force
-                                Copy-Item -Path "$($driveLetter):\Windows\Panther\unattend.xml" -Destination "$wimUnattendFile" -Force
-
-                                notepad "$isoUnattendFile"
-                                notepad "$wimUnattendFile"
-                                continue
-                            }
-
-                            $decided = $true
-                        } until ($decided)
-                        
-                        # Back on track for the messages
-                        Show-SectionMessage -sectionTitle "Initializing the Windows image" -sectionDescription "Please wait while Setup initializes your installation configuration."
-
-                        # If we chose the one from the WIM, we cancel the operation by "throwing" it out the window
-                        if ($decision -eq "WIM") {
-                            throw
-                        }
-                    }
-                }
-            }
-
-            Write-Host "A possible unattended answer file has been detected, applying it...        " -NoNewline
-            if ((Start-DismCommand -Verb UnattendApply -ImagePath "$($driveLetter):" -unattendPath "$finalAnswerPath") -eq $true)
-            {
-                Write-Host "SUCCESS" -ForegroundColor White -BackgroundColor DarkGreen
-            }
-            else
-            {
-                Write-Host "FAILURE" -ForegroundColor Black -BackgroundColor DarkRed
-            }
-        }
+        if (-not (Set-SdsAnswerFile -Root "$($driveLetter):\" -NetworkFile "$($driveLetter):\NetInstall\unattend.xml" -Architecture $global:sdsDeployment.architecture -Settings $global:sdsDeployment.computer -Unattended:$global:sdsUnattended)) { throw "It could not be copied to the installation." }
     } catch {
-        
+        Write-Host "The answer file and the settings of the computer could not be applied. $($_.Exception.Message)" -ForegroundColor Yellow
+        Send-SdsLog -Level Errors -Phase "AnswerFile" -Message "The answer file and the settings of the computer could not be applied: $($_.Exception.Message)"
+        Start-Sleep -Seconds 5
     }
+    Add-SdsDrivers -Drivers $global:sdsDeployment.drivers -DriveLetter $driveLetter
     $driverPath = "$env:SYSTEMDRIVE\DT_InstDrvs.txt"
     if ((Test-Path "$($driveLetter):\`$DISMTOOLS.~LS") -and ($serviceableArchitecture) -and (Test-Path -Path $driverPath -PathType Leaf))
     {
@@ -1181,6 +1141,13 @@ function Start-OSApplication {
     }
 
     New-BootFiles -drLetter $driveLetter -bootPart "auto" -diskId $drive -cleanDrive $($partNumber -eq 0) -espLetter $bootLetter -bootEx $usebootex -override $global:override
+    if ($LASTEXITCODE -eq 0) {
+        Send-SdsLog -Level Info -Phase "BootFiles" -Message "Boot files created"
+    } else {
+        Send-SdsLog -Level Errors -Phase "BootFiles" -Message "The boot files could not be created (bcdboot: $LASTEXITCODE)"
+        Write-Host "The boot files could not be created. Windows may not start on this computer." -ForegroundColor Yellow
+        Start-Sleep -Seconds 10
+    }
 }
 
 function Invoke-DismWithProgressBar
@@ -1232,6 +1199,7 @@ function Invoke-DismWithProgressBar
             {
                 $value = [double]::Parse($match.Groups[1].Value.Replace(",", "."), [System.Globalization.CultureInfo]::InvariantCulture)
                 Show-SetupProgressBar -Percent $value -Activity "Setup is applying the Windows image..."
+                Send-SdsProgress "ApplyImage" $value
             }
             elseif ($line.Trim() -ne "")
             {
@@ -1841,19 +1809,22 @@ function Invoke-SdsApi {
         [Parameter(Mandatory, Position = 0)] [string] $Method,
         [Parameter(Mandatory, Position = 1)] [string] $Path,
         [Parameter(Position = 2)] [object] $Body = $null,
-        [switch] $Anonymous
+        [switch] $Anonymous,
+        [int] $TimeoutSec = 0
     )
 
     $params = @{
         Method = $Method
         Uri = "$(Get-SdsBaseUri)$Path"
-        ContentType = "application/json"
+        ContentType = "application/json; charset=utf-8"
         UseBasicParsing = $true
         ErrorAction = "Stop"
     }
     if ($null -ne $Body) {
-        $params["Body"] = ($Body | ConvertTo-Json -Depth 5)
+        # As bytes: PowerShell 5.1 would send text in another encoding, which breaks names with accents
+        $params["Body"] = [System.Text.Encoding]::UTF8.GetBytes(($Body | ConvertTo-Json -Depth 5))
     }
+    if ($TimeoutSec -gt 0) { $params["TimeoutSec"] = $TimeoutSec }
     if (-not $Anonymous) {
         $params["Credential"] = $authInfo.credential
     }
@@ -1880,7 +1851,8 @@ function Save-SdsFile {
     param (
         [Parameter(Mandatory, Position = 0)] [string] $Path,
         [Parameter(Mandatory, Position = 1)] [string] $Destination,
-        [string] $Activity = "Setup is downloading files..."
+        [string] $Activity = "Setup is downloading files...",
+        [string] $LogPhase = ""
     )
 
     $request = [System.Net.HttpWebRequest]::Create("$(Get-SdsBaseUri)$Path")
@@ -1916,6 +1888,7 @@ function Save-SdsFile {
                 if ($percent -ne $shownPercent) {
                     Show-SetupProgressBar -Percent $percent
                     $shownPercent = $percent
+                    if ($LogPhase -ne "") { Send-SdsProgress $LogPhase $percent }
                 }
             }
         }
@@ -1935,26 +1908,6 @@ function Save-SdsFile {
     }
 }
 
-function Send-SdsLog {
-    <#
-        .SYNOPSIS
-            Sends a client log entry to the SDS server (WDS client logging). Failures are ignored.
-    #>
-    param (
-        [Parameter(Mandatory)] [ValidateSet("Errors", "Warnings", "Info")] [string] $Level,
-        [Parameter(Mandatory)] [string] $Phase,
-        [Parameter(Mandatory)] [string] $Message
-    )
-
-    try {
-        $imageName = $null
-        if ($null -ne $global:sdsDeployment) { $imageName = $global:sdsDeployment.imageName }
-        Invoke-SdsApi POST "/api/client/logs" @{ level = $Level; phase = $Phase; message = $Message; macAddress = $global:sdsClientMac; imageName = $imageName } -Anonymous | Out-Null
-    } catch {
-        # Logging must never stop a deployment.
-    }
-}
-
 function Connect-SdsServer {
     <#
         .SYNOPSIS
@@ -1968,10 +1921,18 @@ function Connect-SdsServer {
     )
 
     # Same identifiers the WDS pending devices list uses: SMBIOS UUID and the MAC of the boot NIC.
-    $global:sdsClientMac = (Get-CimInstance Win32_NetworkAdapterConfiguration -Filter "IPEnabled=True" | Where-Object { $_.MACAddress } | Select-Object -First 1).MACAddress
+    # With several network adapters it is the one that reaches the server.
+    $adapters = @(Get-CimInstance Win32_NetworkAdapterConfiguration -Filter "IPEnabled=True" | Where-Object { $_.MACAddress })
+    $localAddress = $null
+    try { $localAddress = Get-SdsLocalAddress } catch { }
+    $adapter = $adapters | Where-Object { @($_.IPAddress) -contains $localAddress } | Select-Object -First 1
+    if ($null -eq $adapter) { $adapter = $adapters | Select-Object -First 1 }
+    $global:sdsClientMac = $adapter.MACAddress
 
     # SDS knows x86, amd64, arm and arm64 (and ia64); other values are sent as unknown.
     $architecture = Get-SystemArchitecture
+    # The name that the unattend files use is kept for later
+    $global:sdsArchitecture = switch ($architecture) { "i386" { "x86" } "aarch64" { "arm64" } default { $architecture } }
     if (@("i386", "amd64", "arm", "aarch64", "ia64") -notcontains $architecture) { $architecture = $null }
 
     $registration = @{
@@ -2009,19 +1970,35 @@ function Connect-SdsServer {
 function Get-SdsInstallImages {
     <#
         .SYNOPSIS
-            Gets the install images this user may deploy, in the shape the WDS Helper Server returned
+            Gets the install images this user may deploy on this computer. The server compares the hardware with the filters
+            of the images
+        .PARAMETER Group
+            Only the images of this group (the one that SDS Manager has for this computer)
         .OUTPUTS
-            @{ success; images } where every image has the Get-WdsInstallImage fields used by the
+            @{ success; images; status } where every image has the Get-WdsInstallImage fields used by the
             selection code and GraphoView (FileName, Name, Description, ImageGroup, Size,
-            LastModifyUtc, Version, Priority) plus the SDS image id. Null when the call failed.
+            LastModifyUtc, Version, Priority) plus what SDS adds. When success is $false, status is the HTTP status
     #>
+    param (
+        [AllowNull()] [AllowEmptyString()] [string] $Group
+    )
+
+    $query = $global:sdsHardware.Clone()
+    $query["group"] = $Group
     try {
-        $list = Invoke-SdsApi GET "/api/client/images"
+        $list = Invoke-SdsApi GET "/api/client/images$(ConvertTo-SdsQuery $query)"
     } catch {
-        return $null
+        return @{ success = $false; images = @(); status = (Get-SdsHttpStatus $_); error = (Get-SdsErrorMessage $_) }
     }
 
-    $images = @($list | ForEach-Object {
+    # 64-bit computers can also run 32-bit images, but only when they start with BIOS
+    $architectures = switch ($global:sdsArchitecture) {
+        "amd64" { if ($env:FIRMWARE_TYPE -eq "UEFI") { @("amd64") } else { @("amd64", "x86") } }
+        default { @($global:sdsArchitecture) }
+    }
+
+    # The server sorts them by priority
+    $images = @($list | ForEach-Object { $_ } | Where-Object { $architectures -contains $_.architecture } | ForEach-Object {
         [PSCustomObject]@{
             FileName = $_.fileName
             Name = $_.name
@@ -2032,12 +2009,128 @@ function Get-SdsInstallImages {
             Version = $_.version
             Priority = $_.priority
             Architecture = $_.architecture
+            Languages = (@($_.languages) -join ", ")
+            DefaultLanguage = $_.defaultLanguage
             Id = $_.id
             HasUnattend = ($null -ne $_.unattendUnc)
+            Preselected = $false
         }
     })
 
-    return @{ success = $true; images = $images }
+    return @{ success = $true; images = $images; status = 200 }
+}
+
+function Wait-SdsInstallImages {
+    <#
+        .SYNOPSIS
+            Gets the install images, and restarts the computer when there are none
+    #>
+    Show-CenteredTextBox -Text "Getting images from install groups in the SDS server . . ." -MaxWidth 100 -CenterOfAll | Out-Host
+    $result = Get-SdsInstallImages -Group $global:sdsConfiguration.imageGroup
+    if ((-not $result.success) -or ($result.images.Count -eq 0)) {
+        $reason = "The SDS server has no enabled images for this computer that this account is allowed to read. Check the images, their filters and their permissions in SDS Manager."
+        if (-not $result.success) { $reason = "Could not get installation images. $($result.error)" }
+        if ($result.success -and $global:sdsConfiguration.imageGroup) { $reason += " This computer can only use the image group $($global:sdsConfiguration.imageGroup)." }
+        Send-SdsLog -Level Errors -Phase "ImageSelection" -Message $reason
+        Stop-SdsDeployment $reason
+    }
+    $global:sdsImageChoice = Find-SdsImage -Images $result.images -Unattend $global:sdsClientUnattend -Configuration $global:sdsConfiguration
+    if ($null -ne $global:sdsImageChoice.Image) { $global:sdsImageChoice.Image.Preselected = $true }
+    return $result
+}
+
+function Show-SdsImageList {
+    param (
+        [Parameter(Mandatory)] [object[]] $Images
+    )
+
+    Show-SectionMessage -sectionTitle "Choose an installation image" -sectionDescription "Please choose an installation image to apply to this device. Type its file name and press ENTER"
+    $Images | Sort-Object -Property ImageGroup, Priority, Name | Format-Table -GroupBy ImageGroup -Property FileName, Name, Architecture, Languages, Version, @{ Name = "Size"; Expression = { "$([Math]::Round($_.Size / 1GB, 2)) GB" } } -AutoSize | Out-Host
+}
+
+function Stop-SdsDeployment {
+    <#
+        .SYNOPSIS
+            Shows why the deployment cannot go on, and restarts the computer
+    #>
+    param (
+        [Parameter(Mandatory, Position = 0)] [string] $Reason
+    )
+
+    Show-CenteredTextBox -Text $Reason -MaxWidth 100 -CenterOfAll -ForegroundColor DarkRed | Out-Host
+    if ($global:sdsUnattended) {
+        Start-Sleep -Seconds 30
+    } else {
+        Write-Host "`n`nPress ENTER to restart your computer..."
+        Read-Host | Out-Null
+    }
+    wpeutil reboot
+    exit 1
+}
+
+function Export-SdsImage {
+    <#
+        .SYNOPSIS
+            Exports the chosen image to a standalone file on the server
+        .OUTPUTS
+            $true when it is ready to download. $global:sdsDeployment.error has the reason otherwise
+    #>
+    $exportJob = $null
+    try {
+        $exportJob = Invoke-SdsApi POST "/api/images/$($global:sdsDeployment.imageId)/export" @{}
+        $exportJob = Wait-SdsJob -Job $exportJob -Activity "Exporting the image on the SDS server"
+    } catch {
+        $exportJob = @{ status = "Failed"; error = (Get-SdsErrorMessage $_) }
+    }
+
+    if ($exportJob.status -eq "Succeeded") {
+        $global:sdsDeployment.jobId = $exportJob.id
+        Send-SdsLog -Level Info -Phase "Export" -Message "Image exported on the server (job $($exportJob.id))"
+        return $true
+    }
+    $global:sdsDeployment.error = "$($exportJob.error) Exporting needs an account in Administrators or SDS Administrators on the server."
+    Send-SdsLog -Level Errors -Phase "Export" -Message "Image export failed: $($exportJob.error)"
+    return $false
+}
+
+function Invoke-SdsDiskConfiguration {
+    <#
+        .SYNOPSIS
+            Prepares the disk as the client unattend file of the server says. The user has some seconds to choose it instead
+        .OUTPUTS
+            @{ DiskId; WindowsLetter; SystemLetter }, or $null when the user has to choose the disk
+    #>
+    if (($null -eq $global:sdsClientUnattend) -or ($global:sdsClientUnattend.Disks.Count -eq 0) -or ($null -eq $global:sdsClientUnattend.DiskId)) { return $null }
+    try {
+        $used = @(Get-Volume | Where-Object { $_.DriveLetter } | ForEach-Object { "$($_.DriveLetter)" })
+        $letters = @("C", "W", "S", "T", "U", "V") | Where-Object { $used -notcontains $_ }
+        # The volumes of the disk that is wiped lose their letters, so C is normally free by then
+        $windowsLetter = "C"
+        $onOtherDisk = @(Get-Partition | Where-Object { ($_.DriveLetter -eq "C") -and ("$($_.DiskNumber)" -ne $global:sdsClientUnattend.DiskId) }).Count -gt 0
+        if ($onOtherDisk) { $windowsLetter = @($letters | Where-Object { $_ -ne "W" })[0] }
+        $systemLetter = @($letters | Where-Object { $_ -ne $windowsLetter } | Sort-Object { $_ -ne "W" })[0]
+        $layout = New-SdsDiskScript -Unattend $global:sdsClientUnattend -Uefi ($env:FIRMWARE_TYPE -eq "UEFI") -WindowsLetter $windowsLetter -SystemLetter $systemLetter
+    } catch {
+        Send-SdsLog -Level Warnings -Phase "Disk" -Message "The disk configuration of the client unattend file cannot be used: $($_.Exception.Message)"
+        Show-CenteredTextBox -Text "The disk configuration of the server cannot be used, so please choose the disk yourself. $($_.Exception.Message)" -MaxWidth 100 -CenterOfAll -ForegroundColor DarkYellow | Out-Host
+        Start-Sleep -Seconds 5
+        return $null
+    }
+
+    Show-SectionMessage -sectionTitle "Perform disk configuration" -sectionDescription "The server has a disk configuration for this computer."
+    Write-Host "This will perform disk configuration changes on disk $($layout.DiskId). ALL THE DATA ON THE PARTITIONS THAT ARE CHANGED WILL BE LOST.`n" -BackgroundColor Black -ForegroundColor Yellow
+    if (Wait-SdsKey "To choose the disk yourself, press a key now..." 10) {
+        Send-SdsLog -Level Info -Phase "Disk" -Message "The user chose to configure the disk"
+        return $null
+    }
+
+    if (-not (Invoke-SdsDiskScript -Layout $layout -ScriptFile "$env:SYSTEMDRIVE\files\diskpart\dp_unattend.dp")) {
+        Send-SdsLog -Level Errors -Phase "Disk" -Message "The disk configuration of the client unattend file could not be used"
+        Show-CenteredTextBox -Text "The disk configuration of the server failed, so please choose the disk yourself." -MaxWidth 100 -CenterOfAll -ForegroundColor DarkYellow | Out-Host
+        Start-Sleep -Seconds 5
+        return $null
+    }
+    return $layout
 }
 
 function Wait-SdsJob {
@@ -2098,9 +2191,15 @@ if ((Test-PxeBoot) -eq $false) {
     }
 }
 
-Show-SectionMessage -sectionTitle "Connect to the server" -sectionDescription "The SDS server runs as a service, so there is nothing to start on the server. Provide server authentication information that will be used to communicate with the server and the API."
+Show-SectionMessage -sectionTitle "Connect to the server" -sectionDescription "The SDS server runs as a service, so there is nothing to start on the server."
 
-$authInfo = Invoke-ServerAuthentication
+$global:sdsUnattended = $false
+$global:sdsClientUnattend = $null
+$global:sdsConfiguration = $null
+$global:sdsImageChoice = $null
+$global:sdsHardware = Get-SdsHardware
+
+$authInfo = Get-ServerAddress
 
 $maxAttempts = Get-PolicyValue -PolicyName "SDSHCConnAttempts" -DefaultPolicyValue 5 -ValidOptions @(2..16)
 $connectionResult = Connect-SdsServer -MaxAttempts $maxAttempts
@@ -2115,17 +2214,46 @@ if (($null -eq $connectionResult) -or (@("Known", "Allowed") -notcontains $conne
     Start-Sleep -Seconds 5
     wpeutil reboot
 }
-Send-SdsLog -Level Info -Phase "Connect" -Message "Device connected ($($connectionResult.status))"
+Send-SdsLog -Level Info -Phase "Connect" -Message "Device connected ($($connectionResult.status)): $($global:sdsHardware.manufacturer) $($global:sdsHardware.model)"
 
-Show-CenteredTextBox -Text "Getting images from install groups in the SDS server . . ." -MaxWidth 100 -CenterOfAll
-$installImages = Get-SdsInstallImages
-
-if (($installImages -eq $null) -or ($installImages.success -eq $false) -or (($installImages.images | Select-Object -ExpandProperty FileName).Count -le 0)) {
-    Show-CenteredTextBox -Text "Could not get installation images. Check the credentials, and that the SDS server has enabled images this account is allowed to read." -MaxWidth 70 -CenterOfAll -ForegroundColor DarkRed
-    Start-Sleep -Seconds 5
-    wpeutil reboot
+# What SDS Manager has for this computer: its settings, and the client unattend file
+$global:sdsConfiguration = $connectionResult.configuration
+if ($null -ne $global:sdsConfiguration) {
+    if (-not [string]::IsNullOrWhiteSpace($global:sdsConfiguration.name)) { $global:sdsComputerName = $global:sdsConfiguration.name }
+    try {
+        $global:sdsClientUnattend = ConvertFrom-SdsClientUnattend -Content $global:sdsConfiguration.clientUnattend -Architecture $global:sdsArchitecture
+    } catch {
+        Send-SdsLog -Level Warnings -Phase "Connect" -Message "The client unattend file is not valid: $($_.Exception.Message)"
+    }
 }
 
+# Sign in, with the account of the client unattend file if it has one. Getting the images tells whether the server accepts it.
+$credential = Get-SdsUnattendCredential $global:sdsClientUnattend
+$signedInByFile = $null -ne $credential
+$authInfo.credential = $credential
+$signedIn = $false
+do {
+    if ($null -eq $authInfo.credential) {
+        Show-SectionMessage -sectionTitle "Connect to the server" -sectionDescription "Provide the account that will be used to communicate with the SDS server $($authInfo.serverIP)."
+        Invoke-ServerAuthentication
+    }
+    Show-CenteredTextBox -Text "Signing in to the SDS server . . ." -MaxWidth 100 -CenterOfAll
+    $signInResult = Get-SdsInstallImages -Group $global:sdsConfiguration.imageGroup
+    # 401 and 403: the password is wrong, or the account may not use the server. Other problems are shown with the images.
+    $signedIn = @(401, 403) -notcontains $signInResult.status
+    if (-not $signedIn) {
+        Send-SdsLog -Level Errors -Phase "SignIn" -Message "The server did not accept the account $($authInfo.credential.UserName)"
+        Show-CenteredTextBox -Text "The server did not accept the account $($authInfo.credential.UserName). Check the user name and the password." -MaxWidth 100 -CenterOfAll -ForegroundColor DarkYellow
+        Start-Sleep -Seconds 3
+        $authInfo.credential = $null
+        $signedInByFile = $false
+    }
+} until ($signedIn)
+Send-SdsLog -Level Info -Phase "SignIn" -Message "Signed in as $($authInfo.credential.UserName)"
+
+$installImages = Wait-SdsInstallImages
+# Without questions only when the file has the account and the image, and there is no doubt about which one it is
+$global:sdsUnattended = $signedInByFile -and $global:sdsImageChoice.Automatic
 
 $installationImageToDeploy = ""
 $installationImageGroup = ""
@@ -2139,26 +2267,24 @@ if (-not (Test-Path -Path "$PSScriptRoot\GraphoView\wdshcGraphoView.ps1" -PathTy
     $graphoView = $false
 }
 
-if ($graphoView) {
+if ($global:sdsImageChoice.Automatic) {
+    $installationImageToDeploy = $global:sdsImageChoice.Image.FileName
+    $installationImageGroup = $global:sdsImageChoice.Image.ImageGroup
+    Show-CenteredTextBox -Text "Setup will install `"$($global:sdsImageChoice.Image.Name)`", which the server has chosen for this computer." -MaxWidth 100 -CenterOfAll
+    Start-Sleep -Seconds 3
+} elseif ($graphoView) {
     # We don't really have to show anything because we do it in a separate window
     Show-SectionMessage -sectionTitle ""
     do {
-        $installImages.images | ConvertTo-Json | Out-File "$PSScriptRoot\GraphoView\images.json" -Encoding UTF8 -Force
+        Remove-Item -Path "$PSScriptRoot\GraphoView\selected.json" -Force -ErrorAction SilentlyContinue
+        ConvertTo-Json -InputObject @($installImages.images) | Out-File "$PSScriptRoot\GraphoView\images.json" -Encoding UTF8 -Force
 
         Push-Location -Path "$PSScriptRoot\GraphoView"
         & ".\wdshcGraphoView.ps1"
         Pop-Location
 
         if (Test-Path -Path "$PSScriptRoot\GraphoView\rescan") {
-            Show-CenteredTextBox -Text "Getting images from install groups in the SDS server . . ." -MaxWidth 100 -CenterOfAll
-            $installImages = Get-SdsInstallImages
-
-            if (($null -eq $installImages) -or ($installImages.success -eq $false) -or (($installImages.images | Select-Object -ExpandProperty FileName).Count -le 0)) {
-                Show-CenteredTextBox -Text "Could not get installation images. Check the credentials, and that the SDS server has enabled images this account is allowed to read." -MaxWidth 70 -CenterOfAll -ForegroundColor DarkRed
-                Start-Sleep -Seconds 5
-                wpeutil reboot
-            }
-
+            $installImages = Wait-SdsInstallImages
             Show-SectionMessage -sectionTitle ""
             continue
         }
@@ -2170,8 +2296,8 @@ if ($graphoView) {
             $installationImageGroup = $selectedImage.group
 
             # Perform the validation to make sure the selected image file and group values exist in the server.
-            $imageFiles = $installImages.images | Select-Object -ExpandProperty FileName
-            $imageGroups = $installImages.images | Select-Object -ExpandProperty ImageGroup
+            $imageFiles = @($installImages.images | Select-Object -ExpandProperty FileName)
+            $imageGroups = @($installImages.images | Select-Object -ExpandProperty ImageGroup)
             
             # Check if the image file exists in the overall list of images.
             if (-not ($imageFiles.Contains("$installationImageToDeploy"))) {
@@ -2201,46 +2327,36 @@ if ($graphoView) {
         }
     } until (($imageFileValidated -eq $true) -and ($imageGroupValidated -eq $true))
 } else {
-    Show-SectionMessage -sectionTitle "Choose an installation image" -sectionDescription "Please choose an installation image to apply to this device. Type its file name and press ENTER"
-    $installImages | Select-Object -ExpandProperty images | Group-Object -Property ImageGroup | Select-Object -ExpandProperty Group | Out-Host
+    Show-SdsImageList $installImages.images
     do {
+        if ($null -ne $global:sdsImageChoice.Image) {
+            $answer = Read-Host -Prompt "SDS Manager suggests `"$($global:sdsImageChoice.Image.Name)`" for this computer. Press ENTER to install it, or type N to choose another image"
+            if ($answer -eq "") {
+                $installationImageToDeploy = $global:sdsImageChoice.Image.FileName
+                $installationImageGroup = $global:sdsImageChoice.Image.ImageGroup
+                break
+            }
+            $global:sdsImageChoice.Image = $null
+        }
         $installationImageToDeploy = Read-Host -Prompt "Please type the file name of the installation image and press ENTER. Press R to refresh"
         
         if ($installationImageToDeploy -eq "R") {
-            Show-CenteredTextBox -Text "Getting images from install groups in the SDS server . . ." -MaxWidth 100 -CenterOfAll
-            $installImages = Get-SdsInstallImages
-
-            if (($installImages -eq $null) -or ($installImages.success -eq $false) -or (($installImages.images | Select-Object -ExpandProperty FileName).Count -le 0)) {
-                Show-CenteredTextBox -Text "Could not get installation images. Check the credentials, and that the SDS server has enabled images this account is allowed to read." -MaxWidth 70 -CenterOfAll -ForegroundColor DarkRed
-                Start-Sleep -Seconds 5
-                wpeutil reboot
-            }
-
-            Show-SectionMessage -sectionTitle "Choose an installation image" -sectionDescription "Please choose an installation image to apply to this device. Type its file name and press ENTER"
-            $installImages | Select-Object -ExpandProperty images | Group-Object -Property ImageGroup | Select-Object -ExpandProperty Group | Out-Host
+            $installImages = Wait-SdsInstallImages
+            Show-SdsImageList $installImages.images
             continue
         }
         
         $installationImageGroup = Read-Host -Prompt "Please type the group the desired image is in. Type `"--refresh`" to refresh the list"
         
         if ($installationImageGroup -eq "--refresh") {
-            Show-CenteredTextBox -Text "Getting images from install groups in the SDS server . . ." -MaxWidth 100 -CenterOfAll
-            $installImages = Get-SdsInstallImages
-
-            if (($installImages -eq $null) -or ($installImages.success -eq $false) -or (($installImages.images | Select-Object -ExpandProperty FileName).Count -le 0)) {
-                Show-CenteredTextBox -Text "Could not get installation images. Check the credentials, and that the SDS server has enabled images this account is allowed to read." -MaxWidth 70 -CenterOfAll -ForegroundColor DarkRed
-                Start-Sleep -Seconds 5
-                wpeutil reboot
-            }
-
-            Show-SectionMessage -sectionTitle "Choose an installation image" -sectionDescription "Please choose an installation image to apply to this device. Type its file name and press ENTER"
-            $installImages | Select-Object -ExpandProperty images | Group-Object -Property ImageGroup | Select-Object -ExpandProperty Group | Out-Host
+            $installImages = Wait-SdsInstallImages
+            Show-SdsImageList $installImages.images
             continue
         }
         
         # Perform the validation to make sure the selected image file and group values exist in the server.
-        $imageFiles = $installImages.images | Select-Object -ExpandProperty FileName
-        $imageGroups = $installImages.images | Select-Object -ExpandProperty ImageGroup
+        $imageFiles = @($installImages.images | Select-Object -ExpandProperty FileName)
+        $imageGroups = @($installImages.images | Select-Object -ExpandProperty ImageGroup)
         
         # Check if the image file exists in the overall list of images.
         if (-not ($imageFiles.Contains("$installationImageToDeploy"))) {
@@ -2273,29 +2389,42 @@ if ($graphoView) {
 if (($installationImageToDeploy -ne "") -and ($installationImageGroup -ne "")) {
     Show-CenteredTextBox -Text "Preparing the deployment of the selected image file . . ." -MaxWidth 100 -CenterOfAll
 
-    # SDS: export the image to a standalone WIM on the server (replaces /api/deploy, which ran
-    # wdsutil /export-image into the NetInstallTemp share). The export runs as a background job; the
-    # file is then downloaded by Start-OSApplication once the target disk is ready.
     $selected = $installImages.images | Where-Object { $_.FileName -eq "$installationImageToDeploy" -and $_.ImageGroup -eq "$installationImageGroup" } | Select-Object -First 1
-    $global:sdsDeployment = @{ imageId = $selected.Id; imageName = $selected.Name; hasUnattend = $selected.HasUnattend; jobId = $null }
+    $global:sdsDeployment = @{
+        imageId = $selected.Id
+        imageName = $selected.Name
+        architecture = $selected.Architecture
+        hasUnattend = $selected.HasUnattend
+        jobId = $null
+        error = ""
+        transmission = $null
+        drivers = @()
+        computer = $null
+    }
     Send-SdsLog -Level Info -Phase "ImageSelection" -Message "Selected $installationImageGroup\$installationImageToDeploy"
 
-    $exportJob = $null
+    # Everything is asked now, before the parts that take long
+    $global:sdsDeployment.computer = Get-SdsComputerSettings -Configuration $global:sdsConfiguration -Unattended:$global:sdsUnattended
+    if ($null -ne $global:sdsDeployment.computer.Name) { $global:sdsComputerName = $global:sdsDeployment.computer.Name }
+    Send-SdsLog -Level Info -Phase "Computer" -Message "Name: $(if ($global:sdsDeployment.computer.Name) { $global:sdsDeployment.computer.Name } else { "chosen by Windows" }). Domain: $(if ($global:sdsDeployment.computer.Domain) { $global:sdsDeployment.computer.Domain } else { "none" })"
+
+    Show-CenteredTextBox -Text "Looking for drivers for this computer on the server . . ." -MaxWidth 100 -CenterOfAll
     try {
-        $exportJob = Invoke-SdsApi POST "/api/images/$($selected.Id)/export" @{}
-        $exportJob = Wait-SdsJob -Job $exportJob -Activity "Exporting the image on the SDS server"
+        $matchingDrivers = @(Get-SdsDrivers -Image $selected -Hardware $global:sdsHardware)
+        $global:sdsDeployment.drivers = @(Select-SdsDrivers -Drivers $matchingDrivers -Unattended:$global:sdsUnattended)
+        Send-SdsLog -Level Info -Phase "Drivers" -Message "$($matchingDrivers.Count) drivers match this computer, $($global:sdsDeployment.drivers.Count) will be included"
     } catch {
-        $exportJob = @{ status = "Failed"; error = $_.Exception.Message }
+        Send-SdsLog -Level Warnings -Phase "Drivers" -Message "The drivers of the server could not be listed: $(Get-SdsErrorMessage $_)"
+        Show-CenteredTextBox -Text "The drivers of the server could not be listed, so none will be included. $(Get-SdsErrorMessage $_)" -MaxWidth 100 -CenterOfAll -ForegroundColor DarkYellow
+        Start-Sleep -Seconds 5
     }
 
-    if ($exportJob.status -eq "Succeeded") {
-        $global:sdsDeployment.jobId = $exportJob.id
-        Send-SdsLog -Level Info -Phase "Export" -Message "Image exported on the server (job $($exportJob.id))"
-    } else {
-        Show-CenteredTextBox -Text "Could not prepare the deployment of this image file. $($exportJob.error) Exporting needs an account in Administrators or SDS Administrators on the server." -MaxWidth 100 -CenterOfAll -ForegroundColor DarkRed
-        Send-SdsLog -Level Errors -Phase "Export" -Message "Image export failed: $($exportJob.error)"
-        Start-Sleep -Seconds 5
-        wpeutil reboot
+    # An image with a multicast transmission is received once the disk is ready. Others are exported now, so that a problem
+    # shows up before anything on the disk is changed.
+    $global:sdsDeployment.transmission = Get-SdsTransmission $selected.Id
+    if ($null -eq $global:sdsDeployment.transmission) {
+        Show-CenteredTextBox -Text "Preparing the deployment of the selected image file . . ." -MaxWidth 100 -CenterOfAll
+        if (-not (Export-SdsImage)) { Stop-SdsDeployment "Could not prepare the deployment of this image file. $($global:sdsDeployment.error)" }
     }
 } else {
     Start-Sleep -Seconds 5

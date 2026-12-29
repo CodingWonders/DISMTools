@@ -10,7 +10,6 @@ Imports System.Xml
 Imports System.Xml.Serialization
 Imports System.ServiceModel.Syndication
 Imports DISMTools.Utilities
-Imports DISMTools.Utilities.DotNet
 Imports DISMTools.Utilities.NetworkUtilities
 Imports DISMTools.Utilities.ReportingUtilities
 Imports DISMTools.Elements.Contemporaneus.ImageOperations
@@ -339,6 +338,7 @@ Public Class MainForm
     Public AnswerFileConflictResponse As Integer = 0
     Public ScanBootImages As Boolean = False
     Public ImageSelectorDefaultOption As Integer = 0
+    Public SDSHCDriverInclusion As Integer = 0
     Public FullyFormatOSVolume As Boolean = False
 
     ' INFINITY settings
@@ -838,6 +838,7 @@ Public Class MainForm
             Location = New Point((Screen.FromControl(Me).WorkingArea.Width - Width) / 2, (Screen.FromControl(Me).WorkingArea.Height - Height) / 2)
         End If
         Visible = True
+        CheckSdsComponents()
         AddHandler Utilities.Mcp.McpService.ClientActivity, AddressOf McpService_ClientActivity
         ApplyMcpServerState()
         If argProjPath <> "" Then
@@ -1519,6 +1520,7 @@ Public Class MainForm
                 AnswerFileConflictResponse = CInt(PEPolicyKey.GetValue("AnswerFileConflictResponse", 0))
                 ScanBootImages = CInt(PEPolicyKey.GetValue("ScanBootImages", 0)) = 1
                 ImageSelectorDefaultOption = CInt(PEPolicyKey.GetValue("ImageSelectorDefaultOption", 0))
+                SDSHCDriverInclusion = CInt(PEPolicyKey.GetValue("SDSHCDriverInclusion", 0))
                 PEPolicyKey.Close()
                 Key.Close()
                 ' Apply program colors immediately
@@ -1655,6 +1657,7 @@ Public Class MainForm
                     AnswerFileConflictResponse = CInt(GetIniSettingValue(settingData, "PEPolicy", "AnswerFileConflictResponse", "0"))
                     ScanBootImages = CInt(GetIniSettingValue(settingData, "PEPolicy", "ScanBootImages", "0")) = 1
                     ImageSelectorDefaultOption = CInt(GetIniSettingValue(settingData, "PEPolicy", "ImageSelectorDefaultOption", "0"))
+                    SDSHCDriverInclusion = CInt(GetIniSettingValue(settingData, "PEPolicy", "SDSHCDriverInclusion", "0"))
                 Catch ex As Exception
                     DynaLog.LogMessage("Settings could not be loaded. Error message: " & ex.Message)
                 End Try
@@ -1720,6 +1723,7 @@ Public Class MainForm
         If PXEServerPort < 80 OrElse PXEServerPort > 65535 Then PXEServerPort = 8080
         If AnswerFileConflictResponse < 0 OrElse AnswerFileConflictResponse > 2 Then AnswerFileConflictResponse = 0
         If ImageSelectorDefaultOption < 0 OrElse ImageSelectorDefaultOption > 2 Then ImageSelectorDefaultOption = 0
+        If SDSHCDriverInclusion < 0 OrElse SDSHCDriverInclusion > 2 Then SDSHCDriverInclusion = 0
         Try
             Dim KeyboardLayoutRk As RegistryKey = Registry.LocalMachine.OpenSubKey("SYSTEM\CurrentControlSet\Control\Keyboard Layouts", False)
             Dim KeyboardLayoutCodes As String() = KeyboardLayoutRk.GetSubKeyNames()
@@ -1759,6 +1763,12 @@ Public Class MainForm
             Case 1 : ImageSelectorDefaultOptionStr = "LargestFirst"
             Case 2 : ImageSelectorDefaultOptionStr = "MostRecentFirst"
         End Select
+        Dim SDSHCDriverInclusionStr As String = "AskUser"
+        Select Case SDSHCDriverInclusion
+            Case 0 : SDSHCDriverInclusionStr = "AskUser"
+            Case 1 : SDSHCDriverInclusionStr = "Always"
+            Case 2 : SDSHCDriverInclusionStr = "Never"
+        End Select
 
         Dim regContents As String = String.Format("Windows Registry Editor Version 5.00{0}{0}" &
                                                   "[HKEY_LOCAL_MACHINE\WINPESOFT\DISMTools\Preinstallation Environment\Policies]{0}" &
@@ -1775,12 +1785,13 @@ Public Class MainForm
                                                   "{1}AnswerFileConflictResponse{1}={1}{12}{1}{0}" &
                                                   "{1}ScanBootImages{1}=dword:0000000{13}{0}" &
                                                   "{1}ImageSelectorDefaultOption{1}={1}{14}{1}{0}" &
-                                                  "{1}FullyFormatOSVolume{1}=dword:0000000{15}{0}",
+                                                  "{1}FullyFormatOSVolume{1}=dword:0000000{15}{0}" &
+                                                  "{1}SDSHCDriverInclusion{1}={1}{16}{1}{0}",
                                                   CrLf, Quote, If(ShowWatermark, 1, 0), UEFICA23PreferenceStr, PartTableOverridePreferenceStr,
                                                   Hex(WDSHCConnAttempts).PadLeft(8, "0"c).ToLowerInvariant(), If(WDSHCGraphoView, 1, 0), If(DTDimShowPnputilOut, 1, 0),
                                                   If(AutoUnattendCopytoSysprep, 1, 0), Hex(PXEServerPort).PadLeft(8, "0"c).ToLowerInvariant(), KeyboardLayoutCode,
                                                   If(KeyboardLayoutOverrideExistingLayout, 1, 0), AnswerFileConflictResponseStr, If(ScanBootImages, 1, 0), ImageSelectorDefaultOptionStr,
-                                                  If(FullyFormatOSVolume, 1, 0))
+                                                  If(FullyFormatOSVolume, 1, 0), SDSHCDriverInclusionStr)
         Try
             File.WriteAllText(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "files", "DefaultPolicy.reg"), regContents)
         Catch ex As Exception
@@ -1871,6 +1882,7 @@ Public Class MainForm
                            "AnswerFileConflictResponse          =    " & AnswerFileConflictResponse & CrLf &
                            "ScanBootImages                      =    " & ScanBootImages & CrLf &
                            "ImageSelectorDefaultOption          =    " & ImageSelectorDefaultOption & CrLf &
+                           "SDSHCDriverInclusion                =    " & SDSHCDriverInclusion & CrLf &
                            "FullyFormatOSVolume                 =    " & FullyFormatOSVolume)
     End Sub
 
@@ -3915,6 +3927,7 @@ Public Class MainForm
         settingsData("PEPolicy").AddKey("KeyboardLayoutOverrideExistingLayout", 0)
         settingsData("PEPolicy").AddKey("ScanBootImages", 0)
         settingsData("PEPolicy").AddKey("ImageSelectorDefaultOption", 0)
+        settingsData("PEPolicy").AddKey("SDSHCDriverInclusion", 0)
         settingsData("PEPolicy").AddKey("FullyFormatOSVolume", 0)
         parser.WriteFile(Path.Combine(Application.StartupPath, "settings.ini"), settingsData, UTF8)
         If File.Exists(Application.StartupPath & "\portable") Then Exit Sub
@@ -4040,6 +4053,7 @@ Public Class MainForm
         PEPolicyKey.SetValue("KeyboardLayoutOverrideExistingLayout", 0, RegistryValueKind.DWord)
         PEPolicyKey.SetValue("ScanBootImages", 0, RegistryValueKind.DWord)
         PEPolicyKey.SetValue("ImageSelectorDefaultOption", 0, RegistryValueKind.DWord)
+        PEPolicyKey.SetValue("SDSHCDriverInclusion", 0, RegistryValueKind.DWord)
         PEPolicyKey.SetValue("FullyFormatOSVolume", 0, RegistryValueKind.DWord)
         PEPolicyKey.Close()
         Key.Close()
@@ -4155,6 +4169,7 @@ Public Class MainForm
             settingsData("PEPolicy").AddKey("AnswerFileConflictResponse", AnswerFileConflictResponse)
             settingsData("PEPolicy").AddKey("ScanBootImages", If(ScanBootImages, 1, 0))
             settingsData("PEPolicy").AddKey("ImageSelectorDefaultOption", ImageSelectorDefaultOption)
+            settingsData("PEPolicy").AddKey("SDSHCDriverInclusion", SDSHCDriverInclusion)
             settingsData("PEPolicy").AddKey("FullyFormatOSVolume", If(FullyFormatOSVolume, 1, 0))
             parser.WriteFile(Path.Combine(Application.StartupPath, "settings.ini"), settingsData, UTF8)
         Else
@@ -4298,6 +4313,7 @@ Public Class MainForm
                 PEPolicyKey.SetValue("AnswerFileConflictResponse", AnswerFileConflictResponse, RegistryValueKind.DWord)
                 PEPolicyKey.SetValue("ScanBootImages", ScanBootImages, RegistryValueKind.DWord)
                 PEPolicyKey.SetValue("ImageSelectorDefaultOption", ImageSelectorDefaultOption, RegistryValueKind.DWord)
+                PEPolicyKey.SetValue("SDSHCDriverInclusion", SDSHCDriverInclusion, RegistryValueKind.DWord)
                 PEPolicyKey.SetValue("FullyFormatOSVolume", FullyFormatOSVolume, RegistryValueKind.DWord)
                 PEPolicyKey.Close()
                 Key.Close()
@@ -4776,6 +4792,7 @@ Public Class MainForm
         ManageSystemEnvironmentVariablesToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Manage.System.Env.Button")
         PxeHelperServersTSMI.Text = LocalizationService.ForSection("Designer.Main")("StartPXE.Button")
         StartWdsHelperTSMI.Text = LocalizationService.ForSection("Designer.Main")("Windows.Label")
+        SdsManagerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Open.SdsManager.Label")
         UnixFogInstructionTSMI.Text = LocalizationService.ForSection("Designer.Main")("Show.Instructions.Label")
         CopyImageToWdsServerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Copy.My.Windows.Button")
         EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Evaluate.Windows.Label")
@@ -10495,22 +10512,8 @@ Public Class MainForm
     End Sub
 
     Private Sub DrvPakCreator_TSMI_Click(sender As Object, e As EventArgs) Handles DrvPakCreator_TSMI.Click
-        ' We may need 7-Zip in the driver pack creator for things like computer addition from model catalogs; we don't
-        ' ship a distribution with that alone, so just copy the one we use.
+        ' The driver pack creator brings its own 7-Zip, for packages of the model catalogs
         Dim DrvPakCreatorPath As String = Path.Combine(Application.StartupPath, "tools", "DrvPakCreator", "DrvPakCreator.exe")
-
-        Dim SevenZipPath As String = Path.Combine(Application.StartupPath, "bin", "utils", If(Environment.Is64BitOperatingSystem, "x64", "x86"))
-        If Directory.Exists(SevenZipPath) Then
-            Try
-                For Each SevenZipFile In Directory.EnumerateFiles(SevenZipPath, "7z*.*", SearchOption.TopDirectoryOnly)
-                    Dim filename As String = Path.GetFileName(SevenZipFile)
-                    File.Copy(SevenZipFile, Path.Combine(Path.GetDirectoryName(DrvPakCreatorPath), filename), True)
-                Next
-            Catch ex As Exception
-
-            End Try
-        End If
-
         If File.Exists(DrvPakCreatorPath) Then
             Process.Start(DrvPakCreatorPath)
         End If
@@ -10758,72 +10761,43 @@ Public Class MainForm
         Process.Start(SelectedNewsItemSite)
     End Sub
 
-    ''' <summary>
-    ''' Makes sure that the .NET runtimes needed by SDS are installed, offering to install them if they are not
-    ''' </summary>
-    ''' <returns>Whether SDS can be started</returns>
-    Private Function EnsureSdsRuntimes() As Boolean
-        Dim missingRuntimes As List(Of DotNetRuntimePackage) = DotNetRuntimeHelper.GetMissingSdsRuntimes()
-        If Not missingRuntimes.Any() Then Return True
-
-        Dim runtimeNames As String = String.Join(CrLf, missingRuntimes.Select(Function(runtime) "- " & runtime.DisplayName))
-        If ThemedMessageBox.Show(Me, LocalizationService.ForSection("DotNetRuntime").Format("Install.Question", runtimeNames), "System Deployment Services",
-                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> DialogResult.Yes Then Return False
-
-        If NetworkCostHelper.IsNetworkConnectionMetered() Then
-            DynaLog.LogMessage("Network connection is METERED! You may be billed for this transfer.")
-            MeteredConnectionWarningDialog.WarnOnMetered = WarnOnMetered
-            If MeteredConnectionWarningDialog.ShowDialog(Me) <> DialogResult.OK Then Return False
-        End If
-
-        Using installerDialog As New DotNetRuntimeInstallerDialog(missingRuntimes)
-            Return installerDialog.ShowDialog(Me) = DialogResult.OK
-        End Using
-    End Function
-
     Private Sub StartSdsHelperTSMI_Click(sender As Object, e As EventArgs) Handles StartSdsHelperTSMI.Click
-        Dim sdsMarker As String = String.Format("{0}\SDSREMINST\__SDS__", Environment.GetEnvironmentVariable("SYSTEMDRIVE"))
-        If File.Exists(sdsMarker) Then
-            ' just start the SDS services; SDS/PXE server/SDS sample client
-            Dim sdsPxeServerPath As String = String.Format("{0}\SDSREMINST\PXECORE\SharpPXE.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE")),
-                sdsCoreServerPath As String = String.Format("{0}\SDSSERVER\SERVER\SdsServer.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE")),
-                sdsWebServerPath As String = String.Format("{0}\SDSSERVER\WEBCLIENT\SdsWeb.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE"))
+        ' SDS Manager finds out whether SDS is set up on this computer, and either starts it or prepares it
+        StartSdsManager("/localserver")
+    End Sub
 
-            ' Servers prepared with older DISMTools versions carry their own .NET runtime
-            Dim isSelfContained As Boolean = File.Exists(Path.Combine(Path.GetDirectoryName(sdsCoreServerPath), "coreclr.dll"))
-            If Not isSelfContained AndAlso Not EnsureSdsRuntimes() Then Exit Sub
+    Private Sub SdsManagerTSMI_Click(sender As Object, e As EventArgs) Handles SdsManagerTSMI.Click
+        ' Without a switch, SDS Manager stays on its sign-in screen: any server can be chosen there
+        StartSdsManager("")
+    End Sub
 
-            If File.Exists(sdsPxeServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsPxeServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
-            If File.Exists(sdsCoreServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsCoreServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
-            If File.Exists(sdsWebServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsWebServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
-        Else
-            ' prepare then start
-            ThemedMessageBox.Show("We invite you to try the first preview of the DISMTools System Deployment Services as our ultimate network-based deployment solution." & CrLf & CrLf &
-                            "The DISMTools System Deployment Services are designed so they are easy to get started with and don't incur a higher learning curve than WDS. We will first prepare your system to run the System Deployment Services, for which you will need to provide a DISMTools PE boot image. After preparation, you need to log off and back on." & CrLf & CrLf &
-                            "We would like your feedback to make SDS better. We certainly have plans to do so, but this can only be done with your help." & CrLf & CrLf &
-                            "Thanks!", "System Deployment Services", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-            If Not EnsureSdsRuntimes() Then Exit Sub
-
-            Process.Start(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "README.txt"))
-
-            Dim wimPath As String = ""
-            If ofdSdsWimChooser.ShowDialog(Me) <> DialogResult.OK Then Exit Sub
-            wimPath = ofdSdsWimChooser.FileName
-
-            Dim selfSignedCertResponse As DialogResult = ThemedMessageBox.Show("In order to allow password-based authentication from other devices, you must configure a HTTPS endpoint. We can set it up for you. Do you want to set it up?",
-                                                                         "System Deployment Services", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-            Dim createSSLCert As Boolean = selfSignedCertResponse = DialogResult.Yes
-
-            ' Batch is stupid.
-            Dim sdsPreparerProc As New Process() With {
-                .StartInfo = New ProcessStartInfo() With {
-                    .FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "cmd.exe"),
-                    .Arguments = String.Format("/c {0}{0}{1}{0} {0}{2}{0} {3}{0}", Quote, Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "sdsserver", "unpack_server.bat"), wimPath, If(createSSLCert, 1, 0))
-                }
-            }
-            sdsPreparerProc.Start()
+    ''' <summary>
+    ''' Starts SDS Manager with the SDS packages of this version of DISMTools
+    ''' </summary>
+    ''' <param name="SwitchName">The switch that tells SDS Manager what to do, or an empty string to only open it</param>
+    Private Sub StartSdsManager(SwitchName As String)
+        Dim SDSMANPath As String = Path.Combine(Application.StartupPath, "tools", "SDSMAN", "SDSMAN.exe")
+        If File.Exists(SDSMANPath) Then
+            Process.Start(SDSMANPath, String.Format("{0} /sdssource={1} {2}", SwitchName, Quote & Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "sdsserver") & Quote, LocalizationService.GetLanguageCommandLineArgument()))
         End If
+    End Sub
+
+    ''' <summary>
+    ''' The first time a new build of DISMTools runs, has SDS Manager look for older SDS components on this computer
+    ''' </summary>
+    ''' <remarks>SDS Manager only shows something when there is something to update</remarks>
+    Private Sub CheckSdsComponents()
+        Dim LastBuildPath As String = Path.Combine(Application.StartupPath, "lastbuild.txt")
+        Try
+            Dim CurrentBuild As String = String.Format("{0} {1:o}", Application.ProductVersion, File.GetLastWriteTimeUtc(Application.ExecutablePath))
+            If File.Exists(LastBuildPath) AndAlso File.ReadAllText(LastBuildPath).Trim() = CurrentBuild Then Exit Sub
+            ' Remember the build first. If this folder can't be written to, the question would come back every time
+            File.WriteAllText(LastBuildPath, CurrentBuild)
+            DynaLog.LogMessage("This build of DISMTools runs for the first time. Checking SDS components...")
+            StartSdsManager("/updateserver")
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not check the SDS components. Error message: " & ex.Message)
+        End Try
     End Sub
 
     Private Sub ImageChangeViewerToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ImageChangeViewerToolStripMenuItem.Click

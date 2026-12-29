@@ -218,27 +218,29 @@ Public NotInheritable Class ThemedControlHelper
     Private Shared _roundedCorners As Integer = -1
 
     ''' <summary>
-    ''' Determines whether the operating system uses rounded corners (Windows 11 and later). Controls are only drawn
-    ''' with rounded corners there, so they match the rest of the system
+    ''' Determines whether the operating system is a build of Windows 10, or a later one
     ''' </summary>
     ''' <remarks>
     ''' RtlGetVersion is used because Environment.OSVersion can report an older version to applications that do not
     ''' declare support for newer versions of Windows in their manifest
     ''' </remarks>
+    Public Shared Function IsWindowsBuildOrLater(build As Integer) As Boolean
+        Try
+            Dim info As New OSVERSIONINFOEX()
+            info.dwOSVersionInfoSize = Marshal.SizeOf(GetType(OSVERSIONINFOEX))
+            If RtlGetVersion(info) <> 0 Then Return False
+            Return info.dwMajorVersion > 10 OrElse (info.dwMajorVersion = 10 AndAlso info.dwBuildNumber >= build)
+        Catch ex As Exception
+            Return Environment.OSVersion.Version.Major >= 10 AndAlso Environment.OSVersion.Version.Build >= build
+        End Try
+    End Function
+
+    ''' <summary>
+    ''' Determines whether the operating system uses rounded corners (Windows 11 and later). Controls are only drawn
+    ''' with rounded corners there, so they match the rest of the system
+    ''' </summary>
     Public Shared Function UseRoundedCorners() As Boolean
-        If _roundedCorners < 0 Then
-            Dim rounded As Boolean = False
-            Try
-                Dim info As New OSVERSIONINFOEX()
-                info.dwOSVersionInfoSize = Marshal.SizeOf(GetType(OSVERSIONINFOEX))
-                If RtlGetVersion(info) = 0 Then
-                    rounded = info.dwMajorVersion > 10 OrElse (info.dwMajorVersion = 10 AndAlso info.dwBuildNumber >= RoundedCornersMinBuild)
-                End If
-            Catch ex As Exception
-                rounded = Environment.OSVersion.Version.Major >= 10 AndAlso Environment.OSVersion.Version.Build >= RoundedCornersMinBuild
-            End Try
-            _roundedCorners = If(rounded, 1, 0)
-        End If
+        If _roundedCorners < 0 Then _roundedCorners = If(IsWindowsBuildOrLater(RoundedCornersMinBuild), 1, 0)
         Return _roundedCorners = 1
     End Function
 

@@ -747,12 +747,6 @@
     <Compile Include="Panels\Img_Ops\AppxPkgs\AddProvAppxPackage.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Panels\DotNet\DotNetRuntimeInstallerDialog.Designer.vb">
-      <DependentUpon>DotNetRuntimeInstallerDialog.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Panels\DotNet\DotNetRuntimeInstallerDialog.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="Panels\Img_Ops\AppxPkgs\AppInstallerDownloader.Designer.vb">
       <DependentUpon>AppInstallerDownloader.vb</DependentUpon>
     </Compile>
@@ -1302,7 +1296,6 @@
     <Compile Include="Utilities\BuildGetter.vb" />
     <Compile Include="Utilities\DriverSignerViewer.vb" />
     <Compile Include="Utilities\DT_Utils.vb" />
-    <Compile Include="Utilities\DotNet\DotNetRuntimeHelper.vb" />
     <Compile Include="Utilities\DynaLog.vb" />
     <Compile Include="Utilities\ExceptionReportLink.vb" />
     <Compile Include="Utilities\NativeInterop\AdvancedAPI\AdvApi.vb" />
@@ -2013,6 +2006,9 @@
     <None Include="Helpers\extps1\PE_Helper\pxehelpers\sds\pxeconfig\SharpPXE.ini">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="Helpers\extps1\PE_Helper\pxehelpers\sds\SDSClient.Common.ps1">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="Helpers\extps1\PE_Helper\pxehelpers\sds\sdshelper.ps1">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -2053,9 +2049,6 @@
       <SubType>Designer</SubType>
     </None>
     <Content Include="Helpers\extps1\PE_Helper\pxehelpers\sds\ipxe\theme\bg.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Helpers\extps1\PE_Helper\pxehelpers\sds\README.txt">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="language\de-DE.ini" />
@@ -2237,7 +2230,6 @@
     <None Include="Tools\sdstools\sdsserver\src\Sds.Web\Properties\launchSettings.json" />
     <None Include="Tools\sdstools\sdsserver\src\Sds.Web\Sds.Web.csproj" />
     <None Include="Tools\sdstools\sdsserver\tests\Sds.Tests\Sds.Tests.csproj" />
-    <None Include="Tools\sdstools\unpack_server.bat" />
     <None Include="Tools\UnattendGen\UnattendGen-arm64-Linux.zip" />
     <None Include="Tools\UnattendGen\UnattendGen-arm64-MacOS.zip" />
     <None Include="Tools\UnattendGen\UnattendGen-x64-Linux.zip" />
@@ -5150,7 +5142,6 @@ IF NOT EXIST bin (
 	IF EXIST "$(SolutionDir)Tools\sdstools\srvout\" (
 		XCOPY "$(SolutionDir)Tools\sdstools\srvout\*.*" "bin\extps1\PE_Helper\pxehelpers\sds\sdsserver" /CEHYI
 	)
-	IF EXIST "$(SolutionDir)Tools\sdstools\unpack_server.bat" COPY /y "$(SolutionDir)Tools\sdstools\unpack_server.bat" "bin\extps1\PE_Helper\pxehelpers\sds\sdsserver\unpack_server.bat"
 	IF EXIST "$(SolutionDir)helpers\extps1\PE_Helper\Compile.ps1" (
 		:: Compile the script with CTT's compilation script (license in source code and About section)
 		ECHO Invoking pre-processing...
@@ -5235,6 +5226,11 @@ IF EXIST "$(SolutionDir)Tools\StarterScriptLibraryClient\out\*.exe" (
 IF EXIST "$(SolutionDir)Tools\DrvPakCreator\out\*.exe" (
 	xcopy "$(SolutionDir)Tools\DrvPakCreator\out\*.*" "Tools\DrvPakCreator" /cehyi
 	del "Tools\DrvPakCreator\*.zip" /F /S /Q
+)
+
+:: Copy System Deployment Services Manager (SDSMAN)
+IF EXIST "$(SolutionDir)Tools\sdstools\SDSMAN\out\*.exe" (
+	xcopy "$(SolutionDir)Tools\sdstools\SDSMAN\out\*.*" "Tools\SDSMAN" /cehyi
 )
 
 :: Copy MCP helper

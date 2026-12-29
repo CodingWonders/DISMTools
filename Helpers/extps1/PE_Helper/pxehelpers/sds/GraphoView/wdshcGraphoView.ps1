@@ -17,31 +17,35 @@ $global:selectedImageFileName = ""
 
 $ImgGroupCombo_SelectedIndexChanged = {
     if ($null -ne $global:images) {
-        $global:selectedImageGroup = ([string[]]$global:imageGroupArray)[$ImgGroupCombo.SelectedIndex]
-        $global:imageFilesArray = ($global:images | Where-Object { $_.ImageGroup -eq "$global:selectedImageGroup" } | Group-Object -Property FileName).Name
+        $global:selectedImageGroup = $global:imageGroupArray[$ImgGroupCombo.SelectedIndex]
+        # In the order of the name list, so that the same position is the same image in both
+        $global:imageFilesArray = @($global:images | Where-Object { $_.ImageGroup -eq "$global:selectedImageGroup" })
 
         $ImgNameCombo.Items.Clear()
-        $ImgNameCombo.Items.AddRange(($global:images | Where-Object { $_.ImageGroup -eq "$global:selectedImageGroup" } | Select-Object -ExpandProperty Name))
-        $ImgNameCombo.SelectedIndex = 0
+        foreach ($groupImage in $global:imageFilesArray) { $ImgNameCombo.Items.Add($groupImage.Name) | Out-Null }
+        $preselected = 0
+        for ($i = 0; $i -lt $global:imageFilesArray.Count; $i++) { if ($global:imageFilesArray[$i].Preselected) { $preselected = $i } }
+        $ImgNameCombo.SelectedIndex = $preselected
     }
 }
 
 $ImgNameCombo_SelectedIndexChanged = {
-    if ($null -ne $global:images) {
-        # When there's one image in a group the array becomes a string; we have to intervene here...
-        $global:selectedImageFileName = ([string[]]$global:imageFilesArray)[$ImgNameCombo.SelectedIndex]
-
-        $selectedImage = $global:images | Where-Object { $_.ImageGroup -eq "$global:selectedImageGroup" -and $_.FileName -eq "$global:selectedImageFileName" }
+    if (($null -ne $global:images) -and ($ImgNameCombo.SelectedIndex -ge 0)) {
+        $selectedImage = $global:imageFilesArray[$ImgNameCombo.SelectedIndex]
+        $global:selectedImageFileName = $selectedImage.FileName
 
         $ImageDetailsTB.Text = @"
 File Name: $($selectedImage.FileName)
 Image Name: $($selectedImage.Name)
 Image Description: $($selectedImage.Description)
 Image Group: $($selectedImage.ImageGroup)
+Architecture: $($selectedImage.Architecture)
+Languages: $($selectedImage.Languages) (default: $($selectedImage.DefaultLanguage))
 Size: $([Math]::Round($selectedImage.Size / 1GB, 2)) GB
 Last Modification Time (UTC): $($selectedImage.LastModifyUtc)
 Version: $($selectedImage.Version)
-Priority in WDS server: $($selectedImage.Priority)
+Answer file in the server: $(if ($selectedImage.HasUnattend) { "Yes" } else { "No" })
+Priority in SDS server: $($selectedImage.Priority)
 "@
     }
 }
@@ -59,22 +63,23 @@ $Refresh_Button_Click = {
 
 Add-Type -AssemblyName System.Windows.Forms
 . (Join-Path $PSScriptRoot 'wdshcGraphoView.designer.ps1') | Out-Null
+# Room for all the details of an image
+$WDSHCImagePicker.ClientSize = New-Object -TypeName System.Drawing.Size -ArgumentList 624, 410
 
-$response = Get-Content -Path "$PSScriptRoot\images.json" | ConvertFrom-Json
+$response = Get-Content -Path "$PSScriptRoot\images.json" -Encoding UTF8 -Raw | ConvertFrom-Json
 if ($null -ne $response) {
-    $global:images = $response
-    $global:imageGroupArray = ($global:images | Group-Object -Property ImageGroup).Name
+    $global:images = @($response | ForEach-Object { $_ })
+    $global:imageGroupArray = @($global:images | Select-Object -ExpandProperty ImageGroup -Unique)
 }
 
 $ImgGroupCombo.Items.Clear()
-$ImgGroupCombo.Items.AddRange($global:imageGroupArray)
+foreach ($imageGroup in $global:imageGroupArray) { $ImgGroupCombo.Items.Add($imageGroup) | Out-Null }
 
-# The combobox may start showing duplicate items. Remove them until we have enough
-if ($ImgGroupCombo.Items.Count -gt $global:imageGroupArray.Count) {
-    do {
-        $ImgGroupCombo.Items.RemoveAt($global:imageGroupArray.Count)
-    } until ($ImgGroupCombo.Items.Count -gt $global:imageGroupArray.Count)
-}
+# Start with the image that SDS Manager has for this computer, or else with the one with the highest priority
+$preselectedImage = $global:images | Where-Object { $_.Preselected } | Select-Object -First 1
+$startGroup = 0
+if ($null -ne $preselectedImage) { $startGroup = [Array]::IndexOf($global:imageGroupArray, $preselectedImage.ImageGroup) }
+$ImgGroupCombo.SelectedIndex = $startGroup
 
 $WDSHCImagePicker.ShowDialog() | Out-Null
 
