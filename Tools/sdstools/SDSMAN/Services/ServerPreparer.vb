@@ -1062,12 +1062,10 @@ Namespace Services
             Dim sdsExe As String = Path.Combine(ServerFolder, "SdsServer.exe")
             If m_options.SdsAsService Then
                 Dim binPath As String = """" & sdsExe & """"
-                ' Delayed: while Windows starts, a slow computer can take longer than the 30 seconds a service gets to
-                ' answer, and Windows does not try again.
                 If ServiceExists(SdsServiceName) Then
-                    RunTool("sc.exe", String.Format("config {0} binPath= ""{1}"" start= delayed-auto DisplayName= ""{2}""", SdsServiceName, binPath.Replace("""", "\"""), SdsServiceDisplayName))
+                    RunTool("sc.exe", String.Format("config {0} binPath= ""{1}"" start= delayed-auto DisplayName= ""{2}"" depend= KeyIso/Winmgmt/LanmanServer/EventLog", SdsServiceName, binPath.Replace("""", "\"""), SdsServiceDisplayName))
                 Else
-                    RunTool("sc.exe", String.Format("create {0} binPath= ""{1}"" start= delayed-auto DisplayName= ""{2}""", SdsServiceName, binPath.Replace("""", "\"""), SdsServiceDisplayName))
+                    RunTool("sc.exe", String.Format("create {0} binPath= ""{1}"" start= delayed-auto DisplayName= ""{2}"" depend= KeyIso/Winmgmt/LanmanServer/EventLog", SdsServiceName, binPath.Replace("""", "\"""), SdsServiceDisplayName))
                 End If
                 RunTool("sc.exe", String.Format("description {0} ""Deploys Windows images to network-booted computers (SDS REST API).""", SdsServiceName), Nothing, True)
                 RunTool("sc.exe", String.Format("failure {0} reset= 86400 actions= restart/5000/restart/5000/restart/30000", SdsServiceName), Nothing, True)
