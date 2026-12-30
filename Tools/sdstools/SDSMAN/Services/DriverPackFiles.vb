@@ -129,9 +129,93 @@ Namespace Services
                 ' An Inno Setup program, which 7-Zip cannot read. With EXTRACT it only writes its files to the folder.
                 RunExtractor(file, String.Format("/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=""{0}"" /EXTRACT=""YES""", folder), cancellationToken)
             Else
-                RunSevenZip(file, folder, progress, cancellationToken)
+                UnpackArchive(file, folder, progress, cancellationToken)
             End If
         End Sub
+
+        ''' <summary>
+        ''' Unpacks an archive with 7-Zip, except for the empty files of a ZIP archive, which are created here. The Driver Pack
+        ''' Creator used to write them as compressed files without data, and 7-Zip fails with a data error on those.
+        ''' </summary>
+        Private Shared Sub UnpackArchive(archive As String, folder As String, progress As IProgress(Of Integer), cancellationToken As CancellationToken)
+            Dim emptyFiles As List(Of String) = FindEmptyFiles(archive)
+            If emptyFiles.Count = 0 Then
+                RunSevenZip(archive, folder, String.Empty, progress, cancellationToken)
+                Exit Sub
+            End If
+
+            Dim listFile As String = Path.GetTempFileName()
+            Try
+                File.WriteAllLines(listFile, emptyFiles.ToArray(), New System.Text.UTF8Encoding(False))
+                ' -spd: the names in the list are not patterns
+                RunSevenZip(archive, folder, String.Format(" -spd -scsUTF-8 -x@""{0}""", listFile), progress, cancellationToken)
+            Finally
+                File.Delete(listFile)
+            End Try
+
+            For Each name As String In emptyFiles
+                Dim target As String = LongPath(Path.Combine(Path.GetFullPath(folder), SafeName(name)))
+                Directory.CreateDirectory(target.Substring(0, target.LastIndexOf("\"c)))
+                Using created As New FileStream(target, FileMode.Create)
+                End Using
+            Next
+        End Sub
+
+        ''' <summary>The names of the files without data in a ZIP archive. An archive of another format has none.</summary>
+        Private Shared Function FindEmptyFiles(archive As String) As List(Of String)
+            Dim names As New List(Of String)()
+            Using source As New FileStream(archive, FileMode.Open, FileAccess.Read, FileShare.Read)
+                If Not HasZipDirectory(source) Then Return names
+                Try
+                    Using zip As New ZipArchive(source, ZipArchiveMode.Read)
+                        For Each entry As ZipArchiveEntry In zip.Entries
+                            ' The name of a folder is empty. Names that point outside of the folder are left to 7-Zip.
+                            If entry.Name.Length = 0 OrElse entry.Length > 0 OrElse entry.CompressedLength > 0 Then Continue For
+                            If SafeName(entry.FullName) IsNot Nothing Then names.Add(entry.FullName.Replace("/"c, "\"c))
+                        Next
+                    End Using
+                Catch ex As Exception When TypeOf ex Is InvalidDataException OrElse TypeOf ex Is ArgumentException
+                    ' The archive is damaged, or a name has characters that .NET does not accept. 7-Zip deals with both.
+                    names.Clear()
+                End Try
+            End Using
+            Return names
+        End Function
+
+        ''' <summary>
+        ''' Checks if a file ends with the directory of a ZIP archive. ZipArchive reads the whole file to find that out, which
+        ''' takes minutes with the packs of some manufacturers.
+        ''' </summary>
+        Private Shared Function HasZipDirectory(source As FileStream) As Boolean
+            ' The record has 22 bytes and a comment of up to 65535
+            Dim tail(CInt(Math.Min(source.Length, 22L + 65535L)) - 1) As Byte
+            source.Seek(-tail.Length, SeekOrigin.End)
+            Dim done As Integer = 0
+            Do While done < tail.Length
+                Dim count As Integer = source.Read(tail, done, tail.Length - done)
+                If count = 0 Then Exit Do
+                done += count
+            Loop
+            For i As Integer = done - 22 To 0 Step -1
+                If tail(i) = &H50 AndAlso tail(i + 1) = &H4B AndAlso tail(i + 2) = 5 AndAlso tail(i + 3) = 6 Then Return True
+            Next
+            Return False
+        End Function
+
+        ''' <summary>
+        ''' The path of a file of an archive with the characters that Windows does not allow replaced as 7-Zip does, or Nothing
+        ''' when it is not a path inside of the folder.
+        ''' </summary>
+        Private Shared Function SafeName(name As String) As String
+            Dim parts() As String = name.Replace("/"c, "\"c).Split("\"c)
+            For i As Integer = 0 To parts.Length - 1
+                If parts(i).Trim(" "c, "."c).Length = 0 Then Return Nothing
+                For Each invalid As Char In Path.GetInvalidFileNameChars()
+                    parts(i) = parts(i).Replace(invalid, "_"c)
+                Next
+            Next
+            Return String.Join("\", parts)
+        End Function
 
         ''' <summary>7z.exe, which comes with SDS Manager and with DISMTools.</summary>
         Private Shared Function FindSevenZip() As String
@@ -142,8 +226,8 @@ Namespace Services
             Return found
         End Function
 
-        Private Shared Sub RunSevenZip(archive As String, folder As String, progress As IProgress(Of Integer), cancellationToken As CancellationToken)
-            Dim info As New ProcessStartInfo(FindSevenZip(), String.Format("x ""{0}"" -o""{1}"" -y -bso0 -bse2 -bsp1", archive, folder)) With {
+        Private Shared Sub RunSevenZip(archive As String, folder As String, options As String, progress As IProgress(Of Integer), cancellationToken As CancellationToken)
+            Dim info As New ProcessStartInfo(FindSevenZip(), String.Format("x ""{0}"" -o""{1}"" -y -bso0 -bse2 -bsp1{2}", archive, folder, options)) With {
                 .UseShellExecute = False, .CreateNoWindow = True, .RedirectStandardInput = True, .RedirectStandardOutput = True, .RedirectStandardError = True}
             Dim errors As New System.Text.StringBuilder()
             Using p As New Process With {.StartInfo = info}

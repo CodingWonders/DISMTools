@@ -522,6 +522,13 @@ Public Class ZipCompressor
         Dim uncompressedSize As Long = sourceInfo.Length
         Dim localHeaderOffset As Long = outputStream.Position
 
+        ' DeflateStream writes nothing at all for an empty file, not even the final block that a
+        ' DEFLATE stream must have, and 7-Zip reports such an entry as a data error. ZIP archives
+        ' keep empty files as Stored entries, whatever the method of the other entries is.
+        If uncompressedSize = 0L Then
+            selectedMethod = ZipCompressionMethod.Stored
+        End If
+
         Dim compressionMethod As UShort = CUShort(selectedMethod)
         ' LZMA can expand incompressible data, so reserve a larger safety margin
         ' before deciding whether the local header needs ZIP64 size fields.
@@ -2006,7 +2013,10 @@ Public Class ZipExtractor
         Dim buffer As Byte() = New Byte(81919) {} ' 80 KB chunks; memory use stays constant regardless of entry size
 
         Using destinationStream As New FileStream(destinationPath, FileMode.Create, FileAccess.Write)
-            If entry.CompressionMethod = 8US Then
+            If entry.UncompressedSize = 0L AndAlso entry.CompressedSize = 0L Then
+                ' An empty file has no data to decode. Older versions of ZipCompressor marked these
+                ' entries as Deflate, so the method is not looked at.
+            ElseIf entry.CompressionMethod = 8US Then
                 ' BoundedStream stops DeflateStream from ever reading past this entry's
                 ' compressed bytes into whatever follows it in the archive.
                 Using boundedSource As New BoundedStream(reader.BaseStream, entry.CompressedSize)
