@@ -41,6 +41,22 @@ Module WindowsServiceHelper
     Private PrivilegeMappingDictionary As New Dictionary(Of String, String)
 
     ''' <summary>
+    ''' The services that Windows can't work without. Their settings must not be changed
+    ''' </summary>
+    Private ReadOnly CriticalServiceNames As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase) From {
+        "BFE", "CoreMessagingRegistrar", "CryptSvc", "DcomLaunch", "DeviceInstall", "Dhcp", "Dnscache", "EventLog", "gpsvc", "IKEEXT", "lmhosts", "LSM",
+        "mpssvc", "nsi", "PlugPlay", "Power", "RpcSs", "RpcEptMapper", "SamSs", "SystemEventsBroker", "TcpIp", "UserManager", "ProfSvc",
+        "LanmanWorkstation"
+    }
+
+    ''' <summary>
+    ''' Determines whether Windows can't work without a service, ignoring case
+    ''' </summary>
+    Public Function IsCriticalService(ServiceName As String) As Boolean
+        Return ServiceName IsNot Nothing AndAlso CriticalServiceNames.Contains(ServiceName)
+    End Function
+
+    ''' <summary>
     ''' Clears the constant dictionaries if already filled, then fills them with constant data.
     ''' </summary>
     ''' <remarks>
@@ -339,7 +355,7 @@ Module WindowsServiceHelper
         Return finalString
     End Function
 
-    Private Function GetOnlineServiceList() As List(Of WindowsService)
+    Private Function GetOnlineServiceList(Optional ReportFailure As Action(Of String) = Nothing) As List(Of WindowsService)
         Dim serviceList As New List(Of WindowsService)
 
         Try
@@ -452,7 +468,8 @@ Module WindowsServiceHelper
                 End Using
             Next
         Catch ex As Exception
-
+            DynaLog.LogMessage("Could not read all the services. Error message: " & ex.Message)
+            If ReportFailure IsNot Nothing Then ReportFailure.Invoke(ex.Message)
         End Try
 
         Return serviceList
@@ -462,9 +479,10 @@ Module WindowsServiceHelper
     ''' Gets a list of system services/devices from the mounted image
     ''' </summary>
     ''' <param name="MountPath">The path to the mounted image</param>
+    ''' <param name="ReportFailure">Called with an error message when the services could not be read, or only some of them were. The list looks the same either way</param>
     ''' <returns>The service list</returns>
     ''' <remarks></remarks>
-    Function GetServiceList(MountPath As String, Optional OnlineManagement As Boolean = False) As List(Of WindowsService)
+    Function GetServiceList(MountPath As String, Optional OnlineManagement As Boolean = False, Optional ReportFailure As Action(Of String) = Nothing) As List(Of WindowsService)
         ' The hive is loaded under a name with an ID of its own (see RegistryHiveName)
         Dim systemHive As RegistryHiveName = RegistryHiveName.Create("SYSTEM")
         ' For the required privileges a service may have, we have to fill in the constants first so that we don't have things like
@@ -472,7 +490,7 @@ Module WindowsServiceHelper
         ' friendly things.
         DynaLog.LogMessage("Preparing to get all services in this image...")
         DynaLog.LogMessage("- Mount Path: " & MountPath)
-        If OnlineManagement Then Return GetOnlineServiceList()
+        If OnlineManagement Then Return GetOnlineServiceList(ReportFailure)
 
         DynaLog.LogMessage("Filling dictionaries...")
         FillInConstants()
@@ -665,11 +683,14 @@ Module WindowsServiceHelper
                     End Using
                 Next
             Catch ex As Exception
-
+                DynaLog.LogMessage("Could not read all the services. Error message: " & ex.Message)
+                If ReportFailure IsNot Nothing Then ReportFailure.Invoke(ex.Message)
             End Try
 
             ' Now we unload that hive
             RegistryHelper.UnloadRegistryHive(systemHive.RegistryPath)
+        ElseIf ReportFailure IsNot Nothing Then
+            ReportFailure.Invoke("The registry of the image could not be loaded.")
         End If
 
         Return serviceList
@@ -782,10 +803,11 @@ Module WindowsServiceHelper
     ''' <param name="reportProgress">Called after each service with the number of services processed and the number of services</param>
     ''' <param name="reportServiceResult">Called after each service with the service and the exit code of saving it (0 when every registry change was made), for the change history</param>
     ''' <param name="reportBackupFile">Called before saving with the path of the backup of the services (see RestoreServiceInformation), when it was made</param>
+    ''' <param name="requiresBackup">Whether to stop, without asking the user, when the backup can't be made</param>
     ''' <returns>Whether the registry of the image could be loaded and the services were processed</returns>
     Public Function SaveServiceInformation(MountPath As String, ServiceList As List(Of WindowsService), Optional reportProgress As Action(Of Integer, Integer) = Nothing,
                                            Optional reportServiceResult As Action(Of WindowsService, Integer) = Nothing,
-                                           Optional reportBackupFile As Action(Of String) = Nothing) As Boolean
+                                           Optional reportBackupFile As Action(Of String) = Nothing, Optional requiresBackup As Boolean = False) As Boolean
         ' The hive is loaded under a name with an ID of its own (see RegistryHiveName)
         Dim systemHive As RegistryHiveName = RegistryHiveName.Create("SYSTEM")
         If RegistryHelper.LoadRegistryHive(Path.Combine(MountPath, "Windows", "system32", "config", "SYSTEM"), systemHive.RegistryPath) = 0 Then
@@ -795,6 +817,10 @@ Module WindowsServiceHelper
             Dim backupFile As String = ExportCurrentServiceInformation(systemHive, MountPath)
             If backupFile IsNot Nothing Then
                 If reportBackupFile IsNot Nothing Then reportBackupFile.Invoke(backupFile)
+            ElseIf requiresBackup Then
+                DynaLog.LogMessage("The backup could not be made. Not saving anything.")
+                RegistryHelper.UnloadRegistryHive(systemHive.RegistryPath)
+                Return False
             Else
                 ' Current service information could not be backed up. We'll ask the user
                 ' if we can continue or not given the backup.

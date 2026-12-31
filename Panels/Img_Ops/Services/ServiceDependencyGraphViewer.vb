@@ -79,13 +79,13 @@
     End Sub
 
     Private Sub btnSaveImage_Click(sender As Object, e As EventArgs) Handles btnSaveImage.Click
-        If sfdDiagram.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If sfdDiagram.ShowDialog(Me) = DialogResult.OK Then
             depDiagram.SaveAsImage(sfdDiagram.FileName)
         End If
     End Sub
 
     Private Sub btnSaveToMermaid_Click(sender As Object, e As EventArgs) Handles btnSaveToMermaid.Click
-        If sfdMermaidDiagram.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If sfdMermaidDiagram.ShowDialog(Me) = DialogResult.OK Then
             Dim mermaidDiagram As String = depDiagram.SaveAsMermaid(),
                 mdContents As String = ""
 
@@ -122,7 +122,7 @@
         ServiceNavigatorDialog.NamesOfServiceDependencies = depDiagram.MainService.Dependencies.ToList()
         ServiceNavigatorDialog.NamesOfServiceDependents = depDiagram.Services.Where(Function(service) service.Dependencies.Select(Function(svc) svc.ToLowerInvariant()).Contains(MainServiceName.ToLowerInvariant())).Select(Function(service) service.Name).ToList()
         ServiceNavigatorDialog.NameOfCurrentService = MainServiceName
-        If ServiceNavigatorDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ServiceNavigatorDialog.ShowDialog(Me) = DialogResult.OK Then
             Dim selectedService As WindowsService = AllSystemServices.FirstOrDefault(Function(service) service.Name.Equals(ServiceNavigatorDialog.NameOfFinalService, StringComparison.OrdinalIgnoreCase))
             If selectedService Is Nothing Then Exit Sub
 

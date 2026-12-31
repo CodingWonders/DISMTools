@@ -39,6 +39,7 @@ Namespace Utilities.ReportingUtilities
             record.Operation.Quiet = ToBoolean(Operation.GetCommonOption(CommonOptionKeys.QuietOperations))
             record.Operation.NoRestart = ToBoolean(Operation.GetCommonOption(CommonOptionKeys.NoRestart))
             If Not String.IsNullOrEmpty(StepToRun.RevertsChange) Then record.Operation.Reverts = StepToRun.RevertsChange
+            If StepToRun.ProposedByAgent Then record.Operation.ProposedBy = ChangeOperationInfo.ProposedByAgent
 
             ' Options
             For Each operationOption As KeyValuePair(Of String, Object) In Operation.GetChangeOptions()

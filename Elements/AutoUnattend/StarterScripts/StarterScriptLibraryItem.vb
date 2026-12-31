@@ -7,9 +7,3 @@
     Public Property FileName As String
 
 End Class
-
-Public Class StarterScriptIndex
-
-    Public Property scripts As List(Of StarterScriptLibraryItem)
-
-End Class

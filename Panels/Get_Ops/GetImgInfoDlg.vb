@@ -139,9 +139,7 @@ Public Class GetImgInfoDlg
         Label44.Text = ImageInfoList(Index).ProductSuite
         Label8.Text = ImageInfoList(Index).SystemRoot
         LanguageList.Items.Clear()
-        For Each language In ImageInfoList(Index).Languages
-            LanguageList.Items.Add(language.Name & LocalizationService.ForSection("ImageInfo.LanguageList")("Display.Name.Open.Label") & language.DisplayName & If(ImageInfoList(Index).DefaultLanguage.Name = language.Name, LocalizationService.ForSection("ImageInfo.LanguageList")("Default.Label"), "") & LocalizationService.ForSection("ImageInfo.LanguageList")("Display.Name.Close.Label"))
-        Next
+        LanguageList.Items.AddRange(ImageInfoList(Index).Languages.Select(Function(lang) String.Format("{0} ({1}{2})", lang.Name, lang.DisplayName, If(lang.Name.Equals(ImageInfoList(Index).DefaultLanguage.Name, StringComparison.OrdinalIgnoreCase), LocalizationService.ForSection("ImageInfo.LanguageList")("Default.Label"), ""))).ToArray())
         If ImageInfoList(Index).CustomizedInfo IsNot Nothing Then
             Dim CurrentOSCulture As CultureInfo = CultureInfo.CurrentCulture
             Dim ImageCreationDate As String = "",
@@ -321,7 +319,7 @@ Public Class GetImgInfoDlg
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        If MainForm.ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If MainForm.ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SelectedImageFile

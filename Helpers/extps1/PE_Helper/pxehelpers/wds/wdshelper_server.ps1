@@ -54,9 +54,14 @@
 #   - /api/exit          --> Gracefully close the program
 #
 #   Settings for the server are declared in the Server Options section.
+#
+#   Requests are processed concurrently in a runspace pool (see -maxConcurrentRequests), so several
+#   clients can prepare deployments at the same time. /api/clearfiles returns 409 while deployments run.
 
 param (
-    [int] $sPort = 8080
+    [int] $sPort = 8080,
+    # Maximum number of requests processed at the same time. Requests above this limit wait for a free slot
+    [ValidateRange(1, 64)] [int] $maxConcurrentRequests = 8
 )
 
 # ----------------------- Server Options -----------------------
@@ -70,7 +75,8 @@ function Write-LogMessage {
     param(
         [string]$message
     )
-    Write-Host "[$(Get-Date)] $message"
+    # Requests are handled concurrently, so tag each line with the thread that wrote it
+    Write-Host "[$(Get-Date)] [T$([System.Threading.Thread]::CurrentThread.ManagedThreadId)] $message"
 }
 
 function Get-WindowsRole {
@@ -126,6 +132,30 @@ Write-LogMessage -message " - Web API Host: $webHost"
 Write-LogMessage -message " - Web API Port to listen to: $port"
 Write-LogMessage -message " - Temporary directory for deployment operations: $tmpImageFolderPath"
 Write-LogMessage -message " - Name for SMB network share: $shareName"
+Write-LogMessage -message " - Maximum concurrent requests: $maxConcurrentRequests"
+# Claim the port before changing anything else on the system. If it is taken there is nothing to clean up
+$listener = [System.Net.HttpListener]::new()
+$listener.Prefixes.Add("http://$($webHost):$port/api/")
+try {
+    $listener.Start()
+} catch {
+    $startError = $_.Exception.GetBaseException()
+    Write-LogMessage -message "The server could not be started on port ${port}: $($startError.Message)"
+    # 32: port taken by another program. 183: URL already registered, most likely by another helper server
+    if (($startError -is [System.Net.HttpListenerException]) -and ($startError.ErrorCode -in @(32, 183))) {
+        $portOwners = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
+        foreach ($portOwner in $portOwners) {
+            $ownerName = (Get-Process -Id $portOwner -ErrorAction SilentlyContinue).ProcessName
+            Write-LogMessage -message " - Port $port is in use by: $ownerName (PID $portOwner)"
+        }
+        Write-LogMessage -message "Close the program that is using the port, or start this server on a different port. To choose one, hold SHIFT while launching the server from DISMTools, or use the -sPort parameter."
+    }
+    Stop-Transcript | Out-Null
+    Write-Host "Press ENTER to exit..."
+    Read-Host | Out-Null
+    return $false
+}
+
 Write-LogMessage -message "Creating firewall rules..."
 $fwRule = $null
 try {
@@ -138,9 +168,6 @@ try {
 
 $fwRule = Get-NetFirewallRule -Name "AllowListener"
 
-$listener = [System.Net.HttpListener]::new()
-$listener.Prefixes.Add("http://$($webHost):$port/api/")
-$listener.Start()
 Write-LogMessage -message "WDS REST API Listener running on http://$($webHost):$port/api/"
 Write-LogMessage -message "To shut down, click the `"Stop Server`" button in the Control Panel, which you can access at any time while the server is running at http://localhost:$port/api/wdshome."
 
@@ -161,39 +188,31 @@ function Get-WdsInstallImages {
     }
 }
 
-class WdsConnectionInfo {
-    [bool]$successful
-    [string]$failureReason
-    [string]$shareFolderGuid
-
-    WdsConnectionInfo() {
-        $this.successful = $false
-        $this.failureReason = ""
-        $this.shareFolderGuid = ""
-    }
-
-    WdsConnectionInfo($success, $failReason, $guid) {
-        $this.successful = $success
-        $this.failureReason = $failReason
-        $this.shareFolderGuid = $guid
+# NOTE: these used to be PowerShell classes. Classes are bound to the runspace that defines them,
+# and requests are now handled in a runspace pool, so we use plain objects with the same shape.
+function New-WdsConnectionInfo {
+    param(
+        [bool]$success = $false,
+        [string]$failReason = "",
+        [string]$guid = ""
+    )
+    return [PSCustomObject]@{
+        successful = $success
+        failureReason = $failReason
+        shareFolderGuid = $guid
     }
 }
 
-class WdsShareAuthenticationInfo {
-    [string]$server
-    [string]$username
-    [string]$mountPath
-
-    WdsShareAuthenticationInfo() {
-        $this.server = ""
-        $this.username = ""
-        $this.mountPath = ""
-    }
-
-    WdsShareAuthenticationInfo($srv, $usr, $mnt) {
-        $this.server = $srv
-        $this.username = $usr
-        $this.mountPath = $mnt
+function New-WdsShareAuthenticationInfo {
+    param(
+        [string]$srv = "",
+        [string]$usr = "",
+        [string]$mnt = ""
+    )
+    return [PSCustomObject]@{
+        server = $srv
+        username = $usr
+        mountPath = $mnt
     }
 }
 
@@ -208,18 +227,18 @@ function Start-ServerConnection {
         # Start with blocked devices
         if ((($blockedDeviceRequests | Where-Object { $_.DeviceID.Contains($deviceId) }) | Select-Object -ExpandProperty DeviceID).Count -ge 1) {
             Write-LogMessage -message "This device is blocked."
-            return [WdsConnectionInfo]::new($false, "This device cannot connect to this server because its request has been denied in the WDS server", "")
+            return New-WdsConnectionInfo -success $false -failReason "This device cannot connect to this server because its request has been denied in the WDS server" -guid ""
         }
         # Continue with allowed devices. If it's not there, it's still pending or its status could not be obtained
         if ((($allowedDeviceRequests | Where-Object { $_.DeviceID.Contains($deviceId) }) | Select-Object -ExpandProperty DeviceId).Count -lt 1) {
             Write-LogMessage -message "This device is neither approved nor blocked."
-            return [WdsConnectionInfo]::new($false, "This device cannot connect to this server because its approval is either pending or unknown", "")
+            return New-WdsConnectionInfo -success $false -failReason "This device cannot connect to this server because its approval is either pending or unknown" -guid ""
         }
-        return [WdsConnectionInfo]::new($true, "", [System.Guid]::NewGuid().Guid)
+        return New-WdsConnectionInfo -success $true -failReason "" -guid ([System.Guid]::NewGuid().Guid)
     } catch {
         if ($Error[0].FullyQualifiedErrorId.Split(",")[0] -eq "0xC1050100") {
             # The Pending Devices policy is not set up. Immediately return true
-            return [WdsConnectionInfo]::new($true, "", [System.Guid]::NewGuid().Guid)
+            return New-WdsConnectionInfo -success $true -failReason "" -guid ([System.Guid]::NewGuid().Guid)
         } else {
             throw $_
         }
@@ -241,50 +260,68 @@ function Deploy-WimImage {
     } catch {
         throw "Invalid format for GUID."
     }
-    Write-Progress -Activity "WDS Deployment Preparation Work" -Status "Please wait..." -PercentComplete 0
-    Write-LogMessage -message "Preparing the deployment of a WIM file..."
+    # Several deployments may run at the same time, so each one gets its own progress bar
+    $progress = @{
+        Id = ([Math]::Abs($shareGuid.GetHashCode()) % 100000) + 1
+        Activity = "WDS Deployment Preparation Work ($shareGuid)"
+    }
+    # Hold a read lock for the whole deployment so that /api/clearfiles cannot remove files that are in use.
+    # Many deployments can hold it at the same time
+    $deploymentLock.EnterReadLock()
     try {
-        Write-Progress -Activity "WDS Deployment Preparation Work" -Status "Preparing NetInstall dir..." -PercentComplete 15
-        Write-LogMessage -message "Preparing temporary NetInstall directory..."
-        if (-not (Test-Path -Path "$tmpImageFolderPath")) {
-            New-Item -Path "$tmpImageFolderPath" -ItemType Directory | Out-Null
-        }
-        if ((Get-SmbShare -Name "$shareName" -ErrorAction SilentlyContinue) -eq $null) {
-            Remove-Item -Path "$tmpImageFolderPath\*.wim" -Recurse -Force -Verbose -ErrorAction SilentlyContinue
-            Write-Progress -Activity "WDS Deployment Preparation Work" -Status "Creating SMB network share..." -PercentComplete 30
-            Write-LogMessage -message "Setting network share..."
-            # Create the SMB share if it doesn't exist
-            if (((Get-SmbShare -Name "$shareName" -ErrorAction Ignore) | Select-Object -ExpandProperty Name).Count -le 0) {
-                New-SmbShare -Path "$tmpImageFolderPath" -Name "$shareName" -ReadAccess 'EVERYONE' | Out-Null
-            }
-        }
-        New-Item -Path "$tmpImageFolderPath\$shareGuid" -ItemType Directory | Out-Null
-        Write-LogMessage -message "Beginning image export..."
-        Write-Progress -Activity "WDS Deployment Preparation Work" -Status "Getting complete information about specified image..." -PercentComplete 45
-        $installImage = (Get-WdsInstallImage -ImageGroup "$ImageGroup" -FileName "$ImageName")
-        if ($installImage -eq $null) {
-            throw "Image information could not be found"
-        }
-        Write-Progress -Activity "WDS Deployment Preparation Work" -Status "Exporting image to share..." -PercentComplete 60
-        $wdsUtilProc = Start-Process "wdsutil" -ArgumentList " /verbose /progress /export-image /image:`"$($installImage.Name)`" /server:$($env:COMPUTERNAME) /imagetype:Install /imagegroup:`"$ImageGroup`" /filename:`"$ImageName`" /destinationimage /filepath:`"$tmpImageFolderPath\$shareGuid\install.wim`" /name:`"$($installImage.Name)`" /overwrite:yes" -NoNewWindow -Wait -PassThru
-        if ($wdsUtilProc.ExitCode -ne 0) {
-            throw "WDSUtil Exited with Code $($wdsUtilProc.ExitCode)"
-        }
-        if (Test-Path -Path "$wdsShareLocation\Images\$($ImageGroup)\$([IO.Path]::GetFileNameWithoutExtension("$ImageName"))\Unattend\ImageUnattend.xml" -PathType Leaf) {
-            Write-Progress -Activity "WDS Deployment Preparation Work" -Status "Copying answer file..." -PercentComplete 80
+        Write-Progress @progress -Status "Please wait..." -PercentComplete 0
+        Write-LogMessage -message "Preparing the deployment of a WIM file..."
+        try {
+            Write-Progress @progress -Status "Preparing NetInstall dir..." -PercentComplete 15
+            Write-LogMessage -message "Preparing temporary NetInstall directory..."
+            # Only one request at a time may set up the shared folder and the SMB share
+            [System.Threading.Monitor]::Enter($shareSetupLock)
             try {
-                Copy-Item -Path "$wdsShareLocation\Images\$($ImageGroup)\$([IO.Path]::GetFileNameWithoutExtension("$ImageName"))\Unattend\ImageUnattend.xml" -Destination "$tmpImageFolderPath\$shareGuid\unattend.xml"
-            } catch {
-                Write-LogMessage "Could not copy unattended answer file. The target installation will not be unattended"
+                if (-not (Test-Path -Path "$tmpImageFolderPath")) {
+                    New-Item -Path "$tmpImageFolderPath" -ItemType Directory | Out-Null
+                }
+                if ((Get-SmbShare -Name "$shareName" -ErrorAction SilentlyContinue) -eq $null) {
+                    Remove-Item -Path "$tmpImageFolderPath\*.wim" -Recurse -Force -Verbose -ErrorAction SilentlyContinue
+                    Write-Progress @progress -Status "Creating SMB network share..." -PercentComplete 30
+                    Write-LogMessage -message "Setting network share..."
+                    # Create the SMB share if it doesn't exist
+                    if (((Get-SmbShare -Name "$shareName" -ErrorAction Ignore) | Select-Object -ExpandProperty Name).Count -le 0) {
+                        New-SmbShare -Path "$tmpImageFolderPath" -Name "$shareName" -ReadAccess 'EVERYONE' | Out-Null
+                    }
+                }
+            } finally {
+                [System.Threading.Monitor]::Exit($shareSetupLock)
             }
+            New-Item -Path "$tmpImageFolderPath\$shareGuid" -ItemType Directory -ErrorAction Stop | Out-Null
+            Write-LogMessage -message "Beginning image export..."
+            Write-Progress @progress -Status "Getting complete information about specified image..." -PercentComplete 45
+            $installImage = (Get-WdsInstallImage -ImageGroup "$ImageGroup" -FileName "$ImageName")
+            if ($installImage -eq $null) {
+                throw "Image information could not be found"
+            }
+            Write-Progress @progress -Status "Exporting image to share..." -PercentComplete 60
+            $wdsUtilProc = Start-Process "wdsutil" -ArgumentList " /verbose /progress /export-image /image:`"$($installImage.Name)`" /server:$($env:COMPUTERNAME) /imagetype:Install /imagegroup:`"$ImageGroup`" /filename:`"$ImageName`" /destinationimage /filepath:`"$tmpImageFolderPath\$shareGuid\install.wim`" /name:`"$($installImage.Name)`" /overwrite:yes" -NoNewWindow -Wait -PassThru
+            if ($wdsUtilProc.ExitCode -ne 0) {
+                throw "WDSUtil Exited with Code $($wdsUtilProc.ExitCode)"
+            }
+            if (Test-Path -Path "$wdsShareLocation\Images\$($ImageGroup)\$([IO.Path]::GetFileNameWithoutExtension("$ImageName"))\Unattend\ImageUnattend.xml" -PathType Leaf) {
+                Write-Progress @progress -Status "Copying answer file..." -PercentComplete 80
+                try {
+                    Copy-Item -Path "$wdsShareLocation\Images\$($ImageGroup)\$([IO.Path]::GetFileNameWithoutExtension("$ImageName"))\Unattend\ImageUnattend.xml" -Destination "$tmpImageFolderPath\$shareGuid\unattend.xml"
+                } catch {
+                    Write-LogMessage "Could not copy unattended answer file. The target installation will not be unattended"
+                }
+            }
+            Write-Progress @progress -Status "Finishing up..." -PercentComplete 90
+            $authInfo = New-WdsShareAuthenticationInfo -srv "$env:COMPUTERNAME" -usr "$env:USERNAME" -mnt "\\$env:COMPUTERNAME\$shareName"
+            Write-Progress @progress -Completed
+            return $authInfo
+        } catch {
+            Write-Progress @progress -Completed
+            throw $_
         }
-        Write-Progress -Activity "WDS Deployment Preparation Work" -Status "Finishing up..." -PercentComplete 90
-        $authInfo = [WdsShareAuthenticationInfo]::new("$env:COMPUTERNAME", "$env:USERNAME", "\\$env:COMPUTERNAME\$shareName")
-        Write-Progress -Activity "WDS Deployment Preparation Work" -Completed
-        return $authInfo
-    } catch {
-        Write-Progress -Activity "WDS Deployment Preparation Work" -Completed
-        throw $_
+    } finally {
+        $deploymentLock.ExitReadLock()
     }
 }
 
@@ -311,26 +348,20 @@ function Clear-Files {
 }
 
 $shutdownRequested = $false
+# Set by /api/exit (which runs in a pool runspace) to tell the main loop to stop
 $shutdownEvent = New-Object System.Threading.ManualResetEvent $false
 
-$ctrlC_EH = [ConsoleCancelEventHandler]{
-    param($sender, $args)
+# Synchronization shared by all request runspaces:
+#  - deploymentLock: deployments take it for reading (many at once), /api/clearfiles takes it for writing
+#  - shareSetupLock: serializes creation of the temporary folder and the SMB share
+$deploymentLock = New-Object System.Threading.ReaderWriterLockSlim
+$shareSetupLock = New-Object System.Object
 
-    $shutdownRequested = $true
-    throw
-}
+# Handles a single request. It runs in a runspace from the pool, so many requests can be processed at the same time
+$requestHandler = {
+    param($context)
 
-Start-Process "http://localhost:$port/api/wdshome"
-
-try {
-    while (-not $shutdownRequested) {
-        if ($host.UI.RawUI.KeyAvailable -and (3 -eq [int]$host.UI.RawUI.ReadKey("AllowCtrlC,IncludeKeyUp,NoEcho").Character)) {
-            Write-LogMessage -message "CTRL + C key pressed"
-            $shutdownRequested = $true
-            throw
-        }
-        Write-LogMessage -message "Ready to listen..."
-        $context = $listener.GetContext()
+    try {
         $request = $context.Request
         $response = $context.Response
 
@@ -608,7 +639,7 @@ try {
                             <button onclick="invokeLogViewer()">View Server Logs</button>
                             <button onclick="window.location.reload();">Refresh Page</button>
                             Other actions exposed by the API can only be called by clients.
-                            <p align="right"><i>&copy; 2025-2026. <a href="https://github.com/CodingWonders" target="_blank">CodingWonders Software</a></i></p>
+                            <p align="right"><i>&copy; 2025-2027. <a href="https://github.com/CodingWonders" target="_blank">CodingWonders Software</a></i></p>
                         </div>
 
                         <script>
@@ -670,6 +701,8 @@ try {
                         Write-LogMessage -message "Exception caught: $_"
                         $sendJson.Invoke(@{ success = $false; error = $_.Exception.Message }, 500)
                     }
+                } else {
+                    $sendJson.Invoke(@{ error = "Method not allowed" }, 405)
                 }
             }
             "/api/deploy" {
@@ -693,12 +726,20 @@ try {
             }
             "/api/clearfiles" {
                 if ($request.HttpMethod -eq "GET") {
+                    # Deployments hold read locks on the temporary files. Don't wait for them to finish
+                    if (-not $deploymentLock.TryEnterWriteLock(0)) {
+                        Write-LogMessage -message "Cannot clear files: deployments are in progress"
+                        $sendJson.Invoke(@{ success = $false; error = "Deployments are in progress. Try again when they have finished." }, 409)
+                        break
+                    }
                     try {
                         $output = Clear-Files
                         $sendJson.Invoke(@{ success = $true; output = $output })
                     } catch {
                         Write-LogMessage -message "Exception caught: $_"
                         $sendJson.Invoke(@{ success = $false; error = $_.Exception.Message }, 500)
+                    } finally {
+                        $deploymentLock.ExitWriteLock()
                     }
                 } else {
                     $sendJson.Invoke(@{ error = "Method not allowed" }, 405)
@@ -722,23 +763,114 @@ try {
                 }
             }
             "/api/viewlogs" {
-                notepad "$tempDir\DT_WDSHS_Log.log"
+                Start-Process "notepad.exe" -ArgumentList "`"$tempDir\DT_WDSHS_Log.log`""
+                $sendJson.Invoke(@{ success = $true })
             }
             "/api/exit" {
                 $sendJson.Invoke(@{ success = $true })
-                throw
+                # Requests run in separate runspaces, so signal the main loop instead of throwing
+                $shutdownEvent.Set() | Out-Null
             }
             default {
                 $sendJson.Invoke(@{ error = "Not found" }, 404)
             }
         }
+    } catch {
+        Write-LogMessage -message "Unhandled exception while processing request: $_"
+        try { $sendJson.Invoke(@{ success = $false; error = $_.Exception.Message }, 500) } catch { }
+    } finally {
+        # Make sure the client is never left waiting, whatever path the request took
+        try { $response.Close() } catch { }
+    }
+}
+
+# Everything a request handler needs, made available to every runspace in the pool
+$sessionState = [System.Management.Automation.Runspaces.InitialSessionState]::CreateDefault()
+foreach ($functionName in @("Write-LogMessage", "Get-WdsInstallImages", "New-WdsConnectionInfo", "New-WdsShareAuthenticationInfo", "Start-ServerConnection", "Deploy-WimImage", "Remove-SharedFolderByGuid", "Clear-Files")) {
+    $sessionState.Commands.Add([System.Management.Automation.Runspaces.SessionStateFunctionEntry]::new($functionName, (Get-Command $functionName).Definition))
+}
+foreach ($variableName in @("version", "webHost", "port", "tmpImageFolderPath", "shareName", "wdsShareLocation", "tempDir", "compInfo", "deploymentLock", "shareSetupLock", "shutdownEvent")) {
+    $sessionState.Variables.Add([System.Management.Automation.Runspaces.SessionStateVariableEntry]::new($variableName, (Get-Variable -Name $variableName -ValueOnly), $null))
+}
+
+$runspacePool = [System.Management.Automation.Runspaces.RunspaceFactory]::CreateRunspacePool(1, $maxConcurrentRequests, $sessionState, $Host)
+$runspacePool.Open()
+Write-LogMessage -message "Request handler pool ready (up to $maxConcurrentRequests concurrent requests)"
+
+$activeRequests = [System.Collections.Generic.List[object]]::new()
+
+function Complete-FinishedRequests {
+    foreach ($activeRequest in @($activeRequests)) {
+        if ($activeRequest.Handle.IsCompleted) {
+            try {
+                $activeRequest.PowerShell.EndInvoke($activeRequest.Handle) | Out-Null
+            } catch {
+                Write-LogMessage -message "Request $($activeRequest.Path) failed: $_"
+            }
+            $activeRequest.PowerShell.Dispose()
+            $activeRequests.Remove($activeRequest) | Out-Null
+        }
+    }
+}
+
+Start-Process "http://localhost:$port/api/wdshome"
+
+$pendingContext = $null
+try {
+    Write-LogMessage -message "Ready to listen..."
+    while (-not $shutdownRequested) {
+        if ($host.UI.RawUI.KeyAvailable -and (3 -eq [int]$host.UI.RawUI.ReadKey("AllowCtrlC,IncludeKeyUp,NoEcho").Character)) {
+            Write-LogMessage -message "CTRL + C key pressed"
+            $shutdownRequested = $true
+            break
+        }
+        if ($shutdownEvent.WaitOne(0)) {
+            Write-LogMessage -message "Shutdown requested through the API"
+            $shutdownRequested = $true
+            break
+        }
+
+        # Wait for a request without blocking, so that CTRL + C and shutdown requests are noticed in time
+        if ($pendingContext -eq $null) {
+            $pendingContext = $listener.BeginGetContext($null, $null)
+        }
+        $signaled = [System.Threading.WaitHandle]::WaitAny([System.Threading.WaitHandle[]]@($pendingContext.AsyncWaitHandle, $shutdownEvent), 250)
+        if ($signaled -eq 0) {
+            $context = $listener.EndGetContext($pendingContext)
+            $pendingContext = $null
+
+            # Hand the request over to the pool and immediately go back to listening
+            $requestPS = [PowerShell]::Create()
+            $requestPS.RunspacePool = $runspacePool
+            $requestPS.AddScript($requestHandler.ToString()).AddArgument($context) | Out-Null
+            $activeRequests.Add([PSCustomObject]@{
+                PowerShell = $requestPS
+                Handle = $requestPS.BeginInvoke()
+                Path = $context.Request.Url.AbsolutePath
+            })
+        }
+
+        Complete-FinishedRequests
     }
 } catch {
-    # Do nothing
+    Write-LogMessage -message "Listener loop stopped: $_"
 } finally {
     Write-LogMessage -message "Shutting down..."
-    Clear-Files | Out-Null
     $listener.Stop()
+    # Give requests that are still running a moment to finish answering, then stop the rest
+    Start-Sleep -Milliseconds 500
+    Complete-FinishedRequests
+    if ($activeRequests.Count -gt 0) {
+        Write-LogMessage -message "Stopping $($activeRequests.Count) request(s) still in progress..."
+        foreach ($activeRequest in @($activeRequests)) {
+            try { $activeRequest.PowerShell.Stop() } catch { }
+            $activeRequest.PowerShell.Dispose()
+        }
+        $activeRequests.Clear()
+    }
+    $runspacePool.Close()
+    $runspacePool.Dispose()
+    Clear-Files | Out-Null
     if ($fwRule -ne $null) {
         Get-NetFirewallRule -Name $($fwRule.Name) | Remove-NetFirewallRule
     }

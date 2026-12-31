@@ -400,7 +400,8 @@ Public Class ThemedListView
     End Function
 
     ''' <summary>
-    ''' Sets the text color of the header in dark themes (the dark header style keeps dark text otherwise)
+    ''' Sets the text color of the header in dark themes (the dark header style keeps dark text otherwise). Where Windows
+    ''' has no dark header style, the header is drawn here completely
     ''' </summary>
     Private Function HandleHeaderCustomDraw(ByRef m As Message) As Boolean
         If OwnerDraw OrElse _headerHandle = IntPtr.Zero OrElse m.LParam = IntPtr.Zero Then Return False
@@ -410,9 +411,18 @@ Public Class ThemedListView
         Dim draw As ThemedNativeHelper.NMCUSTOMDRAW = ThemedNativeHelper.ReadCustomDraw(m.LParam)
         Select Case draw.dwDrawStage
             Case ThemedNativeHelper.CDDS_PREPAINT
-                m.Result = New IntPtr(ThemedNativeHelper.CDRF_NOTIFYITEMDRAW)
+                m.Result = New IntPtr(ThemedNativeHelper.CDRF_NOTIFYITEMDRAW Or If(ThemedNativeHelper.HasDarkStyles, 0, ThemedNativeHelper.CDRF_NOTIFYPOSTPAINT))
+                Return True
+            Case ThemedNativeHelper.CDDS_POSTPAINT
+                If ThemedNativeHelper.HasDarkStyles Then Return False
+                DrawHeaderTrailingArea(draw.hdc)
                 Return True
             Case ThemedNativeHelper.CDDS_ITEMPREPAINT
+                If Not ThemedNativeHelper.HasDarkStyles Then
+                    DrawHeaderItem(draw)
+                    m.Result = New IntPtr(ThemedNativeHelper.CDRF_SKIPDEFAULT)
+                    Return True
+                End If
                 Dim textColor As Color = If(Enabled, ThemedControlHelper.ThemeForeColor(), ThemedControlHelper.DisabledForeColor())
                 ThemedNativeHelper.SetTextColor(draw.hdc, ThemedNativeHelper.ToColorRef(textColor))
                 m.Result = New IntPtr(ThemedNativeHelper.CDRF_DODEFAULT)
@@ -420,6 +430,81 @@ Public Class ThemedListView
         End Select
         Return False
     End Function
+
+    Private Const HDM_GETITEMRECT As Integer = &H1207
+    Private Const CDIS_SELECTED As Integer = &H1
+
+    <Runtime.InteropServices.DllImport("user32.dll")>
+    Private Shared Function WindowFromPoint(position As Point) As IntPtr
+    End Function
+
+    <Runtime.InteropServices.DllImport("user32.dll")>
+    Private Shared Function ScreenToClient(hWnd As IntPtr, ByRef position As Point) As Boolean
+    End Function
+
+    ''' <summary>
+    ''' Whether the mouse is over a column header. The header is redrawn when that changes, but its notification does not say it
+    ''' </summary>
+    Private Function IsMouseOverHeader(bounds As Rectangle) As Boolean
+        Dim position As Point = Cursor.Position
+        If WindowFromPoint(position) <> _headerHandle OrElse Not ScreenToClient(_headerHandle, position) Then Return False
+        Return bounds.Contains(position)
+    End Function
+
+    ''' <summary>
+    ''' Draws a column header with the theme colors: its background, text and separator
+    ''' </summary>
+    Private Sub DrawHeaderItem(draw As ThemedNativeHelper.NMCUSTOMDRAW)
+        Dim bounds As Rectangle = draw.rc.ToRectangle()
+        Dim index As Integer = draw.dwItemSpec.ToInt32()
+        If bounds.Width <= 0 OrElse bounds.Height <= 0 OrElse index < 0 OrElse index >= Columns.Count Then Exit Sub
+        Dim back As Color = ThemedButtonPainter.EffectiveBackColor(Me)
+        If Enabled AndAlso HeaderStyle = ColumnHeaderStyle.Clickable Then
+            If (draw.uItemState And CDIS_SELECTED) <> 0 Then
+                back = ThemedControlHelper.ControlFacePressed()
+            ElseIf IsMouseOverHeader(bounds) Then
+                back = ThemedControlHelper.ControlFaceHover()
+            End If
+        End If
+        Dim fore As Color = If(Enabled, ThemedControlHelper.ThemeForeColor(), ThemedControlHelper.DisabledForeColor())
+        Dim align As HorizontalAlignment = Columns(index).TextAlign
+        Using g As Graphics = Graphics.FromHdc(draw.hdc)
+            Using brush As New SolidBrush(back)
+                g.FillRectangle(brush, bounds)
+            End Using
+            Using pen As New Pen(ThemedControlHelper.ControlBorder())
+                g.DrawLine(pen, bounds.Right - 1, bounds.Top, bounds.Right - 1, bounds.Bottom - 1)
+            End Using
+            Dim inset As Integer = ThemedControlHelper.ScaleForDpi(6, g)
+            Dim textBounds As Rectangle = Rectangle.Inflate(bounds, -inset, 0)
+            If textBounds.Width <= 0 Then Exit Sub
+            Dim flags As TextFormatFlags = TextFormatFlags.NoPrefix Or TextFormatFlags.EndEllipsis Or TextFormatFlags.NoPadding Or
+                                           TextFormatFlags.VerticalCenter Or TextFormatFlags.SingleLine
+            If align = HorizontalAlignment.Right Then flags = flags Or TextFormatFlags.Right
+            If align = HorizontalAlignment.Center Then flags = flags Or TextFormatFlags.HorizontalCenter
+            If RightToLeft = RightToLeft.Yes Then flags = flags Or TextFormatFlags.RightToLeft
+            TextRenderer.DrawText(g, Columns(index).Text, Font, textBounds, fore, flags)
+        End Using
+    End Sub
+
+    ''' <summary>
+    ''' Fills the header after its last column with the back color
+    ''' </summary>
+    Private Sub DrawHeaderTrailingArea(hdc As IntPtr)
+        Dim right As Integer = 0
+        For i As Integer = 0 To Columns.Count - 1
+            Dim r As New ThemedNativeHelper.RECT()
+            ThemedNativeHelper.SendMessage(_headerHandle, HDM_GETITEMRECT, New IntPtr(i), r)
+            right = Math.Max(right, r.Right)
+        Next
+        Using g As Graphics = Graphics.FromHdc(hdc)
+            Dim visible As Rectangle = Rectangle.Ceiling(g.VisibleClipBounds)
+            If visible.Right <= right Then Exit Sub
+            Using brush As New SolidBrush(ThemedButtonPainter.EffectiveBackColor(Me))
+                g.FillRectangle(brush, Rectangle.FromLTRB(right, visible.Top, visible.Right, visible.Bottom))
+            End Using
+        End Using
+    End Sub
 
 #End Region
 

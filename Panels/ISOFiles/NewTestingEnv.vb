@@ -72,7 +72,7 @@ Public Class NewTestingEnv
     End Sub
 
     Private Sub Button3_Click(sender As Object, e As EventArgs) Handles Button3.Click
-        If FolderBrowserDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If FolderBrowserDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Target location of testing environment files: " & Quote & FolderBrowserDialog1.SelectedPath & Quote)
             TextBox3.Text = FolderBrowserDialog1.SelectedPath
         End If
@@ -120,12 +120,12 @@ Public Class NewTestingEnv
             WindowHelper.DisableCloseCapability(Handle)
             Label8.Text = progressMessages(1)
             ProgressBar1.Style = ProgressBarStyle.Marquee
-            TaskbarHelper.SetIndicatorState(0, Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
+            TaskbarHelper.SetIndicatorState(0, System.Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
         Else
             WindowHelper.EnableCloseCapability(Handle)
             If success Then Label8.Text = progressMessages(2)
             ProgressBar1.Style = ProgressBarStyle.Blocks
-            TaskbarHelper.SetIndicatorState(100, Windows.Shell.TaskbarItemProgressState.None, MainForm.Handle)
+            TaskbarHelper.SetIndicatorState(100, System.Windows.Shell.TaskbarItemProgressState.None, MainForm.Handle)
         End If
         ProgressBar1.Value = e.ProgressPercentage
     End Sub

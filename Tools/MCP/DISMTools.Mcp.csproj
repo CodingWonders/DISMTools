@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Not in DISMTools.sln on purpose: that solution stays compatible with Visual Studio 2012.
+       Build with: dotnet build Tools\MCP -c Release -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>DISMTools.Mcp</RootNamespace>
+    <AssemblyName>DISMTools.Mcp</AssemblyName>
+    <Version>1.0.0</Version>
+    <Company>CodingWonders Software</Company>
+    <Product>DISMTools MCP helper</Product>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.Core" Version="2.5.0" />
+  </ItemGroup>
+
+  <!-- Post-build event: DISMTools copies the contents of "out" in its own post-build event, so refresh them after every build.
+       The last build wins. Commit "out" after a Release build -->
+  <Target Name="RefreshOutFolder" AfterTargets="Build">
+    <ItemGroup>
+      <NewOutFiles Include="$(OutDir)*.exe;$(OutDir)*.dll;$(OutDir)*.config" />
+    </ItemGroup>
+    <!-- Copy first and delete later. If a file is in use, the build fails, but the folder still has everything -->
+    <Copy SourceFiles="@(NewOutFiles)" DestinationFolder="$(MSBuildProjectDirectory)\out" SkipUnchangedFiles="true" Retries="3" RetryDelayMilliseconds="500" />
+    <ItemGroup>
+      <OldOutFiles Include="$(MSBuildProjectDirectory)\out\*.*" Exclude="@(NewOutFiles->'$(MSBuildProjectDirectory)\out\%(Filename)%(Extension)')" />
+    </ItemGroup>
+    <Delete Files="@(OldOutFiles)" />
+  </Target>
+
+</Project>

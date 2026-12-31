@@ -358,14 +358,14 @@ Public Class GetAppxPkgInfoDlg
 
     Private Sub PictureBox2_MouseClick(sender As Object, e As MouseEventArgs) Handles PictureBox2.MouseClick
         If mainAsset <> "" And File.Exists(mainAsset) Then
-            If e.Button = Windows.Forms.MouseButtons.Right Then
+            If e.Button = MouseButtons.Right Then
                 MainForm.AppxResCMS.Show(sender, e.Location)
             End If
         End If
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        If MainForm.ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If MainForm.ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed AppX package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = MainForm.SourceImg
@@ -470,7 +470,7 @@ Public Class GetAppxPkgInfoDlg
     End Sub
 
     Private Sub WizardBtn_Click(sender As Object, e As EventArgs) Handles WizardBtn.Click
-        If AppxFilterAssistantDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If AppxFilterAssistantDialog.ShowDialog(Me) = DialogResult.OK Then
             SearchBox1.Text = AppxFilterAssistantDialog.AppliedQuery
         End If
     End Sub

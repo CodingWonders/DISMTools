@@ -255,7 +255,7 @@ Public Class PrgAbout
         End Try
         If NetworkCostHelper.IsNetworkConnectionMetered() Then
 
-            If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
+            If MeteredConnectionWarningDialog.ShowDialog(Me) <> DialogResult.OK Then Exit Sub
         End If
         Try
             Using client As New WebClient()

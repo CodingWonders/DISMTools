@@ -40,10 +40,35 @@ Namespace Elements.Contemporaneus.ImageOperations
             End Get
         End Property
 
+        Private Function IsReadOnly(FilePath As String) As Boolean
+            If String.IsNullOrWhiteSpace(FilePath) Then Return False
+            If Not File.Exists(FilePath) Then Return False
+            Try
+                Return (File.GetAttributes(FilePath) And FileAttributes.ReadOnly) = FileAttributes.ReadOnly
+            Catch ex As Exception
+                Return False
+            End Try
+        End Function
+
+        Private Sub UnsetReadOnly(FilePath As String)
+            If String.IsNullOrWhiteSpace(FilePath) Then Exit Sub
+            If Not File.Exists(FilePath) Then Exit Sub
+            Try
+                File.SetAttributes(FilePath, (File.GetAttributes(FilePath) And Not FileAttributes.ReadOnly))
+                DynaLog.LogMessage("Read-only marker removed from answer file.")
+            Catch ex As Exception
+                DynaLog.LogMessage("Could not remove read-only marker from file: " & ex.Message)
+                ReportLogActivity(CrLf & "A read-only attribute has been detected on the answer file but could not be removed. By continuing with this marker, Setup will fail to deploy the system. Remove the read-only marker manually before installing the final system.")
+            End Try
+        End Sub
+
         Public Overrides Function RunOperation() As ImageOperationResult
             Dim unattendFile As String = GetOption(Of String)(OptionUnattendFile, "")
             Dim copyToSysprep As Boolean = GetOption(Of Boolean)(OptionCopyToSysprep)
             Dim mountDir As String = GetOption(Of String)(CommonOptionKeys.MountDir, "")
+
+            Dim FinalPantherPath As String = Path.Combine(mountDir, "Windows", "Panther", "unattend.xml"),
+                FinalSysprepPath As String = Path.Combine(mountDir, "Windows", "System32", "Sysprep", "unattend.xml")
 
             DynaLog.LogMessage("Preparing to apply unattended answer file...")
             DynaLog.LogMessage("Answer file: " & Quote & Path.GetFileName(unattendFile) & Quote)
@@ -54,12 +79,21 @@ Namespace Elements.Contemporaneus.ImageOperations
             Try
                 ReportLogActivity(CrLf & CrLf & LogText("Creating.Directories.And.Copying.Files"))
                 DynaLog.LogMessage("Copying unattended answer file to the Panther directory of the Windows image...")
-                Directory.CreateDirectory(Path.Combine(mountDir, "Windows", "Panther"))
-                File.Copy(unattendFile, Path.Combine(mountDir, "Windows", "Panther", "unattend.xml"), True)
+                Directory.CreateDirectory(Path.GetDirectoryName(FinalPantherPath))
+                File.Copy(unattendFile, FinalPantherPath, True)
+                ' If the answer file is marked as read-only, Setup will fail to perform oobeSystem; remove the marker
+                If IsReadOnly(FinalPantherPath) Then
+                    DynaLog.LogMessage("The answer file in Panther is readonly; removing readonly marker to allow Setup to work with it...")
+                    UnsetReadOnly(FinalPantherPath)
+                End If
                 If copyToSysprep Then
                     DynaLog.LogMessage("Copying unattended answer file to the Sysprep directory of the Windows image...")
-                    Directory.CreateDirectory(Path.Combine(mountDir, "Windows", "system32", "Sysprep"))
-                    File.Copy(unattendFile, Path.Combine(mountDir, "Windows", "system32", "sysprep", "unattend.xml"), True)
+                    Directory.CreateDirectory(Path.GetDirectoryName(FinalSysprepPath))
+                    File.Copy(unattendFile, FinalSysprepPath, True)
+                    If IsReadOnly(FinalSysprepPath) Then
+                        DynaLog.LogMessage("The answer file in sysprep is readonly; removing readonly marker to allow Setup to work with it...")
+                        UnsetReadOnly(FinalSysprepPath)
+                    End If
                 End If
                 ReportLogActivity(CrLf & LogText("The.Unattended.Answer.File.Has.Been.Successfully.Copied"))
                 Return ImageOperationResult.Succeeded()

@@ -1,0 +1,825 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2950F966-FF60-4895-91A0-881F43E1942A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>SdsManager.My.MyApplication</StartupObject>
+    <RootNamespace>SdsManager</RootNamespace>
+    <AssemblyName>SDSMAN</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>false</Deterministic>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>2.0</OldToolsVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>SDSMAN.xml</DocumentationFile>
+    <WarningsAsErrors>42020;42021;42022</WarningsAsErrors>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42353,42354,42355</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>SDSMAN.xml</DocumentationFile>
+    <WarningsAsErrors>42020;42021;42022</WarningsAsErrors>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42353,42354,42355</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>Off</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>sds.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Accessibility" />
+    <Reference Include="Microsoft.Dism, Version=1.0.0.0, Culture=neutral, PublicKeyToken=5bba90053b345501, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Microsoft.Dism.6.1.0\lib\net472\Microsoft.Dism.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Api\CertificateTrustStore.vb" />
+    <Compile Include="Api\Models\AuthModels.vb" />
+    <Compile Include="Api\SdsApiException.vb" />
+    <Compile Include="Api\SdsRestClient.vb" />
+    <Compile Include="Api\SdsServerEndpoint.vb" />
+    <Compile Include="Controls\AccountMenuButton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\PictureCropper.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\BreadcrumbBar.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Services\AuthService.vb" />
+    <Compile Include="Services\LogonPreferences.vb" />
+    <Compile Include="Services\AccountPictureStore.vb" />
+    <Compile Include="Services\SdsSession.vb" />
+    <Compile Include="Services\ServerWatcher.vb" />
+    <Compile Include="Services\WindowsCredentialPrompt.vb" />
+    <Compile Include="Services\WindowsHelloKey.vb" />
+    <Compile Include="Services\HelloCredentialStore.vb" />
+    <Compile Include="Services\ServerHost.vb" />
+    <Compile Include="Services\WdsInventory.vb" />
+    <Compile Include="Services\WdsReader.vb" />
+    <Compile Include="Services\WdsMigrator.vb" />
+    <Compile Include="Api\Models\SdsModels.vb" />
+    <Compile Include="Services\SdsApi.vb" />
+    <Compile Include="Controls\ActionSidebar.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\WizardControls.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\SourcePicker.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\SourcePicker.Designer.vb">
+      <DependentUpon>SourcePicker.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageFilterDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageFilterDialog.Designer.vb">
+      <DependentUpon>ImageFilterDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImagePropertiesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImagePropertiesDialog.Designer.vb">
+      <DependentUpon>ImagePropertiesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverPackagePropertiesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverPackagePropertiesDialog.Designer.vb">
+      <DependentUpon>DriverPackagePropertiesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ComputerPropertiesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ComputerPropertiesDialog.Designer.vb">
+      <DependentUpon>ComputerPropertiesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Jobs\JobPropertiesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Jobs\JobPropertiesDialog.Designer.vb">
+      <DependentUpon>JobPropertiesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\PendingDevices\PendingDevicePropertiesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\PendingDevices\PendingDevicePropertiesDialog.Designer.vb">
+      <DependentUpon>PendingDevicePropertiesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Common\AccountPictureDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Common\AccountPictureDialog.Designer.vb">
+      <DependentUpon>AccountPictureDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Common\AclEditorDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Common\AclEditorDialog.Designer.vb">
+      <DependentUpon>AclEditorDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Setup\ServerPrepWizard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Setup\ServerPrepWizard.Designer.vb">
+      <DependentUpon>ServerPrepWizard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Setup\ServerUpdateDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Setup\ServerUpdateDialog.Designer.vb">
+      <DependentUpon>ServerUpdateDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Setup\DotNetRuntimeDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Setup\DotNetRuntimeDialog.Designer.vb">
+      <DependentUpon>DotNetRuntimeDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\ApplicationEvents.vb" />
+    <Compile Include="Services\DotNetRuntimes.vb" />
+    <Compile Include="Services\LocalServer.vb" />
+    <Compile Include="Services\ServerUpdater.vb" />
+    <Compile Include="Services\SdsCertificates.vb" />
+    <Compile Include="Services\ServerPreparer.vb" />
+    <Compile Include="Services\DhcpBootSetup.vb" />
+    <Compile Include="Services\DriverPackContent.vb" />
+    <Compile Include="Services\DriverPackFiles.vb" />
+    <Compile Include="Services\ModelCatalog.vb" />
+    <Compile Include="Services\DtpeImageBuilder.vb" />
+    <Compile Include="Services\BootImageMarker.vb" />
+    <Compile Include="Services\DeploymentRootMover.vb" />
+    <Compile Include="Dialogs\Migration\WdsMigrationWizard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Migration\WdsMigrationWizard.Designer.vb">
+      <DependentUpon>WdsMigrationWizard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Common\JobProgressDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Common\JobProgressDialog.Designer.vb">
+      <DependentUpon>JobProgressDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Common\PleaseWaitDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Common\PleaseWaitDialog.Designer.vb">
+      <DependentUpon>PleaseWaitDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Common\AboutDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Common\AboutDialog.Designer.vb">
+      <DependentUpon>AboutDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Common\TextViewerDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Common\TextViewerDialog.Designer.vb">
+      <DependentUpon>TextViewerDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Common\TransferProgressDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Common\TransferProgressDialog.Designer.vb">
+      <DependentUpon>TransferProgressDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ComputerDeleteDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ComputerDeleteDialog.Designer.vb">
+      <DependentUpon>ComputerDeleteDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ComputerAddWizard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Computers\ComputerAddWizard.Designer.vb">
+      <DependentUpon>ComputerAddWizard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverAddToGroupDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverAddToGroupDialog.Designer.vb">
+      <DependentUpon>DriverAddToGroupDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupAddPackagesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupAddPackagesDialog.Designer.vb">
+      <DependentUpon>DriverGroupAddPackagesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupPropertiesDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupPropertiesDialog.Designer.vb">
+      <DependentUpon>DriverGroupPropertiesDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupDeleteDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupDeleteDialog.Designer.vb">
+      <DependentUpon>DriverGroupDeleteDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupEditDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupEditDialog.Designer.vb">
+      <DependentUpon>DriverGroupEditDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverPackWizard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverPackWizard.Designer.vb">
+      <DependentUpon>DriverPackWizard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverAddWizard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverAddWizard.Designer.vb">
+      <DependentUpon>DriverAddWizard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Server\BootImageCreateDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Server\BootImageCreateDialog.Designer.vb">
+      <DependentUpon>BootImageCreateDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Server\DeploymentRootMoveDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Server\DeploymentRootMoveDialog.Designer.vb">
+      <DependentUpon>DeploymentRootMoveDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Server\GroupMemberAddDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Server\GroupMemberAddDialog.Designer.vb">
+      <DependentUpon>GroupMemberAddDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageAddWizard.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageAddWizard.Designer.vb">
+      <DependentUpon>ImageAddWizard.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageCopyDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageCopyDialog.Designer.vb">
+      <DependentUpon>ImageCopyDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageExportDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageExportDialog.Designer.vb">
+      <DependentUpon>ImageExportDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageGroupDeleteDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageGroupDeleteDialog.Designer.vb">
+      <DependentUpon>ImageGroupDeleteDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageGroupEditDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageGroupEditDialog.Designer.vb">
+      <DependentUpon>ImageGroupEditDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageReplaceDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Images\ImageReplaceDialog.Designer.vb">
+      <DependentUpon>ImageReplaceDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\Multicast\MulticastCreateDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Multicast\MulticastCreateDialog.Designer.vb">
+      <DependentUpon>MulticastCreateDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\PendingDevices\DeviceApproveDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\PendingDevices\DeviceApproveDialog.Designer.vb">
+      <DependentUpon>DeviceApproveDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Dialogs\PendingDevices\DeviceRejectDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\PendingDevices\DeviceRejectDialog.Designer.vb">
+      <DependentUpon>DeviceRejectDialog.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedButton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedButtonPainter.vb" />
+    <Compile Include="Controls\Themed\ThemedCheckBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedCheckedListBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedComboBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedContainers.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedControlHelper.vb" />
+    <Compile Include="Controls\Themed\ThemedDateTimePicker.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedEditSubclass.vb" />
+    <Compile Include="Controls\Themed\ThemedGroupBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedLabel.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedLinkLabel.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedListBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedListView.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedMessageBox.vb" />
+    <Compile Include="Controls\Themed\ThemedMessageBoxForm.vb" />
+    <Compile Include="Controls\Themed\ThemedNativeHelper.vb" />
+    <Compile Include="Controls\Themed\ThemedNumericUpDown.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedPictureBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedProgressBar.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedRadioButton.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedRichTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedTabControl.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedTextBox.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedTrackBar.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Controls\Themed\ThemedTreeView.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Theming\SystemAccent.vb" />
+    <Compile Include="Theming\Theme.vb" />
+    <Compile Include="Theming\ThemeHelper.vb" />
+    <Compile Include="Theming\WindowHelper.vb" />
+    <Compile Include="Utilities\BuildGetter.vb" />
+    <Compile Include="Utilities\Language\LocalizationService.vb" />
+    <Compile Include="Theming\ColorModeRenderers\DarkModeRenderer.vb" />
+    <Compile Include="Theming\ColorModeRenderers\LightModeRenderer.vb" />
+    <Compile Include="Theming\ColorTables\DarkModeColorTable.vb" />
+    <Compile Include="Theming\ColorTables\LightModeColorTable.vb" />
+    <Compile Include="UI\FieldsPanel.vb" />
+    <Compile Include="UI\ItemGrid.vb" />
+    <Compile Include="UI\Ui.vb" />
+    <Compile Include="Pages\ComputersPage.Designer.vb">
+      <DependentUpon>ComputersPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\DriverGroupPage.Designer.vb">
+      <DependentUpon>DriverGroupPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\DriverGroupsPage.Designer.vb">
+      <DependentUpon>DriverGroupsPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\DriversPage.Designer.vb">
+      <DependentUpon>DriversPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ImageGroupsPage.Designer.vb">
+      <DependentUpon>ImageGroupsPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ImageGroupsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\ImagesPage.Designer.vb">
+      <DependentUpon>ImagesPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ImagesPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\JobsPage.Designer.vb">
+      <DependentUpon>JobsPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\JobsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\MulticastPage.Designer.vb">
+      <DependentUpon>MulticastPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\OverviewPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\PendingDevicesPage.Designer.vb">
+      <DependentUpon>PendingDevicesPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SdsPage.Dialogs.vb">
+      <DependentUpon>SdsPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\PageContext.vb" />
+    <Compile Include="Pages\ItemDrag.vb" />
+    <Compile Include="Controls\FileDropTarget.vb" />
+    <Compile Include="Pages\SdsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\OverviewPage.Designer.vb">
+      <DependentUpon>OverviewPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\CountTile.vb" />
+    <Compile Include="Controls\LoginBackdropPanel.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Pages\ClientLogsPage.Designer.vb">
+      <DependentUpon>ClientLogsPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ClientLogsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\ComputersPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\DriverGroupPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\DriverGroupsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\DriversPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\MulticastPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\PendingDevicesPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SettingsPage.Designer.vb">
+      <DependentUpon>SettingsPage.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\SettingsPage.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\SettingsPage.ServerOptions.vb">
+      <DependentUpon>SettingsPage.vb</DependentUpon>
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="MainForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.vb">
+      <DependentUpon>MainForm.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SplashScreen.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SplashScreen.Designer.vb">
+      <DependentUpon>SplashScreen.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Dialogs\Common\AboutDialog.resx">
+      <DependentUpon>AboutDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\Common\AclEditorDialog.resx">
+      <DependentUpon>AclEditorDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\Images\ImageAddWizard.resx">
+      <DependentUpon>ImageAddWizard.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Dialogs\Images\ImagePropertiesDialog.resx">
+      <DependentUpon>ImagePropertiesDialog.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\ClientLogsPage.resx">
+      <DependentUpon>ClientLogsPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\ComputersPage.resx">
+      <DependentUpon>ComputersPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\DriverGroupsPage.resx">
+      <DependentUpon>DriverGroupsPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\DriversPage.resx">
+      <DependentUpon>DriversPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\JobsPage.resx">
+      <DependentUpon>JobsPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\PendingDevicesPage.resx">
+      <DependentUpon>PendingDevicesPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="SplashScreen.resx">
+      <DependentUpon>SplashScreen.vb</DependentUpon>
+    </EmbeddedResource>
+    <Content Include="..\..\..\7z\i386\7z.exe">
+      <Link>7z.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\..\..\7z\i386\7z.dll">
+      <Link>7z.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Include="Resources\glyphs\add_glyph.png" />
+    <None Include="Resources\glyphs\add_glyph_32.png" />
+    <None Include="Resources\glyphs\add_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\add_glyph_dark.png" />
+    <None Include="Resources\glyphs\arrow_right_glyph.png" />
+    <None Include="Resources\glyphs\arrow_right_glyph_32.png" />
+    <None Include="Resources\glyphs\arrow_right_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\arrow_right_glyph_dark.png" />
+    <None Include="Resources\glyphs\cancel_glyph.png" />
+    <None Include="Resources\glyphs\cancel_glyph_32.png" />
+    <None Include="Resources\glyphs\cancel_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\cancel_glyph_dark.png" />
+    <None Include="Resources\glyphs\check_glyph.png" />
+    <None Include="Resources\glyphs\check_glyph_32.png" />
+    <None Include="Resources\glyphs\check_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\check_glyph_dark.png" />
+    <None Include="Resources\glyphs\checkmark_glyph.png" />
+    <None Include="Resources\glyphs\checkmark_glyph_32.png" />
+    <None Include="Resources\glyphs\checkmark_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\checkmark_glyph_dark.png" />
+    <None Include="Resources\glyphs\clock_glyph.png" />
+    <None Include="Resources\glyphs\clock_glyph_32.png" />
+    <None Include="Resources\glyphs\clock_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\clock_glyph_dark.png" />
+    <None Include="Resources\glyphs\compact_glyph.png" />
+    <None Include="Resources\glyphs\compact_glyph_32.png" />
+    <None Include="Resources\glyphs\compact_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\compact_glyph_dark.png" />
+    <None Include="Resources\glyphs\copy_glyph.png" />
+    <None Include="Resources\glyphs\copy_glyph_32.png" />
+    <None Include="Resources\glyphs\copy_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\copy_glyph_dark.png" />
+    <None Include="Resources\glyphs\delete_glyph.png" />
+    <None Include="Resources\glyphs\delete_glyph_32.png" />
+    <None Include="Resources\glyphs\delete_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\delete_glyph_dark.png" />
+    <None Include="Resources\glyphs\disable_glyph.png" />
+    <None Include="Resources\glyphs\disable_glyph_32.png" />
+    <None Include="Resources\glyphs\disable_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\disable_glyph_dark.png" />
+    <None Include="Resources\glyphs\document_glyph.png" />
+    <None Include="Resources\glyphs\document_glyph_32.png" />
+    <None Include="Resources\glyphs\document_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\document_glyph_dark.png" />
+    <None Include="Resources\glyphs\download_glyph.png" />
+    <None Include="Resources\glyphs\download_glyph_32.png" />
+    <None Include="Resources\glyphs\download_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\download_glyph_dark.png" />
+    <None Include="Resources\glyphs\edit_glyph.png" />
+    <None Include="Resources\glyphs\edit_glyph_32.png" />
+    <None Include="Resources\glyphs\edit_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\edit_glyph_dark.png" />
+    <None Include="Resources\glyphs\enable_glyph.png" />
+    <None Include="Resources\glyphs\enable_glyph_32.png" />
+    <None Include="Resources\glyphs\enable_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\enable_glyph_dark.png" />
+    <None Include="Resources\glyphs\export_glyph.png" />
+    <None Include="Resources\glyphs\export_glyph_32.png" />
+    <None Include="Resources\glyphs\export_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\export_glyph_dark.png" />
+    <None Include="Resources\glyphs\file_glyph.png" />
+    <None Include="Resources\glyphs\file_glyph_32.png" />
+    <None Include="Resources\glyphs\file_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\file_glyph_dark.png" />
+    <None Include="Resources\glyphs\folder_glyph.png" />
+    <None Include="Resources\glyphs\folder_glyph_32.png" />
+    <None Include="Resources\glyphs\folder_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\folder_glyph_dark.png" />
+    <None Include="Resources\glyphs\info_glyph.png" />
+    <None Include="Resources\glyphs\info_glyph_32.png" />
+    <None Include="Resources\glyphs\info_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\info_glyph_dark.png" />
+    <None Include="Resources\glyphs\open_folder_glyph.png" />
+    <None Include="Resources\glyphs\open_folder_glyph_32.png" />
+    <None Include="Resources\glyphs\open_folder_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\open_folder_glyph_dark.png" />
+    <None Include="Resources\glyphs\permissions_glyph.png" />
+    <None Include="Resources\glyphs\permissions_glyph_32.png" />
+    <None Include="Resources\glyphs\permissions_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\permissions_glyph_dark.png" />
+    <None Include="Resources\glyphs\properties_glyph.png" />
+    <None Include="Resources\glyphs\properties_glyph_32.png" />
+    <None Include="Resources\glyphs\properties_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\properties_glyph_dark.png" />
+    <None Include="Resources\glyphs\refresh_glyph.png" />
+    <None Include="Resources\glyphs\refresh_glyph_32.png" />
+    <None Include="Resources\glyphs\refresh_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\refresh_glyph_dark.png" />
+    <None Include="Resources\glyphs\save_glyph.png" />
+    <None Include="Resources\glyphs\save_glyph_32.png" />
+    <None Include="Resources\glyphs\save_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\save_glyph_dark.png" />
+    <None Include="Resources\glyphs\search_glyph.png" />
+    <None Include="Resources\glyphs\search_glyph_32.png" />
+    <None Include="Resources\glyphs\search_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\search_glyph_dark.png" />
+    <None Include="Resources\glyphs\start_glyph.png" />
+    <None Include="Resources\glyphs\start_glyph_32.png" />
+    <None Include="Resources\glyphs\start_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\start_glyph_dark.png" />
+    <None Include="Resources\glyphs\stop_glyph.png" />
+    <None Include="Resources\glyphs\stop_glyph_32.png" />
+    <None Include="Resources\glyphs\stop_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\stop_glyph_dark.png" />
+    <None Include="Resources\glyphs\sync_glyph.png" />
+    <None Include="Resources\glyphs\sync_glyph_32.png" />
+    <None Include="Resources\glyphs\sync_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\sync_glyph_dark.png" />
+    <None Include="Resources\glyphs\undo_glyph.png" />
+    <None Include="Resources\glyphs\undo_glyph_32.png" />
+    <None Include="Resources\glyphs\undo_glyph_32_dark.png" />
+    <None Include="Resources\glyphs\undo_glyph_dark.png" />
+    <None Include="Resources\about\about_bg.png" />
+    <None Include="Resources\about\gh_repo.png" />
+    <None Include="Resources\about\website.png" />
+    <None Include="Resources\about\mdl_discussion.png" />
+    <None Include="Resources\about\cws_discord.png" />
+    <None Include="Resources\startup\startup_bg.png" />
+    <None Include="Resources\startup\startup_logo.png" />
+    <EmbeddedResource Include="language\en-US.ini">
+      <LogicalName>SdsManager.language.en-US.ini</LogicalName>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\LoginBackdrop.svg.gz">
+      <LogicalName>SdsManager.LoginBackdrop.svg.gz</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainForm.resx">
+      <DependentUpon>MainForm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\ImageGroupsPage.resx">
+      <DependentUpon>ImageGroupsPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\ImagesPage.resx">
+      <DependentUpon>ImagesPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\OverviewPage.resx">
+      <DependentUpon>OverviewPage.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\SettingsPage.resx">
+      <DependentUpon>SettingsPage.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+    <None Include="My Project\app.manifest" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\logo_aboutdlg_dark.png" />
+    <Content Include="language\de-DE.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="language\es-ES.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="language\fr-FR.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="language\hu-HU.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="language\it-IT.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="language\pt-PT.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="language\tr-TR.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="language\zh-CN.ini">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="sds.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>:: DISMTools ships what is in the out folder, so only the Release build goes there
+IF "$(ConfigurationName)"=="Release" (
+	XCOPY "$(TargetDir)*.*" "$(ProjectDir)out" /CEHYI
+	:: Visual Studio can leave temporary copies of the documentation file in the build folder
+	IF EXIST "$(ProjectDir)out\vs*.tmp" DEL "$(ProjectDir)out\vs*.tmp" /F /Q
+)</PostBuildEvent>
+  </PropertyGroup>
+</Project>

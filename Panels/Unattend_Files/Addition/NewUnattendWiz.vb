@@ -1064,7 +1064,7 @@ Public Class NewUnattendWiz
         If Not DotNetRuntimeSupported Then
             DynaLog.LogMessage("Detections have concluded with no recognized .NET Core-based installations. The included copy of UnattendGen cannot be used.")
             DynaLog.LogMessage("Asking user whether or not to download self-contained UnattendGen...")
-            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = Windows.Forms.DialogResult.Yes Then
+            If ThemedMessageBox.MsgBox(LocalizationService.ForSection("Unattend.Messages")("Requires.Netruntime.Message"), vbYesNo + vbQuestion, LocalizationService.ForSection("Unattend.Messages")("Netruntime.Missing.Title")) = DialogResult.Yes Then
                 DynaLog.LogMessage("Proceeding to download self-contained UnattendGen...")
                 ExpressPanelFooter.Enabled = False
                 UnattendGenBW.RunWorkerAsync()
@@ -1677,6 +1677,25 @@ Public Class NewUnattendWiz
 
     Private Sub ComboBox2_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox2.SelectedIndexChanged
         SelectedLocale = UserLocales(ComboBox2.SelectedIndex)
+        ApplyLocaleDefaults(SelectedLocale)
+    End Sub
+
+    ''' <summary>
+    ''' Selects the default keyboard layout and home location of a locale
+    ''' </summary>
+    ''' <param name="locale">The locale to get the defaults from</param>
+    ''' <remarks>Not all locales specify these defaults. When one is missing, its current selection is kept</remarks>
+    Private Sub ApplyLocaleDefaults(locale As UserLocale)
+        ' The locale is first selected before keyboards and home locations are loaded
+        If KeyboardIdentifiers IsNot Nothing AndAlso Not String.IsNullOrEmpty(locale.KeybId) Then
+            Dim keybIndex As Integer = KeyboardIdentifiers.FindIndex(Function(keyb) String.Equals(keyb.Id, locale.KeybId, StringComparison.OrdinalIgnoreCase))
+            If keybIndex > -1 Then ComboBox3.SelectedIndex = keybIndex
+        End If
+        Dim localeGeoId As Integer
+        If GeoIds IsNot Nothing AndAlso Integer.TryParse(locale.GeoLoc, localeGeoId) Then
+            Dim geoIndex As Integer = GeoIds.FindIndex(Function(geo) geo.Id = localeGeoId)
+            If geoIndex > -1 Then ComboBox4.SelectedIndex = geoIndex
+        End If
     End Sub
 
     Private Sub ComboBox3_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox3.SelectedIndexChanged
@@ -1843,7 +1862,7 @@ Public Class NewUnattendWiz
         End If
 
         DisplayNameFormatterDialog.SourceDisplayName = e.Name
-        If DisplayNameFormatterDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If DisplayNameFormatterDialog.ShowDialog(Me) = DialogResult.OK Then
             UserCardList.ElementAt(e.Id - 1).AccountName = DisplayNameFormatterDialog.FormattedAccountName
         End If
     End Sub
@@ -2432,7 +2451,7 @@ Public Class NewUnattendWiz
             End If
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
 
-                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Throw New OperationCanceledException("To avoid additional charges, the download has been canceled.")
             End If
             Using UnattClient As New WebClient()
                 DynaLog.LogMessage("Downloading UnattendGen installer from the UnattendGen repository...")
@@ -2971,7 +2990,7 @@ Public Class NewUnattendWiz
 
     Private Sub LinkLabel10_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel10.LinkClicked
         DynaLog.LogMessage("Preparing to copy non-Windows UnattendGen...")
-        If CPUnattendGenFBD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If CPUnattendGenFBD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("FBD accepted. Copying non-Windows UnattendGen...")
             For Each CrossPlatformZip In Directory.GetFiles(Path.Combine(Application.StartupPath, "Tools", "UnattendGen"), "*.zip", SearchOption.TopDirectoryOnly).
                 Where(Function(zip) Path.GetFileNameWithoutExtension(zip).ToLower().Contains("linux") OrElse
@@ -3121,7 +3140,7 @@ Public Class NewUnattendWiz
         ' Determining on the selected stage, we show a certain amount of items
         SampleScriptBrowser.FinalScriptStage = CurrentlyEditedStage
 
-        If SampleScriptBrowser.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If SampleScriptBrowser.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Opening the file for read access...")
             Dim StarterScriptContents As String = SampleScriptBrowser.FinalScriptCode
 
@@ -3170,7 +3189,7 @@ Public Class NewUnattendWiz
             Case 2
                 ScriptReorderDialog.ScriptSet = ConfiguredScripts(PostInstallScript.Stage.UserFirstLogon)
         End Select
-        If ScriptReorderDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ScriptReorderDialog.ShowDialog(Me) = DialogResult.OK Then
             CurrentlyConfiguredScripts = New List(Of PostInstallScript)(ScriptReorderDialog.ScriptSet)
             ' Saving the script set here causes the currently edited script to change its contents
             ' to the previous values; we'll force setting the new contents.
@@ -3185,7 +3204,7 @@ Public Class NewUnattendWiz
     End Sub
 
     Private Sub btnExportAccountSlots_Click(sender As Object, e As EventArgs) Handles btnExportAccountSlots.Click
-        If sfdExportedAccountSlots.ShowDialog() = Windows.Forms.DialogResult.OK Then
+        If sfdExportedAccountSlots.ShowDialog() = DialogResult.OK Then
             Try
                 Dim accountCardCollection As New AccountCardCollection() With {.Cards = UserCardList.Take(100).Select(Function(card) card.ToData()).ToList()}
                 Dim serializer As New XmlSerializer(GetType(AccountCardCollection))
@@ -3208,7 +3227,7 @@ Public Class NewUnattendWiz
     End Sub
 
     Private Sub btnImportAccountSlots_Click(sender As Object, e As EventArgs) Handles btnImportAccountSlots.Click
-        If ofdExportedAccountSlots.ShowDialog() = Windows.Forms.DialogResult.OK Then
+        If ofdExportedAccountSlots.ShowDialog() = DialogResult.OK Then
             Try
                 Dim accountCardCollection As New AccountCardCollection()
                 Dim serializer As New XmlSerializer(GetType(AccountCardCollection))

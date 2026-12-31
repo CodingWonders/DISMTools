@@ -1,0 +1,20 @@
+{
+  "name": "dismtools",
+  "interface": {
+    "displayName": "DISMTools"
+  },
+  "plugins": [
+    {
+      "name": "dismtools",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

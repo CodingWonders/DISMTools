@@ -245,12 +245,12 @@ Public Class WDSInstallImageCopy
             WindowHelper.DisableCloseCapability(Handle)
             Label8.Text = LocalizationService.ForSection("WDSImageCopy.Progress")("UploadingImages.Label")
             ProgressBar1.Style = ProgressBarStyle.Marquee
-            TaskbarHelper.SetIndicatorState(0, Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
+            TaskbarHelper.SetIndicatorState(0, System.Windows.Shell.TaskbarItemProgressState.Indeterminate, MainForm.Handle)
         Else
             WindowHelper.EnableCloseCapability(Handle)
             If success Then Label8.Text = LocalizationService.ForSection("WDSImageCopy.Progress")("Image.Uploads.Done.Label")
             ProgressBar1.Style = ProgressBarStyle.Blocks
-            TaskbarHelper.SetIndicatorState(0, Windows.Shell.TaskbarItemProgressState.None, MainForm.Handle)
+            TaskbarHelper.SetIndicatorState(0, System.Windows.Shell.TaskbarItemProgressState.None, MainForm.Handle)
         End If
         ProgressBar1.Value = e.ProgressPercentage
     End Sub
@@ -293,7 +293,7 @@ Public Class WDSInstallImageCopy
     End Sub
 
     Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click
-        If WDSImageGroupSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If WDSImageGroupSpecifier.ShowDialog(Me) = DialogResult.OK Then
             tbDestinationWdsImageGroup.Text = WDSImageGroupSpecifier.SpecifiedImageGroup
         End If
     End Sub

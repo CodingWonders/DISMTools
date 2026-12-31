@@ -24,13 +24,13 @@ Public Class ChangePresetExportDestinationDialog
 
     Private Sub linkDTPreset_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles linkDTPreset.LinkClicked
         SelectedFormat = ExportFormat.DISMTools
-        DialogResult = Windows.Forms.DialogResult.OK
+        DialogResult = DialogResult.OK
         Close()
     End Sub
 
     Private Sub linkNTLitePreset_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles linkNTLitePreset.LinkClicked
         SelectedFormat = ExportFormat.NTLite
-        DialogResult = Windows.Forms.DialogResult.OK
+        DialogResult = DialogResult.OK
         Close()
     End Sub
 End Class

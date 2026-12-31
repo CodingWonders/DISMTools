@@ -199,6 +199,11 @@ Partial Class MainForm
         Me.StartFogHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.StartSdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator46 = New System.Windows.Forms.ToolStripSeparator()
+        Me.SdsManagerTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CopySDSManagerLinuxClientToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SDS_GNOMETSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SDS_KDETSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SDS_MaXXTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.UnixFogInstructionTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.CopyImageToWdsServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator41 = New System.Windows.Forms.ToolStripSeparator()
@@ -209,6 +214,10 @@ Partial Class MainForm
         Me.ToolStripSeparator28 = New System.Windows.Forms.ToolStripSeparator()
         Me.CreateDiscImageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CreateTestingEnvironmentToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator51 = New System.Windows.Forms.ToolStripSeparator()
+        Me.DiskOperationsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CreateBootFilesTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.DiskNoticeTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator38 = New System.Windows.Forms.ToolStripSeparator()
         Me.WimScriptEditorCommand = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator49 = New System.Windows.Forms.ToolStripSeparator()
@@ -242,6 +251,10 @@ Partial Class MainForm
         Me.RestartDTTourTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator22 = New System.Windows.Forms.ToolStripSeparator()
         Me.StopDTTourServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpStatusTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpReviewTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpDisconnectTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpTurnOffTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.PkgInfoCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.PkgBasicInfo = New System.Windows.Forms.ToolStripMenuItem()
@@ -325,10 +338,15 @@ Partial Class MainForm
         Me.SSETimer = New System.Windows.Forms.Timer(Me.components)
         Me.ThemeDesignerTimer = New System.Windows.Forms.Timer(Me.components)
         Me.UnattendSFD = New System.Windows.Forms.SaveFileDialog()
-        Me.ofdSdsWimChooser = New System.Windows.Forms.OpenFileDialog()
         Me.HomePanel = New DISMTools.ThemedPanel()
         Me.WelcomePanel = New DISMTools.ThemedPanel()
         Me.InfinityStartPanel = New DISMTools.ThemedPanel()
+        Me.NewsContentPreviewerPanel = New DISMTools.ThemedPanel()
+        Me.pnlNewsFeedItemHeader = New DISMTools.ThemedPanel()
+        Me.NewsFeedTextLabel = New DISMTools.ThemedLabel()
+        Me.NewsFeedDateLabel = New DISMTools.ThemedLabel()
+        Me.VisitNewsItemSiteBtn = New DISMTools.ThemedButton()
+        Me.NewsFeedCloseBtn = New DISMTools.ThemedButton()
         Me.SplitContainer1 = New DISMTools.ThemedSplitContainer()
         Me.HelpLinksPanel = New DISMTools.ThemedPanel()
         Me.Panel8 = New DISMTools.ThemedPanel()
@@ -362,12 +380,6 @@ Partial Class MainForm
         Me.Label5 = New DISMTools.ThemedLabel()
         Me.Label8 = New DISMTools.ThemedLabel()
         Me.NewsFeedCustomizeBtn = New DISMTools.ThemedButton()
-        Me.NewsContentPreviewerPanel = New DISMTools.ThemedPanel()
-        Me.pnlNewsFeedItemHeader = New DISMTools.ThemedPanel()
-        Me.NewsFeedTextLabel = New DISMTools.ThemedLabel()
-        Me.NewsFeedDateLabel = New DISMTools.ThemedLabel()
-        Me.VisitNewsItemSiteBtn = New DISMTools.ThemedButton()
-        Me.NewsFeedCloseBtn = New DISMTools.ThemedButton()
         Me.ComputerInfoPanel = New DISMTools.ThemedPanel()
         Me.ComputerOSLabel = New DISMTools.ThemedLabel()
         Me.AdminToolsBtn = New DISMTools.ThemedButton()
@@ -535,6 +547,7 @@ Partial Class MainForm
         Me.BackgroundProcessesButton = New System.Windows.Forms.ToolStripSplitButton()
         Me.MenuDesc = New System.Windows.Forms.ToolStripStatusLabel()
         Me.ImgBW = New DISMTools.AsyncBackgroundWorker(Me.components)
+        Me.fbdUnixSDSMAN = New System.Windows.Forms.FolderBrowserDialog()
         Me.MenuStrip1.SuspendLayout()
         Me.PkgInfoCMS.SuspendLayout()
         Me.ImgUMountPopupCMS.SuspendLayout()
@@ -548,6 +561,8 @@ Partial Class MainForm
         Me.HomePanel.SuspendLayout()
         Me.WelcomePanel.SuspendLayout()
         Me.InfinityStartPanel.SuspendLayout()
+        Me.NewsContentPreviewerPanel.SuspendLayout()
+        Me.pnlNewsFeedItemHeader.SuspendLayout()
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SplitContainer1.Panel1.SuspendLayout()
         Me.SplitContainer1.Panel2.SuspendLayout()
@@ -560,8 +575,6 @@ Partial Class MainForm
         Me.NewsPagerPanel.SuspendLayout()
         Me.Panel12.SuspendLayout()
         Me.Panel7.SuspendLayout()
-        Me.NewsContentPreviewerPanel.SuspendLayout()
-        Me.pnlNewsFeedItemHeader.SuspendLayout()
         Me.ComputerInfoPanel.SuspendLayout()
         Me.ComputerInfoTLP.SuspendLayout()
         CType(Me.ComputerWallpaperPB, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -614,10 +627,11 @@ Partial Class MainForm
         '
         'MenuStrip1
         '
-        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FileToolStripMenuItem, Me.ProjectToolStripMenuItem, Me.CommandsToolStripMenuItem, Me.ToolsToolStripMenuItem, Me.HelpToolStripMenuItem, Me.BranchTSMI, Me.VersionTSMI, Me.ExitFullScreenTSMI, Me.InvalidSettingsTSMI, Me.TourActionsTSMI})
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.FileToolStripMenuItem, Me.ProjectToolStripMenuItem, Me.CommandsToolStripMenuItem, Me.ToolsToolStripMenuItem, Me.HelpToolStripMenuItem, Me.BranchTSMI, Me.VersionTSMI, Me.ExitFullScreenTSMI, Me.InvalidSettingsTSMI, Me.TourActionsTSMI, Me.McpStatusTSMI})
         Me.MenuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.HorizontalStackWithOverflow
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
+        Me.MenuStrip1.ShowItemToolTips = True
         Me.MenuStrip1.Size = New System.Drawing.Size(1264, 24)
         Me.MenuStrip1.TabIndex = 1
         Me.MenuStrip1.Text = "MenuStrip1"
@@ -1563,7 +1577,7 @@ Partial Class MainForm
         '
         'ToolsToolStripMenuItem
         '
-        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImageConversionToolStripMenuItem, Me.ToolStripSeparator12, Me.MergeSWM, Me.ToolStripSeparator18, Me.RemountImageWithWritePermissionsToolStripMenuItem, Me.ToolStripSeparator13, Me.CommandShellToolStripMenuItem, Me.ToolStripSeparator16, Me.UnattendedAnswerFileManagerToolStripMenuItem, Me.UnattendedAnswerFileCreatorToolStripMenuItem, Me.ToolStripSeparator42, Me.RegCplToolStripMenuItem, Me.ManageSystemServicesToolStripMenuItem, Me.ManageSystemEnvironmentVariablesToolStripMenuItem, Me.ToolStripSeparator43, Me.WebResourcesToolStripMenuItem, Me.ToolStripSeparator45, Me.PxeHelperServersTSMI, Me.ToolStripSeparator41, Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem, Me.ToolStripSeparator47, Me.ImageChangeViewerToolStripMenuItem, Me.MountedImageManagerTSMI, Me.ToolStripSeparator28, Me.CreateDiscImageToolStripMenuItem, Me.CreateTestingEnvironmentToolStripMenuItem, Me.ToolStripSeparator38, Me.WimScriptEditorCommand, Me.ToolStripSeparator49, Me.SSE_TSMI, Me.ThemeDesigner_TSMI, Me.DrvPakCreator_TSMI, Me.ToolStripSeparator9, Me.OptionsToolStripMenuItem})
+        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ImageConversionToolStripMenuItem, Me.ToolStripSeparator12, Me.MergeSWM, Me.ToolStripSeparator18, Me.RemountImageWithWritePermissionsToolStripMenuItem, Me.ToolStripSeparator13, Me.CommandShellToolStripMenuItem, Me.ToolStripSeparator16, Me.UnattendedAnswerFileManagerToolStripMenuItem, Me.UnattendedAnswerFileCreatorToolStripMenuItem, Me.ToolStripSeparator42, Me.RegCplToolStripMenuItem, Me.ManageSystemServicesToolStripMenuItem, Me.ManageSystemEnvironmentVariablesToolStripMenuItem, Me.ToolStripSeparator43, Me.WebResourcesToolStripMenuItem, Me.ToolStripSeparator45, Me.PxeHelperServersTSMI, Me.ToolStripSeparator41, Me.EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem, Me.ToolStripSeparator47, Me.ImageChangeViewerToolStripMenuItem, Me.MountedImageManagerTSMI, Me.ToolStripSeparator28, Me.CreateDiscImageToolStripMenuItem, Me.CreateTestingEnvironmentToolStripMenuItem, Me.ToolStripSeparator51, Me.DiskOperationsToolStripMenuItem, Me.ToolStripSeparator38, Me.WimScriptEditorCommand, Me.ToolStripSeparator49, Me.SSE_TSMI, Me.ThemeDesigner_TSMI, Me.DrvPakCreator_TSMI, Me.ToolStripSeparator9, Me.OptionsToolStripMenuItem})
         Me.ToolsToolStripMenuItem.Name = "ToolsToolStripMenuItem"
         Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(47, 20)
         Me.ToolsToolStripMenuItem.Text = "&Tools"
@@ -1686,7 +1700,7 @@ Partial Class MainForm
         '
         'PxeHelperServersTSMI
         '
-        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
+        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.SdsManagerTSMI, Me.CopySDSManagerLinuxClientToolStripMenuItem, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
         Me.PxeHelperServersTSMI.Name = "PxeHelperServersTSMI"
         Me.PxeHelperServersTSMI.Size = New System.Drawing.Size(373, 22)
         Me.PxeHelperServersTSMI.Text = "Start PXE Helper Server for..."
@@ -1713,6 +1727,37 @@ Partial Class MainForm
         '
         Me.ToolStripSeparator46.Name = "ToolStripSeparator46"
         Me.ToolStripSeparator46.Size = New System.Drawing.Size(374, 6)
+        '
+        'SdsManagerTSMI
+        '
+        Me.SdsManagerTSMI.Name = "SdsManagerTSMI"
+        Me.SdsManagerTSMI.Size = New System.Drawing.Size(377, 22)
+        Me.SdsManagerTSMI.Text = "Open System Deployment Services Manager"
+        '
+        'CopySDSManagerLinuxClientToolStripMenuItem
+        '
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SDS_GNOMETSMI, Me.SDS_KDETSMI, Me.SDS_MaXXTSMI})
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.Name = "CopySDSManagerLinuxClientToolStripMenuItem"
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.Size = New System.Drawing.Size(377, 22)
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.Text = "Copy SDS Manager Linux client"
+        '
+        'SDS_GNOMETSMI
+        '
+        Me.SDS_GNOMETSMI.Name = "SDS_GNOMETSMI"
+        Me.SDS_GNOMETSMI.Size = New System.Drawing.Size(169, 22)
+        Me.SDS_GNOMETSMI.Text = "GTK (GNOME)"
+        '
+        'SDS_KDETSMI
+        '
+        Me.SDS_KDETSMI.Name = "SDS_KDETSMI"
+        Me.SDS_KDETSMI.Size = New System.Drawing.Size(169, 22)
+        Me.SDS_KDETSMI.Text = "Qt (KDE)"
+        '
+        'SDS_MaXXTSMI
+        '
+        Me.SDS_MaXXTSMI.Name = "SDS_MaXXTSMI"
+        Me.SDS_MaXXTSMI.Size = New System.Drawing.Size(169, 22)
+        Me.SDS_MaXXTSMI.Text = "Motif (X11/MaXX)"
         '
         'UnixFogInstructionTSMI
         '
@@ -1771,6 +1816,32 @@ Partial Class MainForm
         Me.CreateTestingEnvironmentToolStripMenuItem.Name = "CreateTestingEnvironmentToolStripMenuItem"
         Me.CreateTestingEnvironmentToolStripMenuItem.Size = New System.Drawing.Size(373, 22)
         Me.CreateTestingEnvironmentToolStripMenuItem.Text = "Create testing environment..."
+        '
+        'ToolStripSeparator51
+        '
+        Me.ToolStripSeparator51.Name = "ToolStripSeparator51"
+        Me.ToolStripSeparator51.Size = New System.Drawing.Size(370, 6)
+        '
+        'DiskOperationsToolStripMenuItem
+        '
+        Me.DiskOperationsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CreateBootFilesTSMI, Me.DiskNoticeTSMI})
+        Me.DiskOperationsToolStripMenuItem.Name = "DiskOperationsToolStripMenuItem"
+        Me.DiskOperationsToolStripMenuItem.Size = New System.Drawing.Size(373, 22)
+        Me.DiskOperationsToolStripMenuItem.Text = "Disk Operations"
+        '
+        'CreateBootFilesTSMI
+        '
+        Me.CreateBootFilesTSMI.Name = "CreateBootFilesTSMI"
+        Me.CreateBootFilesTSMI.Size = New System.Drawing.Size(485, 22)
+        Me.CreateBootFilesTSMI.Text = "Create boot configuration on System Reserved partition/EFI System Partition..."
+        '
+        'DiskNoticeTSMI
+        '
+        Me.DiskNoticeTSMI.Enabled = False
+        Me.DiskNoticeTSMI.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.DiskNoticeTSMI.Name = "DiskNoticeTSMI"
+        Me.DiskNoticeTSMI.Size = New System.Drawing.Size(485, 22)
+        Me.DiskNoticeTSMI.Text = "More disk management tools will be added soon!"
         '
         'ToolStripSeparator38
         '
@@ -1982,6 +2053,35 @@ Partial Class MainForm
         Me.StopDTTourServerTSMI.Name = "StopDTTourServerTSMI"
         Me.StopDTTourServerTSMI.Size = New System.Drawing.Size(247, 22)
         Me.StopDTTourServerTSMI.Text = "Stop Tour Server"
+        '
+        'McpStatusTSMI
+        '
+        Me.McpStatusTSMI.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right
+        Me.McpStatusTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.McpReviewTSMI, Me.McpDisconnectTSMI, Me.McpTurnOffTSMI})
+        Me.McpStatusTSMI.Name = "McpStatusTSMI"
+        Me.McpStatusTSMI.Size = New System.Drawing.Size(79, 20)
+        Me.McpStatusTSMI.Text = "MCP in use"
+        Me.McpStatusTSMI.ToolTipText = "An AI assistant has read data from this window in the last minute"
+        Me.McpStatusTSMI.Visible = False
+        '
+        'McpReviewTSMI
+        '
+        Me.McpReviewTSMI.Name = "McpReviewTSMI"
+        Me.McpReviewTSMI.Size = New System.Drawing.Size(283, 22)
+        Me.McpReviewTSMI.Text = "Review the changes"
+        Me.McpReviewTSMI.Visible = False
+        '
+        'McpDisconnectTSMI
+        '
+        Me.McpDisconnectTSMI.Name = "McpDisconnectTSMI"
+        Me.McpDisconnectTSMI.Size = New System.Drawing.Size(283, 22)
+        Me.McpDisconnectTSMI.Text = "Disconnect until DISMTools is reopened"
+        '
+        'McpTurnOffTSMI
+        '
+        Me.McpTurnOffTSMI.Name = "McpTurnOffTSMI"
+        Me.McpTurnOffTSMI.Size = New System.Drawing.Size(283, 22)
+        Me.McpTurnOffTSMI.Text = "Turn off MCP"
         '
         'OpenFileDialog1
         '
@@ -2457,10 +2557,6 @@ Partial Class MainForm
         '
         Me.UnattendSFD.Filter = "Unattended answer files|*.xml"
         '
-        'ofdSdsWimChooser
-        '
-        Me.ofdSdsWimChooser.Filter = "Boot images|boot*.wim"
-        '
         'HomePanel
         '
         Me.HomePanel.Controls.Add(Me.WelcomePanel)
@@ -2492,6 +2588,77 @@ Partial Class MainForm
         Me.InfinityStartPanel.Name = "InfinityStartPanel"
         Me.InfinityStartPanel.Size = New System.Drawing.Size(1008, 657)
         Me.InfinityStartPanel.TabIndex = 9
+        '
+        'NewsContentPreviewerPanel
+        '
+        Me.NewsContentPreviewerPanel.Controls.Add(Me.pnlNewsFeedItemHeader)
+        Me.NewsContentPreviewerPanel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.NewsContentPreviewerPanel.Location = New System.Drawing.Point(0, 160)
+        Me.NewsContentPreviewerPanel.Name = "NewsContentPreviewerPanel"
+        Me.NewsContentPreviewerPanel.Size = New System.Drawing.Size(1008, 497)
+        Me.NewsContentPreviewerPanel.TabIndex = 3
+        Me.NewsContentPreviewerPanel.Visible = False
+        '
+        'pnlNewsFeedItemHeader
+        '
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedTextLabel)
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedDateLabel)
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.VisitNewsItemSiteBtn)
+        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedCloseBtn)
+        Me.pnlNewsFeedItemHeader.Dock = System.Windows.Forms.DockStyle.Top
+        Me.pnlNewsFeedItemHeader.Location = New System.Drawing.Point(0, 0)
+        Me.pnlNewsFeedItemHeader.Name = "pnlNewsFeedItemHeader"
+        Me.pnlNewsFeedItemHeader.Size = New System.Drawing.Size(1008, 32)
+        Me.pnlNewsFeedItemHeader.TabIndex = 3
+        '
+        'NewsFeedTextLabel
+        '
+        Me.NewsFeedTextLabel.AutoEllipsis = True
+        Me.NewsFeedTextLabel.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.NewsFeedTextLabel.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.NewsFeedTextLabel.Location = New System.Drawing.Point(41, 0)
+        Me.NewsFeedTextLabel.Name = "NewsFeedTextLabel"
+        Me.NewsFeedTextLabel.Padding = New System.Windows.Forms.Padding(6, 0, 0, 0)
+        Me.NewsFeedTextLabel.Size = New System.Drawing.Size(670, 32)
+        Me.NewsFeedTextLabel.TabIndex = 1
+        Me.NewsFeedTextLabel.Text = "Item Feed Text"
+        Me.NewsFeedTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
+        'NewsFeedDateLabel
+        '
+        Me.NewsFeedDateLabel.Dock = System.Windows.Forms.DockStyle.Right
+        Me.NewsFeedDateLabel.Location = New System.Drawing.Point(711, 0)
+        Me.NewsFeedDateLabel.Name = "NewsFeedDateLabel"
+        Me.NewsFeedDateLabel.Padding = New System.Windows.Forms.Padding(0, 0, 6, 0)
+        Me.NewsFeedDateLabel.Size = New System.Drawing.Size(256, 32)
+        Me.NewsFeedDateLabel.TabIndex = 3
+        Me.NewsFeedDateLabel.Text = "Item Feed Date"
+        Me.NewsFeedDateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'VisitNewsItemSiteBtn
+        '
+        Me.VisitNewsItemSiteBtn.Dock = System.Windows.Forms.DockStyle.Right
+        Me.VisitNewsItemSiteBtn.FlatAppearance.BorderSize = 0
+        Me.VisitNewsItemSiteBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.VisitNewsItemSiteBtn.Image = Global.DISMTools.My.Resources.Resources.newsfeed_visitsite_light
+        Me.VisitNewsItemSiteBtn.Location = New System.Drawing.Point(967, 0)
+        Me.VisitNewsItemSiteBtn.Name = "VisitNewsItemSiteBtn"
+        Me.VisitNewsItemSiteBtn.Size = New System.Drawing.Size(41, 32)
+        Me.VisitNewsItemSiteBtn.TabIndex = 4
+        Me.VisitNewsItemSiteBtn.UseVisualStyleBackColor = False
+        '
+        'NewsFeedCloseBtn
+        '
+        Me.NewsFeedCloseBtn.BackColor = System.Drawing.Color.Black
+        Me.NewsFeedCloseBtn.Dock = System.Windows.Forms.DockStyle.Left
+        Me.NewsFeedCloseBtn.FlatAppearance.BorderSize = 0
+        Me.NewsFeedCloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.NewsFeedCloseBtn.Image = Global.DISMTools.My.Resources.Resources.backbox
+        Me.NewsFeedCloseBtn.Location = New System.Drawing.Point(0, 0)
+        Me.NewsFeedCloseBtn.Name = "NewsFeedCloseBtn"
+        Me.NewsFeedCloseBtn.Size = New System.Drawing.Size(41, 32)
+        Me.NewsFeedCloseBtn.TabIndex = 2
+        Me.NewsFeedCloseBtn.UseVisualStyleBackColor = False
         '
         'SplitContainer1
         '
@@ -2902,77 +3069,6 @@ Partial Class MainForm
         Me.NewsFeedCustomizeBtn.Size = New System.Drawing.Size(41, 32)
         Me.NewsFeedCustomizeBtn.TabIndex = 3
         Me.NewsFeedCustomizeBtn.UseVisualStyleBackColor = False
-        '
-        'NewsContentPreviewerPanel
-        '
-        Me.NewsContentPreviewerPanel.Controls.Add(Me.pnlNewsFeedItemHeader)
-        Me.NewsContentPreviewerPanel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.NewsContentPreviewerPanel.Location = New System.Drawing.Point(0, 160)
-        Me.NewsContentPreviewerPanel.Name = "NewsContentPreviewerPanel"
-        Me.NewsContentPreviewerPanel.Size = New System.Drawing.Size(1008, 497)
-        Me.NewsContentPreviewerPanel.TabIndex = 3
-        Me.NewsContentPreviewerPanel.Visible = False
-        '
-        'pnlNewsFeedItemHeader
-        '
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedTextLabel)
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedDateLabel)
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.VisitNewsItemSiteBtn)
-        Me.pnlNewsFeedItemHeader.Controls.Add(Me.NewsFeedCloseBtn)
-        Me.pnlNewsFeedItemHeader.Dock = System.Windows.Forms.DockStyle.Top
-        Me.pnlNewsFeedItemHeader.Location = New System.Drawing.Point(0, 0)
-        Me.pnlNewsFeedItemHeader.Name = "pnlNewsFeedItemHeader"
-        Me.pnlNewsFeedItemHeader.Size = New System.Drawing.Size(1008, 32)
-        Me.pnlNewsFeedItemHeader.TabIndex = 3
-        '
-        'NewsFeedTextLabel
-        '
-        Me.NewsFeedTextLabel.AutoEllipsis = True
-        Me.NewsFeedTextLabel.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.NewsFeedTextLabel.Font = New System.Drawing.Font("Segoe UI", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.NewsFeedTextLabel.Location = New System.Drawing.Point(41, 0)
-        Me.NewsFeedTextLabel.Name = "NewsFeedTextLabel"
-        Me.NewsFeedTextLabel.Padding = New System.Windows.Forms.Padding(6, 0, 0, 0)
-        Me.NewsFeedTextLabel.Size = New System.Drawing.Size(670, 32)
-        Me.NewsFeedTextLabel.TabIndex = 1
-        Me.NewsFeedTextLabel.Text = "Item Feed Text"
-        Me.NewsFeedTextLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
-        '
-        'NewsFeedDateLabel
-        '
-        Me.NewsFeedDateLabel.Dock = System.Windows.Forms.DockStyle.Right
-        Me.NewsFeedDateLabel.Location = New System.Drawing.Point(711, 0)
-        Me.NewsFeedDateLabel.Name = "NewsFeedDateLabel"
-        Me.NewsFeedDateLabel.Padding = New System.Windows.Forms.Padding(0, 0, 6, 0)
-        Me.NewsFeedDateLabel.Size = New System.Drawing.Size(256, 32)
-        Me.NewsFeedDateLabel.TabIndex = 3
-        Me.NewsFeedDateLabel.Text = "Item Feed Date"
-        Me.NewsFeedDateLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        '
-        'VisitNewsItemSiteBtn
-        '
-        Me.VisitNewsItemSiteBtn.Dock = System.Windows.Forms.DockStyle.Right
-        Me.VisitNewsItemSiteBtn.FlatAppearance.BorderSize = 0
-        Me.VisitNewsItemSiteBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.VisitNewsItemSiteBtn.Image = Global.DISMTools.My.Resources.Resources.newsfeed_visitsite_light
-        Me.VisitNewsItemSiteBtn.Location = New System.Drawing.Point(967, 0)
-        Me.VisitNewsItemSiteBtn.Name = "VisitNewsItemSiteBtn"
-        Me.VisitNewsItemSiteBtn.Size = New System.Drawing.Size(41, 32)
-        Me.VisitNewsItemSiteBtn.TabIndex = 4
-        Me.VisitNewsItemSiteBtn.UseVisualStyleBackColor = False
-        '
-        'NewsFeedCloseBtn
-        '
-        Me.NewsFeedCloseBtn.BackColor = System.Drawing.Color.Black
-        Me.NewsFeedCloseBtn.Dock = System.Windows.Forms.DockStyle.Left
-        Me.NewsFeedCloseBtn.FlatAppearance.BorderSize = 0
-        Me.NewsFeedCloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.NewsFeedCloseBtn.Image = Global.DISMTools.My.Resources.Resources.backbox
-        Me.NewsFeedCloseBtn.Location = New System.Drawing.Point(0, 0)
-        Me.NewsFeedCloseBtn.Name = "NewsFeedCloseBtn"
-        Me.NewsFeedCloseBtn.Size = New System.Drawing.Size(41, 32)
-        Me.NewsFeedCloseBtn.TabIndex = 2
-        Me.NewsFeedCloseBtn.UseVisualStyleBackColor = False
         '
         'ComputerInfoPanel
         '
@@ -5027,6 +5123,8 @@ Partial Class MainForm
         Me.HomePanel.ResumeLayout(False)
         Me.WelcomePanel.ResumeLayout(False)
         Me.InfinityStartPanel.ResumeLayout(False)
+        Me.NewsContentPreviewerPanel.ResumeLayout(False)
+        Me.pnlNewsFeedItemHeader.ResumeLayout(False)
         Me.SplitContainer1.Panel1.ResumeLayout(False)
         Me.SplitContainer1.Panel2.ResumeLayout(False)
         CType(Me.SplitContainer1, System.ComponentModel.ISupportInitialize).EndInit()
@@ -5040,8 +5138,6 @@ Partial Class MainForm
         Me.NewsPagerPanel.ResumeLayout(False)
         Me.Panel12.ResumeLayout(False)
         Me.Panel7.ResumeLayout(False)
-        Me.NewsContentPreviewerPanel.ResumeLayout(False)
-        Me.pnlNewsFeedItemHeader.ResumeLayout(False)
         Me.ComputerInfoPanel.ResumeLayout(False)
         Me.ComputerInfoPanel.PerformLayout()
         Me.ComputerInfoTLP.ResumeLayout(False)
@@ -5243,6 +5339,10 @@ Partial Class MainForm
     Friend WithEvents ToolStripButton1 As System.Windows.Forms.ToolStripButton
     Friend WithEvents StatusStrip As System.Windows.Forms.StatusStrip
     Friend WithEvents MenuDesc As System.Windows.Forms.ToolStripStatusLabel
+    Friend WithEvents McpStatusTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents McpReviewTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents McpDisconnectTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents McpTurnOffTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripSeparator11 As System.Windows.Forms.ToolStripSeparator
     Friend WithEvents ImagePropertiesToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents prjTreeStatus As System.Windows.Forms.StatusStrip
@@ -5613,10 +5713,19 @@ Partial Class MainForm
     Friend WithEvents VisitNewsItemSiteBtn As DISMTools.ThemedButton
     Friend WithEvents DrvPakCreator_TSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents StartSdsHelperTSMI As System.Windows.Forms.ToolStripMenuItem
-    Friend WithEvents ofdSdsWimChooser As System.Windows.Forms.OpenFileDialog
+    Friend WithEvents SdsManagerTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents groupQuickStart As DISMTools.ThemedGroupBox
     Friend WithEvents btnImportNTLitePreset As DISMTools.ThemedButton
     Friend WithEvents btnImportDTPreset As DISMTools.ThemedButton
     Friend WithEvents btnHideQuickStart As DISMTools.ThemedButton
     Friend WithEvents NewsFeedCustomizeBtn As DISMTools.ThemedButton
+    Friend WithEvents ToolStripSeparator51 As System.Windows.Forms.ToolStripSeparator
+    Friend WithEvents DiskOperationsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents CreateBootFilesTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents DiskNoticeTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents CopySDSManagerLinuxClientToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents SDS_GNOMETSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents SDS_KDETSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents SDS_MaXXTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents fbdUnixSDSMAN As System.Windows.Forms.FolderBrowserDialog
 End Class

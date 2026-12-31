@@ -1,4 +1,4 @@
-Imports System.Net
+﻿Imports System.Net
 Imports System.IO
 Imports System.Threading
 Imports Microsoft.VisualBasic.ControlChars
@@ -10,9 +10,9 @@ Imports System.Xml
 Imports System.Xml.Serialization
 Imports System.ServiceModel.Syndication
 Imports DISMTools.Utilities
-Imports DISMTools.Utilities.DotNet
 Imports DISMTools.Utilities.NetworkUtilities
 Imports DISMTools.Utilities.ReportingUtilities
+Imports DISMTools.Elements.Contemporaneus.ImageOperations
 Imports DISMTools.Elements
 Imports DISMTools.Elements.Contemporaneus
 Imports DISMTools.Elements.IniParserConfigurators
@@ -112,7 +112,7 @@ Public Class MainForm
     ' Set branch name and codenames
     Public Shared dtBranch As String = "dt_pre_discovery"
     Public Shared dt_codeName As String = "Discovery"
-    Public Const SongCode As String = "High Life"
+    Public Const SongCode As String = "Something About Us"
 
     ' Arrays and other variables used on background processes
     Public areBackgroundProcessesDone As Boolean
@@ -228,6 +228,10 @@ Public Class MainForm
     Public CompletedTasks(4) As Boolean
     Public PendingTasks(4) As Boolean
     Dim FailedBGProcResultDic As New Dictionary(Of String, Exception)
+    ''' <summary>
+    ''' What happened with each kind of item. CompletedTasks is also True for tasks that failed or were skipped, but this tells them apart
+    ''' </summary>
+    Public ReadOnly ItemStatus As New ImageItemStatusTracker()
 
     Dim HasRemounted As Boolean
 
@@ -248,6 +252,16 @@ Public Class MainForm
     Public DoNotAskOnNonComplete As Boolean     ' Determines whether to ask for items in the information saver for which we don't save every detail
 
     Public AutoCleanMounts As Boolean
+
+    ' MCP settings
+    ''' <summary>
+    ''' Whether MCP clients (AI assistants) can connect to this window. Off by default
+    ''' </summary>
+    Public EnableMcpServer As Boolean = False
+    ''' <summary>
+    ''' What MCP clients can read. Changes apply to the next request
+    ''' </summary>
+    Public ReadOnly McpOptions As New Utilities.Mcp.McpServerOptions()
 
     Public ExpandedProgressPanel As Boolean      ' Determine whether to show the progress panel in its expanded form
 
@@ -306,7 +320,7 @@ Public Class MainForm
     ' Contemporaneus Preview
     Public MountedImageList As New List(Of WindowsImage)
     Public CurrentImage As New WindowsImage()
-    Private WithEvents MountedImageDetectorTimer As New Windows.Forms.Timer()
+    Private WithEvents MountedImageDetectorTimer As New System.Windows.Forms.Timer()
     Private MountedImageDetectionTask As Task
     Private MountedImageDetectionInProgress As Boolean
 
@@ -324,6 +338,7 @@ Public Class MainForm
     Public AnswerFileConflictResponse As Integer = 0
     Public ScanBootImages As Boolean = False
     Public ImageSelectorDefaultOption As Integer = 0
+    Public SDSHCDriverInclusion As Integer = 0
     Public FullyFormatOSVolume As Boolean = False
 
     ' INFINITY settings
@@ -823,6 +838,9 @@ Public Class MainForm
             Location = New Point((Screen.FromControl(Me).WorkingArea.Width - Width) / 2, (Screen.FromControl(Me).WorkingArea.Height - Height) / 2)
         End If
         Visible = True
+        CheckSdsComponents()
+        AddHandler Utilities.Mcp.McpService.ClientActivity, AddressOf McpService_ClientActivity
+        ApplyMcpServerState()
         If argProjPath <> "" Then
             DynaLog.LogMessage("A project path has been specified with /load. Loading project...")
             HomePanel.Visible = False
@@ -1447,6 +1465,23 @@ Public Class MainForm
                 Dim ShutdownKey As RegistryKey = Key.OpenSubKey("Shutdown")
                 AutoCleanMounts = (CInt(ShutdownKey.GetValue("AutoCleanMounts")) = 1)
                 ShutdownKey.Close()
+                ' Settings saved by earlier versions do not have this key
+                Dim McpKey As RegistryKey = Key.OpenSubKey("Mcp")
+                EnableMcpServer = False
+                McpOptions.AllowInstallations = True
+                McpOptions.AllowImageFiles = True
+                McpOptions.AllowChangeHistory = True
+                McpOptions.HideUserName = False
+                McpOptions.AllowChanges = False
+                If McpKey IsNot Nothing Then
+                    EnableMcpServer = (CInt(McpKey.GetValue("Enabled", 0)) = 1)
+                    McpOptions.AllowInstallations = (CInt(McpKey.GetValue("AllowInstallations", 1)) = 1)
+                    McpOptions.AllowImageFiles = (CInt(McpKey.GetValue("AllowImageFiles", 1)) = 1)
+                    McpOptions.AllowChangeHistory = (CInt(McpKey.GetValue("AllowChangeHistory", 1)) = 1)
+                    McpOptions.HideUserName = (CInt(McpKey.GetValue("HideUserName", 1)) = 1)
+                    McpOptions.AllowChanges = (CInt(McpKey.GetValue("AllowChanges", 0)) = 1)
+                    McpKey.Close()
+                End If
                 Dim WndKey As RegistryKey = Key.OpenSubKey("WndParams")
                 Width = WindowHelper.ScaleLogical(CInt(WndKey.GetValue("WndWidth")))
                 Height = WindowHelper.ScaleLogical(CInt(WndKey.GetValue("WndHeight")))
@@ -1485,6 +1520,7 @@ Public Class MainForm
                 AnswerFileConflictResponse = CInt(PEPolicyKey.GetValue("AnswerFileConflictResponse", 0))
                 ScanBootImages = CInt(PEPolicyKey.GetValue("ScanBootImages", 0)) = 1
                 ImageSelectorDefaultOption = CInt(PEPolicyKey.GetValue("ImageSelectorDefaultOption", 0))
+                SDSHCDriverInclusion = CInt(PEPolicyKey.GetValue("SDSHCDriverInclusion", 0))
                 PEPolicyKey.Close()
                 Key.Close()
                 ' Apply program colors immediately
@@ -1581,6 +1617,12 @@ Public Class MainForm
                     StartupRemount = CInt(GetIniSettingValue(settingData, "Startup", "RemountImages", "1")) = 1
                     StartupUpdateCheck = CInt(GetIniSettingValue(settingData, "Startup", "CheckForUpdates", "1")) = 1
                     AutoCleanMounts = CInt(GetIniSettingValue(settingData, "Shutdown", "AutoCleanMounts", "0")) = 1
+                    EnableMcpServer = CInt(GetIniSettingValue(settingData, "Mcp", "Enabled", "0")) = 1
+                    McpOptions.AllowInstallations = CInt(GetIniSettingValue(settingData, "Mcp", "AllowInstallations", "1")) = 1
+                    McpOptions.AllowImageFiles = CInt(GetIniSettingValue(settingData, "Mcp", "AllowImageFiles", "1")) = 1
+                    McpOptions.AllowChangeHistory = CInt(GetIniSettingValue(settingData, "Mcp", "AllowChangeHistory", "1")) = 1
+                    McpOptions.HideUserName = CInt(GetIniSettingValue(settingData, "Mcp", "HideUserName", "1")) = 1
+                    McpOptions.AllowChanges = CInt(GetIniSettingValue(settingData, "Mcp", "AllowChanges", "0")) = 1
                     Width = WindowHelper.ScaleLogical(CInt(GetIniSettingValue(settingData, "WndParams", "WndWidth", "1280")))
                     Height = WindowHelper.ScaleLogical(CInt(GetIniSettingValue(settingData, "WndParams", "WndHeight", "720")))
                     StartPosition = If(CInt(GetIniSettingValue(settingData, "WndParams", "WndCenter", "1")) = 1, FormStartPosition.CenterScreen, FormStartPosition.Manual)
@@ -1615,6 +1657,7 @@ Public Class MainForm
                     AnswerFileConflictResponse = CInt(GetIniSettingValue(settingData, "PEPolicy", "AnswerFileConflictResponse", "0"))
                     ScanBootImages = CInt(GetIniSettingValue(settingData, "PEPolicy", "ScanBootImages", "0")) = 1
                     ImageSelectorDefaultOption = CInt(GetIniSettingValue(settingData, "PEPolicy", "ImageSelectorDefaultOption", "0"))
+                    SDSHCDriverInclusion = CInt(GetIniSettingValue(settingData, "PEPolicy", "SDSHCDriverInclusion", "0"))
                 Catch ex As Exception
                     DynaLog.LogMessage("Settings could not be loaded. Error message: " & ex.Message)
                 End Try
@@ -1680,6 +1723,7 @@ Public Class MainForm
         If PXEServerPort < 80 OrElse PXEServerPort > 65535 Then PXEServerPort = 8080
         If AnswerFileConflictResponse < 0 OrElse AnswerFileConflictResponse > 2 Then AnswerFileConflictResponse = 0
         If ImageSelectorDefaultOption < 0 OrElse ImageSelectorDefaultOption > 2 Then ImageSelectorDefaultOption = 0
+        If SDSHCDriverInclusion < 0 OrElse SDSHCDriverInclusion > 2 Then SDSHCDriverInclusion = 0
         Try
             Dim KeyboardLayoutRk As RegistryKey = Registry.LocalMachine.OpenSubKey("SYSTEM\CurrentControlSet\Control\Keyboard Layouts", False)
             Dim KeyboardLayoutCodes As String() = KeyboardLayoutRk.GetSubKeyNames()
@@ -1719,6 +1763,12 @@ Public Class MainForm
             Case 1 : ImageSelectorDefaultOptionStr = "LargestFirst"
             Case 2 : ImageSelectorDefaultOptionStr = "MostRecentFirst"
         End Select
+        Dim SDSHCDriverInclusionStr As String = "AskUser"
+        Select Case SDSHCDriverInclusion
+            Case 0 : SDSHCDriverInclusionStr = "AskUser"
+            Case 1 : SDSHCDriverInclusionStr = "Always"
+            Case 2 : SDSHCDriverInclusionStr = "Never"
+        End Select
 
         Dim regContents As String = String.Format("Windows Registry Editor Version 5.00{0}{0}" &
                                                   "[HKEY_LOCAL_MACHINE\WINPESOFT\DISMTools\Preinstallation Environment\Policies]{0}" &
@@ -1735,12 +1785,13 @@ Public Class MainForm
                                                   "{1}AnswerFileConflictResponse{1}={1}{12}{1}{0}" &
                                                   "{1}ScanBootImages{1}=dword:0000000{13}{0}" &
                                                   "{1}ImageSelectorDefaultOption{1}={1}{14}{1}{0}" &
-                                                  "{1}FullyFormatOSVolume{1}=dword:0000000{15}{0}",
+                                                  "{1}FullyFormatOSVolume{1}=dword:0000000{15}{0}" &
+                                                  "{1}SDSHCDriverInclusion{1}={1}{16}{1}{0}",
                                                   CrLf, Quote, If(ShowWatermark, 1, 0), UEFICA23PreferenceStr, PartTableOverridePreferenceStr,
                                                   Hex(WDSHCConnAttempts).PadLeft(8, "0"c).ToLowerInvariant(), If(WDSHCGraphoView, 1, 0), If(DTDimShowPnputilOut, 1, 0),
                                                   If(AutoUnattendCopytoSysprep, 1, 0), Hex(PXEServerPort).PadLeft(8, "0"c).ToLowerInvariant(), KeyboardLayoutCode,
                                                   If(KeyboardLayoutOverrideExistingLayout, 1, 0), AnswerFileConflictResponseStr, If(ScanBootImages, 1, 0), ImageSelectorDefaultOptionStr,
-                                                  If(FullyFormatOSVolume, 1, 0))
+                                                  If(FullyFormatOSVolume, 1, 0), SDSHCDriverInclusionStr)
         Try
             File.WriteAllText(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "files", "DefaultPolicy.reg"), regContents)
         Catch ex As Exception
@@ -1831,6 +1882,7 @@ Public Class MainForm
                            "AnswerFileConflictResponse          =    " & AnswerFileConflictResponse & CrLf &
                            "ScanBootImages                      =    " & ScanBootImages & CrLf &
                            "ImageSelectorDefaultOption          =    " & ImageSelectorDefaultOption & CrLf &
+                           "SDSHCDriverInclusion                =    " & SDSHCDriverInclusion & CrLf &
                            "FullyFormatOSVolume                 =    " & FullyFormatOSVolume)
     End Sub
 
@@ -2057,6 +2109,9 @@ Public Class MainForm
                     DynaLog.LogMessage("The user is cancelling these processes. Exiting...")
                     Throw New OperationCanceledException(ImgBW.CancellationToken)
                 End If
+                ' These kinds are skipped when the image does not support them. The getters replace this status when they run
+                ItemStatus.SetNotApplicable(ImageItemKind.AppxPackages, CurrentImage)
+                ItemStatus.SetNotApplicable(ImageItemKind.Capabilities, CurrentImage)
                 If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
                     If Not (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) And Not (CurrentImage.ImageInstallationType.Contains("Nano") Or CurrentImage.ImageInstallationType.Contains("Core")) Then
                         DynaLog.LogMessage("Windows 8 or later")
@@ -2110,6 +2165,7 @@ Public Class MainForm
                 GetImageFeatures(OnlineMode)
             Case 3
                 DynaLog.LogMessage("Updating recorded AppX package information...")
+                ItemStatus.SetNotApplicable(ImageItemKind.AppxPackages, CurrentImage)
                 If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") = True Then
                     DynaLog.LogMessage("Windows 8 or later")
                     pbOpNums += 1
@@ -2122,6 +2178,7 @@ Public Class MainForm
                 End If
             Case 4
                 DynaLog.LogMessage("Updating recorded capability information...")
+                ItemStatus.SetNotApplicable(ImageItemKind.Capabilities, CurrentImage)
                 If IsWindows10OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") = True Then
                     DynaLog.LogMessage("Windows 10 or later")
                     pbOpNums += 1
@@ -2151,6 +2208,7 @@ Public Class MainForm
             ImgBW.CancellationToken.ThrowIfCancellationRequested()
             DynaLog.LogMessage("Determining whether or not AppX package information processes remain. Do them if they do remain...")
             If PendingTasks(2) Then
+                ItemStatus.SetNotApplicable(ImageItemKind.AppxPackages, CurrentImage)
                 If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
                     If Not (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) And Not (CurrentImage.ImageInstallationType.Contains("Nano") Or CurrentImage.ImageInstallationType.Contains("Core")) Then
                         GetImageAppxPackages(OnlineMode)
@@ -2160,6 +2218,7 @@ Public Class MainForm
             ImgBW.CancellationToken.ThrowIfCancellationRequested()
             DynaLog.LogMessage("Determining whether or not capability information processes remain. Do them if they do remain...")
             If PendingTasks(3) Then
+                ItemStatus.SetNotApplicable(ImageItemKind.Capabilities, CurrentImage)
                 If IsWindows10OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") And Not (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) Then
                     If Not (CurrentImage.ImageEditionId.Equals("WindowsPE", StringComparison.OrdinalIgnoreCase) OrElse CurrentImage.WinPeInDisguise) And Not CurrentImage.ImageInstallationType.Contains("Nano") Then
                         GetImageCapabilities(OnlineMode)
@@ -3105,6 +3164,11 @@ Public Class MainForm
     ''' </summary>
     Sub GetImagePackages(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting OS package information...")
+        Dim itemSource As ImageItemSource = ImageItemSource.DismApi
+        Dim failureMessage As String = ""
+        ItemStatus.SetNotLoaded(ImageItemKind.Packages)
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImagePackages_Backup.Clear()
         Try
             Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
                 Dim session As DismSession = lease.Session
@@ -3128,11 +3192,18 @@ Public Class MainForm
             DiscardBgSharedSession()
             ThrowAPIException("Package Information", ex)
             DynaLog.LogMessage("Getting package information with DISM executable...")
+            itemSource = ImageItemSource.DismExecutable
             If Not GetImagePackagesWithExecutable(OnlineMode) Then
+                failureMessage = ex.Message
                 DynaLog.LogMessage("Package information could not be obtained with DISM executable.")
             End If
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
+        If failureMessage <> "" Then
+            ItemStatus.SetFailed(ImageItemKind.Packages, CurrentImage, failureMessage)
+        Else
+            ItemStatus.SetReady(ImageItemKind.Packages, CurrentImage, itemSource)
+        End If
         CompletedTasks(0) = True
         PendingTasks(0) = False
     End Sub
@@ -3184,7 +3255,8 @@ Public Class MainForm
                         pkgInstallTimeString <> "" Then
 
                     Dim pkgInstallTime As DateTime
-                    If Not DateTime.TryParse(pkgInstallTimeString, CultureInfo.CurrentCulture, DateTimeStyles.None, pkgInstallTime) Then
+                    ' DISM is run in English, whatever the language of the system is
+                    If Not DateTime.TryParse(pkgInstallTimeString, CultureInfo.InvariantCulture, DateTimeStyles.None, pkgInstallTime) Then
                         pkgInstallTime = Date.MinValue
                     End If
 
@@ -3207,6 +3279,11 @@ Public Class MainForm
     ''' </summary>
     Sub GetImageFeatures(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting feature information...")
+        Dim itemSource As ImageItemSource = ImageItemSource.DismApi
+        Dim failureMessage As String = ""
+        ItemStatus.SetNotLoaded(ImageItemKind.Features)
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageFeatures_Backup.Clear()
         Try
             Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
                 Dim session As DismSession = lease.Session
@@ -3227,11 +3304,18 @@ Public Class MainForm
             DiscardBgSharedSession()
             DynaLog.LogMessage("Getting feature information with DISM executable...")
             ThrowAPIException("Feature Information", ex)
+            itemSource = ImageItemSource.DismExecutable
             If Not GetImageFeaturesWithExecutable(OnlineMode) Then
+                failureMessage = ex.Message
                 DynaLog.LogMessage("Feature information could not be obtained with DISM executable.")
             End If
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
+        If failureMessage <> "" Then
+            ItemStatus.SetFailed(ImageItemKind.Features, CurrentImage, failureMessage)
+        Else
+            ItemStatus.SetReady(ImageItemKind.Features, CurrentImage, itemSource)
+        End If
         CompletedTasks(1) = True
         PendingTasks(1) = False
     End Sub
@@ -3296,6 +3380,11 @@ Public Class MainForm
         Dim imgAppxArchitectureList As New List(Of String)
         Dim imgAppxResourceIdList As New List(Of String)
 
+        Dim failureMessage As String = ""
+        ItemStatus.SetNotLoaded(ImageItemKind.AppxPackages)
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageAppxPackages_Backup.Clear()
+
         If Environment.OSVersion.Version.Major > 6 Then
             DynaLog.LogMessage("Host system is running Windows 10 or newer. We have the benefit of using the API")
             Try
@@ -3339,7 +3428,15 @@ Public Class MainForm
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
                 DiscardBgSharedSession()
                 ThrowAPIException("AppX Package Information", ex)
+                failureMessage = ex.Message
             End Try
+            If failureMessage <> "" Then
+                ItemStatus.SetFailed(ImageItemKind.AppxPackages, CurrentImage, failureMessage)
+            ElseIf CurrentImage IsNot Nothing Then
+                ' The rest of the program uses the backup list when it has more packages
+                Dim usesBackup As Boolean = CurrentImage.ImageAppxPackages_Backup.Count > CurrentImage.ImageAppxPackages.Count
+                ItemStatus.SetReady(ImageItemKind.AppxPackages, CurrentImage, If(usesBackup, ImageItemSource.PowerShell, ImageItemSource.DismApi))
+            End If
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(2) = True
             PendingTasks(2) = False
@@ -3350,12 +3447,12 @@ Public Class MainForm
         Dim FileVersion As FileVersionInfo = FileVersionInfo.GetVersionInfo(DismExe)
         If FileVersion.ProductMajorPart = 6 AndAlso FileVersion.ProductMinorPart = 1 Then
             DynaLog.LogMessage("The image is Windows 8 or later, but this version of DISM does not support this command. Exiting...")
+            ItemStatus.SetFailed(ImageItemKind.AppxPackages, CurrentImage, "This version of DISM does not support AppX packages.")
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(2) = False
             PendingTasks(2) = True
             Exit Sub
         End If
-        CurrentImage.ImageAppxPackages_Backup.Clear()
         ' Run DISM and parse the output in one go.
         Dim args As String = String.Format("/English {0} /get-provisionedappxpackages", If(OnlineMode, "/online", String.Format("/image={0}", Quote & MountDir & Quote)))
         Using appxProc As New Process() With {
@@ -3414,6 +3511,7 @@ Public Class MainForm
                 Next
             Else
                 ThrowAPIException("AppX Package Information", GeneralException:=New Win32Exception(appxProc.ExitCode))
+                failureMessage = New Win32Exception(appxProc.ExitCode).Message
             End If
         End Using
         If OnlineMode And ExtAppxGetter Then
@@ -3439,6 +3537,11 @@ Public Class MainForm
             End If
         End If
         DynaLog.LogMessage("Signaling completion of task...")
+        If failureMessage <> "" Then
+            ItemStatus.SetFailed(ImageItemKind.AppxPackages, CurrentImage, failureMessage)
+        Else
+            ItemStatus.SetReady(ImageItemKind.AppxPackages, CurrentImage, ImageItemSource.DismExecutable)
+        End If
         CompletedTasks(2) = True
         PendingTasks(2) = False
         'ImgBW.ReportProgress(progressMin + progressDivs)
@@ -3476,6 +3579,11 @@ Public Class MainForm
     ''' <remarks>This is only for Windows 10 or newer</remarks>
     Sub GetImageCapabilities(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting capability information...")
+        Dim itemSource As ImageItemSource = ImageItemSource.DismApi
+        Dim failureMessage As String = ""
+        ItemStatus.SetNotLoaded(ImageItemKind.Capabilities)
+        ' Otherwise, items of an earlier run would remain
+        If CurrentImage IsNot Nothing Then CurrentImage.ImageCapabilities_Backup.Clear()
         Try
             Using lease As BgDismSessionLease = AcquireBgDismSession(OnlineMode)
                 Dim session As DismSession = lease.Session
@@ -3496,11 +3604,18 @@ Public Class MainForm
             DiscardBgSharedSession()
             DynaLog.LogMessage("Getting capability information with DISM executable...")
             ThrowAPIException("Capability Information", ex)
+            itemSource = ImageItemSource.DismExecutable
             If Not GetImageCapabilitiesWithExecutable(OnlineMode) Then
+                failureMessage = ex.Message
                 DynaLog.LogMessage("Capability information could not be obtained with DISM executable.")
             End If
         End Try
         DynaLog.LogMessage("Signaling completion of task...")
+        If failureMessage <> "" Then
+            ItemStatus.SetFailed(ImageItemKind.Capabilities, CurrentImage, failureMessage)
+        Else
+            ItemStatus.SetReady(ImageItemKind.Capabilities, CurrentImage, itemSource)
+        End If
         CompletedTasks(3) = True
         PendingTasks(3) = False
     End Sub
@@ -3538,6 +3653,16 @@ Public Class MainForm
                 ElseIf outputLine.StartsWith("State : ") Then
                     capStateString = outputLine.Replace("State : ", "")
                 End If
+
+                ' If we've grabbed everything at this point, we add it to our list,
+                ' then clear everything and move on.
+                If capNameString <> "" AndAlso
+                    capStateString <> "" Then
+                    CurrentImage.ImageCapabilities_Backup.Add(New ImageCapability(capNameString, Casters.CastDismPackageStateString(capStateString)))
+
+                    capNameString = ""
+                    capStateString = ""
+                End If
             Next
         End Using
         Return True
@@ -3549,6 +3674,8 @@ Public Class MainForm
     ''' <remarks>This procedure will detect the number of third-party drivers. If the image contains none, this procedure will end</remarks>
     Sub GetImageDrivers(Optional OnlineMode As Boolean = False)
         DynaLog.LogMessage("Getting driver information...")
+        Dim failureMessage As String = ""
+        ItemStatus.SetNotLoaded(ImageItemKind.Drivers)
         If IsWindows8OrHigher(MountDir & "\Windows\system32\ntoskrnl.exe") Then
             DynaLog.LogMessage("Image contains Windows 8 or later. Driver information can be obtained with the DISM API")
             Try
@@ -3569,7 +3696,13 @@ Public Class MainForm
                 DynaLog.LogMessage("Could not get package information. Error: " & ex.Message)
                 DiscardBgSharedSession()
                 ThrowAPIException("Driver Information", ex)
+                failureMessage = ex.Message
             End Try
+            If failureMessage <> "" Then
+                ItemStatus.SetFailed(ImageItemKind.Drivers, CurrentImage, failureMessage)
+            Else
+                ItemStatus.SetReady(ImageItemKind.Drivers, CurrentImage, ImageItemSource.DismApi)
+            End If
             DynaLog.LogMessage("Signaling completion of task...")
             CompletedTasks(4) = True
             PendingTasks(4) = False
@@ -3647,9 +3780,15 @@ Public Class MainForm
                 Next
             Else
                 ThrowAPIException("Driver Information (DISM Executable)", GeneralException:=New Win32Exception(DriverEnumerationProc.ExitCode))
+                failureMessage = New Win32Exception(DriverEnumerationProc.ExitCode).Message
             End If
         End Using
         DynaLog.LogMessage("Signaling completion of task...")
+        If failureMessage <> "" Then
+            ItemStatus.SetFailed(ImageItemKind.Drivers, CurrentImage, failureMessage)
+        Else
+            ItemStatus.SetReady(ImageItemKind.Drivers, CurrentImage, ImageItemSource.DismExecutable)
+        End If
         CompletedTasks(4) = True
         PendingTasks(4) = False
         'ImgBW.ReportProgress(progressMin + progressDivs)
@@ -3750,6 +3889,13 @@ Public Class MainForm
         settingsData("Startup").AddKey("CheckForUpdates", 1)
         settingsData.Sections.AddSection("Shutdown")
         settingsData("Shutdown").AddKey("AutoCleanMounts", 0)
+        settingsData.Sections.AddSection("Mcp")
+        settingsData("Mcp").AddKey("Enabled", 0)
+        settingsData("Mcp").AddKey("AllowInstallations", 1)
+        settingsData("Mcp").AddKey("AllowImageFiles", 1)
+        settingsData("Mcp").AddKey("AllowChangeHistory", 1)
+        settingsData("Mcp").AddKey("HideUserName", 1)
+        settingsData("Mcp").AddKey("AllowChanges", 0)
         settingsData.Sections.AddSection("WndParams")
         settingsData("WndParams").AddKey("WndWidth", 1280)
         settingsData("WndParams").AddKey("WndHeight", 720)
@@ -3781,6 +3927,7 @@ Public Class MainForm
         settingsData("PEPolicy").AddKey("KeyboardLayoutOverrideExistingLayout", 0)
         settingsData("PEPolicy").AddKey("ScanBootImages", 0)
         settingsData("PEPolicy").AddKey("ImageSelectorDefaultOption", 0)
+        settingsData("PEPolicy").AddKey("SDSHCDriverInclusion", 0)
         settingsData("PEPolicy").AddKey("FullyFormatOSVolume", 0)
         parser.WriteFile(Path.Combine(Application.StartupPath, "settings.ini"), settingsData, UTF8)
         If File.Exists(Application.StartupPath & "\portable") Then Exit Sub
@@ -3862,9 +4009,17 @@ Public Class MainForm
         StartupKey.SetValue("RemountImages", 1, RegistryValueKind.DWord)
         StartupKey.SetValue("CheckForUpdates", 1, RegistryValueKind.DWord)
         StartupKey.Close()
-        Dim ShutdownKey As RegistryKey = Key.CreateSubKey("Startup")
+        Dim ShutdownKey As RegistryKey = Key.CreateSubKey("Shutdown")
         ShutdownKey.SetValue("AutoCleanMounts", 0, RegistryValueKind.DWord)
         ShutdownKey.Close()
+        Dim McpKey As RegistryKey = Key.CreateSubKey("Mcp")
+        McpKey.SetValue("Enabled", 0, RegistryValueKind.DWord)
+        McpKey.SetValue("AllowInstallations", 1, RegistryValueKind.DWord)
+        McpKey.SetValue("AllowImageFiles", 1, RegistryValueKind.DWord)
+        McpKey.SetValue("AllowChangeHistory", 1, RegistryValueKind.DWord)
+        McpKey.SetValue("HideUserName", 1, RegistryValueKind.DWord)
+        McpKey.SetValue("AllowChanges", 0, RegistryValueKind.DWord)
+        McpKey.Close()
         Dim WndKey As RegistryKey = Key.CreateSubKey("WndParams")
         WndKey.SetValue("WndWidth", 1280, RegistryValueKind.DWord)
         WndKey.SetValue("WndHeight", 720, RegistryValueKind.DWord)
@@ -3898,6 +4053,7 @@ Public Class MainForm
         PEPolicyKey.SetValue("KeyboardLayoutOverrideExistingLayout", 0, RegistryValueKind.DWord)
         PEPolicyKey.SetValue("ScanBootImages", 0, RegistryValueKind.DWord)
         PEPolicyKey.SetValue("ImageSelectorDefaultOption", 0, RegistryValueKind.DWord)
+        PEPolicyKey.SetValue("SDSHCDriverInclusion", 0, RegistryValueKind.DWord)
         PEPolicyKey.SetValue("FullyFormatOSVolume", 0, RegistryValueKind.DWord)
         PEPolicyKey.Close()
         Key.Close()
@@ -3974,6 +4130,13 @@ Public Class MainForm
             settingsData("Startup").AddKey("CheckForUpdates", If(StartupUpdateCheck, 1, 0))
             settingsData.Sections.AddSection("Shutdown")
             settingsData("Shutdown").AddKey("AutoCleanMounts", If(AutoCleanMounts, 1, 0))
+            settingsData.Sections.AddSection("Mcp")
+            settingsData("Mcp").AddKey("Enabled", If(EnableMcpServer, 1, 0))
+            settingsData("Mcp").AddKey("AllowInstallations", If(McpOptions.AllowInstallations, 1, 0))
+            settingsData("Mcp").AddKey("AllowImageFiles", If(McpOptions.AllowImageFiles, 1, 0))
+            settingsData("Mcp").AddKey("AllowChangeHistory", If(McpOptions.AllowChangeHistory, 1, 0))
+            settingsData("Mcp").AddKey("HideUserName", If(McpOptions.HideUserName, 1, 0))
+            settingsData("Mcp").AddKey("AllowChanges", If(McpOptions.AllowChanges, 1, 0))
             settingsData.Sections.AddSection("WndParams")
             settingsData("WndParams").AddKey("WndWidth", Math.Round(WndWidth / (WindowHelper.GetSystemDpi() / 100), 0))
             settingsData("WndParams").AddKey("WndHeight", Math.Round(WndHeight / (WindowHelper.GetSystemDpi() / 100), 0))
@@ -4006,6 +4169,7 @@ Public Class MainForm
             settingsData("PEPolicy").AddKey("AnswerFileConflictResponse", AnswerFileConflictResponse)
             settingsData("PEPolicy").AddKey("ScanBootImages", If(ScanBootImages, 1, 0))
             settingsData("PEPolicy").AddKey("ImageSelectorDefaultOption", ImageSelectorDefaultOption)
+            settingsData("PEPolicy").AddKey("SDSHCDriverInclusion", SDSHCDriverInclusion)
             settingsData("PEPolicy").AddKey("FullyFormatOSVolume", If(FullyFormatOSVolume, 1, 0))
             parser.WriteFile(Path.Combine(Application.StartupPath, "settings.ini"), settingsData, UTF8)
         Else
@@ -4099,6 +4263,15 @@ Public Class MainForm
                 Dim ShutdownKey As RegistryKey = Key.CreateSubKey("Shutdown")
                 ShutdownKey.SetValue("AutoCleanMounts", If(AutoCleanMounts, 1, 0), RegistryValueKind.DWord)
                 ShutdownKey.Close()
+                DynaLog.LogMessage("Configuring MCP settings...")
+                Dim McpKey As RegistryKey = Key.CreateSubKey("Mcp")
+                McpKey.SetValue("Enabled", If(EnableMcpServer, 1, 0), RegistryValueKind.DWord)
+                McpKey.SetValue("AllowInstallations", If(McpOptions.AllowInstallations, 1, 0), RegistryValueKind.DWord)
+                McpKey.SetValue("AllowImageFiles", If(McpOptions.AllowImageFiles, 1, 0), RegistryValueKind.DWord)
+                McpKey.SetValue("AllowChangeHistory", If(McpOptions.AllowChangeHistory, 1, 0), RegistryValueKind.DWord)
+                McpKey.SetValue("HideUserName", If(McpOptions.HideUserName, 1, 0), RegistryValueKind.DWord)
+                McpKey.SetValue("AllowChanges", If(McpOptions.AllowChanges, 1, 0), RegistryValueKind.DWord)
+                McpKey.Close()
                 DynaLog.LogMessage("Configuring window parameters...")
                 Dim WndKey As RegistryKey = Key.CreateSubKey("WndParams")
                 WndKey.SetValue("WndWidth", Math.Round(WndWidth / (WindowHelper.GetSystemDpi() / 100), 0), RegistryValueKind.DWord)
@@ -4140,6 +4313,7 @@ Public Class MainForm
                 PEPolicyKey.SetValue("AnswerFileConflictResponse", AnswerFileConflictResponse, RegistryValueKind.DWord)
                 PEPolicyKey.SetValue("ScanBootImages", ScanBootImages, RegistryValueKind.DWord)
                 PEPolicyKey.SetValue("ImageSelectorDefaultOption", ImageSelectorDefaultOption, RegistryValueKind.DWord)
+                PEPolicyKey.SetValue("SDSHCDriverInclusion", SDSHCDriverInclusion, RegistryValueKind.DWord)
                 PEPolicyKey.SetValue("FullyFormatOSVolume", FullyFormatOSVolume, RegistryValueKind.DWord)
                 PEPolicyKey.Close()
                 Key.Close()
@@ -4159,7 +4333,129 @@ Public Class MainForm
         GenerateDTSettings()
         DynaLog.LogMessage("Loading Settings...")
         LoadDTSettings(If(SaveOnSettingsIni, 1, 0))
+        ApplyMcpServerState()
     End Sub
+
+#Region "MCP server"
+
+    ''' <summary>
+    ''' How long the MCP indicator stays visible after the last request, in milliseconds. Clients only connect for an instant with every
+    ''' request, so an indicator of open connections would never be seen
+    ''' </summary>
+    Private Const McpIndicatorTimeMs As Integer = 60000
+    Private McpIndicatorTimer As System.Windows.Forms.Timer
+
+    ''' <summary>
+    ''' Lets MCP clients (AI assistants) read data from this window, or stops them at once. Does nothing if the setting does not change.
+    ''' The caller must save the settings
+    ''' </summary>
+    Public Sub SetMcpServerEnabled(Enabled As Boolean)
+        If Enabled = EnableMcpServer Then Exit Sub
+        EnableMcpServer = Enabled
+        ApplyMcpServerState()
+    End Sub
+
+    Private Sub ApplyMcpServerState()
+        If EnableMcpServer Then
+            Utilities.Mcp.McpService.Start()
+        Else
+            Utilities.Mcp.McpService.Stop()
+            HideMcpIndicator()
+        End If
+    End Sub
+
+    Private Sub McpService_ClientActivity(sender As Object, e As EventArgs)
+        UiThread.PostToUi(Me, AddressOf ShowMcpIndicator)
+    End Sub
+
+    Private Sub ShowMcpIndicator()
+        ' The server may have been stopped after this was queued
+        If Not Utilities.Mcp.McpService.IsRunning Then Exit Sub
+        If McpIndicatorTimer Is Nothing Then
+            McpIndicatorTimer = New System.Windows.Forms.Timer() With {.Interval = McpIndicatorTimeMs}
+            AddHandler McpIndicatorTimer.Tick, Sub() HideMcpIndicator()
+        End If
+        McpIndicatorTimer.Stop()
+        McpIndicatorTimer.Start()
+        McpStatusTSMI.Visible = True
+    End Sub
+
+    Private Sub HideMcpIndicator()
+        ' Keep it while there is a plan to decide about. It is checked again after the same time
+        If McpPlanWindow IsNot Nothing AndAlso Utilities.Mcp.McpPlanStore.HasWaitingPlan() Then Exit Sub
+        If McpIndicatorTimer IsNot Nothing Then McpIndicatorTimer.Stop()
+        McpStatusTSMI.Visible = False
+    End Sub
+
+    Private McpPlanWindow As McpPlanDialog
+
+    ''' <summary>
+    ''' Shows a plan of an MCP client, so the user can accept or reject it
+    ''' </summary>
+    Public Sub ShowMcpPlan(Plan As Utilities.Mcp.McpPlan)
+        McpPlanWindow = New McpPlanDialog(Plan)
+        AddHandler McpPlanWindow.PlanAccepted, Sub() RunMcpPlan(Plan)
+        AddHandler McpPlanWindow.FormClosed, Sub()
+                                                 McpPlanWindow = Nothing
+                                                 UpdateMcpIndicatorText()
+                                             End Sub
+        UpdateMcpIndicatorText()
+        ShowMcpIndicator()
+        McpPlanWindow.Show(Me)
+    End Sub
+
+    ''' <summary>
+    ''' Runs a plan that the user has accepted, in the progress panel
+    ''' </summary>
+    Private Sub RunMcpPlan(Plan As Utilities.Mcp.McpPlan)
+        DynaLog.LogMessage("Running the plan that the user has accepted. Steps: " & Plan.Steps.Count)
+        Dim results As PipelineResult = Nothing
+        Try
+            If Plan.MountsImage Then Directory.CreateDirectory(Plan.Context.MountDir)
+            ' The panel can remember the directory of an image that was open before
+            ProgressPanel.MountDir = Plan.Context.MountDir
+            ProgressPanel.TaskSteps.Clear()
+            ProgressPanel.TaskSteps.AddRange(Plan.Steps)
+            ProgressPanel.OperationNum = Plan.Steps(0).OperationNumber
+            ProgressPanel.LastRunResult = Nothing
+            ProgressPanel.ShowDialog(Me)
+            results = ProgressPanel.LastRunResult
+        Finally
+            Utilities.Mcp.McpServiceReader.Forget()
+            Utilities.Mcp.McpPlanStore.Complete(Plan, results)
+        End Try
+        If Plan.SavesImage AndAlso (results Is Nothing OrElse results.Results.Count = 0 OrElse results.Results.Last().Status <> ImageOperationStatus.Succeeded) Then
+            ' The progress panel closes by itself when only some items fail
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("Mcp.Plan")("NotSaved.Message"), LocalizationService.ForSection("Mcp.Plan")("Title.Label"), MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        End If
+    End Sub
+
+    Private Sub UpdateMcpIndicatorText()
+        Dim texts = LocalizationService.ForSection("Main.Mcp")
+        Dim isWaiting As Boolean = McpPlanWindow IsNot Nothing
+        McpStatusTSMI.Text = texts(If(isWaiting, "Waiting.Label", "InUse.Label"))
+        McpStatusTSMI.ToolTipText = texts(If(isWaiting, "Waiting.Tooltip", "InUse.Tooltip"))
+        McpReviewTSMI.Text = texts("Review.Button")
+        McpReviewTSMI.Visible = isWaiting
+    End Sub
+
+    Private Sub McpReviewTSMI_Click(sender As Object, e As EventArgs) Handles McpReviewTSMI.Click
+        If McpPlanWindow IsNot Nothing Then McpPlanWindow.Activate()
+    End Sub
+
+    Private Sub McpDisconnectTSMI_Click(sender As Object, e As EventArgs) Handles McpDisconnectTSMI.Click
+        DynaLog.LogMessage("The user has disconnected MCP clients. The setting does not change, so they can connect again when the program is reopened")
+        Utilities.Mcp.McpService.Stop()
+        HideMcpIndicator()
+    End Sub
+
+    Private Sub McpTurnOffTSMI_Click(sender As Object, e As EventArgs) Handles McpTurnOffTSMI.Click
+        DynaLog.LogMessage("The user has turned off the MCP server")
+        SetMcpServerEnabled(False)
+        SaveDTSettings()
+    End Sub
+
+#End Region
 
     ''' <summary>
     ''' Detects properties of the file to determine whether automatic migration needs to be performed
@@ -4327,6 +4623,9 @@ Public Class MainForm
         StatusStrip.BackColor = CurrentTheme.AccentColors(1)
         StatusStrip.ForeColor = CurrentTheme.ForegroundColor
         BackgroundProcessesButton.Image = If(ImgBW.IsBusy, GetGlyphResource("bg_ops"), GetGlyphResource("bg_ops_complete"))
+        McpStatusTSMI.Image = GetGlyphResource("mcp_connected")
+        McpDisconnectTSMI.Image = GetGlyphResource("mcp_disconnect")
+        McpTurnOffTSMI.Image = GetGlyphResource("mcp_turn_off")
         ' Infinity Home
         ComputerInfoPanel.BackColor = CurrentTheme.SectionBackgroundColor
         VisitNewsItemSiteBtn.Image = GetGlyphResource("newsfeed_visitsite")
@@ -4360,6 +4659,9 @@ Public Class MainForm
         LocalizationService.SetLanguageByCultureCode(LanguageCode)
         DynaLog.LogMessage("Changing program language... (culture code: " & LanguageCode & ")")
         DynaLog.LogMessage("Language culture is " & LanguageCode & ". Applying localization resources...")
+        UpdateMcpIndicatorText()
+        McpDisconnectTSMI.Text = LocalizationService.ForSection("Main.Mcp")("Disconnect.Button")
+        McpTurnOffTSMI.Text = LocalizationService.ForSection("Main.Mcp")("TurnOff.Button")
         FileToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface").Upper("File.Label", AllCaps)
         ProjectToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface").Upper("Project.Label", AllCaps)
         CommandsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface").Upper("Commands.Label", AllCaps)
@@ -4490,6 +4792,8 @@ Public Class MainForm
         ManageSystemEnvironmentVariablesToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Manage.System.Env.Button")
         PxeHelperServersTSMI.Text = LocalizationService.ForSection("Designer.Main")("StartPXE.Button")
         StartWdsHelperTSMI.Text = LocalizationService.ForSection("Designer.Main")("Windows.Label")
+        SdsManagerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Open.SdsManager.Label")
+        CopySDSManagerLinuxClientToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Copy.SdsClient.Label")
         UnixFogInstructionTSMI.Text = LocalizationService.ForSection("Designer.Main")("Show.Instructions.Label")
         CopyImageToWdsServerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Copy.My.Windows.Button")
         EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Evaluate.Windows.Label")
@@ -4520,6 +4824,9 @@ Public Class MainForm
         MountedImageManagerTSMI.Text = LocalizationService.ForSection("Main.Interface")("Mounted.Image.Manager.Label")
         CreateDiscImageToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Disc.Image.Button")
         CreateTestingEnvironmentToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Create.Testing.Button")
+        DiskOperationsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Disk.Operations.Label")
+        CreateBootFilesTSMI.Text = LocalizationService.ForSection("Main.Interface")("Create.Boot.Files.Button")
+        DiskNoticeTSMI.Text = LocalizationService.ForSection("Main.Interface")("Disk.Operations.Notice.Label")
         WimScriptEditorCommand.Text = LocalizationService.ForSection("Main.Interface")("Config.List.Editor.Label")
         OptionsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("Options.Label")
         HelpTopicsToolStripMenuItem.Text = LocalizationService.ForSection("Main.Interface")("HelpTopics.Label")
@@ -5408,6 +5715,7 @@ Public Class MainForm
         DynaLog.LogMessage("Clearing completion state of background processes...")
         Array.Clear(CompletedTasks, 0, CompletedTasks.Length)
         PendingTasks = Enumerable.Repeat(True, PendingTasks.Length).ToArray()
+        ItemStatus.Reset()
         If RegistryControlPanel IsNot Nothing Then
             DynaLog.LogMessage("Attempting to close the image registry control panel...")
             RegistryControlPanel.Close()
@@ -5422,7 +5730,7 @@ Public Class MainForm
     Sub BeginOnlineManagement(ShowDialog As Boolean)
         DynaLog.LogMessage("Beginning active installation management. Show warning? " & If(ShowDialog, "Yes", "No"))
         If ShowDialog Then
-            If ActiveInstAccessWarn.ShowDialog(Me) = Windows.Forms.DialogResult.Cancel Then Exit Sub
+            If ActiveInstAccessWarn.ShowDialog(Me) = DialogResult.Cancel Then Exit Sub
         End If
         IsImageMounted = True
         isProjectLoaded = True
@@ -5557,6 +5865,7 @@ Public Class MainForm
         DynaLog.LogMessage("Clearing completion state of background processes...")
         Array.Clear(CompletedTasks, 0, CompletedTasks.Length)
         PendingTasks = Enumerable.Repeat(True, PendingTasks.Count).ToArray()
+        ItemStatus.Reset()
         MountDir = ""
         If LockUnlockedVolumes AndAlso InBitLockerMode Then
             LockVolumeDialog.DriveLetter = drivePath
@@ -5615,6 +5924,7 @@ Public Class MainForm
         DynaLog.LogMessage("Clearing completion state of background processes...")
         Array.Clear(CompletedTasks, 0, CompletedTasks.Length)
         PendingTasks = Enumerable.Repeat(True, PendingTasks.Count).ToArray()
+        ItemStatus.Reset()
         MountDir = ""
     End Sub
 
@@ -5635,6 +5945,7 @@ Public Class MainForm
             ImageView_NoImage.Visible = True
             ImageView_BasicInfo.Visible = False
             IsImageMounted = False
+            ItemStatus.Reset()
             SourceImg = "N/A"
             ImgIndex = 0
             MountDir = "N/A"
@@ -6427,7 +6738,7 @@ Public Class MainForm
     Private Sub ExistingProjLink_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles ExistingProjLink.LinkClicked
         If Not HomePanel.Visible Then Exit Sub
         DynaLog.LogMessage("Opening project OFD...")
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("File specified in OFD: " & OpenFileDialog1.FileName)
             If File.Exists(OpenFileDialog1.FileName) Then
                 DynaLog.LogMessage("Project file exists")
@@ -6529,13 +6840,13 @@ Public Class MainForm
     Private Sub UnloadProjectToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles UnloadProjectToolStripMenuItem.Click
         DynaLog.LogMessage("Showing save question...")
         SaveProjectQuestionDialog.ShowDialog(Me)
-        If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+        If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
             DynaLog.LogMessage("Saving project...")
             UnloadDTProj(False, True)
-        ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+        ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
             DynaLog.LogMessage("Discarding project changes...")
             UnloadDTProj(False, False)
-        ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+        ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
             DynaLog.LogMessage("Nothing happened here")
             Exit Sub
         End If
@@ -6557,13 +6868,13 @@ Public Class MainForm
             If isModified Then
                 DynaLog.LogMessage("The image this project contains has been modified")
                 SaveProjectQuestionDialog.ShowDialog(Me)
-                If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+                If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
                     DynaLog.LogMessage("Saving project...")
                     UnloadDTProj(True, True)
-                ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+                ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
                     DynaLog.LogMessage("Discarding project changes...")
                     UnloadDTProj(True, False)
-                ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                     DynaLog.LogMessage("Nothing happened here. Cancelling closure...")
                     e.Cancel = True
                 End If
@@ -6611,7 +6922,7 @@ Public Class MainForm
                 Exit Sub
             End If
         End If
-        If FormBorderStyle = Windows.Forms.FormBorderStyle.None Then
+        If FormBorderStyle = FormBorderStyle.None Then
             ToggleFullScreenMode()
         End If
         SaveDTSettings()
@@ -6678,13 +6989,13 @@ Public Class MainForm
         If isModified Then
             DynaLog.LogMessage("The image this project contains has been modified")
             SaveProjectQuestionDialog.ShowDialog(Me)
-            If SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Yes Then
+            If SaveProjectQuestionDialog.DialogResult = DialogResult.Yes Then
                 DynaLog.LogMessage("Saving project...")
                 UnloadDTProj(False, True)
-            ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.No Then
+            ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.No Then
                 DynaLog.LogMessage("Discarding project changes...")
                 UnloadDTProj(False, False)
-            ElseIf SaveProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf SaveProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("Nothing happened here.")
                 Exit Sub
             End If
@@ -6834,6 +7145,7 @@ Public Class MainForm
         ' Capture the values of the progress panel here, on the UI thread
         bwProgressPanelImgIndex = ProgressPanel.ImgIndex
         bwProgressPanelMountDir = ProgressPanel.MountDir
+        ItemStatus.BeginLoad(processAction)
 
         DynaLog.LogMessage("Preparing background processes...")
         DynaLog.LogMessage("- Background process action: " & processAction)
@@ -6884,6 +7196,7 @@ Public Class MainForm
 
     Private Sub ImgBW_RunWorkerCompleted(sender As Object, e As System.ComponentModel.RunWorkerCompletedEventArgs) Handles ImgBW.RunWorkerCompleted
         DynaLog.LogMessage("Background processes have finished")
+        ItemStatus.EndLoad()
         If e.Error IsNot Nothing Then
             DynaLog.LogMessage("Background process failed unexpectedly: " & e.Error.ToString())
             FailedBGProcResultDic("Image background process") = e.Error
@@ -6915,13 +7228,13 @@ Public Class MainForm
             End While
             If Not OrphanedMountedImgDialog.IsDisposed Then OrphanedMountedImgDialog.Dispose()
             OrphanedMountedImgDialog.ShowDialog(Me)
-            If OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+            If OrphanedMountedImgDialog.DialogResult = DialogResult.OK Then
                 DynaLog.LogMessage("User agreed to reload the servicing session")
                 ProgressPanel.Validate()
                 ProgressPanel.MountDir = MountDir
                 ProgressPanel.OperationNum = 18
                 ProgressPanel.ShowDialog(Me)
-            ElseIf OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+            ElseIf OrphanedMountedImgDialog.DialogResult = DialogResult.Cancel Then
                 DynaLog.LogMessage("User decided not to reload the servicing session. Unloading project...")
                 UnloadDTProj(False, False)
             End If
@@ -6937,7 +7250,7 @@ Public Class MainForm
                         ProgressPanel.Close()
                     End If
                     ImgWinVistaIncompatibilityDialog.ShowDialog(Me)
-                    If ImgWinVistaIncompatibilityDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                    If ImgWinVistaIncompatibilityDialog.DialogResult = DialogResult.OK Then
                         DynaLog.LogMessage("User decided not to unmount the image")
                         ' Disable every option
                         ' Update the buttons in the new design accordingly
@@ -6981,7 +7294,7 @@ Public Class MainForm
                             WatcherTimer.Enabled = True
                         End If
                         Exit Sub
-                    ElseIf ImgWinVistaIncompatibilityDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                    ElseIf ImgWinVistaIncompatibilityDialog.DialogResult = DialogResult.Cancel Then
                         DynaLog.LogMessage("User decided to unmount the image")
                         If Not ProgressPanel.IsDisposed Then ProgressPanel.Dispose()
                         ' Unmount the image
@@ -7143,7 +7456,7 @@ Public Class MainForm
 
     Private Sub OpenExistingProjectToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles OpenExistingProjectToolStripMenuItem.Click
         DynaLog.LogMessage("Opening project OFD...")
-        If OpenFileDialog1.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("File specified in OFD: " & OpenFileDialog1.FileName)
             If File.Exists(OpenFileDialog1.FileName) Then
                 DynaLog.LogMessage("Project file exists")
@@ -7438,7 +7751,7 @@ Public Class MainForm
             Exit Sub
         End Try
         If NetworkCostHelper.IsNetworkConnectionMetered() Then
-            If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Exit Sub
+            If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Exit Sub
         End If
         Try
             DynaLog.LogMessage("Downloading " & Quote & "update.exe" & Quote & " from DISMTools repository...")
@@ -7458,8 +7771,8 @@ Public Class MainForm
     End Sub
 
     Private Sub prjTreeView_NodeMouseClick(sender As Object, e As TreeNodeMouseClickEventArgs) Handles prjTreeView.NodeMouseClick
-        DynaLog.LogMessage("Has the end-user right-clicked? " & If(e.Button = Windows.Forms.MouseButtons.Right, "Yes", "No"))
-        If e.Button = Windows.Forms.MouseButtons.Right Then
+        DynaLog.LogMessage("Has the end-user right-clicked? " & If(e.Button = MouseButtons.Right, "Yes", "No"))
+        If e.Button = MouseButtons.Right Then
             DynaLog.LogMessage("Name of clicked node: " & e.Node.Name)
             prjTreeView.SelectedNode = e.Node
             If e.Node.Name.StartsWith("dandi") Then
@@ -7769,8 +8082,8 @@ Public Class MainForm
         If isProjectLoaded Then
             DynaLog.LogMessage("Showing warning and proceeding to unload project...")
             ActiveInstAccessWarn.Label2.Visible = True
-            If ActiveInstAccessWarn.ShowDialog(Me) = Windows.Forms.DialogResult.Cancel Then Exit Sub
-            If ActiveInstAccessWarn.DialogResult = Windows.Forms.DialogResult.OK Then UnloadDTProj(False, True)
+            If ActiveInstAccessWarn.ShowDialog(Me) = DialogResult.Cancel Then Exit Sub
+            If ActiveInstAccessWarn.DialogResult = DialogResult.OK Then UnloadDTProj(False, True)
             If ImgBW.IsBusy Then Exit Sub
         End If
         ActiveInstAccessWarn.Label2.Visible = False
@@ -7779,7 +8092,7 @@ Public Class MainForm
 
     Private Sub ManageOfflineInstallationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ManageOfflineInstallationToolStripMenuItem.Click
         DynaLog.LogMessage("Beginning offline installation management...")
-        If OfflineInstDriveLister.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OfflineInstDriveLister.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Selected drive path: " & drivePath)
             DynaLog.LogMessage("User has accepted the disk chooser popup.")
             If drivePath = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) Then
@@ -8041,7 +8354,7 @@ Public Class MainForm
     End Sub
 
     Private Sub SaveImageInformationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveImageInformationToolStripMenuItem.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -8069,7 +8382,7 @@ Public Class MainForm
 
     Private Sub OfflineInstMgmt_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles OfflineInstMgmt.LinkClicked
         DynaLog.LogMessage("Beginning offline installation management...")
-        If OfflineInstDriveLister.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If OfflineInstDriveLister.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Selected drive path: " & drivePath)
             DynaLog.LogMessage("User has accepted the disk chooser popup.")
             If drivePath = Path.GetPathRoot(Environment.GetFolderPath(Environment.SpecialFolder.Windows)) Then
@@ -8293,7 +8606,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button33_Click(sender As Object, e As EventArgs) Handles Button33.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -8347,7 +8660,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button38_Click(sender As Object, e As EventArgs) Handles Button38.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.PackageFiles.Count > 0 Then ImgInfoSaveDlg.PackageFiles.Clear()
@@ -8389,7 +8702,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button42_Click(sender As Object, e As EventArgs) Handles Button42.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving feature information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8436,7 +8749,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button46_Click(sender As Object, e As EventArgs) Handles Button46.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed AppX package information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8484,7 +8797,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button50_Click(sender As Object, e As EventArgs) Handles Button50.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving capability information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8525,7 +8838,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button54_Click(sender As Object, e As EventArgs) Handles Button54.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving installed device driver information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             If ImgInfoSaveDlg.DriverPkgs.Count > 0 Then ImgInfoSaveDlg.DriverPkgs.Clear()
@@ -8551,7 +8864,7 @@ Public Class MainForm
     End Sub
 
     Private Sub Button56_Click(sender As Object, e As EventArgs) Handles Button56.Click
-        If ImgInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving Windows PE configuration information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SourceImage = SourceImg
@@ -8979,14 +9292,14 @@ Public Class MainForm
                 DynaLog.LogMessage("The image is in need of a servicing session reload.")
                 If Not OrphanedMountedImgDialog.IsDisposed Then OrphanedMountedImgDialog.Dispose()
                 OrphanedMountedImgDialog.ShowDialog(Me)
-                If OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                If OrphanedMountedImgDialog.DialogResult = DialogResult.OK Then
                     DynaLog.LogMessage("Ready to reload. Doing so...")
                     ProgressPanel.Validate()
                     ProgressPanel.MountDir = MountDir
                     ProgressPanel.OperationNum = 18
                     ProgressPanel.ShowDialog(Me)
                     If ProgressPanel.IsSuccessful Then ImageStatus = ImageWatcher.Status.OK
-                ElseIf OrphanedMountedImgDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                ElseIf OrphanedMountedImgDialog.DialogResult = DialogResult.Cancel Then
                     DynaLog.LogMessage("Not ready to reload. The image needs to be reloading before using this project again. Unloading project...")
                     UnloadDTProj(False, False)
                     If ImgBW.IsBusy Then ImgBW.CancelAsync()
@@ -8996,10 +9309,10 @@ Public Class MainForm
                     DynaLog.LogMessage("The image is no longer mounted. The project needs to be reconfigured")
                     If Not ReloadProjectQuestionDialog.IsDisposed Then ReloadProjectQuestionDialog.Dispose()
                     ReloadProjectQuestionDialog.ShowDialog(Me)
-                    If ReloadProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.OK Then
+                    If ReloadProjectQuestionDialog.DialogResult = DialogResult.OK Then
                         DynaLog.LogMessage("Ready to reconfigure. Doing so...")
                         UpdateProjProperties(False, False)
-                    ElseIf ReloadProjectQuestionDialog.DialogResult = Windows.Forms.DialogResult.Cancel Then
+                    ElseIf ReloadProjectQuestionDialog.DialogResult = DialogResult.Cancel Then
                         DynaLog.LogMessage("Not ready to reconfigure. Unloading project...")
                         UnloadDTProj(False, False)
                         If ImgBW.IsBusy Then ImgBW.CancelAsync()
@@ -9461,7 +9774,7 @@ Public Class MainForm
     End Sub
 
     Private Sub SaveCompleteImageInformationToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles SaveCompleteImageInformationToolStripMenuItem.Click
-        If ImgInfoSFD.ShowDialog(MountedImgMgr) = Windows.Forms.DialogResult.OK Then
+        If ImgInfoSFD.ShowDialog(MountedImgMgr) = DialogResult.OK Then
             DynaLog.LogMessage("Saving complete image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ImgInfoSFD.FileName
@@ -9501,6 +9814,11 @@ Public Class MainForm
         NewTestingEnv.Show()
     End Sub
 
+    Private Sub CreateBootFilesTSMI_Click(sender As Object, e As EventArgs) Handles CreateBootFilesTSMI.Click
+        DynaLog.LogMessage("Opening boot configuration creator...")
+        CopyBootDataDialog.ShowDialog(Me)
+    End Sub
+
     Private Sub ListImage_Click(sender As Object, e As EventArgs) Handles ListImage.Click
         If Not WIEDownloaderBW.IsBusy Then
             DynaLog.LogMessage("Downloading the WIM Explorer...")
@@ -9515,7 +9833,7 @@ Public Class MainForm
                 Directory.CreateDirectory(Application.StartupPath & "\bin\utils\WIM-Explorer")
             End If
             If NetworkCostHelper.IsNetworkConnectionMetered() Then
-                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> Windows.Forms.DialogResult.OK Then Exit Sub
+                If UiThread.RunOnUi(Of DialogResult)(Me, Function() MeteredConnectionWarningDialog.ShowDialog(Me)) <> DialogResult.OK Then Exit Sub
             End If
             DynaLog.LogMessage("Downloading WIM Explorer installer script from GitHub repository...")
             Using WIMExpClient As New WebClient()
@@ -9800,27 +10118,36 @@ Public Class MainForm
     End Sub
 
     Sub ToggleFullScreenMode()
-        If FormBorderStyle = Windows.Forms.FormBorderStyle.None Then
+        If FormBorderStyle = FormBorderStyle.None Then
             DynaLog.LogMessage("Exiting full-screen mode...")
             StatusStrip.SizingGrip = True
-            FormBorderStyle = Windows.Forms.FormBorderStyle.Sizable
+            FormBorderStyle = FormBorderStyle.Sizable
             Bounds = OriginalWindowBounds
             WindowState = OriginalWindowState
         Else
             DynaLog.LogMessage("Entering full-screen mode...")
             StatusStrip.SizingGrip = False
-            FormBorderStyle = Windows.Forms.FormBorderStyle.None
+            FormBorderStyle = FormBorderStyle.None
             OriginalWindowState = WindowState
             WindowState = FormWindowState.Normal
             OriginalWindowBounds = Bounds
             Bounds = Screen.FromControl(Me).Bounds
         End If
-        ExitFullScreenTSMI.Visible = (FormBorderStyle = Windows.Forms.FormBorderStyle.None)
+        ExitFullScreenTSMI.Visible = (FormBorderStyle = FormBorderStyle.None)
     End Sub
 
     Private Sub ExitFullScreenTSMI_Click(sender As Object, e As EventArgs) Handles ExitFullScreenTSMI.Click
         ToggleFullScreenMode()
     End Sub
+
+    ''' <summary>
+    ''' Whether MountedImageList is not being updated at the moment
+    ''' </summary>
+    Public ReadOnly Property IsMountedImageDetectorPaused As Boolean
+        Get
+            Return Not MountedImageDetectorTimer.Enabled OrElse ImgBW.IsBusy
+        End Get
+    End Property
 
     Sub StopMountedImageDetector()
         DynaLog.LogMessage("Stopping mounted image detector...")
@@ -9859,7 +10186,17 @@ Public Class MainForm
         WatcherTimer.Enabled = True
     End Sub
 
-    Private Sub DISMToolsTourToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DISMToolsTourToolStripMenuItem.Click, LinkLabel28.LinkClicked
+    Private Sub DISMToolsTourToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DISMToolsTourToolStripMenuItem.Click
+        StartDISMToolsTour()
+    End Sub
+
+    ' Keep this separate from the menu item handler. If one procedure handles both events, the Windows Forms
+    ' designer adds an empty handler, because the event argument types are different.
+    Private Sub LinkLabel28_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel28.LinkClicked
+        StartDISMToolsTour()
+    End Sub
+
+    Private Sub StartDISMToolsTour()
         If Directory.Exists(Path.Combine(Application.StartupPath, "docs", "tour")) Then
             DynaLog.LogMessage("Tour directory exists. Starting the tour!")
 
@@ -9983,7 +10320,7 @@ Public Class MainForm
         Dim serverPort As Integer = PXEServerPort
         If File.Exists(wdshsPath) Then
             DynaLog.LogMessage("WDSHS Script exists. Launching...")
-            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = DialogResult.OK Then
                 serverPort = PxeServerPortSpecifier.ServerPort
             End If
             RunProcess(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "WindowsPowerShell", "v1.0", "powershell.exe"),
@@ -9998,7 +10335,7 @@ Public Class MainForm
         Dim serverPort As Integer = PXEServerPort
         If File.Exists(foghsPath) Then
             DynaLog.LogMessage("FOGHS Script exists. Launching...")
-            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+            If ModifierKeys.HasFlag(Keys.Shift) AndAlso PxeServerPortSpecifier.ShowDialog(Me) = DialogResult.OK Then
                 serverPort = PxeServerPortSpecifier.ServerPort
             End If
             RunProcess(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "WindowsPowerShell", "v1.0", "powershell.exe"),
@@ -10186,22 +10523,8 @@ Public Class MainForm
     End Sub
 
     Private Sub DrvPakCreator_TSMI_Click(sender As Object, e As EventArgs) Handles DrvPakCreator_TSMI.Click
-        ' We may need 7-Zip in the driver pack creator for things like computer addition from model catalogs; we don't
-        ' ship a distribution with that alone, so just copy the one we use.
+        ' The driver pack creator brings its own 7-Zip, for packages of the model catalogs
         Dim DrvPakCreatorPath As String = Path.Combine(Application.StartupPath, "tools", "DrvPakCreator", "DrvPakCreator.exe")
-
-        Dim SevenZipPath As String = Path.Combine(Application.StartupPath, "bin", "utils", If(Environment.Is64BitOperatingSystem, "x64", "x86"))
-        If Directory.Exists(SevenZipPath) Then
-            Try
-                For Each SevenZipFile In Directory.EnumerateFiles(SevenZipPath, "7z*.*", SearchOption.TopDirectoryOnly)
-                    Dim filename As String = Path.GetFileName(SevenZipFile)
-                    File.Copy(SevenZipFile, Path.Combine(Path.GetDirectoryName(DrvPakCreatorPath), filename), True)
-                Next
-            Catch ex As Exception
-
-            End Try
-        End If
-
         If File.Exists(DrvPakCreatorPath) Then
             Process.Start(DrvPakCreatorPath)
         End If
@@ -10426,7 +10749,7 @@ Public Class MainForm
             ThemedMessageBox.Show(Me, "No answer files have been found in the Windows image.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
             Exit Sub
         End If
-        If Not UnattendSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then Exit Sub
+        If Not UnattendSFD.ShowDialog(Me) = DialogResult.OK Then Exit Sub
 
         Dim TargetAnswerFileDirectoryPath As String = Path.GetDirectoryName(UnattendSFD.FileName),
             SysprepAnswerFilePath As String = Path.Combine(TargetAnswerFileDirectoryPath, String.Format("{0}_sysprep.xml", Path.GetFileNameWithoutExtension(UnattendSFD.FileName)))
@@ -10449,72 +10772,43 @@ Public Class MainForm
         Process.Start(SelectedNewsItemSite)
     End Sub
 
-    ''' <summary>
-    ''' Makes sure that the .NET runtimes needed by SDS are installed, offering to install them if they are not
-    ''' </summary>
-    ''' <returns>Whether SDS can be started</returns>
-    Private Function EnsureSdsRuntimes() As Boolean
-        Dim missingRuntimes As List(Of DotNetRuntimePackage) = DotNetRuntimeHelper.GetMissingSdsRuntimes()
-        If Not missingRuntimes.Any() Then Return True
-
-        Dim runtimeNames As String = String.Join(CrLf, missingRuntimes.Select(Function(runtime) "- " & runtime.DisplayName))
-        If ThemedMessageBox.Show(Me, LocalizationService.ForSection("DotNetRuntime").Format("Install.Question", runtimeNames), "System Deployment Services",
-                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) <> Windows.Forms.DialogResult.Yes Then Return False
-
-        If NetworkCostHelper.IsNetworkConnectionMetered() Then
-            DynaLog.LogMessage("Network connection is METERED! You may be billed for this transfer.")
-            MeteredConnectionWarningDialog.WarnOnMetered = WarnOnMetered
-            If MeteredConnectionWarningDialog.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Return False
-        End If
-
-        Using installerDialog As New DotNetRuntimeInstallerDialog(missingRuntimes)
-            Return installerDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK
-        End Using
-    End Function
-
     Private Sub StartSdsHelperTSMI_Click(sender As Object, e As EventArgs) Handles StartSdsHelperTSMI.Click
-        Dim sdsMarker As String = String.Format("{0}\SDSREMINST\__SDS__", Environment.GetEnvironmentVariable("SYSTEMDRIVE"))
-        If File.Exists(sdsMarker) Then
-            ' just start the SDS services; SDS/PXE server/SDS sample client
-            Dim sdsPxeServerPath As String = String.Format("{0}\SDSREMINST\PXECORE\SharpPXE.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE")),
-                sdsCoreServerPath As String = String.Format("{0}\SDSSERVER\SERVER\SdsServer.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE")),
-                sdsWebServerPath As String = String.Format("{0}\SDSSERVER\WEBCLIENT\SdsWeb.exe", Environment.GetEnvironmentVariable("SYSTEMDRIVE"))
+        ' SDS Manager finds out whether SDS is set up on this computer, and either starts it or prepares it
+        StartSdsManager("/localserver")
+    End Sub
 
-            ' Servers prepared with older DISMTools versions carry their own .NET runtime
-            Dim isSelfContained As Boolean = File.Exists(Path.Combine(Path.GetDirectoryName(sdsCoreServerPath), "coreclr.dll"))
-            If Not isSelfContained AndAlso Not EnsureSdsRuntimes() Then Exit Sub
+    Private Sub SdsManagerTSMI_Click(sender As Object, e As EventArgs) Handles SdsManagerTSMI.Click
+        ' Without a switch, SDS Manager stays on its sign-in screen: any server can be chosen there
+        StartSdsManager("")
+    End Sub
 
-            If File.Exists(sdsPxeServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsPxeServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
-            If File.Exists(sdsCoreServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsCoreServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
-            If File.Exists(sdsWebServerPath) Then Process.Start(New ProcessStartInfo() With {.FileName = sdsWebServerPath, .WindowStyle = ProcessWindowStyle.Minimized})
-        Else
-            ' prepare then start
-            ThemedMessageBox.Show("We invite you to try the first preview of the DISMTools System Deployment Services as our ultimate network-based deployment solution." & CrLf & CrLf &
-                            "The DISMTools System Deployment Services are designed so they are easy to get started with and don't incur a higher learning curve than WDS. We will first prepare your system to run the System Deployment Services, for which you will need to provide a DISMTools PE boot image. After preparation, you need to log off and back on." & CrLf & CrLf &
-                            "We would like your feedback to make SDS better. We certainly have plans to do so, but this can only be done with your help." & CrLf & CrLf &
-                            "Thanks!", "System Deployment Services", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-            If Not EnsureSdsRuntimes() Then Exit Sub
-
-            Process.Start(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "README.txt"))
-
-            Dim wimPath As String = ""
-            If ofdSdsWimChooser.ShowDialog(Me) <> Windows.Forms.DialogResult.OK Then Exit Sub
-            wimPath = ofdSdsWimChooser.FileName
-
-            Dim selfSignedCertResponse As DialogResult = ThemedMessageBox.Show("In order to allow password-based authentication from other devices, you must configure a HTTPS endpoint. We can set it up for you. Do you want to set it up?",
-                                                                         "System Deployment Services", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-            Dim createSSLCert As Boolean = selfSignedCertResponse = Windows.Forms.DialogResult.Yes
-
-            ' Batch is stupid.
-            Dim sdsPreparerProc As New Process() With {
-                .StartInfo = New ProcessStartInfo() With {
-                    .FileName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "system32", "cmd.exe"),
-                    .Arguments = String.Format("/c {0}{0}{1}{0} {0}{2}{0} {3}{0}", Quote, Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "sdsserver", "unpack_server.bat"), wimPath, If(createSSLCert, 1, 0))
-                }
-            }
-            sdsPreparerProc.Start()
+    ''' <summary>
+    ''' Starts SDS Manager with the SDS packages of this version of DISMTools
+    ''' </summary>
+    ''' <param name="SwitchName">The switch that tells SDS Manager what to do, or an empty string to only open it</param>
+    Private Sub StartSdsManager(SwitchName As String)
+        Dim SDSMANPath As String = Path.Combine(Application.StartupPath, "tools", "SDSMAN", "SDSMAN.exe")
+        If File.Exists(SDSMANPath) Then
+            Process.Start(SDSMANPath, String.Format("{0} /sdssource={1} {2}", SwitchName, Quote & Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "pxehelpers", "sds", "sdsserver") & Quote, LocalizationService.GetLanguageCommandLineArgument()))
         End If
+    End Sub
+
+    ''' <summary>
+    ''' The first time a new build of DISMTools runs, has SDS Manager look for older SDS components on this computer
+    ''' </summary>
+    ''' <remarks>SDS Manager only shows something when there is something to update</remarks>
+    Private Sub CheckSdsComponents()
+        Dim LastBuildPath As String = Path.Combine(Application.StartupPath, "lastbuild.txt")
+        Try
+            Dim CurrentBuild As String = String.Format("{0} {1:o}", Application.ProductVersion, File.GetLastWriteTimeUtc(Application.ExecutablePath))
+            If File.Exists(LastBuildPath) AndAlso File.ReadAllText(LastBuildPath).Trim() = CurrentBuild Then Exit Sub
+            ' Remember the build first. If this folder can't be written to, the question would come back every time
+            File.WriteAllText(LastBuildPath, CurrentBuild)
+            DynaLog.LogMessage("This build of DISMTools runs for the first time. Checking SDS components...")
+            StartSdsManager("/updateserver")
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not check the SDS components. Error message: " & ex.Message)
+        End Try
     End Sub
 
     Private Sub ImageChangeViewerToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ImageChangeViewerToolStripMenuItem.Click
@@ -10554,7 +10848,7 @@ Public Class MainForm
 
     Private Sub NewsFeedCustomizeBtn_Click(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.Click
         CustomizeNewsSourcesDialog.NewsSources = NewsFeedSourcesDocument.GetSources()
-        If CustomizeNewsSourcesDialog.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If CustomizeNewsSourcesDialog.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Saving news feed sources...")
             Try
                 NewsFeedSourcesDocument.SaveSources(CustomizeNewsSourcesDialog.NewsSources)
@@ -10570,6 +10864,63 @@ Public Class MainForm
 
     Private Sub NewsFeedCustomizeBtn_MouseHover(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.MouseHover
         WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("NewsSources")("Customize.Tooltip"))
+    End Sub
+
+    Private Enum UnixToolkitType As Integer
+        GNOME = 0
+        KDE = 1
+        MaXX = 2
+        Quartz = 3
+    End Enum
+
+    Private Sub CopyUnixSdsman(GuiVersion As UnixToolkitType, DestinationFolder As String)
+        If String.IsNullOrWhiteSpace(DestinationFolder) OrElse Not Directory.Exists(DestinationFolder) Then Exit Sub
+        Dim ArchiveName As String = ""
+        Select Case GuiVersion
+            Case UnixToolkitType.GNOME : ArchiveName = "SDSMAN_LinuxGTK.zip"
+            Case UnixToolkitType.KDE : ArchiveName = "SDSMAN_LinuxQt.zip"
+            Case UnixToolkitType.MaXX : ArchiveName = "SDSMAN_LinuxMotif.zip"
+            Case UnixToolkitType.Quartz : ArchiveName = "SDSMAN_OSX.zip" : Exit Sub                              ' those silly-I mean, SUPERB mac users...
+        End Select
+        Dim ArchivePath As String = Path.Combine(Application.StartupPath, "Tools", "SDSMAN", ArchiveName)
+
+        If Not File.Exists(ArchivePath) Then
+            DynaLog.LogMessage("Could not find archive: " & ArchivePath)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("Main.CopySdsClient").Format("Missing.Message", ArchivePath), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Exit Sub
+        End If
+
+        Try
+            Cursor = Cursors.WaitCursor
+            Dim extractor As New ZipExtractor()
+            extractor.ExtractAll(ArchivePath, DestinationFolder)
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not expand archive: " & ex.Message)
+            Cursor = Cursors.Arrow
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("Main.CopySdsClient").Format("Failed.Message", ex.Message), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Exit Sub
+        End Try
+
+        Cursor = Cursors.Arrow
+        ThemedMessageBox.Show(Me, LocalizationService.ForSection("Main.CopySdsClient").Format("Copied.Message", DestinationFolder), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+    End Sub
+
+    Private Sub SDS_GNOMETSMI_Click(sender As Object, e As EventArgs) Handles SDS_GNOMETSMI.Click
+        If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
+            CopyUnixSdsman(UnixToolkitType.GNOME, fbdUnixSDSMAN.SelectedPath)
+        End If
+    End Sub
+
+    Private Sub SDS_KDETSMI_Click(sender As Object, e As EventArgs) Handles SDS_KDETSMI.Click
+        If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
+            CopyUnixSdsman(UnixToolkitType.KDE, fbdUnixSDSMAN.SelectedPath)
+        End If
+    End Sub
+
+    Private Sub SDS_MaXXTSMI_Click(sender As Object, e As EventArgs) Handles SDS_MaXXTSMI.Click
+        If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
+            CopyUnixSdsman(UnixToolkitType.MaXX, fbdUnixSDSMAN.SelectedPath)
+        End If
     End Sub
 End Class
 

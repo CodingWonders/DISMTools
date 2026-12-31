@@ -43,6 +43,12 @@ Public Class PECustomizerDialog
             Case 1 : ImageSelectorDefaultOptionStr = "LargestFirst"
             Case 2 : ImageSelectorDefaultOptionStr = "MostRecentFirst"
         End Select
+        Dim SDSHCDriverInclusionStr As String = "AskUser"
+        Select Case ComboBox5.SelectedIndex
+            Case 0 : SDSHCDriverInclusionStr = "AskUser"
+            Case 1 : SDSHCDriverInclusionStr = "Always"
+            Case 2 : SDSHCDriverInclusionStr = "Never"
+        End Select
 
         ' Control the selected layout; if it is invalid then fall back to US
         If SelectedKeyboardLayoutCode = "" OrElse Not KeyboardLayoutDictionary.ContainsKey(SelectedKeyboardLayoutCode) Then SelectedKeyboardLayoutCode = "00000409"
@@ -62,12 +68,13 @@ Public Class PECustomizerDialog
                                                   "{1}AnswerFileConflictResponse{1}={1}{12}{1}{0}" &
                                                   "{1}ScanBootImages{1}=dword:0000000{13}{0}" &
                                                   "{1}ImageSelectorDefaultOption{1}={1}{14}{1}{0}" &
-                                                  "{1}FullyFormatOSVolume{1}=dword:0000000{15}{0}",
+                                                  "{1}FullyFormatOSVolume{1}=dword:0000000{15}{0}" &
+                                                  "{1}SDSHCDriverInclusion{1}={1}{16}{1}{0}",
                                                   CrLf, Quote, If(CheckBox2.Checked, 1, 0), UEFICA23Preference, PartTableOverridePreference,
                                                   Hex(NumericUpDown1.Value).PadLeft(8, "0"c).ToLowerInvariant(), If(CheckBox3.Checked, 1, 0), If(CheckBox4.Checked, 1, 0),
                                                   If(CheckBox5.Checked, 1, 0), Hex(NumericUpDown2.Value).PadLeft(8, "0"c).ToLowerInvariant(), SelectedKeyboardLayoutCode,
                                                   If(CheckBox6.Checked, 1, 0), AnswerFileConflictResponse, If(CheckBox7.Checked, 1, 0), ImageSelectorDefaultOptionStr,
-                                                  If(CheckBox8.Checked, 1, 0))
+                                                  If(CheckBox8.Checked, 1, 0), SDSHCDriverInclusionStr)
         Try
             File.WriteAllText(Path.Combine(Application.StartupPath, "bin", "extps1", "PE_Helper", "files", "CustomPolicy.reg"), regContents)
         Catch ex As Exception
@@ -130,6 +137,7 @@ Public Class PECustomizerDialog
             MainForm.AnswerFileConflictResponse = ComboBox3.SelectedIndex
             MainForm.ScanBootImages = CheckBox7.Checked
             MainForm.ImageSelectorDefaultOption = ComboBox4.SelectedIndex
+            MainForm.SDSHCDriverInclusion = ComboBox5.SelectedIndex
             MainForm.FullyFormatOSVolume = CheckBox8.Checked
             Return True
         Catch ex As Exception
@@ -187,6 +195,13 @@ Public Class PECustomizerDialog
         OpenFileDialog1.Filter = LocalizationService.ForSection("Designer.PECustomizer")("JpgfilesJpg.Filter")
         CheckBox5.Text = LocalizationService.ForSection("Designer.PECustomizer")("CopyAnswerFiles.Message")
         Label8.Text = LocalizationService.ForSection("Designer.PECustomizer")("Port.Used.PXE.Label")
+        Label17.Text = LocalizationService.ForSection("Designer.PECustomizer")("Sds.Drivers.Label")
+        ComboBox5.Items.Clear()
+        ComboBox5.Items.AddRange({
+            LocalizationService.ForSection("Designer.PECustomizer")("Sds.Drivers.Ask.Item"),
+            LocalizationService.ForSection("Designer.PECustomizer")("Sds.Drivers.Always.Item"),
+            LocalizationService.ForSection("Designer.PECustomizer")("Sds.Drivers.Never.Item")
+        })
         Label9.Text = LocalizationService.ForSection("Designer.PECustomizer")("Pick.Default.Keyboard.Label")
         ColumnHeader1.Text = LocalizationService.ForSection("Designer.PECustomizer")("LayoutCode.Column")
         ColumnHeader2.Text = LocalizationService.ForSection("Designer.PECustomizer")("LayoutName.Column")
@@ -220,6 +235,7 @@ Public Class PECustomizerDialog
         ComboBox1.SelectedIndex = MainForm.PartTableOverridePreference
         ComboBox2.SelectedIndex = MainForm.UEFICA23Preference
         ComboBox3.SelectedIndex = MainForm.AnswerFileConflictResponse
+        ComboBox5.SelectedIndex = MainForm.SDSHCDriverInclusion
         NumericUpDown1.Value = MainForm.WDSHCConnAttempts
         NumericUpDown2.Value = MainForm.PXEServerPort
 
@@ -231,6 +247,7 @@ Public Class PECustomizerDialog
         ComboBox2.BackColor = CurrentTheme.SectionBackgroundColor
         ComboBox3.BackColor = CurrentTheme.SectionBackgroundColor
         ComboBox4.BackColor = CurrentTheme.SectionBackgroundColor
+        ComboBox5.BackColor = CurrentTheme.SectionBackgroundColor
         NumericUpDown1.BackColor = CurrentTheme.SectionBackgroundColor
         NumericUpDown2.BackColor = CurrentTheme.SectionBackgroundColor
         ListView1.BackColor = CurrentTheme.SectionBackgroundColor
@@ -248,6 +265,7 @@ Public Class PECustomizerDialog
         ComboBox2.ForeColor = ForeColor
         ComboBox3.ForeColor = ForeColor
         ComboBox4.ForeColor = ForeColor
+        ComboBox5.ForeColor = ForeColor
         NumericUpDown1.ForeColor = ForeColor
         NumericUpDown2.ForeColor = ForeColor
         ListView1.ForeColor = ForeColor

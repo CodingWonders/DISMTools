@@ -19,10 +19,6 @@ Public Class ServiceManagementForm
     ''' </summary>
     Private ServiceSnapshots As New Dictionary(Of String, ServiceSnapshot)(StringComparer.OrdinalIgnoreCase)
 
-    Private CriticalServiceNames As New List(Of String) From {"BFE", "CoreMessagingRegistrar", "CryptSvc", "DcomLaunch", "DeviceInstall", "Dhcp", "Dnscache", "EventLog",
-                                                              "gpsvc", "IKEEXT", "lmhosts", "LSM", "mpssvc", "nsi", "PlugPlay", "Power", "RpcSs", "RpcEptMapper", "SamSs", "SystemEventsBroker",
-                                                              "TcpIp", "UserManager", "ProfSvc", "LanmanWorkstation"}
-
     Private Sub OnServiceSaveReported(current As Integer, count As Integer) Handles Me.ServiceSaveReported
         progressMessage = LocalizationService.ForSection("ServiceManagement.Progress").Format("Saving.Label", current, count, Math.Round((current / count) * 100, 0))
     End Sub
@@ -293,7 +289,7 @@ Public Class ServiceManagementForm
             Dim selectedService As WindowsService = ServiceList(ListView1.FocusedItem.Index)
             If selectedService.DelayedStart = CheckBox1.Checked Then Exit Sub
 
-            If CriticalServiceNames.Contains(selectedService.Name) Then
+            If WindowsServiceHelper.IsCriticalService(selectedService.Name) Then
                 DisplayCriticalServiceWarning()
                 SetDelayedStartCheckBox(selectedService.DelayedStart)
                 Exit Sub
@@ -318,7 +314,7 @@ Public Class ServiceManagementForm
 
     Private Sub ComboBox1_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox1.SelectedIndexChanged
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If
@@ -376,6 +372,7 @@ Public Class ServiceManagementForm
                                                                                                          backupFile = file
                                                                                                      End Sub)
                                               End Function)
+        Utilities.Mcp.McpServiceReader.Forget()
         If serviceResults.Count > 0 Then ServiceChangeRecorder.Record(ServiceSnapshots, savedServices, serviceResults, started, DateTimeOffset.Now, mntPath, backupFile)
         If saved Then
             ThemedMessageBox.MsgBox(LocalizationService.ForSection("Services.Messages")("System.Done.Message"), vbOKOnly + vbInformation)
@@ -393,7 +390,7 @@ Public Class ServiceManagementForm
     Private Async Sub btnRestoreServiceBackup_Click(sender As Object, e As EventArgs) Handles btnRestoreServiceBackup.Click
         If isBusy Then Exit Sub
 
-        If ServiceBackupOFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ServiceBackupOFD.ShowDialog(Me) = DialogResult.OK Then
             Cursor = Cursors.WaitCursor
             Dim mntPath As String = MainForm.MountDir
             isBusy = True
@@ -481,7 +478,7 @@ Public Class ServiceManagementForm
     End Sub
 
     Private Sub ReportServiceInfoBtn_Click(sender As Object, e As EventArgs) Handles ReportServiceInfoBtn.Click
-        If ServiceInfoSFD.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ServiceInfoSFD.ShowDialog(Me) = DialogResult.OK Then
             DynaLog.LogMessage("Preparing to save image information...")
             If Not ImgInfoSaveDlg.IsDisposed Then ImgInfoSaveDlg.Dispose()
             ImgInfoSaveDlg.SaveTarget = ServiceInfoSFD.FileName
@@ -507,13 +504,13 @@ Public Class ServiceManagementForm
 
     Private Sub DeleteServiceBtn_Click(sender As Object, e As EventArgs) Handles DeleteServiceBtn.Click
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If
 
             If ThemedMessageBox.Show(LocalizationService.ForSection("ServiceMgmt.Messages")("Continui.Removal.Svc.Message"),
-                               LocalizationService.ForSection("Services.Messages")("RemoveService.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = Windows.Forms.DialogResult.No Then Exit Sub
+                               LocalizationService.ForSection("Services.Messages")("RemoveService.Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = DialogResult.No Then Exit Sub
 
             Dim selectedIndex As Integer = ListView1.FocusedItem.Index
 
@@ -557,7 +554,7 @@ Public Class ServiceManagementForm
 
     Private Sub CheckBox2_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox2.CheckedChanged
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If
@@ -615,7 +612,7 @@ Public Class ServiceManagementForm
 
                     ImpliedServicesInSafeBootEnablementDialog.ImpliedServices = ImpliedServices
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootEnablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox2.CheckedChanged, AddressOf CheckBox2_CheckedChanged
                         CheckBox2.Checked = False
@@ -623,7 +620,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         ' Add the additional services first
                         For Each ImpliedService In ImpliedServices
                             ImpliedService.SafeModeOptions.AvailableInMinimalSafeBoot = True
@@ -665,7 +662,7 @@ Public Class ServiceManagementForm
                     ImpliedServicesInSafeBootDisablementDialog.ImpliedServices = AdditionalServices
 
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootDisablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox2.CheckedChanged, AddressOf CheckBox2_CheckedChanged
                         CheckBox2.Checked = True
@@ -673,7 +670,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         If ImpliedServicesInSafeBootDisablementDialog.ImplyServiceDependencies Then
                             ' Add the additional services first
                             For Each ImpliedService In AdditionalServices("dependencies")
@@ -750,7 +747,7 @@ Public Class ServiceManagementForm
 
     Private Sub CheckBox3_CheckedChanged(sender As Object, e As EventArgs) Handles CheckBox3.CheckedChanged
         If ListView1.SelectedItems.Count = 1 Then
-            If CriticalServiceNames.Contains(ServiceList(ListView1.FocusedItem.Index).Name) Then
+            If WindowsServiceHelper.IsCriticalService(ServiceList(ListView1.FocusedItem.Index).Name) Then
                 DisplayCriticalServiceWarning()
                 Exit Sub
             End If
@@ -769,7 +766,7 @@ Public Class ServiceManagementForm
 
                     ImpliedServicesInSafeBootEnablementDialog.ImpliedServices = ImpliedServices
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootEnablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox3.CheckedChanged, AddressOf CheckBox3_CheckedChanged
                         CheckBox3.Checked = False
@@ -777,7 +774,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         ' Add the additional services first
                         For Each ImpliedService In ImpliedServices
                             ImpliedService.SafeModeOptions.AvailableInNetworkSafeBoot = True
@@ -819,7 +816,7 @@ Public Class ServiceManagementForm
                     ImpliedServicesInSafeBootDisablementDialog.ImpliedServices = AdditionalServices
 
                     Dim userChoice As DialogResult = ImpliedServicesInSafeBootDisablementDialog.ShowDialog(Me)
-                    If userChoice <> Windows.Forms.DialogResult.Yes Then
+                    If userChoice <> DialogResult.Yes Then
                         ' restore the previous state
                         RemoveHandler CheckBox3.CheckedChanged, AddressOf CheckBox3_CheckedChanged
                         CheckBox3.Checked = True
@@ -827,7 +824,7 @@ Public Class ServiceManagementForm
                         Exit Sub
                     End If
 
-                    If userChoice = Windows.Forms.DialogResult.Yes Then
+                    If userChoice = DialogResult.Yes Then
                         If ImpliedServicesInSafeBootDisablementDialog.ImplyServiceDependencies Then
                             ' Add the additional services first
                             For Each ImpliedService In AdditionalServices("dependencies")

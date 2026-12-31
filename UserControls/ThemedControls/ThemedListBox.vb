@@ -27,7 +27,29 @@ Public Class ThemedListBox
             DrawMode = DrawMode.OwnerDrawFixed
             _themedDrawing = True
         End If
+        UpdateItemHeight()
         MyBase.CreateHandle()
+    End Sub
+
+    ''' <summary>
+    ''' Makes the rows tall enough for the font, plus some spacing
+    ''' </summary>
+    ''' <remarks>
+    ''' Owner-drawn list boxes have a fixed row height (13 pixels by default) that follows neither the font nor the DPI,
+    ''' which makes the rows overlap on high DPI displays
+    ''' </remarks>
+    Private Sub UpdateItemHeight()
+        If Not _themedDrawing Then Exit Sub
+        ' The graphics of the screen are used because those of the list box would create its handle
+        Using g As Graphics = Graphics.FromHwnd(IntPtr.Zero)
+            ' List boxes don't support rows taller than 255 pixels
+            ItemHeight = Math.Min(255, Font.Height + ThemedControlHelper.ScaleForDpi(2, g))
+        End Using
+    End Sub
+
+    Protected Overrides Sub OnFontChanged(e As EventArgs)
+        MyBase.OnFontChanged(e)
+        UpdateItemHeight()
     End Sub
 
     Protected Overrides Sub OnHandleCreated(e As EventArgs)

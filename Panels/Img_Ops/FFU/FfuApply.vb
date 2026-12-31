@@ -49,7 +49,7 @@ Public Class FfuApply
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click
-        If ApplicationDriveSpecifier.ShowDialog(Me) = Windows.Forms.DialogResult.OK Then
+        If ApplicationDriveSpecifier.ShowDialog(Me) = DialogResult.OK Then
             TextBox2.Text = ApplicationDriveSpecifier.SelectedDriveId
         End If
     End Sub

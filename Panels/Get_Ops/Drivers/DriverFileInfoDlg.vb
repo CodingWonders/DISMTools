@@ -32,7 +32,7 @@ Public Class DriverFileInfoDlg
         Dim data As New DataObject()
         data.SetText(clipStr, TextDataFormat.Text)
         Clipboard.SetDataObject(data, True)
-        DialogResult = Windows.Forms.DialogResult.None
+        DialogResult = DialogResult.None
     End Sub
 
     Private Sub DriverFileInfoDlg_Load(sender As Object, e As EventArgs) Handles MyBase.Load
