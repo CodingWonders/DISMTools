@@ -10870,18 +10870,17 @@ Public Class MainForm
         GNOME = 0
         KDE = 1
         MaXX = 2
+        Quartz = 3
     End Enum
 
     Private Sub CopyUnixSdsman(GuiVersion As UnixToolkitType, DestinationFolder As String)
         If String.IsNullOrWhiteSpace(DestinationFolder) OrElse Not Directory.Exists(DestinationFolder) Then Exit Sub
         Dim ArchiveName As String = ""
         Select Case GuiVersion
-            Case UnixToolkitType.GNOME
-                ArchiveName = "SDSMAN_LinuxGTK.zip"
-            Case UnixToolkitType.KDE
-                ArchiveName = "SDSMAN_LinuxQt.zip"
-            Case UnixToolkitType.MaXX
-                ArchiveName = "SDSMAN_LinuxMotif.zip"
+            Case UnixToolkitType.GNOME : ArchiveName = "SDSMAN_LinuxGTK.zip"
+            Case UnixToolkitType.KDE : ArchiveName = "SDSMAN_LinuxQt.zip"
+            Case UnixToolkitType.MaXX : ArchiveName = "SDSMAN_LinuxMotif.zip"
+            Case UnixToolkitType.Quartz : ArchiveName = "SDSMAN_OSX.zip" : Exit Sub                              ' those silly-I mean, SUPERB mac users...
         End Select
         Dim ArchivePath As String = Path.Combine(Application.StartupPath, "Tools", "SDSMAN", ArchiveName)
 
