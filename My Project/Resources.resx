@@ -988,23 +988,31 @@ A "contributor" is any person that distributes its contribution under this licen
   <data name="WhatsNew" xml:space="preserve">
     <value>Bugfixes:
 
-- Fixed some memory leaks
-- Fixed issues with system service restore
-- Fixed potential crashes with the SharpPXE component of the System Deployment Services by using a different port
-- Fixed an issue where self-signed SSL certificate creation would fail when preparing the System Deployment Services on Windows Server 2012
+- Fixed an exception when showing saved image information reports
+- Fixed an issue where no capabilities would be shown when getting them with the DISM executable
+- Fixed an issue where package installation dates could be wrong or missing when getting them with the DISM executable on systems that are not in English
+- Fixed an issue where old items could remain in image item lists after refreshing them
+- Fixed an issue where the Starter Script Editor could not be opened from the starter script browser
+- Fixed an issue where the Starter Script Library would disappear from the starter script browser after reloading scripts
+- Fixed an issue where unattended answer files copied to the target image by the PE Helper, or applied from DISMTools, could be read-only. This could cause Windows Setup to fail
+- Fixed an issue where programs like 7-Zip would report data errors in driver packs that contain empty files. Driver packs created with earlier versions can still be used
+- Fixed an issue where list items would look cramped on HiDPI displays
 
 New features:
 
-- ISO file labels can now be customized and can now be created with UEFI boot binaries only
-- UnattendGen has been updated to the latest version
-- Change History lets system administrators keep track of the changes they perform on their images from within DISMTools. Changes can also be reverted and exported to presets
-- Image modifications are now more reproducible with support for NTLite presets, as well as the new DISMTools Preset format
-- The Driver Pack Creator has been updated with several improvements:
-  - Support for Dell and Lenovo model catalogs has been added
-  - You can now search for specific models
-  - General fixes and improvements
-- Background processes have received significant speed improvements
-- News feed sources can now be configured on the home screen</value>
+- System Deployment Services Manager (SDSMAN) is the new desktop client for the DISMTools System Deployment Services, for both Windows and Linux, coming to a desktop environment near you
+- The WDS Helper Server has been improved:
+  - Requests are now handled concurrently, so several clients can prepare their deployments at the same time. By default, up to 8 requests are processed at once
+  - If the port is already in use, the server now tells you which program is using it and how to choose a different port
+- HotInstall is now available in German, Hungarian, Simplified Chinese, and Turkish. The Sysprep Preparation Tool is also available in these languages since the previous preview
+- When you choose a system locale in the unattended answer file creation wizard, its default keyboard layout and home location are now selected for you. You can still change them afterwards
+- Boot configuration can now be created on System Reserved partitions and EFI System Partitions, both for modern versions of Windows and for those that use NTLDR
+- DISMTools now includes an opt-in MCP server, which lets your AI agent get information about the Windows images and installations you manage. It can also propose changes to your images
+- DISMTools now runs natively on ARM64 systems with Windows 11 24H2 or later (#425, thanks @kim-fung)
+- The installer can now create shortcuts for the DISMTools Utilities for easier access
+- 7-Zip has been updated to version 26.07
+- Markdig has been updated to version 1.8.0
+- Scintilla.NET has been updated to version 7.1.1</value>
   </data>
   <data name="exit_full_screen_glyph" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\menus\exit_full_screen_glyph.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

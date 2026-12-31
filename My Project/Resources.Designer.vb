@@ -2601,16 +2601,11 @@ Namespace My.Resources
         '''<summary>
         '''  Busca una cadena traducida similar a Bugfixes:
         '''
-        '''- Fixed some memory leaks
-        '''- Fixed issues with system service restore
-        '''- Fixed potential crashes with the SharpPXE component of the System Deployment Services by using a different port
-        '''- Fixed an issue where self-signed SSL certificate creation would fail when preparing the System Deployment Services on Windows Server 2012
-        '''
-        '''New features:
-        '''
-        '''- ISO file labels can now be customized and can now be created with UEFI boot binaries only
-        '''- UnattendGen has been updated to the latest version
-        '''- Chan [resto de la cadena truncado]&quot;;.
+        '''- Fixed an exception when showing saved image information reports
+        '''- Fixed an issue where no capabilities would be shown when getting them with the DISM executable
+        '''- Fixed an issue where package installation dates could be wrong or missing when getting them with the DISM executable on systems that are not in English
+        '''- Fixed an issue where old items could remain in image item lists after refreshing them
+        '''- Fixed an issue where the Starter Script Editor could not be opened from the starter scri [resto de la cadena truncado]&quot;;.
         '''</summary>
         Friend ReadOnly Property WhatsNew() As String
             Get
