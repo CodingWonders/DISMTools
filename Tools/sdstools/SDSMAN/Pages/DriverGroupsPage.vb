@@ -121,9 +121,18 @@ Namespace Pages
 
         Private Async Function DeleteAsync() As Task
             Dim list As List(Of DriverGroupDto) = gridGroups.SelectedItems(Of DriverGroupDto)()
-            If Not Confirm(If(list.Count = 1, Loc("DeleteDriverGroup.Label"), Loc("DeleteDriverGroups.Label")), AskAbout("Group.Delete", list.Select(Function(g As DriverGroupDto) g.Name).ToList(),
-                           If(list.Count = 1, Loc("PackagesAreKept.Message"), Loc("TheirPackagesAreKept.Message")))) Then Return
-            Await RunBatchAsync(list, Function(g As DriverGroupDto) g.Name, Function(g As DriverGroupDto) Api.DeleteDriverGroupAsync(g.Name), CountText(list.Count, "Group.Deleted"))
+            Dim packages As New List(Of DriverPackageDto)()
+            For Each g As DriverGroupDto In list
+                packages.AddRange(Await Api.GetDriverGroupPackagesAsync(g.Name))
+            Next
+            Using dialog As New Dialogs.DriverGroupDeleteDialog(Api, AskAbout("Group.Delete", list.Select(Function(g As DriverGroupDto) g.Name).ToList()), list, packages)
+                If RunDialog(dialog) Then
+                    Notify(CountText(list.Count, "Group.Deleted"))
+                ElseIf Not dialog.Changed Then
+                    Return
+                End If
+            End Using
+            Await LoadAsync()
         End Function
 
         ''' <summary>Shows the texts of the designer in the language of the program (see the [DriverGroupsPage] section of the language files).</summary>

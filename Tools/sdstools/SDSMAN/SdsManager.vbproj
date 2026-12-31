@@ -286,6 +286,12 @@
     <Compile Include="Dialogs\Drivers\DriverGroupPropertiesDialog.Designer.vb">
       <DependentUpon>DriverGroupPropertiesDialog.vb</DependentUpon>
     </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupDeleteDialog.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dialogs\Drivers\DriverGroupDeleteDialog.Designer.vb">
+      <DependentUpon>DriverGroupDeleteDialog.vb</DependentUpon>
+    </Compile>
     <Compile Include="Dialogs\Drivers\DriverGroupEditDialog.vb">
       <SubType>Form</SubType>
     </Compile>

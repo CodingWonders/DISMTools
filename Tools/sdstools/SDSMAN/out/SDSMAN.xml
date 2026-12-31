@@ -3969,6 +3969,58 @@ SDSMAN
 <member name="M:SdsManager.Dialogs.DriverGroupPropertiesDialog.LocalizeControls">
  <summary>Shows the texts of the designer in the language of the program (see the [DriverGroupPropertiesDialog] section of the language files).</summary>
 </member>
+<member name="T:SdsManager.Dialogs.DriverGroupDeleteDialog">
+ <summary>Deletes driver groups, optionally with the driver packages in them.</summary>
+</member>
+<member name="F:SdsManager.Dialogs.DriverGroupDeleteDialog.m_names">
+ <summary>The names of all the groups to delete, also once they are gone.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.#ctor">
+ <summary>For the designer.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.#ctor(SdsManager.Services.SdsApi,System.String,System.Collections.Generic.IEnumerable{SdsManager.Api.Models.DriverGroupDto},System.Collections.Generic.IEnumerable{SdsManager.Api.Models.DriverPackageDto})">
+ <param name="question">Asks about the groups by name.</param>
+ <param name="packages">The packages in the groups. One that is in several of them counts once.</param>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.ShowPackages">
+ <summary>Shows how many packages there are, and what happens to them.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.DescribeLoss">
+ <summary>What is lost with the packages: their folders, or their place in groups that stay.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.DeleteAsync(System.Boolean)">
+ <summary>The packages go first: when one of them stays, so do the groups, and this can be tried again.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.DeletePackageAsync(System.String)">
+ <summary>Deletes a package. One that is already gone is no problem.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.RunAllAsync``1(System.Collections.Generic.List{``0},System.Func{``0,System.String},System.Func{``0,System.Threading.Tasks.Task})">
+ <summary>
+ Does the work for each item left. One that succeeds is taken off the list, so trying again
+ after a failure repeats only the failed ones.
+ </summary>
+</member>
+<member name="P:SdsManager.Dialogs.DriverGroupDeleteDialog.Changed">
+ <summary>True once something was deleted, even when the dialog was then cancelled.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.OnFormClosing(System.Windows.Forms.FormClosingEventArgs)">
+ <summary>The dialog stays until the server is done, so that the page then shows what is left.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.FitToContent">
+ <summary>Sizes the dialog to its content, at most the height of the screen.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.SubmitAsync(System.Func{System.Threading.Tasks.Task})">
+ <summary>
+ Runs the work of OK with the buttons disabled. When it succeeds the dialog closes with
+ DialogResult.OK; when it throws, the reason is shown in the dialog and it stays open.
+ </summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.ShowError(System.String)">
+ <summary>Shows a message in the error line; Nothing hides it.</summary>
+</member>
+<member name="M:SdsManager.Dialogs.DriverGroupDeleteDialog.LocalizeControls">
+ <summary>Shows the texts of the designer in the language of the program (see the [DriverGroupDeleteDialog] section of the language files).</summary>
+</member>
 <member name="T:SdsManager.Dialogs.DriverGroupEditDialog">
  <summary>Creates a driver group, filters included. DriverGroupPropertiesDialog changes the ones that exist.</summary>
 </member>
