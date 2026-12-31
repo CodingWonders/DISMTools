@@ -4793,6 +4793,7 @@ Public Class MainForm
         PxeHelperServersTSMI.Text = LocalizationService.ForSection("Designer.Main")("StartPXE.Button")
         StartWdsHelperTSMI.Text = LocalizationService.ForSection("Designer.Main")("Windows.Label")
         SdsManagerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Open.SdsManager.Label")
+        CopySDSManagerLinuxClientToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Copy.SdsClient.Label")
         UnixFogInstructionTSMI.Text = LocalizationService.ForSection("Designer.Main")("Show.Instructions.Label")
         CopyImageToWdsServerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Copy.My.Windows.Button")
         EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Evaluate.Windows.Label")
@@ -10185,7 +10186,17 @@ Public Class MainForm
         WatcherTimer.Enabled = True
     End Sub
 
-    Private Sub DISMToolsTourToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DISMToolsTourToolStripMenuItem.Click, LinkLabel28.LinkClicked
+    Private Sub DISMToolsTourToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DISMToolsTourToolStripMenuItem.Click
+        StartDISMToolsTour()
+    End Sub
+
+    ' Keep this separate from the menu item handler. If one procedure handles both events, the Windows Forms
+    ' designer adds an empty handler, because the event argument types are different.
+    Private Sub LinkLabel28_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel28.LinkClicked
+        StartDISMToolsTour()
+    End Sub
+
+    Private Sub StartDISMToolsTour()
         If Directory.Exists(Path.Combine(Application.StartupPath, "docs", "tour")) Then
             DynaLog.LogMessage("Tour directory exists. Starting the tour!")
 
@@ -10853,6 +10864,64 @@ Public Class MainForm
 
     Private Sub NewsFeedCustomizeBtn_MouseHover(sender As Object, e As EventArgs) Handles NewsFeedCustomizeBtn.MouseHover
         WindowHelper.DisplayToolTip(sender, LocalizationService.ForSection("NewsSources")("Customize.Tooltip"))
+    End Sub
+
+    Private Enum UnixToolkitType As Integer
+        GNOME = 0
+        KDE = 1
+        MaXX = 2
+    End Enum
+
+    Private Sub CopyUnixSdsman(GuiVersion As UnixToolkitType, DestinationFolder As String)
+        If String.IsNullOrWhiteSpace(DestinationFolder) OrElse Not Directory.Exists(DestinationFolder) Then Exit Sub
+        Dim ArchiveName As String = ""
+        Select Case GuiVersion
+            Case UnixToolkitType.GNOME
+                ArchiveName = "SDSMAN_LinuxGTK.zip"
+            Case UnixToolkitType.KDE
+                ArchiveName = "SDSMAN_LinuxQt.zip"
+            Case UnixToolkitType.MaXX
+                ArchiveName = "SDSMAN_LinuxMotif.zip"
+        End Select
+        Dim ArchivePath As String = Path.Combine(Application.StartupPath, "Tools", "SDSMAN", ArchiveName)
+
+        If Not File.Exists(ArchivePath) Then
+            DynaLog.LogMessage("Could not find archive: " & ArchivePath)
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("Main.CopySdsClient").Format("Missing.Message", ArchivePath), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Exit Sub
+        End If
+
+        Try
+            Cursor = Cursors.WaitCursor
+            Dim extractor As New ZipExtractor()
+            extractor.ExtractAll(ArchivePath, DestinationFolder)
+        Catch ex As Exception
+            DynaLog.LogMessage("Could not expand archive: " & ex.Message)
+            Cursor = Cursors.Arrow
+            ThemedMessageBox.Show(Me, LocalizationService.ForSection("Main.CopySdsClient").Format("Failed.Message", ex.Message), Text, MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Exit Sub
+        End Try
+
+        Cursor = Cursors.Arrow
+        ThemedMessageBox.Show(Me, LocalizationService.ForSection("Main.CopySdsClient").Format("Copied.Message", DestinationFolder), Text, MessageBoxButtons.OK, MessageBoxIcon.Information)
+    End Sub
+
+    Private Sub SDS_GNOMETSMI_Click(sender As Object, e As EventArgs) Handles SDS_GNOMETSMI.Click
+        If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
+            CopyUnixSdsman(UnixToolkitType.GNOME, fbdUnixSDSMAN.SelectedPath)
+        End If
+    End Sub
+
+    Private Sub SDS_KDETSMI_Click(sender As Object, e As EventArgs) Handles SDS_KDETSMI.Click
+        If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
+            CopyUnixSdsman(UnixToolkitType.KDE, fbdUnixSDSMAN.SelectedPath)
+        End If
+    End Sub
+
+    Private Sub SDS_MaXXTSMI_Click(sender As Object, e As EventArgs) Handles SDS_MaXXTSMI.Click
+        If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
+            CopyUnixSdsman(UnixToolkitType.MaXX, fbdUnixSDSMAN.SelectedPath)
+        End If
     End Sub
 End Class
 

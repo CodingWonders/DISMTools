@@ -198,8 +198,12 @@ Partial Class MainForm
         Me.StartWdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.StartFogHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.StartSdsHelperTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.SdsManagerTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator46 = New System.Windows.Forms.ToolStripSeparator()
+        Me.SdsManagerTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CopySDSManagerLinuxClientToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SDS_GNOMETSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SDS_KDETSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.SDS_MaXXTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.UnixFogInstructionTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.CopyImageToWdsServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator41 = New System.Windows.Forms.ToolStripSeparator()
@@ -210,6 +214,10 @@ Partial Class MainForm
         Me.ToolStripSeparator28 = New System.Windows.Forms.ToolStripSeparator()
         Me.CreateDiscImageToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.CreateTestingEnvironmentToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparator51 = New System.Windows.Forms.ToolStripSeparator()
+        Me.DiskOperationsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CreateBootFilesTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.DiskNoticeTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator38 = New System.Windows.Forms.ToolStripSeparator()
         Me.WimScriptEditorCommand = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator49 = New System.Windows.Forms.ToolStripSeparator()
@@ -243,6 +251,10 @@ Partial Class MainForm
         Me.RestartDTTourTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator22 = New System.Windows.Forms.ToolStripSeparator()
         Me.StopDTTourServerTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpStatusTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpReviewTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpDisconnectTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.McpTurnOffTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.OpenFileDialog1 = New System.Windows.Forms.OpenFileDialog()
         Me.PkgInfoCMS = New System.Windows.Forms.ContextMenuStrip(Me.components)
         Me.PkgBasicInfo = New System.Windows.Forms.ToolStripMenuItem()
@@ -533,16 +545,9 @@ Partial Class MainForm
         Me.ToolStripProgressBar1 = New System.Windows.Forms.ToolStripProgressBar()
         Me.StatusStrip = New System.Windows.Forms.StatusStrip()
         Me.BackgroundProcessesButton = New System.Windows.Forms.ToolStripSplitButton()
-        Me.McpStatusTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.McpReviewTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.McpDisconnectTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.McpTurnOffTSMI = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuDesc = New System.Windows.Forms.ToolStripStatusLabel()
         Me.ImgBW = New DISMTools.AsyncBackgroundWorker(Me.components)
-        Me.ToolStripSeparator51 = New System.Windows.Forms.ToolStripSeparator()
-        Me.DiskOperationsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
-        Me.CreateBootFilesTSMI = New System.Windows.Forms.ToolStripMenuItem()
-        Me.DiskNoticeTSMI = New System.Windows.Forms.ToolStripMenuItem()
+        Me.fbdUnixSDSMAN = New System.Windows.Forms.FolderBrowserDialog()
         Me.MenuStrip1.SuspendLayout()
         Me.PkgInfoCMS.SuspendLayout()
         Me.ImgUMountPopupCMS.SuspendLayout()
@@ -1695,7 +1700,7 @@ Partial Class MainForm
         '
         'PxeHelperServersTSMI
         '
-        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.SdsManagerTSMI, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
+        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.SdsManagerTSMI, Me.CopySDSManagerLinuxClientToolStripMenuItem, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
         Me.PxeHelperServersTSMI.Name = "PxeHelperServersTSMI"
         Me.PxeHelperServersTSMI.Size = New System.Drawing.Size(373, 22)
         Me.PxeHelperServersTSMI.Text = "Start PXE Helper Server for..."
@@ -1718,16 +1723,41 @@ Partial Class MainForm
         Me.StartSdsHelperTSMI.Size = New System.Drawing.Size(377, 22)
         Me.StartSdsHelperTSMI.Text = "DISMTools System Deployment Services"
         '
+        'ToolStripSeparator46
+        '
+        Me.ToolStripSeparator46.Name = "ToolStripSeparator46"
+        Me.ToolStripSeparator46.Size = New System.Drawing.Size(374, 6)
+        '
         'SdsManagerTSMI
         '
         Me.SdsManagerTSMI.Name = "SdsManagerTSMI"
         Me.SdsManagerTSMI.Size = New System.Drawing.Size(377, 22)
         Me.SdsManagerTSMI.Text = "Open System Deployment Services Manager"
         '
-        'ToolStripSeparator46
+        'CopySDSManagerLinuxClientToolStripMenuItem
         '
-        Me.ToolStripSeparator46.Name = "ToolStripSeparator46"
-        Me.ToolStripSeparator46.Size = New System.Drawing.Size(374, 6)
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SDS_GNOMETSMI, Me.SDS_KDETSMI, Me.SDS_MaXXTSMI})
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.Name = "CopySDSManagerLinuxClientToolStripMenuItem"
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.Size = New System.Drawing.Size(377, 22)
+        Me.CopySDSManagerLinuxClientToolStripMenuItem.Text = "Copy SDS Manager Linux client"
+        '
+        'SDS_GNOMETSMI
+        '
+        Me.SDS_GNOMETSMI.Name = "SDS_GNOMETSMI"
+        Me.SDS_GNOMETSMI.Size = New System.Drawing.Size(169, 22)
+        Me.SDS_GNOMETSMI.Text = "GTK (GNOME)"
+        '
+        'SDS_KDETSMI
+        '
+        Me.SDS_KDETSMI.Name = "SDS_KDETSMI"
+        Me.SDS_KDETSMI.Size = New System.Drawing.Size(169, 22)
+        Me.SDS_KDETSMI.Text = "Qt (KDE)"
+        '
+        'SDS_MaXXTSMI
+        '
+        Me.SDS_MaXXTSMI.Name = "SDS_MaXXTSMI"
+        Me.SDS_MaXXTSMI.Size = New System.Drawing.Size(169, 22)
+        Me.SDS_MaXXTSMI.Text = "Motif (X11/MaXX)"
         '
         'UnixFogInstructionTSMI
         '
@@ -1786,6 +1816,32 @@ Partial Class MainForm
         Me.CreateTestingEnvironmentToolStripMenuItem.Name = "CreateTestingEnvironmentToolStripMenuItem"
         Me.CreateTestingEnvironmentToolStripMenuItem.Size = New System.Drawing.Size(373, 22)
         Me.CreateTestingEnvironmentToolStripMenuItem.Text = "Create testing environment..."
+        '
+        'ToolStripSeparator51
+        '
+        Me.ToolStripSeparator51.Name = "ToolStripSeparator51"
+        Me.ToolStripSeparator51.Size = New System.Drawing.Size(370, 6)
+        '
+        'DiskOperationsToolStripMenuItem
+        '
+        Me.DiskOperationsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CreateBootFilesTSMI, Me.DiskNoticeTSMI})
+        Me.DiskOperationsToolStripMenuItem.Name = "DiskOperationsToolStripMenuItem"
+        Me.DiskOperationsToolStripMenuItem.Size = New System.Drawing.Size(373, 22)
+        Me.DiskOperationsToolStripMenuItem.Text = "Disk Operations"
+        '
+        'CreateBootFilesTSMI
+        '
+        Me.CreateBootFilesTSMI.Name = "CreateBootFilesTSMI"
+        Me.CreateBootFilesTSMI.Size = New System.Drawing.Size(485, 22)
+        Me.CreateBootFilesTSMI.Text = "Create boot configuration on System Reserved partition/EFI System Partition..."
+        '
+        'DiskNoticeTSMI
+        '
+        Me.DiskNoticeTSMI.Enabled = False
+        Me.DiskNoticeTSMI.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.DiskNoticeTSMI.Name = "DiskNoticeTSMI"
+        Me.DiskNoticeTSMI.Size = New System.Drawing.Size(485, 22)
+        Me.DiskNoticeTSMI.Text = "More disk management tools will be added soon!"
         '
         'ToolStripSeparator38
         '
@@ -1969,35 +2025,6 @@ Partial Class MainForm
         Me.TourActionsTSMI.Text = "DISMTools Tour Actions"
         Me.TourActionsTSMI.Visible = False
         '
-        'McpStatusTSMI
-        '
-        Me.McpStatusTSMI.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right
-        Me.McpStatusTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.McpReviewTSMI, Me.McpDisconnectTSMI, Me.McpTurnOffTSMI})
-        Me.McpStatusTSMI.Name = "McpStatusTSMI"
-        Me.McpStatusTSMI.Size = New System.Drawing.Size(94, 20)
-        Me.McpStatusTSMI.Text = "MCP in use"
-        Me.McpStatusTSMI.ToolTipText = "An AI assistant has read data from this window in the last minute"
-        Me.McpStatusTSMI.Visible = False
-        '
-        'McpReviewTSMI
-        '
-        Me.McpReviewTSMI.Name = "McpReviewTSMI"
-        Me.McpReviewTSMI.Size = New System.Drawing.Size(271, 22)
-        Me.McpReviewTSMI.Text = "Review the changes"
-        Me.McpReviewTSMI.Visible = False
-        '
-        'McpDisconnectTSMI
-        '
-        Me.McpDisconnectTSMI.Name = "McpDisconnectTSMI"
-        Me.McpDisconnectTSMI.Size = New System.Drawing.Size(271, 22)
-        Me.McpDisconnectTSMI.Text = "Disconnect until DISMTools is reopened"
-        '
-        'McpTurnOffTSMI
-        '
-        Me.McpTurnOffTSMI.Name = "McpTurnOffTSMI"
-        Me.McpTurnOffTSMI.Size = New System.Drawing.Size(271, 22)
-        Me.McpTurnOffTSMI.Text = "Turn off MCP"
-        '
         'ServerStatusTSMI
         '
         Me.ServerStatusTSMI.Enabled = False
@@ -2026,6 +2053,35 @@ Partial Class MainForm
         Me.StopDTTourServerTSMI.Name = "StopDTTourServerTSMI"
         Me.StopDTTourServerTSMI.Size = New System.Drawing.Size(247, 22)
         Me.StopDTTourServerTSMI.Text = "Stop Tour Server"
+        '
+        'McpStatusTSMI
+        '
+        Me.McpStatusTSMI.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right
+        Me.McpStatusTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.McpReviewTSMI, Me.McpDisconnectTSMI, Me.McpTurnOffTSMI})
+        Me.McpStatusTSMI.Name = "McpStatusTSMI"
+        Me.McpStatusTSMI.Size = New System.Drawing.Size(79, 20)
+        Me.McpStatusTSMI.Text = "MCP in use"
+        Me.McpStatusTSMI.ToolTipText = "An AI assistant has read data from this window in the last minute"
+        Me.McpStatusTSMI.Visible = False
+        '
+        'McpReviewTSMI
+        '
+        Me.McpReviewTSMI.Name = "McpReviewTSMI"
+        Me.McpReviewTSMI.Size = New System.Drawing.Size(283, 22)
+        Me.McpReviewTSMI.Text = "Review the changes"
+        Me.McpReviewTSMI.Visible = False
+        '
+        'McpDisconnectTSMI
+        '
+        Me.McpDisconnectTSMI.Name = "McpDisconnectTSMI"
+        Me.McpDisconnectTSMI.Size = New System.Drawing.Size(283, 22)
+        Me.McpDisconnectTSMI.Text = "Disconnect until DISMTools is reopened"
+        '
+        'McpTurnOffTSMI
+        '
+        Me.McpTurnOffTSMI.Name = "McpTurnOffTSMI"
+        Me.McpTurnOffTSMI.Size = New System.Drawing.Size(283, 22)
+        Me.McpTurnOffTSMI.Text = "Turn off MCP"
         '
         'OpenFileDialog1
         '
@@ -5037,32 +5093,6 @@ Partial Class MainForm
         '
         Me.ImgBW.Work = Nothing
         '
-        'ToolStripSeparator51
-        '
-        Me.ToolStripSeparator51.Name = "ToolStripSeparator51"
-        Me.ToolStripSeparator51.Size = New System.Drawing.Size(370, 6)
-        '
-        'DiskOperationsToolStripMenuItem
-        '
-        Me.DiskOperationsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.CreateBootFilesTSMI, Me.DiskNoticeTSMI})
-        Me.DiskOperationsToolStripMenuItem.Name = "DiskOperationsToolStripMenuItem"
-        Me.DiskOperationsToolStripMenuItem.Size = New System.Drawing.Size(373, 22)
-        Me.DiskOperationsToolStripMenuItem.Text = "Disk Operations"
-        '
-        'CreateBootFilesTSMI
-        '
-        Me.CreateBootFilesTSMI.Name = "CreateBootFilesTSMI"
-        Me.CreateBootFilesTSMI.Size = New System.Drawing.Size(485, 22)
-        Me.CreateBootFilesTSMI.Text = "Create boot configuration on System Reserved partition/EFI System Partition..."
-        '
-        'DiskNoticeTSMI
-        '
-        Me.DiskNoticeTSMI.Enabled = False
-        Me.DiskNoticeTSMI.Font = New System.Drawing.Font("Segoe UI", 9.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.DiskNoticeTSMI.Name = "DiskNoticeTSMI"
-        Me.DiskNoticeTSMI.Size = New System.Drawing.Size(485, 22)
-        Me.DiskNoticeTSMI.Text = "More disk management tools will be added soon!"
-        '
         'MainForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(96.0!, 96.0!)
@@ -5693,4 +5723,9 @@ Partial Class MainForm
     Friend WithEvents DiskOperationsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents CreateBootFilesTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents DiskNoticeTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents CopySDSManagerLinuxClientToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents SDS_GNOMETSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents SDS_KDETSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents SDS_MaXXTSMI As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents fbdUnixSDSMAN As System.Windows.Forms.FolderBrowserDialog
 End Class
