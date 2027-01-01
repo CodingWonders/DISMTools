@@ -4794,6 +4794,7 @@ Public Class MainForm
         StartWdsHelperTSMI.Text = LocalizationService.ForSection("Designer.Main")("Windows.Label")
         SdsManagerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Open.SdsManager.Label")
         CopySDSManagerLinuxClientToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Copy.SdsClient.Label")
+        CopySDSManagerMacOSClientToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Copy.SdsMacClient.Label")
         UnixFogInstructionTSMI.Text = LocalizationService.ForSection("Designer.Main")("Show.Instructions.Label")
         CopyImageToWdsServerTSMI.Text = LocalizationService.ForSection("Designer.Main")("Copy.My.Windows.Button")
         EvaluateWindowsUEFICA2023ReadinessToolStripMenuItem.Text = LocalizationService.ForSection("Designer.Main")("Evaluate.Windows.Label")
@@ -10880,7 +10881,7 @@ Public Class MainForm
             Case UnixToolkitType.GNOME : ArchiveName = "SDSMAN_LinuxGTK.zip"
             Case UnixToolkitType.KDE : ArchiveName = "SDSMAN_LinuxQt.zip"
             Case UnixToolkitType.MaXX : ArchiveName = "SDSMAN_LinuxMotif.zip"
-            Case UnixToolkitType.Quartz : ArchiveName = "SDSMAN_OSX.zip" : Exit Sub                              ' those silly-I mean, SUPERB mac users...
+            Case UnixToolkitType.Quartz : ArchiveName = "SDSMAN_OSX.zip"                              ' those silly-I mean, SUPERB mac users...
         End Select
         Dim ArchivePath As String = Path.Combine(Application.StartupPath, "Tools", "SDSMAN", ArchiveName)
 
@@ -10920,6 +10921,12 @@ Public Class MainForm
     Private Sub SDS_MaXXTSMI_Click(sender As Object, e As EventArgs) Handles SDS_MaXXTSMI.Click
         If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
             CopyUnixSdsman(UnixToolkitType.MaXX, fbdUnixSDSMAN.SelectedPath)
+        End If
+    End Sub
+
+    Private Sub CopySDSManagerMacOSClientToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CopySDSManagerMacOSClientToolStripMenuItem.Click
+        If fbdUnixSDSMAN.ShowDialog(Me) = System.Windows.Forms.DialogResult.OK Then
+            CopyUnixSdsman(UnixToolkitType.Quartz, fbdUnixSDSMAN.SelectedPath)
         End If
     End Sub
 End Class

@@ -548,6 +548,7 @@ Partial Class MainForm
         Me.MenuDesc = New System.Windows.Forms.ToolStripStatusLabel()
         Me.ImgBW = New DISMTools.AsyncBackgroundWorker(Me.components)
         Me.fbdUnixSDSMAN = New System.Windows.Forms.FolderBrowserDialog()
+        Me.CopySDSManagerMacOSClientToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.PkgInfoCMS.SuspendLayout()
         Me.ImgUMountPopupCMS.SuspendLayout()
@@ -1700,7 +1701,7 @@ Partial Class MainForm
         '
         'PxeHelperServersTSMI
         '
-        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.SdsManagerTSMI, Me.CopySDSManagerLinuxClientToolStripMenuItem, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
+        Me.PxeHelperServersTSMI.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.StartWdsHelperTSMI, Me.StartFogHelperTSMI, Me.StartSdsHelperTSMI, Me.ToolStripSeparator46, Me.SdsManagerTSMI, Me.CopySDSManagerLinuxClientToolStripMenuItem, Me.CopySDSManagerMacOSClientToolStripMenuItem, Me.UnixFogInstructionTSMI, Me.CopyImageToWdsServerTSMI})
         Me.PxeHelperServersTSMI.Name = "PxeHelperServersTSMI"
         Me.PxeHelperServersTSMI.Size = New System.Drawing.Size(373, 22)
         Me.PxeHelperServersTSMI.Text = "Start PXE Helper Server for..."
@@ -5093,6 +5094,12 @@ Partial Class MainForm
         '
         Me.ImgBW.Work = Nothing
         '
+        'CopySDSManagerMacOSClientToolStripMenuItem
+        '
+        Me.CopySDSManagerMacOSClientToolStripMenuItem.Name = "CopySDSManagerMacOSClientToolStripMenuItem"
+        Me.CopySDSManagerMacOSClientToolStripMenuItem.Size = New System.Drawing.Size(377, 22)
+        Me.CopySDSManagerMacOSClientToolStripMenuItem.Text = "Copy SDS Manager macOS client..."
+        '
         'MainForm
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(96.0!, 96.0!)
@@ -5728,4 +5735,5 @@ Partial Class MainForm
     Friend WithEvents SDS_KDETSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents SDS_MaXXTSMI As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents fbdUnixSDSMAN As System.Windows.Forms.FolderBrowserDialog
+    Friend WithEvents CopySDSManagerMacOSClientToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
 End Class

@@ -3,3 +3,4 @@
 *.sh text eol=lf
 /pkgsrc.zip filter=lfs diff=lfs merge=lfs -text
 /Tools/sdstools/srvout/**/*.zip filter=lfs diff=lfs merge=lfs -text
+/Tools/sdstools/SDSMAN/out/*.[Zz]ip filter=lfs diff=lfs merge=lfs -text
